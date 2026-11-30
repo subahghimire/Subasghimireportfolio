@@ -125,7 +125,9 @@ def audit(root: Path):
         core = re.search(r"const CORE\s*=\s*\[(.*?)\]", text, re.S)
         if core:
             for item in re.findall(r"['\"]([^'\"]+)['\"]", core.group(1)):
-                local = (root / item.removeprefix("./")).resolve()
+                normalized = item.removeprefix("./")
+                if normalized in {"", "."}: normalized = "index.html"
+                local = (root / normalized).resolve()
                 if local not in inventory: errors.append(f"service-worker CORE missing: {item}")
         cache_name = re.search(r"CACHE_NAME\s*=\s*['\"]([^'\"]+)['\"]", text)
         if cache_name and not re.search(r"v\d+", cache_name.group(1)):
