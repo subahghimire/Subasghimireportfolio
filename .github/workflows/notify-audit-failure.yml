@@ -1,0 +1,49 @@
+name: Notify on website audit failure
+on:
+  workflow_run:
+    workflows: ["Website quality checks"]
+    branches: ["audit/fix-website-system"]
+    types: [completed]
+permissions:
+  issues: write
+  actions: read
+jobs:
+  notify:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a failure alert issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const sha = run.head_sha || "unknown";
+            const title = `Website audit FAILED — ${sha.slice(0, 8)}`;
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100
+            });
+            if (existing.data.some(issue => issue.title === title)) {
+              core.info("An alert issue for this failing commit is already open.");
+              return;
+            }
+            const body = [
+              "## Automated website failure alert",
+              "",
+              "The website quality workflow failed on the design/fix branch.",
+              "",
+              `- **Branch:** ${run.head_branch}`,
+              `- **Commit:** ${sha}`,
+              `- **Workflow run:** ${run.html_url}`,
+              `- **Commit link:** https://github.com/${context.repo.owner}/${context.repo.repo}/commit/${sha}`,
+              "",
+              "Please review the failed job, fix the cause, and rerun checks. This alert is created once per failing commit."
+            ].join("\\n");
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body
+            });
