@@ -1,0 +1,84 @@
+/* SG Newsroom Editorial System — shared redesign v1
+   Cinematic newsroom surfaces, broadcast red accent, mobile-first.
+   Applied to portfolio and tools without altering app logic. */
+:root{
+ --sg-bg:#090a0e;--sg-bg-soft:#101117;--sg-surface:#14151c;--sg-surface-2:#1b1c25;
+ --sg-border:rgba(255,255,255,.085);--sg-border-hot:rgba(255,65,83,.38);
+ --sg-text:#f7f6f7;--sg-muted:#a6a5af;--sg-red:#ff344b;--sg-red2:#c6102d;--sg-red-soft:#ff9ba8;
+ --sg-gold:#e5bd75;--sg-radius:18px;--sg-shadow:0 22px 65px rgba(0,0,0,.38);
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--sg-bg)!important;color:var(--sg-text)!important}
+body::before{background:
+ radial-gradient(ellipse 60% 45% at 95% 0%,rgba(255,52,75,.15),transparent 70%),
+ radial-gradient(ellipse 55% 45% at -10% 55%,rgba(198,16,45,.10),transparent 72%),
+ linear-gradient(145deg,#090a0e,#101017 54%,#08090c)!important}
+body::after{opacity:.025}
+::selection{background:var(--sg-red);color:#fff}
+a{transition:color .18s ease,border-color .18s ease,background .18s ease,transform .18s ease}
+:where(h1,h2,h3,h4){letter-spacing:-.035em}
+:where(p,li){text-wrap:pretty}
+:where(.wrap,.container,.page,.shell){max-width:1240px}
+:where(header,nav){border-color:var(--sg-border)!important}
+header{background:rgba(9,10,14,.84)!important;backdrop-filter:blur(20px) saturate(1.25);box-shadow:0 12px 42px rgba(0,0,0,.18)}
+header:has(nav){position:sticky;top:0;z-index:100}
+:where(.brand,.mark){color:#fff}
+.mark{border-color:var(--sg-border-hot)!important;background:linear-gradient(140deg,rgba(255,52,75,.2),rgba(255,52,75,.035))!important;box-shadow:0 0 22px rgba(255,52,75,.12)!important}
+:where(.nav a,.navlinks a,.links a){color:var(--sg-muted)}
+:where(.nav a,.navlinks a,.links a):hover{color:#fff}
+:where(.nav-cta,.btn.primary,.btn,.button,.download,.tool-link,.cta,.submit){border-radius:999px}
+:where(.nav-cta,.btn.primary,.button.primary,.cta,.submit){background:linear-gradient(110deg,#b40f2d,#ff344b 62%,#ff6978)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:0 12px 34px rgba(205,20,52,.23)!important}
+:where(.nav-cta,.btn.primary,.button.primary,.cta,.submit):hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(205,20,52,.34)!important}
+:where(.btn.secondary,.button.secondary){background:rgba(255,255,255,.035)!important;border:1px solid var(--sg-border)!important;color:var(--sg-text)!important}
+:where(.btn.secondary,.button.secondary):hover{border-color:var(--sg-border-hot)!important;background:rgba(255,52,75,.07)!important}
+:where(.btn,.button,.nav-cta,.download,.submit){font-weight:700;letter-spacing:.035em}
+:where(.block,.section,.tool-wrap,.page-section){border-color:var(--sg-border)}
+.section-top{border-color:var(--sg-border)!important}
+.section-top .num{color:rgba(255,52,75,.48)!important}
+.kicker,.eyebrow,.section-top .kicker,.num,.hero-status,.tag,.badge{color:var(--sg-red-soft)!important}
+:where(.work,.svc,.contact,.process,.tool,.job,.faq details,.panel,.tool-panel,.toolcard,.card,.case,.facts,.cta-card,.stat,.feature,.feature-card,.service-card,.result,.form-card,.box,.section-card){
+ border:1px solid var(--sg-border)!important;border-radius:var(--sg-radius)!important;
+ background:linear-gradient(150deg,rgba(24,24,31,.92),rgba(13,14,18,.94))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.025)!important;
+}
+:where(.work,.svc,.tool,.job,.faq details,.card,.case,.feature-card,.service-card,.toolcard){transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+:where(.work,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard):hover{transform:translateY(-3px);border-color:var(--sg-border-hot)!important;box-shadow:0 20px 50px rgba(0,0,0,.28),0 0 24px rgba(255,52,75,.05)!important}
+:where(.work-art,.preview,.thumb,.visual,.card-image,.tool-preview){background:
+ radial-gradient(ellipse at 80% 100%,rgba(255,52,75,.2),transparent 60%),
+ linear-gradient(140deg,rgba(255,255,255,.035),rgba(255,52,75,.04))!important}
+:where(.photo,.portrait,.profile-image){border-color:var(--sg-border-hot)!important;box-shadow:0 35px 95px rgba(0,0,0,.5),0 0 70px rgba(255,52,75,.10)!important}
+:where(.orbit,.ring){border-color:rgba(255,52,75,.24)!important}
+:where(.svc,.tool,.step,.case,.job,.panel,.card,.faq details,.contact,.process,.feature-card,.service-card,.toolcard){color:var(--sg-text)}
+:where(.svc p,.tool p,.step p,.case p,.job p,.panel p,.card p,.faq p,.contact p,.process p,.feature-card p,.service-card p,.toolcard p,.note,.small-note,.hint,.aside,.section-note){color:var(--sg-muted)}
+:where(input,textarea,select,.field input,.field textarea,.field select,.chat-form textarea){background:#0d0e13!important;color:var(--sg-text)!important;border:1px solid var(--sg-border)!important;border-radius:12px!important}
+:where(input,textarea,select):focus{outline:2px solid rgba(255,52,75,.5)!important;outline-offset:1px;border-color:var(--sg-red)!important}
+:where(.panel-head,.card-head,.tool-panel header,.section-heading){border-bottom-color:var(--sg-border)!important}
+:where(.chip,.tag,.badge,.status,.hero-status){border-color:var(--sg-border-hot)!important;background:rgba(255,52,75,.055)!important;border-radius:999px}
+:where(.progress,.scroll-progress){background:linear-gradient(90deg,#b40f2d,#ff344b,#ff9ba8)!important}
+:where(.nav-more-menu,.dropdown,.menu-popover){background:#14141b!important;border-color:var(--sg-border-hot)!important;box-shadow:var(--sg-shadow)!important}
+:where(.nav-more-column a,.tool-link,.menu-item){border-radius:12px!important}
+:where(.nav-more-column a:hover,.tool-link:hover,.menu-item:hover){background:rgba(255,52,75,.08)!important;border-color:var(--sg-border-hot)!important}
+:where(.nav-link-icon,.icon-btn){border-color:var(--sg-border)!important;background:rgba(255,255,255,.035)!important;color:var(--sg-red-soft)!important}
+:where(.marquee,.ticker,.banner-strip){border-block-color:var(--sg-border)!important;background:linear-gradient(90deg,rgba(255,52,75,.08),transparent 38%,transparent 62%,rgba(255,52,75,.08))!important}
+:where(.stats,.stat-grid,.facts,.metrics){gap:12px}
+:where(.stats>div,.stat,.metric,.facts>div){border:1px solid var(--sg-border);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+:where(.stats strong,.metric strong,.stat strong){color:var(--sg-red-soft)}
+footer{border-top-color:var(--sg-border)!important;color:var(--sg-muted)!important}
+:where(.reveal,.fade-in){animation-duration:.55s}
+body.light-mode{--sg-bg:#f7f4f5;--sg-surface:#fff;--sg-text:#21171b;--sg-muted:#675b61;--sg-border:rgba(50,20,30,.12);background:#f7f4f5!important;color:#21171b!important}
+body.light-mode::before{background:radial-gradient(ellipse 60% 45% at 95% 0%,rgba(255,52,75,.11),transparent 70%),linear-gradient(145deg,#faf7f8,#f0e9ec)!important}
+body.light-mode header{background:rgba(250,247,248,.88)!important}
+body.light-mode :where(.work,.svc,.contact,.process,.tool,.job,.faq details,.panel,.tool-panel,.toolcard,.card,.case,.facts,.cta-card,.stat,.feature,.feature-card,.service-card,.result,.form-card,.box,.section-card){background:linear-gradient(150deg,#fff,#f7f1f3)!important;color:#21171b!important}
+body.light-mode :where(input,textarea,select,.field input,.field textarea,.field select){background:#fff!important;color:#21171b!important}
+body.light-mode :where(.nav a,.navlinks a,.links a){color:#675b61}
+body.light-mode .nav-more-menu{background:#fff!important}
+@media(max-width:900px){header:has(nav){position:sticky}.nav-more-columns{gap:10px}.nav-more-column a{min-height:44px}}
+@media(max-width:640px){
+ :where(.wrap,.container,.page,.shell){width:calc(100% - 28px)!important}
+ :where(.block,.section,.tool-wrap,.page-section){padding-block:48px!important}
+ :where(.work-grid,.tool-grid,.grid,.layout,.cards,.features,.service-grid){grid-template-columns:1fr!important}
+ :where(.work,.card,.tool-panel,.panel,.contact,.process,.toolcard){border-radius:15px!important}
+ :where(.btn,.button,.nav-cta,.download,.submit){min-height:44px}
+ :where(input,textarea,select){font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
