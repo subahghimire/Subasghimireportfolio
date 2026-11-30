@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v28";
+const CACHE_NAME = "sg-portfolio-v29";
 const CORE = [
   "./",
   "./index.html",
