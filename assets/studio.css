@@ -28,4 +28,4 @@ header{background:#0b080dda;border-bottom-color:var(--line)}
 .tool-link{background:#170d15}
 .tool-link:hover{border-color:#f43f5e77}
 .chat-form textarea:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#f43f5e;box-shadow:0 0 0 3px #f43f5e20}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
