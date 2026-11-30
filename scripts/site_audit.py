@@ -24,6 +24,7 @@ class PageParser(HTMLParser):
         self.script_blocks = []
         self._script = False
         self._script_src = False
+        self._script_type = ""
         self._script_data = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -40,10 +41,11 @@ class PageParser(HTMLParser):
         if tag == "script":
             self._script = True
             self._script_src = bool(attrs.get("src"))
+            self._script_type = attrs.get("type", "").lower()
             self._script_data = []
     def handle_endtag(self, tag):
         if tag == "script" and self._script:
-            if not self._script_src:
+            if not self._script_src and self._script_type not in {"application/ld+json", "application/json", "importmap"}:
                 self.script_blocks.append("".join(self._script_data))
             self._script = False
             self._script_data = []
