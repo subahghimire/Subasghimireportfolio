@@ -157,4 +157,66 @@ export default async function handler(req, res) {
     console.error("Veo video API error:", error);
     return res.status(500).json({ error: error?.message || "Video service error" });
   }
+}      if (!/^models\\/[A-Za-z0-9._-]+:predictLongRunning\\/operations\\/[A-Za-z0-9._-]+$/.test(operation) &&
+          !/^operations\\/[A-Za-z0-9._-]+$/.test(operation)) {
+        return res.status(400).json({ error: "Invalid operation" });
+      }
+
+      const statusResponse = await requestWithKeys(
+        `${BASE_URL}/${operation.replace(/^\\//, "")}`,
+        { method: "GET" }
+      );
+
+      const data = await statusResponse.json();
+
+      if (!statusResponse.ok) {
+        return res.status(statusResponse.status).json({
+          error: data?.error?.message || "Could not check video status"
+        });
+      }
+
+      if (!data.done) {
+        return res.status(200).json({ done: false });
+      }
+
+      if (data.error) {
+        return res.status(400).json({
+          done: true,
+          error: data.error.message || "Video generation failed"
+        });
+      }
+
+      const videoUri =
+        data?.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri ||
+        data?.response?.generatedVideos?.[0]?.video?.uri;
+
+      if (!videoUri) {
+        return res.status(500).json({ done: true, error: "Video completed but no video file was returned." });
+      }
+
+      if (!download) {
+        return res.status(200).json({ done: true, ready: true });
+      }
+
+      const videoResponse = await requestWithKeys(videoUri, { method: "GET" });
+
+      if (!videoResponse.ok) {
+        const errorText = await videoResponse.text();
+        return res.status(videoResponse.status).json({
+          error: errorText || "Could not download generated video"
+        });
+      }
+
+      const buffer = Buffer.from(await videoResponse.arrayBuffer());
+      res.setHeader("Content-Type", "video/mp4");
+      res.setHeader("Content-Disposition", 'attachment; filename="subas-ai-video.mp4"');
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).send(buffer);
+    }
+
+    return res.status(405).json({ error: "Method not allowed" });
+  } catch (error) {
+    console.error("Veo video API error:", error);
+    return res.status(500).json({ error: error?.message || "Video service error" });
+  }
 }
