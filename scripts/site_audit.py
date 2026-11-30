@@ -94,6 +94,12 @@ def audit(root: Path):
                 if path in SPECIAL_ROUTES or path.rstrip("/") in SPECIAL_ROUTES: continue
                 errors.append(f"{rel}: broken local {attr}={ref!r}")
                 continue
+            # Anchor checks are performed after every page's IDs are collected.
+    # Resolve cross-page anchors after the full ID inventory is available.
+    for page, parser in parsers.items():
+        rel = page.relative_to(root)
+        for _, ref in parser.refs:
+            target, fragment = resolve_ref(root, page, ref)
             if target in page_ids and fragment and fragment not in page_ids[target]:
                 errors.append(f"{rel}: missing anchor #{fragment} in {target.relative_to(root)}")
     for config in ("vercel.json", "site.webmanifest"):
