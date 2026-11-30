@@ -6,13 +6,34 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Vary", "Origin");
   if (req.method === "OPTIONS") return res.status(204).end();
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKeys = [...new Set([
+    process.env.GEMINI_API_KEY,
+    process.env.SUBAS_ASSISTANCE,
+    process.env.GEMINI_API_KEY_BACKUP
+  ].map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
 
-  if (!apiKey) {
-    return res.status(500).json({ error: "GEMINI_API_KEY is not configured" });
+  if (!apiKeys.length) {
+    return res.status(503).json({ error: "Gemini API key is not configured" });
   }
 
   const BASE_URL = "https://generativelanguage.googleapis.com/v1beta";
+
+  // Retry with another configured key only when the current key is rejected,
+  // lacks permission, or has exhausted its quota.
+  async function requestWithKeys(url, options = {}) {
+    let response;
+    for (let index = 0; index < apiKeys.length; index++) {
+      response = await fetch(url, {
+        ...options,
+        headers: { ...(options.headers || {}), "x-goog-api-key": apiKeys[index] },
+        signal: AbortSignal.timeout(45000)
+      });
+      if (![401, 403, 429].includes(response.status) || index === apiKeys.length - 1) {
+        return response;
+      }
+    }
+    return response;
+  }
 
   try {
     if (req.method === "POST") {
@@ -34,14 +55,11 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "Invalid video model" });
       }
 
-      const response = await fetch(
+      const response = await requestWithKeys(
         `${BASE_URL}/models/${model}:predictLongRunning`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-goog-api-key": apiKey
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             instances: [{ prompt: prompt.slice(0, 10000) }],
             parameters: {
@@ -118,9 +136,7 @@ export default async function handler(req, res) {
         return res.status(200).json({ done: true, ready: true });
       }
 
-      const videoResponse = await fetch(videoUri, {
-        headers: { "x-goog-api-key": apiKey }
-      });
+      const videoResponse = await requestWithKeys(videoUri, { method: "GET" });
 
       if (!videoResponse.ok) {
         const errorText = await videoResponse.text();
