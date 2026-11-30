@@ -146,7 +146,30 @@ def audit(root: Path):
                 finally:
                     try: Path(temp_path).unlink(missing_ok=True)
                     except UnboundLocalError: pass
-    else: warnings.append("Node.js not installed; inline JavaScript syntax checks skipped.")
+        for api_file in sorted((root / "api").glob("*.js")) if (root / "api").exists() else []:
+            try:
+                with tempfile.NamedTemporaryFile("w", suffix=".mjs", encoding="utf-8", delete=False) as tmp:
+                    tmp.write(api_file.read_text(encoding="utf-8")); temp_path = tmp.name
+                check = subprocess.run([node, "--check", temp_path], capture_output=True, text=True)
+                if check.returncode:
+                    errors.append(f"{api_file.relative_to(root)}: JS syntax error: {check.stderr.strip()}")
+            finally:
+                try: Path(temp_path).unlink(missing_ok=True)
+                except UnboundLocalError: pass
+    else: warnings.append("Node.js not installed; JavaScript syntax checks skipped.")
+    # Check that frontend references to local API endpoints have matching handlers.
+    api_dir = root / "api"
+    api_names = {p.stem for p in api_dir.glob("*.js")} if api_dir.exists() else set()
+    for page in html_files:
+        source = page.read_text(encoding="utf-8", errors="replace")
+        for route in re.findall(r"[/]api/([a-z0-9-]+)", source, flags=re.I):
+            if route not in api_names:
+                errors.append(f"{page.relative_to(root)}: referenced API route has no handler: /api/{route}")
+    # Guard against accidental committed Google API credentials.
+    for source_file in [p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in {".js", ".html", ".json", ".py"}]:
+        source = source_file.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"AIza[0-9A-Za-z_-]{30,}", source):
+            errors.append(f"{source_file.relative_to(root)}: possible hard-coded Google API key")
     print(f"Site audit: {len(html_files)} HTML pages, {len(errors)} errors, {len(warnings)} warnings")
     for item in errors: print("ERROR:", item)
     for item in warnings: print("WARN :", item)
