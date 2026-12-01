@@ -74,11 +74,11 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
-<div class="studio-head"><div><div class="eyebrow">FREE · LOCAL BROWSER TOOL</div><h1>News Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio.</em></h1><p>Facebook photo post design. Upload a photo, reposition and zoom it, edit the headline, then export a 1080 × 1080 PNG. Your photos stay on your device.</p></div></div>
+<div class="studio-head"><div><div class="eyebrow">FREE · LOCAL BROWSER TOOL</div><h1>News Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio.</em></h1><p>Facebook photo post design. Upload a photo, reposition and zoom it, edit the headline, then export square, portrait 4:5 or widescreen HD PNG. Your photos stay on your device.</p></div></div>
 <div class="workspace">
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">1:1 · FACEBOOK POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">Default cinematic design · upload a photo to begin</span><span id="dimensionLabel">1080 × 1080 px</span></div><p class="note" style="margin-top:8px">🔒 Text र सबै design shapes lock छन्। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट ठूलो/सानो बनाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
-<div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Post · 1080 × 1080 (1:1)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
+<div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
 <div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>CLEAN NEWS</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button></div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
@@ -120,7 +120,7 @@ let layers=[
 {id:"footer",name:"Footer",text:"",x:72,y:1018,size:22,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}
 ];
 let hitBoxes=[],exportedPngUrl="";
-function dimensions(){return $("canvasFormat").value==="wide"?{w:1280,h:720}:{w:1080,h:1080}}
+function dimensions(){const format=$("canvasFormat").value;return format==="wide"?{w:1280,h:720}:format==="portrait"?{w:1080,h:1350}:{w:1080,h:1080}}
 function currentLayer(){return layers.find(function(l){return l.id===selectedId})||layers[0]}
 function setStatus(message){$("status").textContent=message}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -153,7 +153,7 @@ function draw(){
  const d=dimensions(),W=d.w,H=d.h;
  if(W!==lastW||H!==lastH){const sx=W/lastW,sy=H/lastH;layers.forEach(function(l){l.x*=sx;l.y*=sy;l.size=Math.max(16,l.size*sy);l.maxWidth*=sx});lastW=W;lastH=H}
  canvas.width=W;canvas.height=H;
- $("formatBadge").textContent=W===1080?"1:1 · FACEBOOK POST":"16:9 · YOUTUBE THUMBNAIL";
+ $("formatBadge").textContent=H===1350?"4:5 · PORTRAIT POST":W===1080?"1:1 · FACEBOOK POST":"16:9 · YOUTUBE THUMBNAIL";
  $("dimensionLabel").textContent=W+" × "+H+" px";
  const t=templates[template],style=$("backgroundStyle").value;
  const accent=$("accentColor").value||t.accent;
@@ -174,12 +174,12 @@ function draw(){
  const shade=Number($("overlay").value)/100;
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
-  const darkFade=ctx.createLinearGradient(0,510,0,H);
+  const fadeStart=H===1350?680:510;\n  const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
   darkFade.addColorStop(0,"rgba(0,0,0,0)");
   darkFade.addColorStop(.28,"rgba(0,0,0,.76)");
   darkFade.addColorStop(.62,"rgba(0,0,0,.96)");
   darkFade.addColorStop(1,"#000000");
-  ctx.fillStyle=darkFade;ctx.fillRect(0,510,W,H-510);
+  ctx.fillStyle=darkFade;ctx.fillRect(0,fadeStart,W,H-fadeStart);
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=true;k.text="BREAKING NEWS";k.x=90;k.y=102;k.size=18;k.color="#ffffff";k.align="left";}
   const h=layers.find(function(l){return l.id==="headline"});
@@ -240,11 +240,11 @@ function draw(){
  $("imageStatus").textContent=photo?"Photo loaded · "+photo.naturalWidth+" × "+photo.naturalHeight:"Default cinematic background · upload your photo";
 }
 function applyFormatLayout(){
- const wide=dimensions().w===1280,W=dimensions().w;
+ const d=dimensions(),wide=d.w===1280,portrait=d.h===1350,W=d.w;
  const h=layers.find(function(l){return l.id==="headline"});
- if(h){h.x=wide?72:90;h.y=wide?500:770;h.size=wide?58:68;h.maxWidth=wide?W-144:920;h.align="left";h.weight="900";h.color="#ffffff";h.shadow="strong";}
+ if(h){h.x=wide?72:90;h.y=wide?500:portrait?980:770;h.size=wide?58:portrait?76:68;h.maxWidth=wide?W-144:920;h.align="left";h.weight="900";h.color="#ffffff";h.shadow="strong";}
  const sub=layers.find(function(l){return l.id==="subheadline"});
- if(sub){sub.x=wide?72:90;sub.y=wide?610:900;sub.size=wide?30:48;sub.maxWidth=wide?W-144:900;sub.align="left";sub.weight="900";sub.color=wide?"#ffffff":"#ff3948";sub.shadow=wide?"soft":"none";sub.visible=$("showSubheadline").checked;}
+ if(sub){sub.x=wide?72:90;sub.y=wide?610:portrait?1120:900;sub.size=wide?30:portrait?52:48;sub.maxWidth=wide?W-144:900;sub.align="left";sub.weight="900";sub.color=wide?"#ffffff":"#ff3948";sub.shadow=wide?"soft":"none";sub.visible=$("showSubheadline").checked;}
 }
 function syncLayerControls(){
  const select=$("layerSelect"),previous=selectedId;select.innerHTML="";
@@ -302,7 +302,7 @@ function stopDrag(e){
  }else if(activePointers.size===0){drag=null;canvas.classList.remove("dragging")}
 }
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
-$("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
+$("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
 $("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=48;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
