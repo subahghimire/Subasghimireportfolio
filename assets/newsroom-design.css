@@ -125,3 +125,81 @@ body.light-mode .nav-more-menu{background:#fff!important}
 :where(.block .section-body,.section .section-body){max-width:1180px}
 @media(max-width:900px){.nav-more-columns{grid-template-columns:1fr!important}.hero::before{inset:12px 0 20px 12%;width:auto}.hero h1{font-size:clamp(58px,12vw,96px)}}
 @media(max-width:640px){.nav{min-height:66px}.hero-status{align-items:flex-start}.hero-clock{width:100%;padding-left:5px}.hero h1{font-size:clamp(56px,15vw,80px)}.hero .meta span{font-size:8px}.credits{padding-block:14px!important}.work-art{min-height:130px}.nav-more-menu{min-width:0!important}}
+
+
+/* SG 50X Experience Layer v2 — refinement pass across portfolio and creator tools.
+   Presentation-only: preserves existing IDs, form names, canvas logic and API contracts. */
+:root{
+ --sg-focus:rgba(255,67,88,.52);
+ --sg-glass:rgba(20,21,29,.78);
+ --sg-glass-strong:rgba(17,18,25,.96);
+ --sg-ease:cubic-bezier(.2,.75,.25,1);
+ --sg-control-h:46px;
+}
+:where(button,[role=button],a,input,select,textarea,summary){-webkit-tap-highlight-color:transparent}
+:where(button,[role=button],a,summary){touch-action:manipulation}
+:where(button,[role=button],input,select,textarea,summary):focus-visible{
+ outline:2px solid var(--sg-red-soft)!important;outline-offset:3px!important;
+}
+:where(img,video,canvas,svg){max-width:100%}
+:where(button,input,select,textarea){font:inherit}
+:where(button,.btn,.button,.nav-cta,.download,.submit){min-height:var(--sg-control-h)}
+:where(.card,.tool-card,.toolcard,.feature-card,.service-card,.work,.svc,.panel,.tool-panel,.preview-panel,.editor-panel){
+ transition:transform .24s var(--sg-ease),border-color .24s ease,box-shadow .24s ease;
+}
+:where(.tool-card,.toolcard,.feature-card,.service-card,.work,.svc):hover{
+ transform:translateY(-4px);border-color:var(--sg-border-hot)!important;
+ box-shadow:0 22px 52px rgba(0,0,0,.3),0 0 26px rgba(255,52,75,.055)!important;
+}
+:where(.tool-content input,.tool-content select,.tool-content textarea,.field input,.field select,.field textarea,.editor-content input,.editor-content select,.editor-content textarea){
+ min-height:44px;padding:11px 13px!important;line-height:1.45;
+}
+:where(.tool-content input[type=file],.field input[type=file],.editor-content input[type=file]){
+ min-height:auto;padding:12px!important;border:1px dashed var(--sg-border-hot)!important;
+ background:rgba(255,52,75,.045)!important;border-radius:13px!important;
+}
+:where(.tool-content label,.field label,.editor-content label){
+ line-height:1.45;letter-spacing:.095em;
+}
+:where(.tool-content button,.editor-content button,.actions .btn){
+ min-height:44px;padding:11px 15px;border-radius:12px!important;
+}
+:where(.preview-panel,.editor-panel,.tool-panel,.tool-wrap .panel){
+ box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;
+}
+:where(.panel-top,.panel-head,.tool-panel>header){
+ min-height:54px;gap:12px;
+}
+:where(.preview-area,.editor-content,.tool-content){min-width:0}
+:where(.preview-area canvas,.canvas-frame canvas){max-width:100%;height:auto}
+:where(.status,.hero-status,.chip,.badge,.tag){backdrop-filter:blur(12px)}
+:where(.nav-more-menu,.dropdown,.menu-popover){backdrop-filter:blur(22px) saturate(1.25)}
+:where(.nav a,.navlinks a,.links a,.tool-link){text-underline-offset:4px}
+:where(.nav a,.navlinks a,.links a):focus-visible{border-radius:9px}
+:where(.section,.block,.page-section){content-visibility:auto;contain-intrinsic-size:auto 700px}
+@media(min-width:1000px){
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(330px,390px);gap:22px}
+ .editor-panel{position:sticky;top:94px;max-height:calc(100vh - 112px);overflow:auto;overscroll-behavior:contain}
+ .editor-content{gap:15px}
+}
+@media(max-width:999px){
+ .workspace{grid-template-columns:minmax(0,1fr)!important}
+ .editor-panel{position:relative;top:auto;max-height:none}
+}
+@media(max-width:640px){
+ :root{--sg-control-h:46px}
+ .studio-wrap,.tool-wrap{padding-top:22px!important}
+ .studio-head{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
+ .workspace{gap:13px!important}
+ .preview-area{padding:10px!important}
+ .editor-content,.tool-content{padding:13px!important;gap:12px!important}
+ .two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+ .actions .btn{width:100%;min-width:0}
+ .preview-meta{font-size:9px!important;flex-wrap:wrap}
+ .tool-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(.card,.tool-card,.toolcard,.feature-card,.service-card,.work,.svc){transition:none!important}
+}
