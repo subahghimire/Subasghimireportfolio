@@ -174,7 +174,8 @@ function draw(){
  const shade=Number($("overlay").value)/100;
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
-  const fadeStart=H===1350?680:510;\n  const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
+  const fadeStart=H===1350?680:510;
+  const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
   darkFade.addColorStop(0,"rgba(0,0,0,0)");
   darkFade.addColorStop(.28,"rgba(0,0,0,.76)");
   darkFade.addColorStop(.62,"rgba(0,0,0,.96)");
