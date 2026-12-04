@@ -10,77 +10,102 @@
 <footer class="foot wrap">Search powered by <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>. Third-party stock libraries: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels licence</a>, <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener">Pixabay licence</a>, <a href="https://mixkit.co/license/" target="_blank" rel="noopener">Mixkit licence</a>, <a href="https://coverr.co/license" target="_blank" rel="noopener">Coverr licence</a>. Rights differ by provider and individual asset.</footer>
 <script>
 (()=>{
-const $=id=>document.getElementById(id);
-let page=1,query='Nepal';
-const nepalTerms='(nepal OR kathmandu OR pokhara OR himalaya OR annapurna OR everest OR lumbini OR bhaktapur OR patan OR chitwan OR mustang OR janakpur OR nepalese)';
-const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function secs(v){
- if(v==null)return null;
- if(typeof v==='number')return v;
- const t=String(v).trim();
- if(/^\d+(\.\d+)?$/.test(t))return Number(t);
- if(/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)){const p=t.split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}
- return null;
-}
-function links(q){
- const e=encodeURIComponent(q),u={
-  pexels:'https://www.pexels.com/search/videos/'+e+'/',
-  pixabay:'https://pixabay.com/videos/search/'+e+'/',
-  mixkit:'https://mixkit.co/free-stock-video/'+e+'/',
-  coverr:'https://coverr.co/search?q='+e
- };
- document.querySelectorAll('[data-site]').forEach(x=>x.href=u[x.dataset.site]);
-}
-async function search(q,reset=true){
- q=(q||'Nepal').trim()||'Nepal';
- if(reset){page=1;query=q}
- links(q+' Nepal');
- $('results').innerHTML='<div class="state"><strong>नेपालका छोटा भिडियो खोज्दै…</strong>५–१० सेकेन्डका क्लिप र डाउनलोड फाइल जाँच हुँदैछ।</div>';
- $('count').textContent='नेपालका भिडियो खोजिँदै…';$('pages').hidden=true;
- try{
-  const extra=q.toLowerCase()==='nepal'?'':' AND (title:'+JSON.stringify(q)+' OR description:'+JSON.stringify(q)+' OR subject:'+JSON.stringify(q)+')';
-  const params=new URLSearchParams();
-  params.set('q','mediatype:movies AND runtime:[5 TO 10] AND '+nepalTerms+extra);
-  params.set('fl[]','identifier,title,description,runtime,licenseurl,subject');
-  params.set('rows','40');params.set('page',String(page));params.set('output','json');
-  const response=await fetch('https://archive.org/advancedsearch.php?'+params);
-  if(!response.ok)throw new Error('Search service returned '+response.status);
-  const data=await response.json(),docs=data.response?.docs||[];
-  const clips=(await Promise.all(docs.map(async d=>{
-   try{
-    const meta=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier)).then(r=>r.json());
-    const md=meta.metadata||{},duration=secs(md.runtime??d.runtime??md.length);
-    const files=(meta.files||[]).filter(f=>f.name&&/\.mp4$/i.test(f.name)&&Number(f.size||0)>0&&!f.name.startsWith('__ia_thumb'));
-    if(duration===null||duration<5||duration>10||!files.length)return null;
-    const text=[d.title,d.description,d.subject,md.title,md.description,md.subject].flat().join(' ').toLowerCase();
-    if(!/(nepal|kathmandu|pokhara|himalaya|annapurna|everest|lumbini|bhaktapur|patan|chitwan|mustang|janakpur|nepalese)/.test(text))return null;
-    const file=files.sort((a,b)=>Number(a.size)-Number(b.size))[0];
-    return {d,meta,duration,file};
-   }catch(e){return null}
-  }))).filter(Boolean);
-  $('count').textContent=clips.length+' Nepal clips · 5–10 seconds';
-  if(!clips.length){
-   $('results').innerHTML='<div class="state"><strong>अहिले मिल्ने नेपालका ५–१० सेकेन्डका भिडियो भेटिएनन्।</strong>“Kathmandu”, “Pokhara”, “Everest” वा “Nepal” जस्ता शब्दले फेरि खोज्नुहोस्। अरू साइटका नतिजा माथिका Pexels/Pixabay/Mixkit लिंकमा हेर्न सक्नुहुन्छ।</div>';
-   return;
-  }
-  $('results').innerHTML=clips.map(c=>{
-   const id=esc(c.d.identifier),name=esc(c.d.title||c.d.identifier);
-   const desc=esc((c.d.description||'').toString().replace(/<[^>]*>/g,' ').slice(0,180));
-   const license=c.d.licenseurl||c.meta.metadata?.licenseurl||'';
-   const url='https://archive.org/download/'+encodeURIComponent(c.d.identifier)+'/'+encodeURIComponent(c.file.name);
-   return '<article class="card"><div class="preview"><video controls playsinline preload="none" src="'+esc(url)+'"></video></div><div class="info"><h3>'+name+'</h3><div class="desc">'+desc+'</div><div class="rights">'+c.duration.toFixed(1)+' sec · '+(license?'Licence listed — verify terms':'Licence not confirmed — check before reuse')+'</div><div class="actions"><a class="get" href="'+esc(url+'?download=1')+'" download>DOWNLOAD MP4 ↓</a><a href="https://archive.org/details/'+id+'" target="_blank" rel="noopener">SOURCE / LICENCE ↗</a></div></div></article>';
-  }).join('');
-  $('pages').hidden=!(data.response?.numFound>page*40||page>1);
-  $('prev').disabled=page<=1;$('next').disabled=page*40>=(data.response?.numFound||0);
- }catch(error){
-  $('results').innerHTML='<div class="state"><strong>नेपालका भिडियो खोज्न सकिएन।</strong>'+esc(error.message)+'<br>केहीबेरपछि फेरि प्रयास गर्नुहोस् वा माथिका stock library लिंक खोल्नुहोस्।</div>';
-  $('count').textContent='Search unavailable';
+ const $=id=>document.getElementById(id);
+ let page=1,query='Nepal';
+ const nepalWords=/(nepal|kathmandu|pokhara|himalaya|annapurna|everest|lumbini|bhaktapur|patan|chitwan|mustang|janakpur|nepalese)/i;
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function secs(v){
+  if(v==null)return null;
+  if(typeof v==='number')return v;
+  const t=String(v).trim();
+  if(/^\d+(\.\d+)?$/.test(t))return Number(t);
+  if(/^\d{1,2}:\d{2}(:\d{2})?$/.test(t)){const p=t.split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]}
+  return null;
  }
-}
-$('form').addEventListener('submit',e=>{e.preventDefault();search($('q').value)});
-$('prev').onclick=()=>{if(page>1){page--;search(query,false)}};
-$('next').onclick=()=>{page++;search(query,false)};
-$('q').value='Nepal';
-search('Nepal');
+ function providerLinks(q){
+  const e=encodeURIComponent(q+' Nepal'),u={pexels:'https://www.pexels.com/search/videos/'+e+'/',pixabay:'https://pixabay.com/videos/search/'+e+'/',mixkit:'https://mixkit.co/free-stock-video/'+e+'/',coverr:'https://coverr.co/search?q='+e};
+  document.querySelectorAll('[data-site]').forEach(a=>a.href=u[a.dataset.site]);
+ }
+ async function getClip(d){
+  try{
+   const r=await fetch('https://archive.org/metadata/'+encodeURIComponent(d.identifier));
+   if(!r.ok)return null;
+   const meta=await r.json(),md=meta.metadata||{};
+   const duration=secs(md.runtime??d.runtime??md.length);
+   if(duration===null||duration<5||duration>10)return null;
+   const title=[d.title,md.title].join(' ');
+   const description=[d.description,md.description].join(' ');
+   const subjects=[d.subject,md.subject].flat().join(' ');
+   if(!nepalWords.test(title+' '+description+' '+subjects))return null;
+   const files=(meta.files||[]).filter(f=>f.name&&/\.mp4$/i.test(f.name)&&Number(f.size||0)>0&&!f.name.startsWith('__ia_thumb')).sort((a,b)=>Number(a.size)-Number(b.size));
+   if(!files.length)return null;
+   return {d,meta,duration,file:files[0]};
+  }catch(e){return null}
+ }
+ function wireDownloads(){
+  document.querySelectorAll('[data-download]').forEach(btn=>btn.addEventListener('click',async()=>{
+   const url=btn.dataset.download,old=btn.textContent;
+   btn.textContent='PREPARING…';btn.setAttribute('aria-busy','true');
+   try{
+    const res=await fetch(url);
+    if(!res.ok)throw new Error('Download unavailable');
+    const blob=await res.blob();
+    if(!blob.size)throw new Error('Empty video file');
+    const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=objectUrl;a.download=btn.dataset.filename||'nepal-stock-clip.mp4';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
+    btn.textContent='DOWNLOADED ✓';
+   }catch(err){
+    // Cross-origin download fallback: Archive.org's attachment endpoint.
+    const a=document.createElement('a');a.href=url+'?download=1';a.target='_blank';a.rel='noopener';a.click();
+    btn.textContent='OPENING DOWNLOAD…';
+   }finally{
+    btn.removeAttribute('aria-busy');setTimeout(()=>{if(btn.isConnected)btn.textContent=old},3500);
+   }
+  }));
+ }
+ async function search(q,reset=true){
+  q=(q||'Nepal').trim()||'Nepal';
+  if(reset){page=1;query=q}
+  providerLinks(q);
+  $('results').innerHTML='<div class="state"><strong>नेपालका छोटा भिडियो खोजिँदै…</strong>५–१० सेकेन्डको MP4 फाइल जाँच हुँदैछ।</div>';
+  $('count').textContent='नेपालका भिडियो खोजिँदै…';$('pages').hidden=true;
+  try{
+   const term=q.toLowerCase()==='nepal'?'nepal':q;
+   const quoted=JSON.stringify(term);
+   const params=new URLSearchParams();
+   params.set('q','mediatype:movies AND (title:'+quoted+' OR description:'+quoted+' OR subject:'+quoted+')');
+   params.set('fl[]','identifier,title,description,runtime,licenseurl,subject');
+   params.set('rows','60');params.set('page',String(page));params.set('output','json');
+   const response=await fetch('https://archive.org/advancedsearch.php?'+params.toString());
+   if(!response.ok)throw new Error('Search service error: '+response.status);
+   const data=await response.json(),docs=data.response?.docs||[];
+   const clips=(await Promise.all(docs.map(getClip))).filter(Boolean);
+   $('count').textContent=clips.length+' Nepal clips · 5–10 seconds';
+   if(!clips.length){
+    $('results').innerHTML='<div class="state"><strong>अहिले मिल्ने ५–१० सेकेन्डका नेपालका MP4 भेटिएनन्।</strong>“Kathmandu”, “Pokhara”, “Everest” वा “Nepal” खोज्नुहोस्।</div>';
+    return;
+   }
+   $('results').innerHTML=clips.map(c=>{
+    const id=esc(c.d.identifier),name=esc(c.d.title||c.d.identifier);
+    const desc=esc(String(c.d.description||'').replace(/<[^>]*>/g,' ').slice(0,180));
+    const url='https://archive.org/download/'+encodeURIComponent(c.d.identifier)+'/'+encodeURIComponent(c.file.name);
+    const filename=String(c.file.name).split('/').pop();
+    const license=c.d.licenseurl||c.meta.metadata?.licenseurl||'';
+    return '<article class="card"><div class="preview"><video controls playsinline preload="metadata" src="'+esc(url)+'" aria-label="'+name+'"></video></div><div class="info"><h3>'+name+'</h3><div class="desc">'+desc+'</div><div class="rights">'+c.duration.toFixed(1)+' sec · '+(license?'Licence listed — verify terms':'Check usage rights before reuse')+'</div><div class="actions"><button class="get" type="button" data-download="'+esc(url)+'" data-filename="'+esc(filename)+'">DOWNLOAD MP4 ↓</button><a href="https://archive.org/details/'+id+'" target="_blank" rel="noopener">SOURCE ↗</a></div></div></article>';
+   }).join('');
+   wireDownloads();
+   $('pages').hidden=!(data.response?.numFound>page*60||page>1);
+   $('prev').disabled=page<=1;$('next').disabled=page*60>=(data.response?.numFound||0);
+  }catch(error){
+   $('results').innerHTML='<div class="state"><strong>भिडियो खोज्न सकिएन।</strong>'+esc(error.message)+'<br>नेटवर्क वा Archive.org सेवा जाँच गरेर फेरि प्रयास गर्नुहोस्।</div>';
+   $('count').textContent='Search unavailable';
+  }
+ }
+ $('form').addEventListener('submit',e=>{e.preventDefault();search($('q').value)});
+ $('prev').onclick=()=>{if(page>1){page--;search(query,false)}};
+ $('next').onclick=()=>{page++;search(query,false)};
+ $('q').value='Nepal';search('Nepal');
 })();
 </script>></body></html>
