@@ -111,5 +111,23 @@ $('notifyBtn').addEventListener('click',async()=>{if(!('Notification'in window))
 let installPrompt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});$('installBtn').addEventListener('click',async()=>{if(!installPrompt){$('installStatus').textContent='Use your browser menu and choose Install app or Add to Home Screen.';return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true});
 })();
 </script>
-<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  (async()=>{
+    try{
+      const hadController=!!navigator.serviceWorker.controller;
+      const reg=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
+      const checkForUpdates=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
+      checkForUpdates();
+      document.addEventListener('visibilitychange',checkForUpdates);
+      window.addEventListener('focus',checkForUpdates);
+      setInterval(checkForUpdates,120000);
+      let reloading=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hadController&&!reloading){reloading=true;window.location.reload();}
+      });
+    }catch(e){}
+  })();
+}
+</script>
 </body></html>
