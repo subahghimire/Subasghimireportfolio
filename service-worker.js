@@ -17,7 +17,8 @@ const CORE = [
   "./site.webmanifest",
   "./assets/site.css",
   "./assets/studio.css",
-  "./assets/newsroom-design.css"
+  "./assets/newsroom-design.css",
+  "./assets/portfolio-v2.css"
 ];
 
 self.addEventListener("install", event => {
