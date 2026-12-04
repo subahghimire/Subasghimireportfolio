@@ -12,7 +12,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05040a">
+<meta name="theme-color" content="#071a35">
 <meta name="color-scheme" content="dark light">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="description" content="Video editor and visual editor at Kantipur Television, Nepal. Broadcast news, talk shows, motion graphics and vertical short-form edits — based in Kathmandu.">
@@ -432,7 +432,7 @@ document.addEventListener('click',e=>{if(links.classList.contains('open')&&!link
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();menu.focus();}});
 
 const themeBtn=document.getElementById('themeToggle'),themeMeta=document.querySelector('meta[name="theme-color"]');
-const syncTheme=persist=>{const light=document.body.classList.contains('light-mode');themeBtn.textContent=light?'☾':'☼';themeBtn.setAttribute('aria-pressed',String(light));themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');if(themeMeta)themeMeta.setAttribute('content',light?'#f7f3fc':'#08060f');if(persist){try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}}};
+const syncTheme=persist=>{const light=document.body.classList.contains('light-mode');themeBtn.textContent=light?'☾':'☼';themeBtn.setAttribute('aria-pressed',String(light));themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');if(themeMeta)themeMeta.setAttribute('content',light?'#f7f3fc':'#071a35');if(persist){try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}}};
 syncTheme(false);
 themeBtn.addEventListener('click',()=>{document.body.classList.toggle('light-mode');syncTheme(true);});
 
@@ -528,6 +528,24 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 })();
 </script>
 <script>(function(){var h=location.hostname;if(/(^|\.)vercel\.app$|\.com\.np$/.test(h)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(s){var e=document.createElement("script");e.defer=true;e.src=s;document.head.appendChild(e)})}})();</script>
-<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  (async()=>{
+    try{
+      const hadController=!!navigator.serviceWorker.controller;
+      const reg=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
+      const checkForUpdates=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
+      checkForUpdates();
+      document.addEventListener('visibilitychange',checkForUpdates);
+      window.addEventListener('focus',checkForUpdates);
+      setInterval(checkForUpdates,120000);
+      let reloading=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hadController&&!reloading){reloading=true;window.location.reload();}
+      });
+    }catch(e){}
+  })();
+}
+</script>
 </body>
 </html>
