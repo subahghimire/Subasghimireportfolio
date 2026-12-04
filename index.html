@@ -222,7 +222,8 @@
   <div class="portrait-area">
     <div class="orbit"><i></i></div>
     <div class="photo">
-      <picture><source type="image/webp" srcset="IMG-20260718-WA0001.webp"><img src="IMG-20260718-WA0001.jpg" alt="Subas Ghimire, video editor at Kantipur Television, Nepal" width="1400" height="933" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='SUBASH_GHIMIRE_13407010099907_profile_pic.jpg'"></picture>
+      <picture class="portrait-slide is-active"><source type="image/webp" srcset="IMG-20260718-WA0001.webp"><img src="IMG-20260718-WA0001.jpg" alt="Subas Ghimire, video editor at Kantipur Television, Nepal" width="1400" height="933" fetchpriority="high" decoding="async"></picture>
+      <picture class="portrait-slide"><source type="image/webp" srcset="SUBASH_GHIMIRE_13407010099907_profile_pic.webp"><img src="SUBASH_GHIMIRE_13407010099907_profile_pic.jpg" alt="Subas Ghimire portrait" width="900" height="1200" loading="lazy" decoding="async"></picture>
       <div class="photo-label"><small>VISUAL EDITOR</small><strong>SUBAS GHIMIRE</strong></div>
     </div>
     <div class="float-tag"><i class="dot"></i> EDITING IN PROGRESS</div>
@@ -527,6 +528,24 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   if(status)status.textContent='Brief added — add any details below.';
   panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(label)label.textContent='BUILD A BRIEF ＋';
  });
+})();
+
+// ---- Personal portrait loop: crossfade between the two supplied photos ----
+(function(){
+ const frame=document.querySelector('.portrait-area .photo');
+ if(!frame)return;
+ const slides=[...frame.querySelectorAll('.portrait-slide')];
+ if(slides.length<2)return;
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // Warm the second photo before it becomes visible to avoid a blank frame.
+ slides.forEach(p=>{const img=p.querySelector('img');if(img){const warm=new Image();warm.src=img.currentSrc||img.src;}});
+ let active=0;
+ window.setInterval(()=>{
+   const next=(active+1)%slides.length;
+   slides[active].classList.remove('is-active');
+   slides[next].classList.add('is-active');
+   active=next;
+ },reduced?7000:5200);
 })();
 </script>
 <script>(function(){var h=location.hostname;if(/(^|\.)vercel\.app$|\.com\.np$/.test(h)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(s){var e=document.createElement("script");e.defer=true;e.src=s;document.head.appendChild(e)})}})();</script>
