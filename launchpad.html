@@ -80,5 +80,23 @@ footer{margin:44px auto 24px;padding:20px 0;border-top:1px solid var(--line);dis
 const key='sg_launchpad_checks_v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}document.querySelectorAll('[data-check]').forEach(el=>{el.checked=!!saved[el.dataset.check];el.addEventListener('change',()=>{saved[el.dataset.check]=el.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}update()})});function update(){const done=[...document.querySelectorAll('[data-check]')].filter(x=>x.checked).length;$('progress').textContent=done+' OF 5 COMPLETE'}update();
 $('build').onclick=()=>{const lines=['PROJECT BRIEF','Project: '+$('kind').value,'Target duration: '+($('duration').value.trim()||'Not specified'),'Deadline: '+($('deadline').value||'To be confirmed'),'Notes:',$('notes').value.trim()||'To be confirmed','','Prepared with SG Launchpad'];$('result').textContent=lines.join('\n');$('briefStatus').textContent='BRIEF READY TO COPY'};$('copy').onclick=async()=>{const value=$('result').textContent;if(value.startsWith('Your brief'))return;$('briefStatus').textContent='';try{await navigator.clipboard.writeText(value);$('briefStatus').textContent='COPIED TO CLIPBOARD'}catch(e){$('briefStatus').textContent='COPY NOT AVAILABLE — SELECT THE TEXT TO COPY'}};})();
 </script>
-<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+<script>
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  (async()=>{
+    try{
+      const hadController=!!navigator.serviceWorker.controller;
+      const reg=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
+      const checkForUpdates=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
+      checkForUpdates();
+      document.addEventListener('visibilitychange',checkForUpdates);
+      window.addEventListener('focus',checkForUpdates);
+      setInterval(checkForUpdates,120000);
+      let reloading=false;
+      navigator.serviceWorker.addEventListener('controllerchange',()=>{
+        if(hadController&&!reloading){reloading=true;window.location.reload();}
+      });
+    }catch(e){}
+  })();
+}
+</script>
 </body></html>
