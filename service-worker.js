@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v31";
+const CACHE_NAME = "sg-portfolio-v32";
 const CORE = [
   "./",
   "./index.html",
@@ -42,11 +42,12 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(req.url);
   const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
+  const isAsset = /\.(css|js|svg|webmanifest)$/.test(url.pathname);
 
+  // Always fetch the newest HTML and app shell; use cache only when offline.
   if (isPage) {
-    // Always prefer the current website version; use the cached page only offline.
     event.respondWith(
-      fetch(req).then(response => {
+      fetch(req, { cache: "no-store" }).then(response => {
         if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
@@ -57,11 +58,25 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Prefer current styles/scripts so installed PWA clients receive production updates.
+  if (isAsset) {
+    event.respondWith(
+      fetch(req, { cache: "no-cache" }).then(response => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
+        }
+        return response;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(req).then(cached => {
       if (cached) return cached;
       return fetch(req).then(response => {
-        if (response.ok && /\.(css|js|svg|webmanifest)$/.test(url.pathname)) {
+        if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
         }
