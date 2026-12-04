@@ -400,3 +400,77 @@ body.light-mode .photo-label{background:linear-gradient(90deg,rgba(5,13,24,.86),
  .work-art::before,.process::after,.hero .eyebrow .dot,.section-top::after{animation:none!important}
  .work::after{display:none}
 }
+
+
+/* SG portrait framing + motion upgrade v4
+   Keep the full face visible and add restrained broadcast-grade movement. */
+.photo{
+  aspect-ratio:4/5!important;
+  overflow:hidden!important;
+  background:#0a1628!important;
+}
+.photo img{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;
+  object-position:50% 8%!important;
+  transform-origin:50% 12%!important;
+}
+@media(max-width:640px){
+  .photo{width:min(88%,390px)!important;aspect-ratio:4/5!important}
+  .photo img{object-position:50% 5%!important}
+}
+@keyframes sgHeadlineFlow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes sgBroadcastSweep{
+  0%{transform:translateX(-140%) skewX(-20deg);opacity:0}
+  18%{opacity:.65}
+  72%{opacity:.22}
+  100%{transform:translateX(160%) skewX(-20deg);opacity:0}
+}
+@keyframes sgSignalOrbit{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.hero h1 em{
+  background-size:220% 100%!important;
+  animation:sgHeadlineFlow 8s ease-in-out infinite;
+}
+.hero .portrait-area .orbit{
+  border-style:solid;
+  animation:sgSignalOrbit 52s linear infinite,sgGlowBreath 6s ease-in-out infinite;
+}
+.photo::before{
+  background:linear-gradient(135deg,rgba(190,232,255,.13),transparent 26% 68%,rgba(75,135,255,.12))!important;
+}
+.photo::after{
+  content:""!important;
+  position:absolute!important;z-index:4!important;pointer-events:none!important;
+  top:-20%!important;bottom:auto!important;left:-45%!important;right:auto!important;
+  width:38%!important;height:140%!important;
+  background:linear-gradient(90deg,transparent,rgba(220,245,255,.26),transparent)!important;
+  filter:blur(8px)!important;border:0!important;border-radius:0!important;
+  animation:sgBroadcastSweep 7.5s ease-in-out infinite!important;
+}
+.work-art{isolation:isolate}
+.work-art::after{
+  background:
+    linear-gradient(115deg,transparent 0 42%,rgba(170,220,255,.13) 50%,transparent 58%),
+    repeating-linear-gradient(135deg,transparent 0 17px,rgba(158,201,255,.035) 18px 19px,transparent 20px 37px)!important;
+  background-size:240% 100%,auto!important;
+  animation:sgBroadcastSweep 10s ease-in-out infinite!important;
+  opacity:.55!important;
+}
+.work:nth-child(2) .work-art::after{animation-delay:-3.3s!important}
+.work:nth-child(3) .work-art::after{animation-delay:-6.6s!important}
+.svc:hover,.tool:hover{box-shadow:0 14px 36px rgba(30,91,160,.15),inset 0 1px rgba(255,255,255,.05)}
+@media(max-width:640px){
+  .hero h1 em{animation-duration:12s}
+  .photo::after{animation-duration:11s!important;opacity:.65}
+  .work-art::after{animation:none!important}
+  .hero .portrait-area .orbit{animation:sgGlowBreath 8s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 em,.hero .portrait-area .orbit,.photo::after,.work-art::after{animation:none!important}
+}
