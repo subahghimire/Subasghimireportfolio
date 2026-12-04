@@ -474,3 +474,25 @@ body.light-mode .photo-label{background:linear-gradient(90deg,rgba(5,13,24,.86),
 @media(prefers-reduced-motion:reduce){
   .hero h1 em,.hero .portrait-area .orbit,.photo::after,.work-art::after{animation:none!important}
 }
+
+
+/* Two-photo personal portrait carousel */
+.portrait-area .photo{position:relative!important;isolation:isolate}
+.portrait-area .photo>.portrait-slide{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;margin:0!important;
+  opacity:0!important;visibility:hidden!important;
+  transition:opacity 1.15s ease,visibility 1.15s ease!important;
+  z-index:1!important;
+}
+.portrait-area .photo>.portrait-slide.is-active{
+  opacity:1!important;visibility:visible!important;z-index:2!important;
+}
+.portrait-area .photo>.portrait-slide img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center center!important;
+}
+.portrait-area .photo>.photo-label{z-index:5!important}
+@media(prefers-reduced-motion:reduce){
+ .portrait-area .photo>.portrait-slide{transition:none!important}
+}
