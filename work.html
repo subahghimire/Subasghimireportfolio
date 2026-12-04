@@ -115,24 +115,46 @@ body.light-mode .facts div{background:var(--panel)}
   ]
 }
 </script>
-</head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"></head>
 <body>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.add("light-mode")}}catch(e){}</script>
 <a class="skip-link" href="#work-top">Skip to content</a>
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<header><nav class="nav wrap" aria-label="Main">
+<header><nav class="nav wrap" aria-label="Main navigation">
   <a class="brand" href="index.html"><span class="mark">SG</span><span class="brand-text">SUBAS GHIMIRE<small>VIDEO EDITOR / VISUAL EDITOR</small></span></a>
   <div class="links" id="siteLinks">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#work" aria-current="page">Work</a>
     <a href="about.html">About</a>
-    <a href="work.html" aria-current="page">Work</a>
-    <a href="index.html#services">Services</a>
-    <a href="index.html#tools">Tools</a>
-    <a href="index.html#experience">Experience</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="signup.html">Sign up</a>
-    <a href="subas-ghimire.html" lang="ne" hreflang="ne">नेपाली</a>
-    <a href="members.html" rel="nofollow">Members</a>
+    <a href="creator-tools.html">Tools</a>
+    <details class="nav-more">
+      <summary>More <span>⌄</span></summary>
+      <div class="nav-more-menu">
+        <div class="nav-more-heading"><span>QUICK ACCESS</span><small>One clean menu</small></div>
+        <div class="nav-more-columns">
+          <div class="nav-more-column"><h3>STUDIO</h3>
+            <a href="launchpad.html"><span class="nav-link-icon">↗</span><span>Creative Hub<small>Quick production launchpad</small></span></a>
+            <a href="studio.html"><span class="nav-link-icon">✦</span><span>AI Studio<small>Assistant & prompt tools</small></span></a>
+            <a href="pro-workspace.html"><span class="nav-link-icon">▣</span><span>Pro Workspace<small>Projects & resources</small></span></a>
+            <a href="effects.html"><span class="nav-link-icon">◈</span><span>Effects Library<small>Presets and downloads</small></span></a>
+          </div>
+          <div class="nav-more-column"><h3>NEWSROOM</h3>
+            <a href="news-management.html"><span class="nav-link-icon">▤</span><span>News Tools<small>Publishing workspace</small></span></a>
+            <a href="news-thumbnail-maker.html"><span class="nav-link-icon">▧</span><span>Thumbnail Studio<small>Social and YouTube</small></span></a>
+            <a href="creator-tools.html#audio-generator"><span class="nav-link-icon">♫</span><span>AI Voice<small>Voice & video tools</small></span></a>
+          </div>
+          <div class="nav-more-column"><h3>ACCOUNT</h3>
+            <a href="cv.html"><span class="nav-link-icon">↗</span><span>CV & Profile<small>Experience and contact</small></span></a>
+            <a href="signup.html"><span class="nav-link-icon">＋</span><span>Sign up<small>Member access</small></span></a>
+            <a href="members.html"><span class="nav-link-icon">◎</span><span>Members<small>Member area</small></span></a>
+            <a href="admin.html"><span class="nav-link-icon">⚙</span><span>Admin<small>Site management</small></span></a>
+            <a href="privacy.html"><span class="nav-link-icon">⌑</span><span>Privacy<small>Policies</small></span></a>
+          </div>
+        </div>
+        <div class="nav-more-languages"><span>LANGUAGE</span><a href="subas-ghimire.html">नेपाली</a><a href="hi.html">हिन्दी</a></div>
+      </div>
+    </details>
   </div>
   <div class="nav-actions">
     <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">☼</button>

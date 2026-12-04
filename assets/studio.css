@@ -15,3 +15,17 @@ footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);f
 @media(max-width:850px){.layout{grid-template-columns:1fr}.chatlog{height:360px}.side{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.navlinks a:not(:last-child){display:none}.hero{padding-top:48px}.side{grid-template-columns:1fr}.chat-form{align-items:stretch;flex-direction:column}.chat-form .btn{width:100%}.bubble{max-width:96%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Unified ruby cinematic palette */
+:root{color-scheme:dark;--bg:#0b080d;--panel:#1b0f17;--panel2:#23121c;--line:rgba(244,63,94,.19);--mint:#ffd1dc;--green:#f43f5e;--text:#fff7f8;--muted:#c1b0bb}
+body{background:radial-gradient(ellipse at 82% -5%,#e11d4824,transparent 42%),radial-gradient(ellipse at 0 65%,#9f123918,transparent 45%),var(--bg)}
+header{background:#0b080dda;border-bottom-color:var(--line)}
+.chat-form textarea,.field input,.field textarea,.field select{background:#100a10}
+.panel{background:linear-gradient(150deg,#23121cdf,#110a12db)}
+.panel-head span,.eyebrow,.status,.tool-link span:last-child{color:var(--mint)}
+.bubble.ai{background:#24121c;border-color:var(--line)}
+.bubble.user,.btn{background:linear-gradient(120deg,#9f1239,#e11d48)}
+.tool-link{background:#170d15}
+.tool-link:hover{border-color:#f43f5e77}
+.chat-form textarea:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:#f43f5e;box-shadow:0 0 0 3px #f43f5e20}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

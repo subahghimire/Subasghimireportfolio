@@ -582,3 +582,48 @@ footer{border-top-color:rgba(110,231,183,.18)}
   .orbit,.photo,.marquee-track,.dot{animation:none!important}
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* --- 2026 cinematic ruby design system (unified site theme) --- 
+   Palette: plum charcoal, ruby red, warm rose and restrained amber. */
+:root{
+  --bg:#0b080d;--bg-2:#130c14;--panel:rgba(27,15,23,.78);--panel-2:rgba(35,18,28,.86);
+  --line:rgba(244,63,94,.18);--line-2:rgba(251,113,133,.42);
+  --ink:#fff7f8;--muted:#c1b0bb;--accent:#f43f5e;--accent-soft:#ffd1dc;--accent-deep:#9f1239;
+  --cyan:#fb7185;--warm:#fbbf24;
+}
+body{background:#0b080d;background-image:radial-gradient(ellipse at 78% 4%,rgba(225,29,72,.12),transparent 38%),radial-gradient(ellipse at 4% 48%,rgba(159,18,57,.10),transparent 42%)}
+body::before{background:
+ radial-gradient(900px 650px at 82% 4%,rgba(244,63,94,.20),transparent 62%),
+ radial-gradient(760px 580px at 4% 42%,rgba(159,18,57,.14),transparent 64%),
+ radial-gradient(700px 560px at 54% 108%,rgba(190,24,93,.12),transparent 65%),
+ radial-gradient(520px at var(--pointer-x,70vw) var(--pointer-y,8vh),rgba(251,113,133,.09),transparent 70%),
+ linear-gradient(145deg,#0b080d 0%,#140c14 48%,#08060a 100%)}
+::selection{background:#e11d48;color:#fff}
+header{background:rgba(11,8,13,.78);border-bottom-color:rgba(244,63,94,.20)}
+.mark{background:linear-gradient(145deg,rgba(244,63,94,.25),rgba(244,63,94,.04));box-shadow:0 0 28px rgba(244,63,94,.12)}
+.nav-cta,.btn.primary{background:linear-gradient(115deg,#9f1239 0%,#e11d48 58%,#fb7185 100%);box-shadow:0 10px 32px rgba(190,24,93,.25),inset 0 1px rgba(255,255,255,.2)}
+.nav-cta:hover,.btn.primary:hover{box-shadow:0 16px 40px rgba(190,24,93,.38)}
+.scroll-progress{background:linear-gradient(90deg,#9f1239,#ffd1dc);box-shadow:0 0 18px rgba(244,63,94,.45)}
+.hero h1{text-shadow:0 8px 50px rgba(244,63,94,.16)}
+.photo{border-color:rgba(251,113,133,.45);box-shadow:0 44px 110px rgba(0,0,0,.55),0 0 0 8px rgba(244,63,94,.035),0 0 90px rgba(244,63,94,.16)}
+.orbit{border-color:rgba(251,113,133,.32);filter:drop-shadow(0 0 22px rgba(244,63,94,.10))}
+.work{border-color:rgba(251,113,133,.19);background:linear-gradient(150deg,rgba(38,20,31,.84),rgba(12,8,12,.9))}
+.work:hover{border-color:rgba(255,209,220,.5);box-shadow:0 24px 60px rgba(0,0,0,.32),0 0 34px rgba(244,63,94,.09)}
+.work-art{background:radial-gradient(ellipse at 50% 118%,rgba(244,63,94,.32),transparent 66%),linear-gradient(145deg,rgba(244,63,94,.07),rgba(10,8,11,.2))}
+.process,.contact{border-color:rgba(251,113,133,.22)}
+.tool:hover,.svc:hover{background:linear-gradient(90deg,rgba(244,63,94,.12),transparent 82%)}
+.float-tag,.icon-btn,.chip{background:rgba(26,12,19,.78)}
+.nav-more>summary:hover,.nav-more[open]>summary{border-color:var(--accent);background:rgba(244,63,94,.1)}
+.nav-more-column h3,.nav-more-column a:hover,.nav-more-languages a:hover{color:var(--accent-soft)}
+.nav-more-column a:hover{background:rgba(244,63,94,.09)}
+.nav-link-icon{background:rgba(244,63,94,.08)}
+.nav-more-languages a:hover{border-color:var(--accent)}
+body.light-mode{
+ --bg:#fff7f8;--bg-2:#fce9ef;--panel:rgba(255,255,255,.86);--panel-2:rgba(255,250,251,.94);
+ --line:rgba(159,18,57,.14);--line-2:rgba(159,18,57,.28);--ink:#26121a;--muted:#70515e;
+ --accent:#e11d48;--accent-soft:#9f1239;--accent-deep:#881337;
+}
+body.light-mode::before{background:radial-gradient(900px 620px at 80% -12%,rgba(244,63,94,.13),transparent 62%),radial-gradient(760px 540px at -12% 42%,rgba(190,24,93,.08),transparent 62%),radial-gradient(680px 520px at 50% 112%,rgba(244,63,94,.06),transparent 62%)}
+body.light-mode .contact{background:radial-gradient(ellipse at 100% 0%,rgba(244,63,94,.13),transparent 56%),linear-gradient(160deg,var(--panel),var(--bg-2))}
+body.light-mode .btn.primary,body.light-mode .nav-cta{background:linear-gradient(115deg,#9f1239,#e11d48);box-shadow:0 10px 28px rgba(190,24,93,.2)}
+@media(hover:hover) and (pointer:fine){.photo:hover{box-shadow:0 50px 140px rgba(0,0,0,.62),0 0 90px rgba(244,63,94,.24)}}

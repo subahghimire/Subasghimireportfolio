@@ -1,0 +1,66 @@
+/* Creator Studio UI refresh — visual layer only; existing tool logic and IDs stay intact. */
+:root{--studio-bg:#090a10;--studio-panel:#12131d;--studio-line:rgba(255,255,255,.12);--studio-red:#f04455;--studio-rose:#ff8490;--studio-muted:#a9adbb}
+body{background:radial-gradient(ellipse at 12% -8%,rgba(189,31,54,.19),transparent 38%),radial-gradient(ellipse at 100% 22%,rgba(80,54,110,.13),transparent 34%),#090a10!important}
+.tool-wrap,.studio-wrap{isolation:isolate}
+.tool-panel,.preview-panel,.editor-panel{border:1px solid var(--studio-line)!important;border-radius:20px!important;background:linear-gradient(155deg,rgba(25,26,39,.98),rgba(12,13,20,.98))!important;box-shadow:0 18px 55px rgba(0,0,0,.26);overflow:hidden}
+.tool-panel>header,.panel-top{background:linear-gradient(100deg,rgba(255,255,255,.035),transparent)!important;border-bottom:1px solid var(--studio-line)!important}
+.tool-panel>header h2,.panel-top strong{letter-spacing:-.02em}
+.tool-panel .eyebrow,.panel-top small{color:#ff8a96!important}
+.tool-content{gap:15px!important}
+.tool-content label,.editor-content .field label,.editor-content .field-label{font-size:10px!important;letter-spacing:.11em!important;color:#c6c8d3!important}
+.tool-content input:not([type=file]),.tool-content textarea,.tool-content select,.editor-content input:not([type=file]),.editor-content textarea,.editor-content select{border:1px solid rgba(255,255,255,.15)!important;background:#090b13!important;border-radius:11px!important;color:#f8f8fb!important;transition:border-color .18s,box-shadow .18s}
+.tool-content input:focus,.tool-content textarea:focus,.tool-content select:focus,.editor-content input:focus,.editor-content textarea:focus,.editor-content select:focus{outline:none;border-color:#f05b6b!important;box-shadow:0 0 0 3px rgba(240,68,85,.15)}
+.tool-content textarea{min-height:130px;line-height:1.65;padding:14px!important;font-size:15px!important}
+.tool-content .btn,.editor-content .btn{min-height:43px;border-radius:11px!important;font-weight:800;letter-spacing:.025em;box-shadow:0 7px 18px rgba(0,0,0,.18);transition:transform .18s,filter .18s}
+.tool-content .btn:hover,.editor-content .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.tool-content .btn.secondary,.editor-content .btn.secondary{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.17)!important}
+.tool-content .result{border-radius:12px!important;background:rgba(255,255,255,.035);border-color:rgba(255,255,255,.13)!important;color:#d8dbe6!important;line-height:1.6}
+#audio-generator{grid-column:1/-1;position:relative}
+#audio-generator>header{padding:20px 22px!important}
+#audio-generator>header h2{font-size:22px!important}
+#audio-generator .tool-content{padding:20px 22px!important}
+#voiceText{min-height:170px!important;font-size:16px!important}
+#aiVoice,#videoFormat{min-height:48px;font-size:14px!important}
+#generatedAudio,#newsGeneratedAudio{width:100%;height:48px;accent-color:#f04455}
+#voiceStatus{border-left:3px solid #f04455!important}
+#playVoice:disabled,#makeVideo:disabled,#generateAiVideo:disabled{opacity:.42;filter:saturate(.5);cursor:not-allowed}
+#cinematicEditor{border:1px solid rgba(240,68,85,.28)!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(43,22,35,.72),rgba(13,14,22,.98))!important;padding:18px!important}
+#cinematicEditor>div:first-child strong{color:#ffdce0!important;font-size:17px!important;letter-spacing:.025em}
+#cinematicPhotoList{min-height:54px;display:flex;align-items:center}
+#cinematicMakeVideo{width:100%;min-height:48px}
+#videoPreview,#newsVideoPreview{display:block;max-height:70vh;object-fit:contain;border:1px solid rgba(255,255,255,.13);background:#030407}
+#exportVideoBtn,#downloadVideo{min-height:46px}
+#audio-generator .tool-content:before{content:"AUDIO WORKSPACE   ·   VOICE ENGINE READY";display:block;order:0;color:#ff9aa4;font:800 9px ui-monospace,monospace;letter-spacing:.16em;padding:12px 14px 34px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));background-image:repeating-linear-gradient(90deg,transparent 0 7px,rgba(240,68,85,.22) 7px 9px,transparent 9px 14px),linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));background-size:100% 24px,100% 100%;background-repeat:no-repeat;background-position:center bottom 10px,center}
+#newsVoiceText{min-height:135px}
+#newsVoiceStatus,#newsVideoStatus{border-radius:10px;padding:12px;background:rgba(255,255,255,.035)}
+/* Thumbnail editor: large clean stage, compact controls, touch-friendly inputs. */
+.studio-head h1{letter-spacing:-.055em!important}
+.workspace{gap:16px!important}
+.preview-panel{position:sticky;top:14px}
+.canvas-frame{border-radius:14px!important;box-shadow:0 14px 35px rgba(0,0,0,.34)}
+.preview-area{padding:clamp(10px,2vw,20px)!important}
+.editor-panel{position:relative}
+.editor-content{gap:15px!important}
+.editor-content .field input:not([type=range]):not([type=color]),.editor-content .field select,.editor-content .field textarea{min-height:44px}
+.editor-content .template[aria-pressed=true]{box-shadow:0 0 0 2px rgba(240,68,85,.2);background:linear-gradient(145deg,#51151f,#201019)}
+.editor-content .upload{background:linear-gradient(135deg,rgba(240,68,85,.11),rgba(255,255,255,.025));border:1px dashed rgba(255,111,125,.55);border-radius:13px}
+#downloadBtn{min-height:50px;font-size:12px}
+#status{padding:8px 0;line-height:1.5}
+@media(max-width:900px){
+ #audio-generator{grid-column:auto}
+ .preview-panel{position:relative;top:auto}
+ .workspace{gap:12px!important}
+}
+@media(max-width:600px){
+ .tool-wrap{padding-top:24px!important}
+ .tool-panel,.preview-panel,.editor-panel{border-radius:16px!important}
+ #audio-generator>header{padding:16px!important}
+ #audio-generator .tool-content{padding:14px!important}
+ .tool-content{gap:13px!important}
+ .tool-content .actions{display:grid;grid-template-columns:1fr}
+ .tool-content .actions .btn{width:100%;justify-content:center}
+ #cinematicEditor{padding:13px!important}
+ .editor-content{padding:12px!important}
+ .preview-meta{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){.tool-content .btn,.editor-content .btn,.tool-content input{transition:none!important}}
