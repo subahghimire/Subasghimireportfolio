@@ -52,7 +52,7 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(req.url);
   const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
-  const isAsset = /\\.(css|js|svg|webmanifest)$/.test(url.pathname);
+  const isAsset = /\.(css|js|svg|webmanifest)$/.test(url.pathname);
 
   if (isPage) {
     event.respondWith(
