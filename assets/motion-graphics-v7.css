@@ -1,0 +1,26 @@
+/* SG Motion Graphics V7 — cinematic depth, holographic geometry and kinetic light */
+:root{--sg7-cyan:#72e4ff;--sg7-blue:#4b8dff;--sg7-violet:#a18cff;--sg7-pink:#d18cff}
+.hero{isolation:isolate;position:relative}
+.sg7-scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9;mix-blend-mode:screen}
+.hero-copy,.portrait-area{position:relative;z-index:2}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(110deg,rgba(5,12,29,.06),transparent 52%,rgba(82,86,255,.045));}
+.sg7-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(82%,560px);aspect-ratio:1;border:1px solid rgba(120,190,255,.13);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);pointer-events:none;box-shadow:inset 0 0 55px rgba(64,130,255,.045),0 0 55px rgba(64,130,255,.055)}
+.sg7-orbit:before,.sg7-orbit:after{content:"";position:absolute;inset:8%;border:1px solid rgba(162,142,255,.13);border-radius:50%;transform:rotate(58deg) scaleY(.42)}
+.sg7-orbit:after{inset:17%;border-color:rgba(101,220,255,.14);transform:rotate(-48deg) scaleY(.56)}
+.sg7-orbit i{position:absolute;left:12%;top:22%;width:8px;height:8px;border-radius:50%;background:var(--sg7-cyan);box-shadow:0 0 12px 4px rgba(90,211,255,.4),0 0 32px rgba(90,211,255,.5);animation:sg7Satellite 12s linear infinite;transform-origin:190px 120px}
+.hero h1 em{background:linear-gradient(100deg,#fff 0%,#8be9ff 28%,#a997ff 54%,#fff 76%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sg7ColorFlow 7s ease-in-out infinite}
+.portrait-area .photo{transform-style:preserve-3d;will-change:transform;box-shadow:0 28px 90px rgba(0,0,0,.4),0 0 0 1px rgba(127,198,255,.25),0 0 80px rgba(68,123,255,.18)}
+.portrait-area .photo:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from 0deg,transparent 0 25%,rgba(112,225,255,.8) 34%,rgba(160,135,255,.75) 46%,transparent 58% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:sg7BorderSpin 9s linear infinite;z-index:4}
+.portrait-area .photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 66%);transform:translateX(-135%);animation:sg7Sweep 8s ease-in-out infinite}
+.work,.svc,.tool,.step{position:relative;transform:translateZ(0);transition:transform .42s cubic-bezier(.2,.75,.2,1),box-shadow .42s,border-color .42s;will-change:transform;overflow:hidden}
+.work:before,.svc:before,.tool:before,.step:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--sg7-card-x,50%) var(--sg7-card-y,50%),rgba(87,167,255,.13),transparent 62%);transition:opacity .3s}
+.work:hover:before,.svc:hover:before,.tool:hover:before,.step:hover:before{opacity:1}
+.work:hover,.svc:hover,.tool:hover,.step:hover{box-shadow:0 20px 60px rgba(27,91,190,.18),0 0 0 1px rgba(116,191,255,.23)}
+.sg7-pointer-glow{position:fixed;left:var(--sg7-x,-500px);top:var(--sg7-y,-500px);width:420px;height:420px;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(63,142,255,.1),rgba(130,105,255,.035) 34%,transparent 70%);transform:translate(-50%,-50%);opacity:0;transition:opacity .35s}
+body.sg7-pointer-on .sg7-pointer-glow{opacity:1}
+@keyframes sg7ColorFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes sg7BorderSpin{to{transform:rotate(360deg)}}
+@keyframes sg7Sweep{0%,68%,100%{transform:translateX(-135%)}82%{transform:translateX(135%)}}
+@keyframes sg7Satellite{to{transform:rotate(360deg)}}
+@media(max-width:760px){.sg7-scene{opacity:.45}.sg7-orbit{width:94%;opacity:.48}.sg7-pointer-glow{display:none}.work,.svc,.tool,.step{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.sg7-scene,.sg7-orbit i,.hero h1 em,.portrait-area .photo:before,.portrait-area .photo:after{animation:none!important}.work,.svc,.tool,.step{transition:none!important;transform:none!important}}
