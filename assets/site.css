@@ -343,7 +343,6 @@ body.light-mode .btn.primary,body.light-mode .nav-cta{box-shadow:0 10px 28px rgb
   .credits .aside{display:none}
   .job{grid-template-columns:96px minmax(0,1fr)}
   .job span{display:none}
-  .premiere-float{display:none}
 }
 @media(max-width:640px){
   .wrap{width:calc(100% - 36px)}
