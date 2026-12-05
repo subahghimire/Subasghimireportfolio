@@ -1,0 +1,74 @@
+/* SG Motion Graphics V5 — cinematic particle field + kinetic editorial surfaces.
+   Lightweight, responsive, no dependencies; content and tools remain untouched. */
+:root{
+ --sg-v5-ice:#c9f1ff;--sg-v5-blue:#58b6ff;--sg-v5-violet:#a59bff;
+ --sg-v5-glow:rgba(88,182,255,.22);
+}
+#sg-v5-progress{position:fixed;z-index:9999;top:0;left:0;width:100%;height:2px;pointer-events:none;background:linear-gradient(90deg,#58b6ff,#a59bff,#d7f5ff);transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px rgba(88,182,255,.7)}
+.hero{position:relative;isolation:isolate}
+#sg-v5-particles{position:absolute;z-index:-1;inset:-7% -5% -10%;width:110%;height:117%;pointer-events:none;opacity:.82}
+.hero-copy{position:relative;z-index:2}
+.portrait-area{isolation:isolate}
+.portrait-area .orbit{filter:drop-shadow(0 0 18px rgba(88,182,255,.22))}
+.portrait-area .orbit::before,.portrait-area .orbit::after{
+ content:"";position:absolute;inset:-9%;border:1px solid rgba(119,199,255,.26);
+ border-radius:50%;transform:rotateX(66deg) rotateZ(-24deg);
+ animation:sgV5Ring 16s linear infinite;
+}
+.portrait-area .orbit::after{inset:-17%;border-style:dashed;border-color:rgba(165,155,255,.22);animation-duration:27s;animation-direction:reverse}
+.portrait-area .orbit i{box-shadow:0 0 12px var(--sg-v5-blue),0 0 32px rgba(88,182,255,.45)}
+.hero h1{perspective:800px}
+.hero h1 em{
+ display:inline-block;background:linear-gradient(100deg,var(--accent-soft),#f4fbff 28%,var(--sg-v5-blue) 54%,var(--sg-v5-violet) 78%,var(--accent-soft));
+ background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+ animation:sgV5TypeGlow 8s linear infinite;
+ filter:drop-shadow(0 0 22px rgba(88,182,255,.12));
+}
+.hero .lead{animation:sgV5FadeUp .9s .15s both}
+.hero .actions{animation:sgV5FadeUp .9s .28s both}
+.hero .meta{animation:sgV5FadeUp .9s .4s both}
+.hero-status .dot,.float-tag .dot{box-shadow:0 0 0 0 rgba(88,182,255,.55);animation:sgV5Pulse 2.6s ease-out infinite}
+.photo{box-shadow:0 28px 90px rgba(0,0,0,.34),0 0 0 1px rgba(145,208,255,.13)}
+.photo::after{
+ content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(130deg,transparent 0 38%,rgba(169,226,255,.13) 49%,transparent 61%);
+ transform:translateX(-120%);animation:sgV5Scan 8s ease-in-out infinite;
+}
+.float-tag{backdrop-filter:blur(18px);border-color:rgba(135,202,255,.25);box-shadow:0 12px 40px rgba(0,0,0,.2),0 0 24px rgba(88,182,255,.09)}
+/* Scroll-driven accent treatment for work and service cards */
+.work,.svc{transition:transform .55s cubic-bezier(.2,.75,.25,1),border-color .4s,box-shadow .5s}
+@media(hover:hover) and (pointer:fine){
+ .work:hover,.svc:hover{transform:translateY(-8px) scale(1.008)}
+ .work:hover .work-art img,.work:hover .work-art video{transform:scale(1.055)}
+ .work-art img,.work-art video{transition:transform 1.1s cubic-bezier(.2,.75,.25,1)}
+}
+.work::before,.svc::before{
+ content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0;
+ background:radial-gradient(360px circle at var(--sg-card-x,50%) var(--sg-card-y,50%),rgba(88,182,255,.15),transparent 68%);
+ transition:opacity .35s;z-index:0
+}
+@media(hover:hover) and (pointer:fine){.work:hover::before,.svc:hover::before{opacity:1}}
+.block{scroll-margin-top:100px}
+.section-top .num{position:relative}
+.section-top .num::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:linear-gradient(90deg,var(--sg-v5-blue),transparent);transform:scaleX(0);transform-origin:left;transition:transform .7s}
+.block.sg-v5-seen .section-top .num::after{transform:scaleX(1)}
+/* Thin animated focus line between major chapters */
+.block.sg-v5-seen .section-top{animation:sgV5FadeUp .65s both}
+@keyframes sgV5Ring{to{transform:rotateX(66deg) rotateZ(336deg)}}
+@keyframes sgV5TypeGlow{to{background-position:240% center}}
+@keyframes sgV5FadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sgV5Pulse{0%{box-shadow:0 0 0 0 rgba(88,182,255,.5)}70%{box-shadow:0 0 0 9px rgba(88,182,255,0)}100%{box-shadow:0 0 0 0 rgba(88,182,255,0)}}
+@keyframes sgV5Scan{0%,58%,100%{transform:translateX(-120%)}78%{transform:translateX(120%)}}
+@media(max-width:760px){
+ #sg-v5-particles{inset:-3% -8% -3%;width:116%;height:108%;opacity:.42}
+ .portrait-area .orbit::before{inset:-5%}.portrait-area .orbit::after{inset:-10%}
+ .hero h1 em{animation-duration:12s}
+ .photo::after{animation-duration:12s}
+}
+@media(prefers-reduced-motion:reduce){
+ #sg-v5-progress{display:none}
+ #sg-v5-particles{display:none}
+ .portrait-area .orbit::before,.portrait-area .orbit::after,.hero h1 em,.hero .lead,.hero .actions,.hero .meta,
+ .hero-status .dot,.float-tag .dot,.photo::after{animation:none!important;transition:none!important}
+ .hero .lead,.hero .actions,.hero .meta{opacity:1;transform:none}
+}
