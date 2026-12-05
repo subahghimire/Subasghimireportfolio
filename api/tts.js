@@ -41,8 +41,8 @@ export default async function handler(req, res) {
       if (!Buffer.isBuffer(audioBytes) || audioBytes.length < 100) {
         throw new Error("Gemini बाट आएको audio खाली वा अपूर्ण छ।");
       }
-      // Gemini unary TTS normally returns a complete WAV. Only add a WAV
-      // header when the provider explicitly returns raw PCM.
+      // Gemini 2.5 Flash Preview TTS returns raw 24 kHz, mono, 16-bit PCM.
+      // Wrap the PCM payload in a WAV container for browser playback/download.
       let wav = audioBytes;
       if (audioBytes.toString("ascii", 0, 4) !== "RIFF" ||
           audioBytes.toString("ascii", 8, 12) !== "WAVE") {
@@ -75,7 +75,7 @@ export default async function handler(req, res) {
     let lastMessage = "Gemini TTS बाट audio प्राप्त भएन।";
     // Use the documented Gemini TTS GenerateContent API. The transcript is
     // sent verbatim; no helper text or spoken preamble is added.
-    const models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
+    const models = ["gemini-2.5-flash-preview-tts"];
     for (const apiKey of apiKeys) {
       for (const model of models) {
         let response;
@@ -94,7 +94,9 @@ export default async function handler(req, res) {
                 generationConfig: {
                   responseModalities: ["AUDIO"],
                   speechConfig: {
-                    voiceConfig: { voice: voiceName }
+                    voiceConfig: {
+                      prebuiltVoiceConfig: { voiceName }
+                    }
                   }
                 }
               }),
