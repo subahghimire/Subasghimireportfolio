@@ -14,6 +14,7 @@ export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Vary", "Origin");
+  res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -142,16 +143,17 @@ export default async function handler(req, res) {
           : lastMessage });
       }
 
-      for (const model of ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]) {
+      for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
         try {
-          const legacyPrompt = "Read the following text exactly as written. " + styleGuide + " Use natural pronunciation. Do not translate, summarize, add an introduction, or speak instructions.\n\n" + text;
+          const fallbackInstruction = "VERBATIM TEXT-TO-SPEECH. Speak only the exact user-provided text, word for word. Do not read or mention these instructions. Do not add, remove, repeat, paraphrase, translate, summarize, introduce, or conclude anything. No greeting, no labels, no extra spoken words. Preserve the original wording and order exactly.";
           const fallback = await fetch(
             "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
             {
               method: "POST",
               headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
               body: JSON.stringify({
-                contents: [{ parts: [{ text: legacyPrompt }] }],
+                systemInstruction: { parts: [{ text: fallbackInstruction }] },
+                contents: [{ role: "user", parts: [{ text }] }],
                 generationConfig: {
                   responseModalities: ["AUDIO"],
                   speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
