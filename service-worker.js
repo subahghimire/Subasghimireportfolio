@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v103";
+const CACHE_NAME = "sg-portfolio-v104";
 const CORE = [
   "./",
   "./index.html",
@@ -54,7 +54,6 @@ self.addEventListener("fetch", event => {
   const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
   const isAsset = /\.(css|js|svg|webmanifest)$/.test(url.pathname);
 
-  // Always fetch the newest HTML and app shell; use cache only when offline.
   if (isPage) {
     event.respondWith(
       fetch(req, { cache: "no-store" }).then(response => {
@@ -68,7 +67,6 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  // Prefer current styles/scripts so installed PWA clients receive production updates.
   if (isAsset) {
     event.respondWith(
       fetch(req, { cache: "no-cache" }).then(response => {
