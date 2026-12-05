@@ -55,8 +55,8 @@ export default async function handler(req, res) {
     const prompt = "Read the following text exactly as written in " + languageName + ". " + styleGuide +
       " Use natural pronunciation, clear diction and medium pace. Preserve the original wording. Do not translate, summarize, add an introduction, or speak any instructions.\n\n" + text;
 
-    // Prefer the newer TTS model, then fall back to the established 2.5 TTS model.
-    const models = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"];
+    // Use stable Gemini 3.8 TTS, with the lower-latency Lite model as fallback.
+    const models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
     let audioData = null;
     let audioMimeType = "";
     let lastStatus = 502;
