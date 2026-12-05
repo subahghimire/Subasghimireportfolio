@@ -78,31 +78,30 @@ export default async function handler(req, res) {
 
     let lastStatus = 502;
     let lastMessage = "Gemini TTS बाट audio प्राप्त भएन।";
-    // Gemini 3.8 TTS uses generateContent. Do not route this model through
-    // the Interactions API; that endpoint can return a successful empty result.
+    // Gemini API's TTS endpoint is the Interactions API. Keep the input
+    // identical to the user's script so no helper instructions are spoken.
+    const models = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview"];
     for (const apiKey of apiKeys) {
-      for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
+      for (const model of models) {
         let response;
         let data = {};
         try {
-          response = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-              body: JSON.stringify({
-                contents: [{
-                  role: "user",
-                  parts: [{ text, speechMetadata: { style: styleGuide } }]
-                }],
-                generationConfig: {
-                  responseModalities: ["AUDIO"],
-                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-                }
-              }),
-              signal: AbortSignal.timeout(50000)
-            }
-          );
+          response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "x-goog-api-key": apiKey
+            },
+            body: JSON.stringify({
+              model,
+              input: text,
+              response_format: { type: "audio" },
+              generation_config: {
+                speech_config: [{ voice: voiceName }]
+              }
+            }),
+            signal: AbortSignal.timeout(55000)
+          });
           data = await response.json().catch(() => ({}));
         } catch (error) {
           lastStatus = error?.name === "TimeoutError" ? 504 : 502;
@@ -113,18 +112,18 @@ export default async function handler(req, res) {
         }
 
         if (response.ok) {
-          const parts = data?.candidates?.[0]?.content?.parts || [];
-          const audioPart = parts.find(part => part?.inlineData?.data || part?.inline_data?.data);
-          const encoded = audioPart?.inlineData?.data || audioPart?.inline_data?.data;
+          const encoded = data?.output_audio?.data
+            || data?.outputAudio?.data
+            || data?.output?.find?.(item => item?.type === "audio")?.data;
           if (encoded) {
             const audioBytes = Buffer.from(encoded, "base64");
-            if (audioBytes.length > 44 && audioBytes.toString("ascii", 0, 4) === "RIFF") return sendWav(audioBytes);
-            if (audioBytes.length) return sendWav(makeWav(audioBytes));
+            if (audioBytes.length > 44 && audioBytes.toString("ascii", 0, 4) === "RIFF") {
+              return sendWav(audioBytes);
+            }
+            if (audioBytes.length > 0) return sendWav(makeWav(audioBytes));
           }
           lastStatus = 502;
-          lastMessage = data?.promptFeedback?.blockReason
-            ? "यो text मा Gemini को safety filter लागू भयो। Text जाँचेर फेरि प्रयास गर्नुहोस्।"
-            : "Gemini ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।";
+          lastMessage = "Gemini ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।";
           continue;
         }
 
