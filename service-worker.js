@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v36";
+const CACHE_NAME = "sg-portfolio-v37";
 const CORE = [
   "./",
   "./index.html",
@@ -21,7 +21,11 @@ const CORE = [
   "./icon-512.png",
   "./assets/site.css",
   "./assets/studio.css",
-  "./assets/newsroom-design.css"
+  "./assets/newsroom-design.css",
+  "./assets/kinetic-motion-v4.css",
+  "./assets/kinetic-motion-v4.js",
+  "./assets/motion-graphics-v6.css",
+  "./assets/motion-graphics-v6.js"
 ];
 
 self.addEventListener("install", event => {
