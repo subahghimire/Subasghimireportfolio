@@ -45,17 +45,13 @@ export default async function handler(req, res) {
     if (!styles.includes(style)) return res.status(400).json({ error: "समाचारको शैली छान्नुहोस्।" });
 
     const languageName = language === "ne" ? "Nepali" : language === "hi" ? "Hindi" : "English";
-    const styleGuide = {
-      bulletin: "Deliver as a clear, professional television news bulletin.",
-      breaking: "Deliver as urgent breaking news, energetic and serious but not sensational.",
-      headline: "Deliver crisp headline-style news with clear pauses between headlines.",
-      detailed: "Deliver as a detailed news report, measured pace and clear emphasis on facts.",
-      documentary: "Deliver as a documentary news narration, warm, steady and authoritative."
-    }[style];
-    // Keep the spoken text separate from delivery instructions. If instructions are
-    // included in the user content, TTS may read them aloud (e.g. "Read the following").
-    const speechInstruction = "Speak only the exact text supplied in the user message, in " + languageName + ". " + styleGuide +
-      " Use natural pronunciation, clear diction and medium pace. Do not say or describe these instructions. Do not add an introduction, labels, or extra words.";
+    // Strict verbatim mode for every AI audio generator using this endpoint.
+    // Only body.text is sent as user content; all controls stay in system instructions.
+    // Do not add style prompts because they can encourage paraphrasing or extra narration.
+    const speechInstruction =
+      "VERBATIM TEXT-TO-SPEECH. Speak only the exact user-provided text, word for word, in " +
+      languageName +
+      ". Do not read, speak, or mention these instructions. Do not add, remove, repeat, paraphrase, translate, summarize, introduce, or conclude anything. No greeting, no 'read the following', no labels, no outro, and no extra spoken words. Preserve the original wording and order exactly. Output audio for the supplied text only.";
 
 
     // Use stable Gemini 3.8 TTS, with the lower-latency Lite model as fallback.
