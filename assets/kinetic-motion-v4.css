@@ -1,0 +1,105 @@
+/* SG Kinetic Motion v4 — editorial motion layer for the portfolio homepage.
+   Lightweight CSS effects, no external libraries, respects reduced-motion settings. */
+:root{
+  --sg-k4-blue:#69baff;
+  --sg-k4-cyan:#a6e7ff;
+  --sg-k4-violet:#9d9cff;
+  --sg-k4-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip}
+.sg-kinetic-atmosphere{
+  position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+  background:radial-gradient(520px circle at var(--sg-pointer-x,50%) var(--sg-pointer-y,35%),rgba(86,177,255,.11),transparent 68%);
+  transition:opacity .45s ease;
+}
+@media(hover:hover) and (pointer:fine){body.sg-pointer-active .sg-kinetic-atmosphere{opacity:1}}
+/* Fine animated editorial grid in the hero */
+.hero{isolation:isolate}
+.hero-copy,.portrait-area{position:relative}
+.hero-copy::before{
+  content:"";position:absolute;z-index:-1;left:-5%;top:7%;width:110%;height:80%;
+  pointer-events:none;opacity:.42;
+  background:linear-gradient(115deg,transparent 15%,rgba(99,184,255,.08) 48%,transparent 76%);
+  background-size:220% 100%;animation:sgK4Sweep 12s ease-in-out infinite;
+}
+.hero .eyebrow{position:relative}
+.hero .eyebrow::after{
+  content:"";display:inline-block;width:26px;height:1px;margin-left:10px;vertical-align:middle;
+  background:linear-gradient(90deg,var(--sg-k4-blue),transparent);
+  animation:sgK4Signal 2.6s ease-in-out infinite;
+}
+.portrait-area::before{
+  content:"";position:absolute;inset:-9%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 48%,rgba(105,186,255,.4) 58%,transparent 70% 100%);
+  opacity:.5;filter:blur(1px);animation:sgK4Orbit 26s linear infinite;
+}
+.portrait-area::after{
+  content:"";position:absolute;inset:3% -5% 2% 12%;z-index:-1;pointer-events:none;
+  border:1px solid rgba(137,201,255,.17);border-radius:48% 52% 44% 56%;
+  transform:rotate(-13deg);animation:sgK4Float 9s ease-in-out infinite;
+}
+.photo{transform:translateZ(0);transition:transform .8s var(--sg-k4-ease),box-shadow .8s var(--sg-k4-ease)}
+.photo::before{
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,transparent 28%,rgba(206,239,255,.17) 48%,transparent 66%);
+  transform:translateX(-130%);transition:transform 1.2s var(--sg-k4-ease);
+}
+@media(hover:hover) and (pointer:fine){.photo:hover{transform:translateY(-7px) scale(1.012)}.photo:hover::before{transform:translateX(130%)}}
+.float-tag{animation:sgK4Float 5.5s ease-in-out infinite}
+.hero-clock{font-variant-numeric:tabular-nums}
+.marquee-track{will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+/* Reveal-on-scroll is enabled only when the motion script is available. */
+.sg-k4-reveal{opacity:0;transform:translate3d(0,28px,0);filter:blur(5px);transition:opacity .8s var(--sg-k4-ease),transform .8s var(--sg-k4-ease),filter .8s var(--sg-k4-ease)}
+.sg-k4-reveal.sg-k4-visible{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+.sg-k4-reveal.sg-k4-delay-1{transition-delay:90ms}
+.sg-k4-reveal.sg-k4-delay-2{transition-delay:170ms}
+.sg-k4-reveal.sg-k4-delay-3{transition-delay:250ms}
+.sg-k4-line{position:relative;overflow:hidden}
+.sg-k4-line::after{
+  content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--sg-k4-blue),var(--sg-k4-violet),transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .8s var(--sg-k4-ease);
+}
+.sg-k4-line.sg-k4-visible::after{transform:scaleX(1)}
+/* Animated edge light on project and service surfaces */
+.work,.svc,.stat,.contact-card{position:relative;isolation:isolate}
+.work::after,.svc::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 8%,rgba(105,186,255,.42),rgba(157,156,255,.32),transparent 78%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .5s ease;
+}
+@media(hover:hover) and (pointer:fine){.work:hover::after,.svc:hover::after{opacity:1}}
+.work-art{overflow:hidden}
+.work-art::after{
+  content:"";position:absolute;inset:-30% auto -30% -60%;width:35%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+}
+@media(hover:hover) and (pointer:fine){.work:hover .work-art::after{animation:sgK4Glint 1.15s var(--sg-k4-ease)}}
+.section-top .num{transition:transform .5s var(--sg-k4-ease),text-shadow .5s ease}
+.block.sg-k4-visible .section-top .num{transform:translateX(3px);text-shadow:0 0 22px rgba(105,186,255,.34)}
+.btn,.nav-cta{transition:transform .25s var(--sg-k4-ease),box-shadow .3s ease,background-position .5s ease}
+@media(hover:hover) and (pointer:fine){.btn:hover,.nav-cta:hover{transform:translateY(-2px)}}
+::selection{background:rgba(105,186,255,.32);color:#f8fbff}
+@keyframes sgK4Sweep{0%,100%{background-position:120% 0;opacity:.18}50%{background-position:-100% 0;opacity:.65}}
+@keyframes sgK4Signal{0%,100%{opacity:.35;transform:scaleX(.65);transform-origin:left}50%{opacity:1;transform:scaleX(1)}}
+@keyframes sgK4Orbit{to{transform:rotate(360deg)}}
+@keyframes sgK4Float{0%,100%{transform:translate3d(0,0,0) rotate(-13deg)}50%{transform:translate3d(0,-10px,0) rotate(-10deg)}}
+@keyframes sgK4Glint{from{left:-60%}to{left:130%}}
+@media(max-width:760px){
+  .hero-copy::before{opacity:.22}
+  .portrait-area::before{inset:-3%;opacity:.32}
+  .portrait-area::after{inset:8% -2% 4% 10%}
+  .sg-k4-reveal{transform:translate3d(0,16px,0);filter:none;transition-duration:.55s}
+  .sg-kinetic-atmosphere{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sg-kinetic-atmosphere,.hero-copy::before,.hero .eyebrow::after,.portrait-area::before,.portrait-area::after,
+  .float-tag,.photo::before,.work-art::after{animation:none!important;transition:none!important}
+  .sg-k4-reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
