@@ -94,7 +94,10 @@ export default async function handler(req, res) {
             },
             body: JSON.stringify({
               model,
-              input: text,
+              input: [{
+                type: "user_input",
+                content: [{ type: "text", text }]
+              }],
               response_format: { type: "audio" },
               generation_config: {
                 speech_config: [{ voice: voiceName }]
@@ -112,7 +115,12 @@ export default async function handler(req, res) {
         }
 
         if (response.ok) {
-          const encoded = data?.output_audio?.data
+          const audioBlocks = (Array.isArray(data?.steps) ? data.steps : [])
+            .filter(step => step?.type === "model_output")
+            .flatMap(step => Array.isArray(step?.content) ? step.content : [])
+            .filter(item => item?.type === "audio" && typeof item?.data === "string");
+          const encoded = audioBlocks.at(-1)?.data
+            || data?.output_audio?.data
             || data?.outputAudio?.data
             || data?.output?.find?.(item => item?.type === "audio")?.data;
           if (encoded) {
