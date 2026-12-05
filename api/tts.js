@@ -52,8 +52,11 @@ export default async function handler(req, res) {
       detailed: "Deliver as a detailed news report, measured pace and clear emphasis on facts.",
       documentary: "Deliver as a documentary news narration, warm, steady and authoritative."
     }[style];
-    const prompt = "Read the following text exactly as written in " + languageName + ". " + styleGuide +
-      " Use natural pronunciation, clear diction and medium pace. Preserve the original wording. Do not translate, summarize, add an introduction, or speak any instructions.\n\n" + text;
+    // Keep the spoken text separate from delivery instructions. If instructions are
+    // included in the user content, TTS may read them aloud (e.g. "Read the following").
+    const speechInstruction = "Speak only the exact text supplied in the user message, in " + languageName + ". " + styleGuide +
+      " Use natural pronunciation, clear diction and medium pace. Do not say or describe these instructions. Do not add an introduction, labels, or extra words.";
+
 
     // Use stable Gemini 3.8 TTS, with the lower-latency Lite model as fallback.
     const models = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
@@ -76,7 +79,8 @@ export default async function handler(req, res) {
               method: "POST",
               headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
               body: JSON.stringify({
-                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: speechInstruction }] },
+                contents: [{ role: "user", parts: [{ text }] }],
                 generationConfig: {
                   responseModalities: ["AUDIO"],
                   speechConfig: {
