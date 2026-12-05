@@ -18,11 +18,12 @@
 <meta name="description" content="Explore the portfolio of Subas Ghimire, a professional video editor and visual editor in Kathmandu, Nepal. View broadcast news editing, talk-show editing, motion graphics, post-production work and creative projects.">
 <title>Subas Ghimire Portfolio | Video Editor & Visual Editor in Nepal</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwODA2MTEiLz48dGV4dCB4PSIzMiIgeT0iNDQiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYTg1NWY3Ij5TRzwvdGV4dD48L3N2Zz4=">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
 <link rel="alternate" hreflang="en" href="https://subas-ghimire.com.np/">
 <link rel="alternate" hreflang="ne" href="https://subas-ghimire.com.np/subas-ghimire.html">
 <link rel="alternate" hreflang="hi" href="https://subas-ghimire.com.np/hi.html">
 <link rel="alternate" hreflang="x-default" href="https://subas-ghimire.com.np/">
+
 <link rel="manifest" href="site.webmanifest">
 <link rel="canonical" href="https://subas-ghimire.com.np/">
 <meta property="og:type" content="website">
@@ -153,8 +154,8 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=2"><link rel="stylesheet" href="assets/cinematic-graphics.css?v=3"><link rel="stylesheet" href="assets/premium-motion-v3.css?v=4">
-<style>.install-app-trigger{border:0;cursor:pointer;white-space:nowrap}.install-app-trigger:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}@media(max-width:520px){.install-app-trigger{padding:9px 10px;font-size:9px;letter-spacing:.06em}.nav-actions{gap:6px}}</style></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=2"><link rel="stylesheet" href="assets/cinematic-graphics.css?v=3"><link rel="stylesheet" href="assets/premium-motion-v3.css?v=4"><link rel="stylesheet" href="assets/kinetic-motion-v4.css?v=1"><link rel="stylesheet" href="assets/motion-graphics-v6.css?v=1">
+</head>
 
 <body>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.add("light-mode")}}catch(e){}</script>
@@ -199,7 +200,7 @@
   </div>
   <div class="nav-actions">
     <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">☼</button>
-    <button class="nav-cta install-app-trigger" id="installAppBtn" type="button" aria-label="Install this website as an app">INSTALL APP ↓</button>
+
     <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteLinks">☰</button>
     <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
   </div>
@@ -548,61 +549,21 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 })();
 </script>
 <script>(function(){var h=location.hostname;if(/(^|\.)vercel\.app$|\.com\.np$/.test(h)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(s){var e=document.createElement("script");e.defer=true;e.src=s;document.head.appendChild(e)})}})();</script>
+
 <script>
-(function(){
-  const button=document.getElementById('installAppBtn');
-  if(!button)return;
-  let installEvent=null;
-  const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-  if(isStandalone()){button.hidden=true;return;}
-  window.addEventListener('beforeinstallprompt',event=>{
-    event.preventDefault();
-    installEvent=event;
-    button.textContent='INSTALL APP ↓';
-    button.setAttribute('aria-label','Install this website as an app');
-  });
-  window.addEventListener('appinstalled',()=>{
-    installEvent=null;
-    button.hidden=true;
-  });
-  button.addEventListener('click',async()=>{
-    if(installEvent){
-      installEvent.prompt();
-      const choice=await installEvent.userChoice;
-      if(choice&&choice.outcome==='accepted')button.textContent='INSTALLING…';
-      installEvent=null;
-      return;
-    }
-    const ua=navigator.userAgent||'';
-    if(/iPhone|iPad|iPod/i.test(ua)){
-      alert('Install this app: tap Share, then choose “Add to Home Screen”.');
-    }else if(/Android/i.test(ua)){
-      alert('Install this app: open the Chrome ⋮ menu and choose “Install app” or “Add to Home screen”. If it is not shown, reload the website and try again.');
-    }else{
-      alert('In your browser menu, choose “Install Subas Ghimire” or “Install app” if available.');
-    }
-  });
-})();
-</script>
-<script>
+/* Keep the installed portfolio app updated; no install button or prompt is shown. */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-  (async()=>{
-    try{
-      const hadController=!!navigator.serviceWorker.controller;
-      const reg=await navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'});
-      const checkForUpdates=()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});};
-      checkForUpdates();
-      document.addEventListener('visibilitychange',checkForUpdates);
-      window.addEventListener('focus',checkForUpdates);
-      setInterval(checkForUpdates,120000);
-      let reloading=false;
-      navigator.serviceWorker.addEventListener('controllerchange',()=>{
-        if(hadController&&!reloading){reloading=true;window.location.reload();}
-      });
-    }catch(e){}
-  })();
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>{
+      reg.update().catch(()=>{});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{});});
+      window.addEventListener('focus',()=>reg.update().catch(()=>{}));
+    }).catch(()=>{});
+  });
 }
 </script>
+<script src="assets/kinetic-motion-v4.js?v=1" defer></script>
+<script src="assets/motion-graphics-v6.js?v=1" defer></script>
 <script src="assets/click-sound.js?v=1" defer></script>
 </body>
 </html>
