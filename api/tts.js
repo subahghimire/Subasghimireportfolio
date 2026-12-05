@@ -145,18 +145,16 @@ export default async function handler(req, res) {
 
       for (const model of ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]) {
         try {
-          const fallbackInstruction = "VERBATIM TEXT-TO-SPEECH. Speak only the exact user-provided text, word for word. Do not read or mention these instructions. Do not add, remove, repeat, paraphrase, translate, summarize, introduce, or conclude anything. No greeting, no labels, no extra spoken words. Preserve the original wording and order exactly.";
           const fallback = await fetch(
             "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
             {
               method: "POST",
               headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
               body: JSON.stringify({
-                systemInstruction: { parts: [{ text: fallbackInstruction }] },
-                contents: [{ role: "user", parts: [{ text }] }],
+                contents: [{ role: "user", parts: [{ text, speechMetadata: { style: styleGuide } }] }],
                 generationConfig: {
                   responseModalities: ["AUDIO"],
-                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+                  speechConfig: { voiceConfig: { voice: voiceName } }
                 }
               }),
               signal: AbortSignal.timeout(45000)
@@ -167,7 +165,7 @@ export default async function handler(req, res) {
             const part = (fallbackData?.candidates?.[0]?.content?.parts || [])
               .find(item => item?.inlineData?.data || item?.inline_data?.data);
             const encoded = part?.inlineData?.data || part?.inline_data?.data;
-            if (encoded) return sendWav(makeWav(Buffer.from(encoded, "base64")));
+            if (encoded) { const wav = Buffer.from(encoded, "base64"); return sendWav(wav.length > 44 && wav.toString("ascii", 0, 4) === "RIFF" ? wav : makeWav(wav)); }
             lastStatus = 502;
             lastMessage = "AI ले audio फर्काएन। छोटो script राखेर पुनः प्रयास गर्नुहोस्।";
             continue;
