@@ -283,13 +283,6 @@ footer{border-top:1px solid var(--line);padding:52px 0 30px}
 .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font:500 9px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
 .footer-bottom a:hover{color:var(--accent-soft)}
 
-/* ---------- premiere badge ---------- */
-.premiere-float{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 13px 8px 8px;border:1px solid var(--line-2);border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.35);transition:.25s}
-.premiere-float:hover{transform:translateY(-2px);border-color:var(--accent)}
-.premiere-logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(145deg,#1d4ed8,#2e1065);color:#fff;font:700 10px var(--display)}
-.premiere-copy strong{display:block;font:600 9px var(--mono);letter-spacing:.06em}
-.premiere-copy small{display:block;font:500 7px var(--mono);letter-spacing:.16em;color:var(--muted)}
-
 /* ---------- motion ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
 .reveal.visible{opacity:1;transform:none}
@@ -316,7 +309,6 @@ body.light-mode .work-tag{background:rgba(255,255,255,.7)}
 body.light-mode .float-tag{background:rgba(255,255,255,.86)}
 body.light-mode .footer-mark{color:rgba(60,25,110,.16)}
 @supports (-webkit-text-stroke:1px red){body.light-mode .footer-mark{color:transparent;-webkit-text-stroke:1px rgba(60,25,110,.32)}}
-body.light-mode .premiere-float{box-shadow:0 12px 34px rgba(60,25,110,.16)}
 body.light-mode .btn.primary,body.light-mode .nav-cta{box-shadow:0 10px 28px rgba(91,33,182,.24)}
 
 /* ---------- responsive ---------- */
@@ -351,7 +343,6 @@ body.light-mode .btn.primary,body.light-mode .nav-cta{box-shadow:0 10px 28px rgb
   .credits .aside{display:none}
   .job{grid-template-columns:96px minmax(0,1fr)}
   .job span{display:none}
-  .premiere-float{display:none}
 }
 @media(max-width:640px){
   .wrap{width:calc(100% - 36px)}
