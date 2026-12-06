@@ -91,7 +91,7 @@ export default async function handler(req, res) {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({
-            model: "gemini-3.8-flash-tts",
+            model: "gemini-3.8-flash-lite-tts",
             input: [{
               type: "user_input",
               content: [{
