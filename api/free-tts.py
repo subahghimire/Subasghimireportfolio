@@ -11,9 +11,9 @@ ALLOWED_ORIGINS = {
     "https://www.subas-ghimire.com.np",
 }
 VOICES = {
-    "ne": "ne-NP-SagarNeural",
-    "hi": "hi-IN-MadhurNeural",
-    "en": "en-US-GuyNeural",
+    "ne": {"male": "ne-NP-SagarNeural", "female": "ne-NP-HemkalaNeural"},
+    "hi": {"male": "hi-IN-MadhurNeural", "female": "hi-IN-SwaraNeural"},
+    "en": {"male": "en-US-GuyNeural", "female": "en-US-JennyNeural"},
 }
 
 def split_text(text, limit=2200):
@@ -84,7 +84,9 @@ class handler(BaseHTTPRequestHandler):
                 raise ValueError("एक पटकमा ८,००० characters सम्मको text मात्र राख्नुहोस्।")
             if language not in VOICES:
                 raise ValueError("नेपाली, हिन्दी वा English भाषा छान्नुहोस्।")
-            audio = asyncio.run(render_mp3(text, VOICES[language]))
+            requested_voice = body.get("voiceName", "Charon") if isinstance(body, dict) else "Charon"
+            gender = "female" if requested_voice in ("Kore", "Aoede", "Zephyr") else "male"
+            audio = asyncio.run(render_mp3(text, VOICES[language][gender]))
             if not audio:
                 raise RuntimeError("TTS सेवाले audio फर्काएन।")
             self.send_response(200)
