@@ -1,5 +1,5 @@
 /* SG Portfolio service worker — network-first pages, safe offline cache, no API/private caching. */
-const CACHE_NAME = "sg-portfolio-v107";
+const CACHE_NAME = "sg-portfolio-v108";
 
 const CORE = [
   "./", "./index.html", "./subas-ghimire.html", "./hi.html",
@@ -10,6 +10,7 @@ const CORE = [
   "./assets/sg-newsroom-portfolio.css", "./assets/sg-newsroom-portfolio.js",
   "./assets/sg-portfolio-upgrade.css", "./assets/sg-portfolio-upgrade.js",
   "./assets/sg-motion-preview.css", "./assets/sg-motion-preview.js",
+  "./assets/sg-typewriter.css", "./assets/sg-typewriter.js",
   "./site.webmanifest", "./icon.svg", "./icon-maskable.svg",
   "./icon-192.png", "./icon-512.png", "./assets/site.css"
 ];

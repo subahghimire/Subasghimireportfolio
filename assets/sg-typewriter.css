@@ -1,0 +1,25 @@
+/* Homepage typewriter effect — restrained newsroom timing, no layout shifts. */
+.sg-typewriter-char{
+  display:inline-block;
+  white-space:pre;
+  opacity:0;
+  transform:translateY(.16em);
+  animation:sgTypeChar .22s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:var(--sg-type-delay,0ms);
+}
+.sg-typewriter-caret{
+  display:inline-block;
+  width:2px;
+  height:.86em;
+  margin-left:.08em;
+  vertical-align:-.04em;
+  background:currentColor;
+  animation:sgTypeCaret .78s steps(2,end) infinite;
+}
+.sg-typewriting.sg-type-done .sg-typewriter-caret{display:none}
+@keyframes sgTypeChar{to{opacity:1;transform:translateY(0)}}
+@keyframes sgTypeCaret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .sg-typewriter-char{opacity:1;transform:none;animation:none}
+  .sg-typewriter-caret{display:none}
+}
