@@ -91,9 +91,13 @@ export default async function handler(req, res) {
               method: "POST",
               headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
               body: JSON.stringify({
+                // Keep narration instructions separate so they are not spoken aloud.
+                systemInstruction: {
+                  parts: [{ text: "Read only the exact text supplied by the user. Do not add an introduction, explanation, or the words 'read the following'. " + styleGuide }]
+                },
                 contents: [{
                   role: "user",
-                  parts: [{ text, speechMetadata: { style: styleGuide } }]
+                  parts: [{ text }]
                 }],
                 generationConfig: {
                   responseModalities: ["AUDIO"],
