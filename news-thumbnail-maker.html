@@ -176,7 +176,15 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
+ // Apply the Photo Overlay slider uniformly to every output format.
+ // This sits above the photo and below the editorial text/shape layers.
  const shade=Number($("overlay").value)/100;
+ if(shade>0){
+  ctx.save();
+  ctx.fillStyle="rgba(0,0,0,"+shade+")";
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+ }
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
   const fadeStart=H===1350?680:510;
@@ -218,10 +226,15 @@ function draw(){
   // Slightly larger 24 HOUR label.
   if($("show24Hour").checked&&$("hourLabel").value.trim()){ctx.save();ctx.font="700 23px Arial,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#ffffff";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=6;ctx.fillText($("hourLabel").value.trim(),W-34,44,Math.max(100,W-60));ctx.restore();}
  }else{
+  // Keep a subtle lower text-legibility gradient; the slider-controlled
+  // full-frame photo darkening has already been applied consistently above.
   const dark=ctx.createLinearGradient(0,0,0,H);
-  dark.addColorStop(0,"rgba(0,0,0,"+(shade*.10)+")");dark.addColorStop(.30,"rgba(0,0,0,"+(shade*.18)+")");
-  dark.addColorStop(.52,"rgba(0,0,0,"+(shade*.38)+")");dark.addColorStop(.72,"rgba(0,0,0,"+(shade*.72)+")");
-  dark.addColorStop(1,"rgba(0,0,0,"+(shade*.94)+")");ctx.fillStyle=dark;ctx.fillRect(0,0,W,H);
+  dark.addColorStop(0,"rgba(0,0,0,0)");
+  dark.addColorStop(.30,"rgba(0,0,0,.04)");
+  dark.addColorStop(.52,"rgba(0,0,0,.18)");
+  dark.addColorStop(.72,"rgba(0,0,0,.48)");
+  dark.addColorStop(1,"rgba(0,0,0,.76)");
+  ctx.fillStyle=dark;ctx.fillRect(0,0,W,H);
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=72;k.y=104;k.size=18;k.color="#ffffff";k.align="left";}
   const h=layers.find(function(l){return l.id==="headline"});
