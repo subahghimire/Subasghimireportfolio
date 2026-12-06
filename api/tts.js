@@ -130,7 +130,8 @@ export default async function handler(req, res) {
 
         lastStatus = response.status;
         lastMessage = data?.error?.message || "Gemini TTS request असफल भयो।";
-        if ([401, 403, 429].includes(lastStatus)) break;
+        if ([401, 403].includes(lastStatus)) break;
+        // A 429 on the primary TTS model must not prevent trying the free-tier fallback model.
       }
       if ([401, 403, 429].includes(lastStatus)) {
         if (apiKeys.length > 1) continue;
