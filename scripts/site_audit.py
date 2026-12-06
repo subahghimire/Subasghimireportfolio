@@ -159,7 +159,7 @@ def audit(root: Path):
     else: warnings.append("Node.js not installed; JavaScript syntax checks skipped.")
     # Check that frontend references to local API endpoints have matching handlers.
     api_dir = root / "api"
-    api_names = {p.stem for p in api_dir.glob("*.js")} if api_dir.exists() else set()
+    api_names = {p.stem for pattern in ("*.js", "*.py") for p in api_dir.glob(pattern)} if api_dir.exists() else set()
     for page in html_files:
         source = page.read_text(encoding="utf-8", errors="replace")
         for route in re.findall(r"[/]api/([a-z0-9-]+)", source, flags=re.I):
