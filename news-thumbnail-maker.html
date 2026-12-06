@@ -185,6 +185,13 @@ function draw(){
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
  const shade=Number($("overlay").value)/100;
+ // Apply user-selected photo overlay consistently across square, portrait and wide exports.
+ if(shade>0){
+  ctx.save();
+  ctx.fillStyle="rgba(0,0,0,"+shade+")";
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+ }
  // Premium art-direction overlays: each preset gets its own newsroom graphic language.
  if(template==="debate"){
   ctx.save();ctx.fillStyle="rgba(7,20,36,.34)";ctx.fillRect(0,0,W,H);
