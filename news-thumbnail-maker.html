@@ -70,6 +70,54 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  .preview-panel{min-width:0}
 }
 </style>
+
+<style id="thumbnail-studio-premium-upgrade">
+/* Premium editorial art direction — applies across every template */
+.studio-wrap{max-width:1440px!important}
+.studio-head{padding:clamp(8px,2vw,22px) 0 6px}
+.studio-head h1{letter-spacing:-.065em;text-shadow:0 8px 36px #f12a3a20}
+.studio-head p{font-size:14px;line-height:1.7}
+.workspace{gap:22px}
+.preview-panel,.editor-panel{border-radius:20px;border-color:#ffffff18;background:linear-gradient(150deg,#191b26 0%,#0b0d14 75%);box-shadow:0 28px 90px #0009, inset 0 1px #ffffff0c}
+.panel-top{padding:17px 20px;background:linear-gradient(90deg,#ffffff08,transparent);letter-spacing:.08em}
+.panel-top strong{font-size:12px;letter-spacing:.1em}
+.panel-top small{padding:6px 9px;border:1px solid #ff657044;border-radius:99px;background:#f12b3b12}
+.preview-area{padding:clamp(12px,2vw,22px)}
+.canvas-frame{position:relative;border-radius:14px;border:1px solid #ffffff30;box-shadow:0 18px 55px #0009,0 0 0 5px #ffffff05}
+.canvas-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff12;border-radius:inherit}
+.preview-meta{font-size:11px;letter-spacing:.02em}
+.editor-content{gap:15px;padding:18px}
+.field label,.field-label{font-size:10px;letter-spacing:.12em}
+.field input,.field select,.field textarea{border-radius:11px;border-color:#ffffff20;background:linear-gradient(180deg,#0c0e16,#080a10);transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#ff5968;box-shadow:0 0 0 3px #ff40521d}
+.template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.template{position:relative;min-width:0;min-height:78px;padding:9px 7px;border-radius:11px;border-color:#ffffff1d;background:linear-gradient(145deg,#151722,#090b11);font-size:9px;font-weight:800;letter-spacing:.055em;transition:transform .18s,border-color .18s,box-shadow .18s}
+.template:hover{transform:translateY(-2px);border-color:#ff7a84}
+.template[aria-pressed=true]{border-color:#ff6572;background:linear-gradient(145deg,#49121c,#171019);box-shadow:0 0 0 1px #ff596844,0 8px 22px #d51f3526}
+.template-swatch{height:36px;border-radius:7px;box-shadow:inset 0 1px #ffffff25,0 5px 12px #0005}
+.template:nth-child(1) .template-swatch{background:linear-gradient(125deg,#27050c,#fa344a 48%,#650d1c)}
+.template:nth-child(2) .template-swatch{background:linear-gradient(125deg,#06111f,#17618a 55%,#d6a74c)}
+.template:nth-child(3) .template-swatch{background:linear-gradient(125deg,#07131c,#16849a 55%,#07131c)}
+.template:nth-child(4) .template-swatch{background:linear-gradient(125deg,#08090c,#8b6a38 55%,#17100b)}
+.template:nth-child(5) .template-swatch{background:linear-gradient(125deg,#170526,#a33dff 55%,#351044)}
+.template:nth-child(6) .template-swatch{background:linear-gradient(125deg,#090b11,#d3ad65 55%,#282016)}
+.template:nth-child(7) .template-swatch{background:linear-gradient(125deg,#07162e,#ed334d 52%,#123d70)}
+.template:nth-child(8) .template-swatch{background:linear-gradient(125deg,#090b0c,#c89b36 52%,#28200e)}
+.template:nth-child(9) .template-swatch{background:linear-gradient(125deg,#090b17,#7652a7 50%,#d7b65f)}
+.template:nth-child(10) .template-swatch{background:linear-gradient(125deg,#090d1c,#e52d45 55%,#283d69)}
+.template:nth-child(11) .template-swatch{background:linear-gradient(125deg,#071a20,#d72b42 35%,#f1eee5 65%,#15866b)}
+.template:nth-child(12) .template-swatch{background:linear-gradient(125deg,#10090d,#e9bd57 52%,#752432)}
+.upload{border-style:dashed;border-width:1.5px;border-color:#ff657288;border-radius:13px}
+.btn{border-radius:11px!important;font-weight:800!important;letter-spacing:.035em;box-shadow:0 8px 20px #d21c3024}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{box-shadow:none}
+.section-line{background:linear-gradient(90deg,#ff566344,#ffffff12,transparent)}
+.note{font-size:11px;line-height:1.65}
+@media(min-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 390px}.editor-panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5b2630 transparent}}
+@media(max-width:900px){.workspace{gap:14px}.editor-panel{position:static;max-height:none;overflow:visible}}
+@media(max-width:560px){.template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.template{min-height:72px;padding:7px 4px;font-size:8px}.template-swatch{height:30px}.editor-content{padding:12px}.panel-top{padding:13px}.preview-panel,.editor-panel{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.template,.btn,.field input,.field select,.field textarea{transition:none!important}}
+</style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="index.html">Portfolio ↗</a></div></nav></header>
@@ -250,6 +298,24 @@ function draw(){
   ctx.fillStyle="rgba(14,8,14,.84)";ctx.fillRect(0,H*.77,W,H*.23);
   ctx.fillStyle=accent;ctx.fillRect(0,H*.77,W,Math.max(8,H*.014));ctx.restore();
  }
+
+ // Unified premium editorial finish: cinematic vignette, fine texture, and safe-area frame.
+ ctx.save();
+ const vignette=ctx.createRadialGradient(W*.5,H*.42,Math.min(W,H)*.16,W*.5,H*.48,Math.max(W,H)*.78);
+ vignette.addColorStop(0,"rgba(0,0,0,0)");
+ vignette.addColorStop(1,"rgba(0,0,0,.34)");
+ ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=.075;ctx.strokeStyle="#ffffff";ctx.lineWidth=1;
+ const grid= Math.max(36,Math.round(W/18));
+ for(let gx=grid;gx<W;gx+=grid){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke()}
+ for(let gy=grid;gy<H;gy+=grid){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke()}
+ ctx.globalAlpha=.42;ctx.fillStyle=accent;
+ const corner=Math.max(24,W*.035),thick=Math.max(3,W*.004);
+ [[24,24,1,1],[W-24,24,-1,1],[24,H-24,1,-1],[W-24,H-24,-1,-1]].forEach(function(c){
+  ctx.fillRect(c[0],c[1],corner*c[2],thick);
+  ctx.fillRect(c[0],c[1],thick,corner*c[3]);
+ });
+ ctx.restore();
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
   const fadeStart=H===1350?680:510;
