@@ -135,9 +135,8 @@ export default async function handler(req, res) {
 
       // Fall back to the legacy generateContent TTS API when the current model/API
       // is unavailable for this project. Do not retry a quota/auth failure endlessly.
-      if (![400, 404, 405, 501].includes(lastStatus)) {
+      if (![400, 404, 405, 429, 501].includes(lastStatus)) {
         if ([401, 403].includes(lastStatus) && apiKeys.length > 1) continue;
-        if (lastStatus === 429 && apiKeys.length > 1) continue;
         return res.status(lastStatus).json({ error: lastStatus === 429
           ? "Gemini API quota सकिएको वा rate limit पुगेको छ। केहीबेरपछि फेरि प्रयास गर्नुहोस्।"
           : lastMessage });
@@ -174,7 +173,8 @@ export default async function handler(req, res) {
           }
           lastStatus = fallback.status;
           lastMessage = fallbackData?.error?.message || "Gemini TTS request असफल भयो।";
-          if ([401, 403, 429].includes(lastStatus)) break;
+          if ([401, 403].includes(lastStatus)) break;
+          // A quota response from one TTS model should not prevent trying the other supported model.
         } catch (error) {
           lastStatus = error?.name === "TimeoutError" ? 504 : 502;
           lastMessage = error?.name === "TimeoutError"
