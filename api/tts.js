@@ -119,7 +119,7 @@ export default async function handler(req, res) {
     }
 
     // Compatibility fallback for the Gemini 2.5 preview TTS GenerateContent API.
-    if (!saw403 && !saw429) {
+    if (!saw403) {
       for (const apiKey of apiKeys) {
         const model = "gemini-2.5-flash-preview-tts";
         try {
