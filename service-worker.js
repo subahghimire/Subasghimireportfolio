@@ -2,31 +2,15 @@
 const CACHE_NAME = "sg-portfolio-v106";
 
 const CORE = [
-  "./",
-  "./index.html",
-  "./subas-ghimire.html",
-  "./hi.html",
-  "./pro-workspace.html",
-  "./launchpad.html",
-  "./studio.html",
-  "./creator-tools.html",
-  "./creative-workspace.html",
-  "./newsroom-graphics-studio.html",
-  "./news-thumbnail-maker.html",
-  "./effects.html",
-  "./cv.html",
-  "./work.html",
-  "./project-request.html",
-  "./assets/sg-newsroom-portfolio.css",
-  "./assets/sg-newsroom-portfolio.js",
-  "./assets/sg-portfolio-upgrade.css",
-  "./assets/sg-portfolio-upgrade.js",
-  "./site.webmanifest",
-  "./icon.svg",
-  "./icon-maskable.svg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./assets/site.css"
+  "./", "./index.html", "./subas-ghimire.html", "./hi.html",
+  "./pro-workspace.html", "./launchpad.html", "./studio.html",
+  "./creator-tools.html", "./creative-workspace.html",
+  "./newsroom-graphics-studio.html", "./news-thumbnail-maker.html",
+  "./effects.html", "./cv.html", "./work.html", "./project-request.html",
+  "./assets/sg-newsroom-portfolio.css", "./assets/sg-newsroom-portfolio.js",
+  "./assets/sg-portfolio-upgrade.css", "./assets/sg-portfolio-upgrade.js",
+  "./site.webmanifest", "./icon.svg", "./icon-maskable.svg",
+  "./icon-192.png", "./icon-512.png", "./assets/site.css"
 ];
 
 const PRIVATE_OR_DYNAMIC = [
@@ -51,7 +35,7 @@ self.addEventListener("install", event => {
         const response = await fetch(new Request(path, { cache: "reload" }));
         if (isCacheableResponse(response)) await cache.put(path, response);
       } catch (_) {
-        // One missing/offline asset must not prevent the rest of the app from installing.
+        // A missing/offline asset must not prevent the rest of the app from installing.
       }
     }));
     await self.skipWaiting();
@@ -84,9 +68,7 @@ self.addEventListener("fetch", event => {
     if (isPage) {
       try {
         const response = await fetch(request, { cache: "no-store" });
-        if (isCacheableResponse(response)) {
-          event.waitUntil(cache.put(request, response.clone()));
-        }
+        if (isCacheableResponse(response)) await cache.put(request, response.clone());
         return response;
       } catch (_) {
         return (await cache.match(request)) || (await cache.match("./index.html")) ||
@@ -97,24 +79,17 @@ self.addEventListener("fetch", event => {
       }
     }
 
+    // Versioned static assets are cache-first; a new deploy changes the cache version.
     const cached = await cache.match(request);
-    const networkUpdate = fetch(request, { cache: "no-cache" }).then(response => {
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
       if (isCacheableResponse(response)) {
         const size = Number(response.headers.get("content-length") || 0);
-        // Avoid filling device storage with unusually large image assets.
-        if (!size || size <= 8 * 1024 * 1024) {
-          event.waitUntil(cache.put(request, response.clone()));
-        }
+        if (!size || size <= 8 * 1024 * 1024) await cache.put(request, response.clone());
       }
       return response;
-    });
-
-    if (cached) {
-      event.waitUntil(networkUpdate.catch(() => {}));
-      return cached;
-    }
-    try {
-      return await networkUpdate;
     } catch (_) {
       return new Response("", { status: 504, statusText: "Offline asset unavailable" });
     }
