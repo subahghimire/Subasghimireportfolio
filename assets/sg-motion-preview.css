@@ -1,0 +1,16 @@
+/* SG Motion Preview — Newsroom Graphics Studio only */
+.motion-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end;padding:12px;border:1px solid #ffffff1c;border-radius:11px;background:linear-gradient(120deg,#4b14221c,#ffffff04)}
+.motion-tools .field{min-width:0}.motion-tools .btn{min-height:42px;white-space:nowrap;padding-inline:13px}
+.motion-note{grid-column:1/-1;margin:0;color:#bcaab0;font-size:10px;line-height:1.55}
+.stage{position:relative;isolation:isolate}
+.stage::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:0;transform:translateX(-140%) skewX(-17deg);background:linear-gradient(90deg,transparent 35%,rgba(255,255,255,.20) 50%,rgba(239,67,96,.14) 58%,transparent 72%)}
+.stage.is-playing::after{animation:sgMotionLightSweep 1.65s cubic-bezier(.2,.7,.25,1) both}
+.stage[data-motion="broadcast-wipe"].is-playing canvas{animation:sgBroadcastWipe 1.05s cubic-bezier(.18,.78,.22,1) both}
+.stage[data-motion="cinematic-punch"].is-playing canvas{animation:sgCinematicPunch 1.2s cubic-bezier(.16,.82,.2,1) both}
+.stage[data-motion="clean-slide"].is-playing canvas{animation:sgCleanSlide .95s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sgMotionLightSweep{0%{opacity:0;transform:translateX(-140%) skewX(-17deg)}22%{opacity:1}100%{opacity:0;transform:translateX(140%) skewX(-17deg)}}
+@keyframes sgBroadcastWipe{0%{opacity:.15;clip-path:inset(0 100% 0 0);transform:translateX(-22px)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}}
+@keyframes sgCinematicPunch{0%{opacity:.25;transform:scale(1.075);filter:blur(3px)}65%{opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+@keyframes sgCleanSlide{0%{opacity:0;transform:translate3d(-48px,18px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:600px){.motion-tools{grid-template-columns:1fr}.motion-note{grid-column:auto}.motion-tools .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.stage.is-playing::after,.stage.is-playing canvas{animation:none!important}.motion-note::after{content:" Motion is disabled by your device accessibility setting.";}}
