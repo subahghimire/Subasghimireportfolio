@@ -70,7 +70,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  .preview-panel{min-width:0}
 }
 </style>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-clean-refine.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
@@ -82,9 +82,9 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button><button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button><button class="template" type="button" data-template="documentary" aria-pressed="false"><i class="template-swatch"></i>DOCUMENTARY</button><button class="template" type="button" data-template="viral" aria-pressed="false"><i class="template-swatch"></i>VIRAL / TRENDING</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button><button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button><button class="template" type="button" data-template="world" aria-pressed="false"><i class="template-swatch"></i>WORLD ALERT</button><button class="template" type="button" data-template="investigation" aria-pressed="false"><i class="template-swatch"></i>INVESTIGATION</button><button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button><button class="template" type="button" data-template="economy" aria-pressed="false"><i class="template-swatch"></i>ECONOMY</button><button class="template" type="button" data-template="parliament" aria-pressed="false"><i class="template-swatch"></i>PARLIAMENT</button><button class="template" type="button" data-template="redalert" aria-pressed="false"><i class="template-swatch"></i>RED ALERT</button><button class="template" type="button" data-template="studio" aria-pressed="false"><i class="template-swatch"></i>NEWS STUDIO</button><button class="template" type="button" data-template="editorial" aria-pressed="false"><i class="template-swatch"></i>EDITORIAL</button><button class="template" type="button" data-template="cinema" aria-pressed="false"><i class="template-swatch"></i>CINEMATIC</button></div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
-<div class="field"><label for="overlay">Photo overlay</label><input id="overlay" type="range" min="0" max="90" value="48"></div>
+<div class="field"><label for="overlay">Photo overlay</label><input id="overlay" type="range" min="0" max="70" value="35"></div>
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingText" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> BREAKING text देखाउने</label><label for="breakingText">BREAKING text आफूअनुसार राख्नुहोस्</label><input id="breakingText" type="text" maxlength="32" value="BREAKING NEWS" placeholder="जस्तै: BREAKING NEWS"></div>
-<div class="two"><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingShape" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> BREAKING shape</label></div><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showAccentLine" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> Vertical shape</label></div></div>
+<div class="two"><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingShape" type="checkbox" style="width:16px;height:16px;accent-color:#ed2638"> BREAKING shape</label></div><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showAccentLine" type="checkbox" style="width:16px;height:16px;accent-color:#ed2638"> Vertical shape</label></div></div>
 <div class="section-line"></div>
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="show24Hour" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> 24 HOUR label देखाउने</label><label for="hourLabel">24 HOUR को सट्टा आफ्नो नाम/लेबल</label><input id="hourLabel" type="text" maxlength="24" value="24 HOUR" placeholder="आफ्नो लेबल लेख्नुहोस्"></div>
 
@@ -190,100 +190,15 @@ function draw(){
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
  const shade=Number($("overlay").value)/100;
- // Premium art-direction overlays: each preset gets its own newsroom graphic language.
- if(template==="debate"){
-  ctx.save();ctx.fillStyle="rgba(7,20,36,.34)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.fillRect(0,0,12,H);
-  ctx.fillStyle="rgba(5,18,34,.78)";ctx.fillRect(0,0,W,Math.max(54,H*.105));
-  ctx.fillStyle=accent;ctx.fillRect(0,Math.max(54,H*.105)-5,W,5);
-  ctx.strokeStyle="rgba(122,190,235,.7)";ctx.lineWidth=3;ctx.strokeRect(28,28,W-56,H-56);ctx.restore();
- }else if(template==="interview"){
-  ctx.save();ctx.fillStyle="rgba(3,14,21,.2)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.73,W,H*.27);
-  ctx.fillStyle="rgba(4,17,26,.9)";ctx.fillRect(0,H*.73+8,W,H*.27-8);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.73,Math.max(12,W*.018),H*.27);ctx.restore();
- }else if(template==="documentary"){
-  ctx.save();ctx.strokeStyle=accent;ctx.lineWidth=Math.max(4,W*.006);ctx.strokeRect(W*.035,H*.045,W*.93,H*.91);
-  ctx.fillStyle="rgba(12,10,7,.34)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.fillRect(W*.07,H*.07,W*.2,Math.max(5,H*.009));ctx.restore();
- }else if(template==="viral"){
-  ctx.save();ctx.fillStyle="rgba(28,7,48,.2)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(W*.72,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.22);ctx.lineTo(W*.88,H*.17);ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(16,5,29,.88)";ctx.fillRect(0,H*.76,W,H*.24);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.76,W,Math.max(8,H*.015));ctx.restore();
- }else if(template==="election"){
-  ctx.save();ctx.fillStyle="rgba(5,15,34,.28)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#d92343";ctx.beginPath();ctx.moveTo(W*.72,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.34);ctx.lineTo(W*.84,H*.24);ctx.closePath();ctx.fill();
-  ctx.fillStyle="#123d70";ctx.beginPath();ctx.moveTo(0,H*.10);ctx.lineTo(W*.20,H*.10);ctx.lineTo(0,H*.38);ctx.closePath();ctx.fill();
-  ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=3;ctx.strokeRect(W*.035,H*.035,W*.93,H*.93);ctx.restore();
- }else if(template==="world"){
-  ctx.save();ctx.fillStyle="rgba(2,13,27,.25)";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(71,194,224,.48)";ctx.lineWidth=Math.max(3,W*.004);
-  [W*.18,W*.27,W*.36].forEach(function(r){ctx.beginPath();ctx.arc(W*.82,H*.18,r,0,Math.PI*2);ctx.stroke()});
-  ctx.fillStyle=accent;ctx.fillRect(0,0,W,Math.max(8,H*.012));ctx.fillRect(0,H*.13,W*.34,Math.max(8,H*.014));
-  ctx.fillStyle="rgba(3,20,34,.78)";ctx.fillRect(0,H*.68,W,H*.32);ctx.restore();
- }else if(template==="investigation"){
-  ctx.save();ctx.fillStyle="rgba(8,8,6,.30)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.fillRect(0,0,W,Math.max(10,H*.018));ctx.fillRect(0,H*.12,W*.22,Math.max(8,H*.012));
-  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(3,W*.004);ctx.strokeRect(W*.04,H*.04,W*.92,H*.92);
-  ctx.setLineDash([18,12]);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.68,0);ctx.lineTo(W,H*.30);ctx.stroke();ctx.restore();
- }else if(template==="sports"){
-  ctx.save();ctx.fillStyle="rgba(0,22,18,.22)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(W*.78,0);ctx.lineTo(W*.94,0);ctx.lineTo(W*.42,H);ctx.lineTo(W*.26,H);ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(2,20,25,.88)";ctx.fillRect(0,H*.76,W,H*.24);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.76,W,Math.max(8,H*.014));
-  ctx.strokeStyle="rgba(112,255,208,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.arc(W*.82,H*.28,W*.14,0,Math.PI*2);ctx.stroke();ctx.restore();
- }else if(template==="economy"){
-  ctx.save();ctx.fillStyle="rgba(2,17,23,.25)";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(95,226,184,.28)";ctx.lineWidth=2;
-  for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,H*i/5);ctx.lineTo(W,H*i/5);ctx.stroke()}
-  const bars=[.18,.28,.22,.42,.36,.58,.52,.76];bars.forEach(function(v,i){ctx.fillStyle=i===bars.length-1?accent:"rgba(50,197,154,.48)";ctx.fillRect(W*(.55+i*.055),H*(.68-v*.55),W*.032,H*v*.55)});
-  ctx.strokeStyle=accent;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(W*.54,H*.40);ctx.lineTo(W*.65,H*.33);ctx.lineTo(W*.75,H*.36);ctx.lineTo(W*.86,H*.19);ctx.lineTo(W*.96,H*.12);ctx.stroke();ctx.restore();
- }
- // Five advanced newsroom art-directions with distinct framing and graphic systems.
- if(template==="parliament"){
-  ctx.save();ctx.fillStyle="rgba(4,13,27,.34)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#b51f36";ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(W*.22,0);ctx.lineTo(0,H*.34);ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(5,17,33,.88)";ctx.fillRect(0,H*.12,W,H*.16);
-  ctx.fillStyle=accent;ctx.fillRect(W*.055,H*.30,W*.89,Math.max(5,H*.008));
-  ctx.strokeStyle="rgba(240,182,74,.7)";ctx.lineWidth=Math.max(3,W*.003);ctx.strokeRect(W*.035,H*.04,W*.93,H*.92);
-  ctx.fillStyle="rgba(255,255,255,.10)";ctx.fillRect(W*.72,H*.36,W*.20,H*.20);ctx.restore();
- }else if(template==="redalert"){
-  ctx.save();ctx.fillStyle="rgba(30,2,9,.28)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(0,H*.12);ctx.lineTo(W,H*.02);ctx.lineTo(W,H*.16);ctx.lineTo(0,H*.26);ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(13,5,10,.9)";ctx.fillRect(0,H*.70,W,H*.30);
-  ctx.fillStyle="#fff";ctx.fillRect(0,H*.70,W,Math.max(7,H*.012));
-  ctx.fillStyle="rgba(255,48,72,.7)";for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(W*(.68+i*.065),0);ctx.lineTo(W*(.73+i*.065),0);ctx.lineTo(W*(.43+i*.065),H);ctx.lineTo(W*(.38+i*.065),H);ctx.closePath();ctx.fill()}
-  ctx.restore();
- }else if(template==="studio"){
-  ctx.save();ctx.fillStyle="rgba(2,18,27,.22)";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(56,199,223,.45)";ctx.lineWidth=3;ctx.strokeRect(W*.045,H*.05,W*.91,H*.90);
-  ctx.fillStyle="rgba(3,17,26,.92)";ctx.fillRect(0,H*.72,W,H*.28);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.72,W*.24,Math.max(8,H*.016));
-  ctx.fillStyle="rgba(56,199,223,.12)";ctx.beginPath();ctx.arc(W*.82,H*.25,W*.17,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.beginPath();ctx.arc(W*.82,H*.25,W*.17,0,Math.PI*2);ctx.stroke();ctx.restore();
- }else if(template==="editorial"){
-  ctx.save();ctx.fillStyle="rgba(10,9,13,.25)";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(4,W*.006);ctx.strokeRect(W*.055,H*.055,W*.89,H*.89);
-  ctx.fillStyle=accent;ctx.fillRect(W*.055,H*.055,W*.24,Math.max(7,H*.012));
-  ctx.fillStyle="rgba(8,8,12,.82)";ctx.fillRect(0,H*.76,W,H*.24);
-  ctx.fillStyle="#fff";ctx.fillRect(W*.055,H*.76,W*.012,H*.24);
-  ctx.fillStyle="rgba(230,197,138,.18)";ctx.beginPath();ctx.moveTo(W*.70,0);ctx.lineTo(W,H*.0);ctx.lineTo(W,H*.30);ctx.closePath();ctx.fill();ctx.restore();
- }else if(template==="cinema"){
-  ctx.save();ctx.fillStyle="rgba(4,4,9,.22)";ctx.fillRect(0,0,W,H);
-  const glow=ctx.createRadialGradient(W*.52,H*.38,10,W*.52,H*.38,W*.58);glow.addColorStop(0,"rgba(231,183,91,.16)");glow.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle="#050509";ctx.fillRect(0,0,W,H*.09);ctx.fillRect(0,H*.91,W,H*.09);
-  ctx.strokeStyle="rgba(231,183,91,.72)";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(W*.07,H*.83);ctx.lineTo(W*.93,H*.83);ctx.stroke();
-  ctx.fillStyle=accent;ctx.fillRect(W*.07,H*.83,W*.16,Math.max(5,H*.009));ctx.restore();
- }
+ // Clean editorial treatment: template identity comes from its palette, not stacked graphics.
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
-  const fadeStart=H===1350?680:510;
+  const fadeStart=H===1350?700:560;
   const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
   darkFade.addColorStop(0,"rgba(0,0,0,0)");
-  darkFade.addColorStop(.28,"rgba(0,0,0,.76)");
-  darkFade.addColorStop(.62,"rgba(0,0,0,.96)");
-  darkFade.addColorStop(1,"#000000");
+  darkFade.addColorStop(.28,"rgba(0,0,0,"+(shade*.58)+")");
+  darkFade.addColorStop(.62,"rgba(0,0,0,"+(shade*.88)+")");
+  darkFade.addColorStop(1,"rgba(0,0,0,"+(shade*.96)+")");
   ctx.fillStyle=darkFade;ctx.fillRect(0,fadeStart,W,H-fadeStart);
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=90;k.y=102;k.size=18;k.color="#ffffff";k.align="left";}
@@ -417,7 +332,7 @@ function stopDrag(e){
 }
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=48;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=true;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=35;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=false;$("showAccentLine").checked=false;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
 </script>
