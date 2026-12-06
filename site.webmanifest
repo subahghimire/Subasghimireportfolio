@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071a35",
-  "theme_color": "#071a35",
+  "background_color": "#0b080d",
+  "theme_color": "#9f1239",
   "icons": [
     {
       "src": "icon.svg",
@@ -86,6 +86,19 @@
       "name": "Client room",
       "short_name": "Client room",
       "url": "./members.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start a project",
+      "short_name": "Project",
+      "description": "Send an editing project brief",
+      "url": "./project-request.html",
       "icons": [
         {
           "src": "icon-192.png",

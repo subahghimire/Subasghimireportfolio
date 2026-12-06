@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v104";
+const CACHE_NAME = "sg-portfolio-v105";
 const CORE = [
   "./",
   "./index.html",
@@ -14,6 +14,13 @@ const CORE = [
   "./effects.html",
   "./cv.html",
   "./work.html",
+  "./project-request.html",
+  "./analytics-center.html",
+  "./visitor-dashboard.html",
+  "./assets/sg-newsroom-portfolio.css",
+  "./assets/sg-newsroom-portfolio.js",
+  "./assets/sg-portfolio-upgrade.css",
+  "./assets/sg-portfolio-upgrade.js",
   "./site.webmanifest",
   "./icon.svg",
   "./icon-maskable.svg",
