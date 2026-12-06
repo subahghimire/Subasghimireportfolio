@@ -70,6 +70,54 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  .preview-panel{min-width:0}
 }
 </style>
+
+<style id="thumbnail-studio-premium-upgrade">
+/* Premium editorial art direction — applies across every template */
+.studio-wrap{max-width:1440px!important}
+.studio-head{padding:clamp(8px,2vw,22px) 0 6px}
+.studio-head h1{letter-spacing:-.065em;text-shadow:0 8px 36px #f12a3a20}
+.studio-head p{font-size:14px;line-height:1.7}
+.workspace{gap:22px}
+.preview-panel,.editor-panel{border-radius:20px;border-color:#ffffff18;background:linear-gradient(150deg,#191b26 0%,#0b0d14 75%);box-shadow:0 28px 90px #0009, inset 0 1px #ffffff0c}
+.panel-top{padding:17px 20px;background:linear-gradient(90deg,#ffffff08,transparent);letter-spacing:.08em}
+.panel-top strong{font-size:12px;letter-spacing:.1em}
+.panel-top small{padding:6px 9px;border:1px solid #ff657044;border-radius:99px;background:#f12b3b12}
+.preview-area{padding:clamp(12px,2vw,22px)}
+.canvas-frame{position:relative;border-radius:14px;border:1px solid #ffffff30;box-shadow:0 18px 55px #0009,0 0 0 5px #ffffff05}
+.canvas-frame:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff12;border-radius:inherit}
+.preview-meta{font-size:11px;letter-spacing:.02em}
+.editor-content{gap:15px;padding:18px}
+.field label,.field-label{font-size:10px;letter-spacing:.12em}
+.field input,.field select,.field textarea{border-radius:11px;border-color:#ffffff20;background:linear-gradient(180deg,#0c0e16,#080a10);transition:border-color .18s,box-shadow .18s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#ff5968;box-shadow:0 0 0 3px #ff40521d}
+.template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.template{position:relative;min-width:0;min-height:78px;padding:9px 7px;border-radius:11px;border-color:#ffffff1d;background:linear-gradient(145deg,#151722,#090b11);font-size:9px;font-weight:800;letter-spacing:.055em;transition:transform .18s,border-color .18s,box-shadow .18s}
+.template:hover{transform:translateY(-2px);border-color:#ff7a84}
+.template[aria-pressed=true]{border-color:#ff6572;background:linear-gradient(145deg,#49121c,#171019);box-shadow:0 0 0 1px #ff596844,0 8px 22px #d51f3526}
+.template-swatch{height:36px;border-radius:7px;box-shadow:inset 0 1px #ffffff25,0 5px 12px #0005}
+.template:nth-child(1) .template-swatch{background:linear-gradient(125deg,#27050c,#fa344a 48%,#650d1c)}
+.template:nth-child(2) .template-swatch{background:linear-gradient(125deg,#06111f,#17618a 55%,#d6a74c)}
+.template:nth-child(3) .template-swatch{background:linear-gradient(125deg,#07131c,#16849a 55%,#07131c)}
+.template:nth-child(4) .template-swatch{background:linear-gradient(125deg,#08090c,#8b6a38 55%,#17100b)}
+.template:nth-child(5) .template-swatch{background:linear-gradient(125deg,#170526,#a33dff 55%,#351044)}
+.template:nth-child(6) .template-swatch{background:linear-gradient(125deg,#090b11,#d3ad65 55%,#282016)}
+.template:nth-child(7) .template-swatch{background:linear-gradient(125deg,#07162e,#ed334d 52%,#123d70)}
+.template:nth-child(8) .template-swatch{background:linear-gradient(125deg,#090b0c,#c89b36 52%,#28200e)}
+.template:nth-child(9) .template-swatch{background:linear-gradient(125deg,#090b17,#7652a7 50%,#d7b65f)}
+.template:nth-child(10) .template-swatch{background:linear-gradient(125deg,#090d1c,#e52d45 55%,#283d69)}
+.template:nth-child(11) .template-swatch{background:linear-gradient(125deg,#071a20,#d72b42 35%,#f1eee5 65%,#15866b)}
+.template:nth-child(12) .template-swatch{background:linear-gradient(125deg,#10090d,#e9bd57 52%,#752432)}
+.upload{border-style:dashed;border-width:1.5px;border-color:#ff657288;border-radius:13px}
+.btn{border-radius:11px!important;font-weight:800!important;letter-spacing:.035em;box-shadow:0 8px 20px #d21c3024}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn.secondary{box-shadow:none}
+.section-line{background:linear-gradient(90deg,#ff566344,#ffffff12,transparent)}
+.note{font-size:11px;line-height:1.65}
+@media(min-width:1100px){.workspace{grid-template-columns:minmax(0,1fr) 390px}.editor-panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5b2630 transparent}}
+@media(max-width:900px){.workspace{gap:14px}.editor-panel{position:static;max-height:none;overflow:visible}}
+@media(max-width:560px){.template-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.template{min-height:72px;padding:7px 4px;font-size:8px}.template-swatch{height:30px}.editor-content{padding:12px}.panel-top{padding:13px}.preview-panel,.editor-panel{border-radius:15px}}
+@media(prefers-reduced-motion:reduce){.template,.btn,.field input,.field select,.field textarea{transition:none!important}}
+</style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="index.html">Portfolio ↗</a></div></nav></header>
@@ -79,7 +127,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">1:1 · FACEBOOK POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">Default cinematic design · upload a photo to begin</span><span id="dimensionLabel">1080 × 1080 px</span></div><p class="note" style="margin-top:8px">🔒 Text र सबै design shapes lock छन्। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट ठूलो/सानो बनाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
-<div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button><button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button><button class="template" type="button" data-template="documentary" aria-pressed="false"><i class="template-swatch"></i>DOCUMENTARY</button><button class="template" type="button" data-template="viral" aria-pressed="false"><i class="template-swatch"></i>VIRAL / TRENDING</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button><button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button><button class="template" type="button" data-template="world" aria-pressed="false"><i class="template-swatch"></i>WORLD ALERT</button><button class="template" type="button" data-template="investigation" aria-pressed="false"><i class="template-swatch"></i>INVESTIGATION</button><button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button><button class="template" type="button" data-template="economy" aria-pressed="false"><i class="template-swatch"></i>ECONOMY</button></div></div>
+<div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button><button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button><button class="template" type="button" data-template="documentary" aria-pressed="false"><i class="template-swatch"></i>DOCUMENTARY</button><button class="template" type="button" data-template="viral" aria-pressed="false"><i class="template-swatch"></i>VIRAL / TRENDING</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button><button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button><button class="template" type="button" data-template="investigation" aria-pressed="false"><i class="template-swatch"></i>INVESTIGATION</button><button class="template" type="button" data-template="parliament" aria-pressed="false"><i class="template-swatch"></i>PARLIAMENT</button><button class="template" type="button" data-template="power" aria-pressed="false"><i class="template-swatch"></i>POWER PLAY</button><button class="template" type="button" data-template="campaign" aria-pressed="false"><i class="template-swatch"></i>CAMPAIGN</button><button class="template" type="button" data-template="political-exclusive" aria-pressed="false"><i class="template-swatch"></i>POLITICAL EXCLUSIVE</button></div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
 <div class="field"><label for="overlay">Photo overlay</label><input id="overlay" type="range" min="0" max="90" value="48"></div>
@@ -119,10 +167,11 @@ const templates={
  viral:{base:"#120820",accent:"#a65cff",gradient:["#10051b","#4b176d","#10051b"]},
  exclusive:{base:"#0b0a0b",accent:"#d7b36a",gradient:["#08090b","#352719","#09090b"]},
  election:{base:"#07152d",accent:"#ef334e",gradient:["#07152d","#173d68","#0b1427"]},
- world:{base:"#061323",accent:"#18a7c9",gradient:["#061323","#0d3852","#061323"]},
  investigation:{base:"#0b0a07",accent:"#e2b63d",gradient:["#08090b","#3a2c0e","#09090b"]},
- sports:{base:"#041b17",accent:"#20d39a",gradient:["#031611","#07583f","#031b26"]},
- economy:{base:"#071b24",accent:"#32c59a",gradient:["#06151e","#0c5148","#081321"]}
+ parliament:{base:"#101018",accent:"#f0bd55",gradient:["#090b14","#30213a","#101018"]},
+ power:{base:"#090d19",accent:"#e52d45",gradient:["#070a12","#401322","#10172b"]},
+ campaign:{base:"#101016",accent:"#f4f0e8",gradient:["#090b12","#253b59","#111018"]},
+ "political-exclusive":{base:"#100b0d",accent:"#e8b84d",gradient:["#10090c","#54202b","#100b0d"]}
 };
 let template="breaking",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1080;
@@ -211,30 +260,62 @@ function draw(){
   ctx.fillStyle="#d92343";ctx.beginPath();ctx.moveTo(W*.72,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.34);ctx.lineTo(W*.84,H*.24);ctx.closePath();ctx.fill();
   ctx.fillStyle="#123d70";ctx.beginPath();ctx.moveTo(0,H*.10);ctx.lineTo(W*.20,H*.10);ctx.lineTo(0,H*.38);ctx.closePath();ctx.fill();
   ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=3;ctx.strokeRect(W*.035,H*.035,W*.93,H*.93);ctx.restore();
- }else if(template==="world"){
-  ctx.save();ctx.fillStyle="rgba(2,13,27,.25)";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(71,194,224,.48)";ctx.lineWidth=Math.max(3,W*.004);
-  [W*.18,W*.27,W*.36].forEach(function(r){ctx.beginPath();ctx.arc(W*.82,H*.18,r,0,Math.PI*2);ctx.stroke()});
-  ctx.fillStyle=accent;ctx.fillRect(0,0,W,Math.max(8,H*.012));ctx.fillRect(0,H*.13,W*.34,Math.max(8,H*.014));
-  ctx.fillStyle="rgba(3,20,34,.78)";ctx.fillRect(0,H*.68,W,H*.32);ctx.restore();
  }else if(template==="investigation"){
   ctx.save();ctx.fillStyle="rgba(8,8,6,.30)";ctx.fillRect(0,0,W,H);
   ctx.fillStyle=accent;ctx.fillRect(0,0,W,Math.max(10,H*.018));ctx.fillRect(0,H*.12,W*.22,Math.max(8,H*.012));
   ctx.strokeStyle=accent;ctx.lineWidth=Math.max(3,W*.004);ctx.strokeRect(W*.04,H*.04,W*.92,H*.92);
   ctx.setLineDash([18,12]);ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(W*.68,0);ctx.lineTo(W,H*.30);ctx.stroke();ctx.restore();
- }else if(template==="sports"){
-  ctx.save();ctx.fillStyle="rgba(0,22,18,.22)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(W*.78,0);ctx.lineTo(W*.94,0);ctx.lineTo(W*.42,H);ctx.lineTo(W*.26,H);ctx.closePath();ctx.fill();
-  ctx.fillStyle="rgba(2,20,25,.88)";ctx.fillRect(0,H*.76,W,H*.24);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.76,W,Math.max(8,H*.014));
-  ctx.strokeStyle="rgba(112,255,208,.5)";ctx.lineWidth=3;ctx.beginPath();ctx.arc(W*.82,H*.28,W*.14,0,Math.PI*2);ctx.stroke();ctx.restore();
  }else if(template==="economy"){
   ctx.save();ctx.fillStyle="rgba(2,17,23,.25)";ctx.fillRect(0,0,W,H);
   ctx.strokeStyle="rgba(95,226,184,.28)";ctx.lineWidth=2;
   for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,H*i/5);ctx.lineTo(W,H*i/5);ctx.stroke()}
   const bars=[.18,.28,.22,.42,.36,.58,.52,.76];bars.forEach(function(v,i){ctx.fillStyle=i===bars.length-1?accent:"rgba(50,197,154,.48)";ctx.fillRect(W*(.55+i*.055),H*(.68-v*.55),W*.032,H*v*.55)});
   ctx.strokeStyle=accent;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(W*.54,H*.40);ctx.lineTo(W*.65,H*.33);ctx.lineTo(W*.75,H*.36);ctx.lineTo(W*.86,H*.19);ctx.lineTo(W*.96,H*.12);ctx.stroke();ctx.restore();
+ }else if(template==="parliament"){
+  ctx.save();ctx.fillStyle="rgba(5,7,15,.28)";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(7,10,19,.84)";ctx.fillRect(0,0,W,H*.19);
+  ctx.fillStyle=accent;ctx.fillRect(0,H*.19,W,Math.max(7,H*.012));
+  ctx.strokeStyle="rgba(240,189,85,.7)";ctx.lineWidth=Math.max(3,W*.004);ctx.strokeRect(W*.045,H*.27,W*.91,H*.58);
+  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(W*(.16+i*.17),H*.34);ctx.lineTo(W*(.16+i*.17),H*.78);ctx.stroke()}
+  ctx.fillStyle=accent;ctx.fillRect(W*.045,H*.87,W*.91,Math.max(8,H*.016));ctx.restore();
+ }else if(template==="power"){
+  ctx.save();ctx.fillStyle="rgba(5,8,17,.28)";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(W*.72,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.32);ctx.lineTo(W*.86,H*.24);ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(8,10,20,.9)";ctx.fillRect(0,H*.69,W,H*.31);
+  ctx.fillStyle=accent;ctx.fillRect(0,H*.69,W,Math.max(9,H*.016));
+  ctx.strokeStyle="rgba(255,255,255,.55)";ctx.lineWidth=3;ctx.strokeRect(W*.04,H*.045,W*.92,H*.91);ctx.restore();
+ }else if(template==="campaign"){
+  ctx.save();ctx.fillStyle="rgba(8,12,22,.22)";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(0,H*.12);ctx.lineTo(W*.38,H*.12);ctx.lineTo(W*.22,H*.28);ctx.lineTo(0,H*.28);ctx.closePath();ctx.fill();
+  ctx.fillStyle="rgba(8,13,23,.86)";ctx.fillRect(0,H*.73,W,H*.27);
+  ctx.fillStyle="#d92c43";ctx.fillRect(0,H*.73,W*.34,Math.max(10,H*.018));
+  ctx.fillStyle="#f2f0e8";ctx.fillRect(W*.34,H*.73,W*.33,Math.max(10,H*.018));
+  ctx.fillStyle="#1b8a67";ctx.fillRect(W*.67,H*.73,W*.33,Math.max(10,H*.018));ctx.restore();
+ }else if(template==="political-exclusive"){
+  ctx.save();ctx.fillStyle="rgba(10,5,10,.3)";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=accent;ctx.lineWidth=Math.max(4,W*.006);ctx.strokeRect(W*.035,H*.04,W*.93,H*.92);
+  ctx.fillStyle=accent;ctx.fillRect(W*.035,H*.04,W*.24,Math.max(9,H*.018));
+  ctx.fillStyle="rgba(14,8,14,.84)";ctx.fillRect(0,H*.77,W,H*.23);
+  ctx.fillStyle=accent;ctx.fillRect(0,H*.77,W,Math.max(8,H*.014));ctx.restore();
  }
+
+ // Unified premium editorial finish: cinematic vignette, fine texture, and safe-area frame.
+ ctx.save();
+ const vignette=ctx.createRadialGradient(W*.5,H*.42,Math.min(W,H)*.16,W*.5,H*.48,Math.max(W,H)*.78);
+ vignette.addColorStop(0,"rgba(0,0,0,0)");
+ vignette.addColorStop(1,"rgba(0,0,0,.34)");
+ ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=.075;ctx.strokeStyle="#ffffff";ctx.lineWidth=1;
+ const grid= Math.max(36,Math.round(W/18));
+ for(let gx=grid;gx<W;gx+=grid){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke()}
+ for(let gy=grid;gy<H;gy+=grid){ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke()}
+ ctx.globalAlpha=.42;ctx.fillStyle=accent;
+ const corner=Math.max(24,W*.035),thick=Math.max(3,W*.004);
+ [[24,24,1,1],[W-24,24,-1,1],[24,H-24,1,-1],[W-24,H-24,-1,-1]].forEach(function(c){
+  ctx.fillRect(c[0],c[1],corner*c[2],thick);
+  ctx.fillRect(c[0],c[1],thick,corner*c[3]);
+ });
+ ctx.restore();
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
   const fadeStart=H===1350?680:510;
