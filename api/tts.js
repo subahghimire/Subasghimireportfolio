@@ -89,10 +89,13 @@ export default async function handler(req, res) {
     // Use the supported Gemini Developer API GenerateContent endpoint.
     // Gemini 3.8 TTS returns a complete WAV; the older 2.5 preview may return raw PCM.
     const models = [
-      { name: "gemini-3.8-flash-tts", version: "3.8" },
       { name: "gemini-3.8-flash-lite-tts", version: "3.8" },
+      { name: "gemini-3.8-flash-tts", version: "3.8" },
       { name: "gemini-2.5-flash-preview-tts", version: "2.5" }
     ];
+    let saw429 = false;
+    let saw403 = false;
+    const modelFailures = [];
 
     for (const apiKey of apiKeys) {
       for (const model of models) {
@@ -134,11 +137,14 @@ export default async function handler(req, res) {
         }
 
         if (!response.ok) {
-          lastStatus = response.status;
-          lastMessage = data?.error?.message || "Gemini TTS request असफल भयो।";
-          // Keep trying other supported TTS models on quota/model availability errors.
-          if ([400, 404, 405, 429, 500, 501, 503].includes(lastStatus)) continue;
-          if ([401, 403].includes(lastStatus)) break;
+          const status = response.status;
+          const message = data?.error?.message || "Gemini TTS request असफल भयो।";
+          modelFailures.push({ model: model.name, status, message });
+          if (status === 429) saw429 = true;
+          if (status === 401 || status === 403) saw403 = true;
+          lastStatus = status;
+          lastMessage = message;
+          // Try the next compatible model; preserve quota/auth failures for the final response.
           continue;
         }
 
@@ -153,17 +159,20 @@ export default async function handler(req, res) {
         }
         lastStatus = 502;
         lastMessage = "Gemini ले खाली audio फर्कायो।";
+        modelFailures.push({ model: model.name, status: 502, message: lastMessage });
       }
-      if ([401, 403].includes(lastStatus)) {
-        return res.status(lastStatus).json({
-          error: "Gemini API key मान्य छैन वा यस project लाई TTS model access छैन। Vercel को GEMINI_API_KEY र Google AI Studio project जाँच गर्नुहोस्।"
+      if (saw403) {
+        return res.status(403).json({
+          error: "Gemini API ले यस project लाई TTS model access दिएन। Google AI Studio मा यही API key को project, account verification र model access जाँच गर्नुहोस्।",
+          models: modelFailures.map(({ model, status }) => ({ model, status }))
         });
       }
     }
 
-    if (lastStatus === 429) {
+    if (saw429 || lastStatus === 429) {
       return res.status(429).json({
-        error: "Gemini API quota वा rate limit पुगेको छ। Code ले उपलब्ध TTS model हरू प्रयास गर्‍यो, तर Google ले request स्वीकार गरेन।"
+        error: "Gemini API quota वा rate limit पुगेको छ। उपलब्ध Gemini TTS model हरू प्रयास गरिए, तर Google ले request स्वीकार गरेन। Google AI Studio को Rate limits मा यही project को TTS quota जाँच गर्नुहोस्।",
+        models: modelFailures.map(({ model, status }) => ({ model, status }))
       });
     }
     return res.status(lastStatus).json({ error: lastMessage });
