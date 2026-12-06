@@ -140,6 +140,9 @@
     },
     "api/news-images.js": {
       "maxDuration": 60
+    },
+    "api/free-tts.py": {
+      "maxDuration": 60
     }
   }
 }
