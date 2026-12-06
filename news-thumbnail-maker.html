@@ -70,12 +70,19 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  .preview-panel{min-width:0}
 }
 </style>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-canva-workspace.css?v=1">
+</head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
 <div class="studio-head"><div><div class="eyebrow">SG CREATOR WORKSPACE / 01</div><h1>Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio Pro.</em></h1><p>Design newsroom-ready social posts and YouTube thumbnails. Photo editing stays on your device; export clean HD artwork in seconds.</p></div></div>
-<div class="workspace">
+<div class="workspace"><nav class="canva-tool-rail" aria-label="Studio tools">
+<button type="button" class="canva-tool active" data-jump=".template-grid"><span>▦</span><small>Templates</small></button>
+<button type="button" class="canva-tool" data-jump="#photoUpload"><span>▧</span><small>Uploads</small></button>
+<button type="button" class="canva-tool" data-jump="#addTextBtn"><span>T</span><small>Text</small></button>
+<button type="button" class="canva-tool" data-jump="#backgroundStyle"><span>◒</span><small>Background</small></button>
+<button type="button" class="canva-tool" data-jump="#layerSelect"><span>▤</span><small>Layers</small></button>
+</nav>
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">1:1 · FACEBOOK POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">Default cinematic design · upload a photo to begin</span><span id="dimensionLabel">1080 × 1080 px</span></div><p class="note" style="margin-top:8px">🔒 Text र सबै design shapes lock छन्। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट ठूलो/सानो बनाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
@@ -105,6 +112,16 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 </div>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> SUBAS GHIMIRE</span><span><a href="creator-tools.html">Creator Tools</a> · <a href="index.html">Portfolio</a></span></footer>
+<script>
+document.querySelectorAll(".canva-tool").forEach(function(button){
+ button.addEventListener("click",function(){
+  document.querySelectorAll(".canva-tool").forEach(function(item){item.classList.remove("active")});
+  button.classList.add("active");
+  var target=document.querySelector(button.getAttribute("data-jump"));
+  if(target){target.scrollIntoView({behavior:"smooth",block:"center"});if(target.focus)target.focus({preventScroll:true});}
+ });
+});
+</script>
 <script>
 (function(){
 "use strict";
