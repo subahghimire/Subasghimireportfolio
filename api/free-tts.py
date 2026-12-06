@@ -71,9 +71,6 @@ class handler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_POST(self):
-        self.send_response_only(200)
-        self.send_header("Cache-Control", "no-store")
-        self._cors()
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 100000:
@@ -90,6 +87,9 @@ class handler(BaseHTTPRequestHandler):
             audio = asyncio.run(render_mp3(text, VOICES[language]))
             if not audio:
                 raise RuntimeError("TTS सेवाले audio फर्काएन।")
+            self.send_response(200)
+            self._cors()
+            self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Type", "audio/mpeg")
             self.send_header("Content-Disposition", 'attachment; filename="subas-voice.mp3"')
             self.send_header("Content-Length", str(len(audio)))
