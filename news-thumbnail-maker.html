@@ -196,7 +196,7 @@ async function searchCommonsImages(query){
  results.innerHTML="";button.disabled=true;button.textContent="SEARCHING…";
  setImageSearchStatus("“"+query+"” सँग मिल्ने र पछिल्लो पटक अपडेट भएका फोटोहरू खोजिँदै छन्…");
  try{
-  const terms=query.trim().split(/\\s+/).filter(Boolean);
+  const terms=query.trim().split(/\s+/).filter(Boolean);
   const broadQuery=terms.length>1?terms.map(function(term){return '"'+term.replace(/"/g,"")+'"'}).join(" OR "):query;
   async function fetchSearch(searchText){
    const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(searchText)+"&gsrnamespace=6&gsrlimit=50&gsrsort=timestamp&prop=imageinfo&iiprop=url%7Cextmetadata%7Ctimestamp&iiurlwidth=420&format=json&origin=*";
