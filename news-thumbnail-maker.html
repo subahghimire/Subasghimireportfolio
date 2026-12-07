@@ -69,6 +69,30 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  .workspace{grid-template-columns:minmax(0,1fr) 370px}
  .preview-panel{min-width:0}
 }
+
+/* Free image search panel */
+.image-search{border:1px solid #ffffff20;border-radius:11px;background:linear-gradient(145deg,#151722,#0b0d13);padding:11px;display:grid;gap:9px}
+.image-search-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.image-search-top strong{font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:#f5dfe1}
+.image-search-top span{font-size:9px;color:#a6a8b3}
+.image-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+.image-search-form input{min-width:0;width:100%;border:1px solid #ffffff28;border-radius:8px;background:#080a10;color:#fff;padding:10px;font:13px 'DM Sans',sans-serif}
+.image-search-form button{border:0;border-radius:8px;padding:0 12px;background:linear-gradient(120deg,#b7192a,#ff4d5a);color:#fff;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.image-search-form button:disabled{opacity:.65;cursor:wait}
+.image-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:390px;overflow:auto}
+.image-result{min-width:0;border:1px solid #ffffff1c;border-radius:8px;background:#090b11;overflow:hidden;cursor:grab}
+.image-result:active{cursor:grabbing}
+.image-result img{display:block;width:100%;height:92px;object-fit:cover;background:#171923}
+.image-result-info{padding:7px;display:grid;gap:5px}
+.image-result-title{font-size:10px;line-height:1.35;color:#f1f1f5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:27px}
+.image-result-meta{font-size:9px;color:#a6a8b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.image-result-actions{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.image-result-actions button,.image-result-actions a{font:600 9px 'DM Sans',sans-serif;color:#fff;text-decoration:none;background:#29202a;border:1px solid #ffffff22;border-radius:6px;padding:6px 7px;cursor:pointer}
+.image-result-actions button{background:#8f1725;border-color:#d83b4b}
+.image-search-status{font-size:10px;line-height:1.45;color:#ff9da5;min-height:14px}
+.canvas-frame.image-drop-ready{outline:2px dashed #ff5965;outline-offset:4px}
+@media(max-width:560px){.image-search-results{max-height:340px}.image-result img{height:105px}.image-search-form input{font-size:16px;min-height:44px}.image-search-form button{min-height:44px}}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
 <body>
@@ -80,6 +104,20 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
 <div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button><button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button><button class="template" type="button" data-template="documentary" aria-pressed="false"><i class="template-swatch"></i>DOCUMENTARY</button><button class="template" type="button" data-template="viral" aria-pressed="false"><i class="template-swatch"></i>VIRAL / TRENDING</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button><button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button><button class="template" type="button" data-template="world" aria-pressed="false"><i class="template-swatch"></i>WORLD ALERT</button><button class="template" type="button" data-template="investigation" aria-pressed="false"><i class="template-swatch"></i>INVESTIGATION</button><button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button><button class="template" type="button" data-template="economy" aria-pressed="false"><i class="template-swatch"></i>ECONOMY</button><button class="template" type="button" data-template="studio" aria-pressed="false"><i class="template-swatch"></i>NEWS STUDIO</button><button class="template" type="button" data-template="editorial" aria-pressed="false"><i class="template-swatch"></i>EDITORIAL</button><button class="template" type="button" data-template="cinema" aria-pressed="false"><i class="template-swatch"></i>CINEMATIC</button></div></div>
+
+<div class="field">
+ <span class="field-label">Search photos · FREE</span>
+ <div class="image-search">
+  <div class="image-search-top"><strong>PHOTO SEARCH</strong><span>Wikimedia Commons</span></div>
+  <form class="image-search-form" id="imageSearchForm">
+   <input id="imageSearchQuery" type="search" placeholder="जस्तै: Balen Shah" autocomplete="off" aria-label="Search photos">
+   <button id="imageSearchButton" type="submit">SEARCH</button>
+  </form>
+  <p class="note">नाम वा विषय लेखेर फोटो खोज्नुहोस्। Desktop मा फोटो thumbnail मा तान्नुहोस्, वा “Use photo” थिच्नुहोस्। मोबाइलमा “Use photo” थिच्नुहोस्।</p>
+  <div class="image-search-status" id="imageSearchStatus" role="status" aria-live="polite">Search गरेपछि यहाँ फोटोहरू देखिन्छन्।</div>
+  <div class="image-search-results" id="imageSearchResults"></div>
+ </div>
+</div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
 <div class="field"><label for="overlay">Photo overlay</label><input id="overlay" type="range" min="0" max="90" value="48"></div>
@@ -141,6 +179,52 @@ let hitBoxes=[],exportedPngUrl="";
 function dimensions(){const format=$("canvasFormat").value;return format==="wide"?{w:1280,h:720}:format==="portrait"?{w:1080,h:1350}:{w:1080,h:1080}}
 function currentLayer(){return layers.find(function(l){return l.id===selectedId})||layers[0]}
 function setStatus(message){$("status").textContent=message}
+
+function setImageSearchStatus(message){$("imageSearchStatus").textContent=message}
+function safePlainText(value){return String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\\s+/g," ").trim()}
+function loadPhotoFromUrl(url,title){
+ if(!/^https:\/\//i.test(url)){setImageSearchStatus("यो फोटोको URL सुरक्षित छैन। अर्को फोटो छान्नुहोस्।");return}
+ if(photoUrl&&photoUrl.indexOf("blob:")===0)URL.revokeObjectURL(photoUrl);
+ photoUrl="";
+ const img=new Image();img.crossOrigin="anonymous";
+ img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Search photo added · "+(title||"Photo")+" · अब preview मा drag गरेर मिलाउनुहोस्।");setImageSearchStatus("फोटो thumbnail मा राखियो। अब drag गरेर position मिलाउनुहोस्।")};
+ img.onerror=function(){setImageSearchStatus("यो फोटो load भएन वा export अनुमति छैन। अर्को फोटो छान्नुहोस्।")};
+ img.src=url;
+}
+async function searchCommonsImages(query){
+ const results=$("imageSearchResults"),button=$("imageSearchButton");
+ results.innerHTML="";button.disabled=true;button.textContent="SEARCHING…";
+ setImageSearchStatus("“"+query+"” का फोटो खोजिँदै छन्…");
+ try{
+  const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=360&format=json&origin=*";
+  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+  if(!response.ok)throw new Error("Search service returned "+response.status);
+  const data=await response.json();
+  const pages=Object.values(data.query&&data.query.pages||{}).sort(function(a,b){return (a.index||0)-(b.index||0)});
+  const items=pages.map(function(page){
+   const info=page.imageinfo&&page.imageinfo[0];if(!info)return null;
+   return{title:String(page.title||"").replace(/^File:/,"").replace(/_/g," "),url:info.thumburl||info.url,source:info.descriptionurl||info.url,license:safePlainText(info.extmetadata&&info.extmetadata.LicenseShortName&&info.extmetadata.LicenseShortName.value)||"Free media · check source",artist:safePlainText(info.extmetadata&&info.extmetadata.Artist&&info.extmetadata.Artist.value)};
+  }).filter(function(item){return item&&item.url&&/^https:\/\//i.test(item.url)});
+  if(!items.length){setImageSearchStatus("यो शब्दमा फोटो भेटिएन। अर्को नाम वा छोटो keyword प्रयोग गर्नुहोस्।");return}
+  items.forEach(function(item){
+   const card=document.createElement("div");card.className="image-result";card.draggable=true;
+   const image=document.createElement("img");image.loading="lazy";image.alt=item.title;image.src=item.url;
+   const info=document.createElement("div");info.className="image-result-info";
+   const title=document.createElement("div");title.className="image-result-title";title.textContent=item.title;
+   const meta=document.createElement("div");meta.className="image-result-meta";meta.textContent=item.license+(item.artist?" · "+item.artist:"");
+   const actions=document.createElement("div");actions.className="image-result-actions";
+   const use=document.createElement("button");use.type="button";use.textContent="Use photo";use.addEventListener("click",function(){loadPhotoFromUrl(item.url,item.title)});
+   const source=document.createElement("a");source.href=item.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source ↗";
+   actions.appendChild(use);actions.appendChild(source);info.appendChild(title);info.appendChild(meta);info.appendChild(actions);card.appendChild(image);card.appendChild(info);
+   card.addEventListener("dragstart",function(event){event.dataTransfer.setData("text/uri-list",item.url);event.dataTransfer.setData("text/plain",item.url);event.dataTransfer.effectAllowed="copy"});
+   card.addEventListener("click",function(event){if(event.target===image||event.target===title)loadPhotoFromUrl(item.url,item.title)});
+   results.appendChild(card);
+  });
+  setImageSearchStatus(items.length+" वटा फोटो भेटिए। Desktop मा फोटो तानेर preview मा drop गर्नुहोस्; मोबाइलमा Use photo थिच्नुहोस्।");
+ }catch(error){setImageSearchStatus("फोटो खोज्न समस्या भयो। Internet connection जाँचेर फेरि प्रयास गर्नुहोस्।")}
+ finally{button.disabled=false;button.textContent="SEARCH"}
+}
+
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function wrap(text,maxWidth,font){ctx.font=font;const words=String(text).split(/\s+/);const lines=[];let line="";words.forEach(function(word){const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>maxWidth){lines.push(line);line=word}else line=next});if(line)lines.push(line);return lines}
 function fontString(layer){return layer.weight+" "+layer.size+"px "+layer.font}
@@ -375,6 +459,13 @@ function updateSelected(){
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
 document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("accentColor").value=templates[template].accent;$("backgroundStyle").value=template==="debate"||template==="interview"?"midnight":template==="exclusive"||template==="documentary"?"gold":template==="viral"?"custom":"red";draw()})});
+
+$("imageSearchForm").addEventListener("submit",function(event){event.preventDefault();const query=$("imageSearchQuery").value.trim();if(!query){setImageSearchStatus("पहिले व्यक्ति वा विषयको नाम लेख्नुहोस्。");return}searchCommonsImages(query)});
+const dropZone=$("thumbCanvas");
+dropZone.addEventListener("dragover",function(event){event.preventDefault();event.dataTransfer.dropEffect="copy";$("thumbCanvas").parentElement.classList.add("image-drop-ready")});
+dropZone.addEventListener("dragleave",function(event){if(!dropZone.parentElement.contains(event.relatedTarget))dropZone.parentElement.classList.remove("image-drop-ready")});
+dropZone.addEventListener("drop",function(event){event.preventDefault();dropZone.parentElement.classList.remove("image-drop-ready");const url=event.dataTransfer.getData("text/uri-list")||event.dataTransfer.getData("text/plain");if(url)loadPhotoFromUrl(url,"Search photo")});
+
 $("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
 $("addTextBtn").addEventListener("click",function(){const id="text-"+Date.now();const d=dimensions();layers.push({id:id,name:"Text "+(layers.length-3),text:"नयाँ टेक्स्ट लेख्नुहोस्",x:72,y:d.h*.52,size:42,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:d.w*.84});selectedId=id;draw();setStatus("New text layer added. Edit its position and style with the controls; text layers stay locked on the canvas.")});
 $("deleteTextBtn").addEventListener("click",function(){if(layers.length<=1){setStatus("At least one text layer must remain.");return}layers=layers.filter(function(l){return l.id!==selectedId});selectedId=layers[0].id;draw();setStatus("Selected text layer deleted.")});
