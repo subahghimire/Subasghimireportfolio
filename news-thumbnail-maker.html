@@ -211,7 +211,7 @@ async function searchCommonsImages(query){
    const info=page.imageinfo&&page.imageinfo[0];if(!info)return;
    const title=String(page.title||"").replace(/^File:/,"").replace(/_/g," ");
    const item={title:title,url:info.thumburl||info.url,source:info.descriptionurl||info.url,license:safePlainText(info.extmetadata&&info.extmetadata.LicenseShortName&&info.extmetadata.LicenseShortName.value)||"Free media · check source",artist:safePlainText(info.extmetadata&&info.extmetadata.Artist&&info.extmetadata.Artist.value),updated:info.timestamp||"",description:safePlainText(info.extmetadata&&info.extmetadata.ImageDescription&&info.extmetadata.ImageDescription.value)};
-   if(item.url&&/^https:\\/\\//i.test(item.url)){
+   if(item.url&&/^https:\/\//i.test(item.url)){
     const key=String(page.pageid||item.source||item.url);
     if(!unique.has(key))unique.set(key,item);
    }
