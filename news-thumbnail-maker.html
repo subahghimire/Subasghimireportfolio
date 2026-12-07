@@ -194,24 +194,43 @@ function loadPhotoFromUrl(url,title){
 async function searchCommonsImages(query){
  const results=$("imageSearchResults"),button=$("imageSearchButton");
  results.innerHTML="";button.disabled=true;button.textContent="SEARCHING…";
- setImageSearchStatus("“"+query+"” का फोटो खोजिँदै छन्…");
+ setImageSearchStatus("“"+query+"” सँग मिल्ने र पछिल्लो पटक अपडेट भएका फोटोहरू खोजिँदै छन्…");
  try{
-  const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(query)+"&gsrnamespace=6&gsrlimit=18&prop=imageinfo&iiprop=url%7Cextmetadata&iiurlwidth=360&format=json&origin=*";
-  const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
-  if(!response.ok)throw new Error("Search service returned "+response.status);
-  const data=await response.json();
-  const pages=Object.values(data.query&&data.query.pages||{}).sort(function(a,b){return (a.index||0)-(b.index||0)});
-  const items=pages.map(function(page){
-   const info=page.imageinfo&&page.imageinfo[0];if(!info)return null;
-   return{title:String(page.title||"").replace(/^File:/,"").replace(/_/g," "),url:info.thumburl||info.url,source:info.descriptionurl||info.url,license:safePlainText(info.extmetadata&&info.extmetadata.LicenseShortName&&info.extmetadata.LicenseShortName.value)||"Free media · check source",artist:safePlainText(info.extmetadata&&info.extmetadata.Artist&&info.extmetadata.Artist.value)};
-  }).filter(function(item){return item&&item.url&&/^https:\/\//i.test(item.url)});
-  if(!items.length){setImageSearchStatus("यो शब्दमा फोटो भेटिएन। अर्को नाम वा छोटो keyword प्रयोग गर्नुहोस्।");return}
+  const terms=query.trim().split(/\\s+/).filter(Boolean);
+  const broadQuery=terms.length>1?terms.map(function(term){return '"'+term.replace(/"/g,"")+'"'}).join(" OR "):query;
+  async function fetchSearch(searchText){
+   const endpoint="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(searchText)+"&gsrnamespace=6&gsrlimit=50&gsrsort=timestamp&prop=imageinfo&iiprop=url%7Cextmetadata%7Ctimestamp&iiurlwidth=420&format=json&origin=*";
+   const response=await fetch(endpoint,{headers:{"Accept":"application/json"}});
+   if(!response.ok)throw new Error("Search service returned "+response.status);
+   const data=await response.json();
+   return Object.values(data.query&&data.query.pages||{});
+  }
+  const searches=await Promise.all([fetchSearch(query),...(broadQuery!==query?[fetchSearch(broadQuery)]:[])]);
+  const unique=new Map();
+  searches.forEach(function(pages){pages.forEach(function(page){
+   const info=page.imageinfo&&page.imageinfo[0];if(!info)return;
+   const title=String(page.title||"").replace(/^File:/,"").replace(/_/g," ");
+   const item={title:title,url:info.thumburl||info.url,source:info.descriptionurl||info.url,license:safePlainText(info.extmetadata&&info.extmetadata.LicenseShortName&&info.extmetadata.LicenseShortName.value)||"Free media · check source",artist:safePlainText(info.extmetadata&&info.extmetadata.Artist&&info.extmetadata.Artist.value),updated:info.timestamp||"",description:safePlainText(info.extmetadata&&info.extmetadata.ImageDescription&&info.extmetadata.ImageDescription.value)};
+   if(item.url&&/^https:\\/\\//i.test(item.url)){
+    const key=String(page.pageid||item.source||item.url);
+    if(!unique.has(key))unique.set(key,item);
+   }
+  })});
+  const tokens=terms.map(function(term){return term.toLowerCase()});
+  const items=Array.from(unique.values()).sort(function(a,b){
+   const aText=(a.title+" "+a.description).toLowerCase(),bText=(b.title+" "+b.description).toLowerCase();
+   const aScore=tokens.filter(function(t){return aText.includes(t)}).length,bScore=tokens.filter(function(t){return bText.includes(t)}).length;
+   if(aScore!==bScore)return bScore-aScore;
+   return Date.parse(b.updated||0)-Date.parse(a.updated||0);
+  }).slice(0,36);
+  if(!items.length){setImageSearchStatus("यो keyword सँग मिल्ने फोटो भेटिएन। अर्को नाम वा keyword प्रयोग गर्नुहोस्।");return}
   items.forEach(function(item){
    const card=document.createElement("div");card.className="image-result";card.draggable=true;
    const image=document.createElement("img");image.loading="lazy";image.alt=item.title;image.src=item.url;
    const info=document.createElement("div");info.className="image-result-info";
    const title=document.createElement("div");title.className="image-result-title";title.textContent=item.title;
-   const meta=document.createElement("div");meta.className="image-result-meta";meta.textContent=item.license+(item.artist?" · "+item.artist:"");
+   const dateText=item.updated?new Date(item.updated).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date unavailable";
+   const meta=document.createElement("div");meta.className="image-result-meta";meta.textContent="Updated "+dateText+" · "+item.license+(item.artist?" · "+item.artist:"");
    const actions=document.createElement("div");actions.className="image-result-actions";
    const use=document.createElement("button");use.type="button";use.textContent="Use photo";use.addEventListener("click",function(){loadPhotoFromUrl(item.url,item.title)});
    const source=document.createElement("a");source.href=item.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source ↗";
@@ -220,7 +239,7 @@ async function searchCommonsImages(query){
    card.addEventListener("click",function(event){if(event.target===image||event.target===title)loadPhotoFromUrl(item.url,item.title)});
    results.appendChild(card);
   });
-  setImageSearchStatus(items.length+" वटा फोटो भेटिए। Desktop मा फोटो तानेर preview मा drop गर्नुहोस्; मोबाइलमा Use photo थिच्नुहोस्।");
+  setImageSearchStatus(items.length+" वटा मिल्दोजुल्दो फोटो भेटिए। मिल्दो keyword पहिले, त्यसपछि पछिल्लो पटक अपडेट भएको मिति अनुसार देखाइएको छ।");
  }catch(error){setImageSearchStatus("फोटो खोज्न समस्या भयो। Internet connection जाँचेर फेरि प्रयास गर्नुहोस्।")}
  finally{button.disabled=false;button.textContent="SEARCH"}
 }
