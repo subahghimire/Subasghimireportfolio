@@ -181,7 +181,7 @@ function currentLayer(){return layers.find(function(l){return l.id===selectedId}
 function setStatus(message){$("status").textContent=message}
 
 function setImageSearchStatus(message){$("imageSearchStatus").textContent=message}
-function safePlainText(value){return String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\\s+/g," ").trim()}
+function safePlainText(value){return String(value||"").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim()}
 function loadPhotoFromUrl(url,title){
  if(!/^https:\/\//i.test(url)){setImageSearchStatus("यो फोटोको URL सुरक्षित छैन। अर्को फोटो छान्नुहोस्।");return}
  if(photoUrl&&photoUrl.indexOf("blob:")===0)URL.revokeObjectURL(photoUrl);
