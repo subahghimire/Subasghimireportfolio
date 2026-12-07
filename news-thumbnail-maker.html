@@ -74,7 +74,6 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .image-search{border:1px solid #ffffff20;border-radius:11px;background:linear-gradient(145deg,#151722,#0b0d13);padding:11px;display:grid;gap:9px}
 .image-search-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .image-search-top strong{font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:#f5dfe1}
-.image-search-top span{font-size:9px;color:#a6a8b3}
 .image-search-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
 .image-search-form input{min-width:0;width:100%;border:1px solid #ffffff28;border-radius:8px;background:#080a10;color:#fff;padding:10px;font:13px 'DM Sans',sans-serif}
 .image-search-form button{border:0;border-radius:8px;padding:0 12px;background:linear-gradient(120deg,#b7192a,#ff4d5a);color:#fff;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
@@ -83,13 +82,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .image-result{min-width:0;border:1px solid #ffffff1c;border-radius:8px;background:#090b11;overflow:hidden;cursor:grab}
 .image-result:active{cursor:grabbing}
 .image-result img{display:block;width:100%;height:92px;object-fit:cover;background:#171923}
-.image-result-info{padding:7px;display:grid;gap:5px}
-.image-result-title{font-size:10px;line-height:1.35;color:#f1f1f5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:27px}
-.image-result-meta{font-size:9px;color:#a6a8b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.image-result-actions{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.image-result-actions button,.image-result-actions a{font:600 9px 'DM Sans',sans-serif;color:#fff;text-decoration:none;background:#29202a;border:1px solid #ffffff22;border-radius:6px;padding:6px 7px;cursor:pointer}
-.image-result-actions button{background:#8f1725;border-color:#d83b4b}
-.image-search-status{font-size:10px;line-height:1.45;color:#ff9da5;min-height:14px}
+.image-search-status{display:none}
 .canvas-frame.image-drop-ready{outline:2px dashed #ff5965;outline-offset:4px}
 @media(max-width:560px){.image-search-results{max-height:340px}.image-result img{height:105px}.image-search-form input{font-size:16px;min-height:44px}.image-search-form button{min-height:44px}}
 
@@ -108,13 +101,11 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <div class="field">
  <span class="field-label">Search photos · FREE</span>
  <div class="image-search">
-  <div class="image-search-top"><strong>PHOTO SEARCH</strong><span>Wikimedia Commons</span></div>
   <form class="image-search-form" id="imageSearchForm">
    <input id="imageSearchQuery" type="search" placeholder="जस्तै: Balen Shah" autocomplete="off" aria-label="Search photos">
    <button id="imageSearchButton" type="submit">SEARCH</button>
   </form>
-  <p class="note">नाम वा विषय लेखेर फोटो खोज्नुहोस्। Desktop मा फोटो thumbnail मा तान्नुहोस्, वा “Use photo” थिच्नुहोस्। मोबाइलमा “Use photo” थिच्नुहोस्।</p>
-  <div class="image-search-status" id="imageSearchStatus" role="status" aria-live="polite">Search गरेपछि यहाँ फोटोहरू देखिन्छन्।</div>
+  <div class="image-search-status" id="imageSearchStatus" role="status" aria-live="polite"></div>
   <div class="image-search-results" id="imageSearchResults"></div>
  </div>
 </div>
@@ -187,7 +178,7 @@ function loadPhotoFromUrl(url,title){
  if(photoUrl&&photoUrl.indexOf("blob:")===0)URL.revokeObjectURL(photoUrl);
  photoUrl="";
  const img=new Image();img.crossOrigin="anonymous";
- img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Search photo added · "+(title||"Photo")+" · अब preview मा drag गरेर मिलाउनुहोस्।");setImageSearchStatus("फोटो thumbnail मा राखियो। अब drag गरेर position मिलाउनुहोस्।")};
+ img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo loaded.");setImageSearchStatus("")};
  img.onerror=function(){setImageSearchStatus("यो फोटो load भएन वा export अनुमति छैन। अर्को फोटो छान्नुहोस्।")};
  img.src=url;
 }
@@ -217,7 +208,7 @@ async function searchCommonsImages(query){
   const items=pages.map(function(page){
    const info=page.imageinfo&&page.imageinfo[0];if(!info)return null;
    const title=String(page.title||"").replace(/^File:/,"").replace(/_/g," ");
-   const item={title:title,url:info.thumburl||info.url,source:info.descriptionurl||info.url,license:safePlainText(info.extmetadata&&info.extmetadata.LicenseShortName&&info.extmetadata.LicenseShortName.value)||"Free media · check source",artist:safePlainText(info.extmetadata&&info.extmetadata.Artist&&info.extmetadata.Artist.value),updated:info.timestamp||"",description:safePlainText(info.extmetadata&&info.extmetadata.ImageDescription&&info.extmetadata.ImageDescription.value)};
+   const item={title:title,url:info.thumburl||info.url,updated:info.timestamp||"",description:safePlainText(info.extmetadata&&info.extmetadata.ImageDescription&&info.extmetadata.ImageDescription.value)};
    return item.url&&/^https:\/\//i.test(item.url)?item:null;
   }).filter(Boolean);
   const tokens=terms.map(function(term){return term.toLowerCase()});
@@ -232,19 +223,13 @@ async function searchCommonsImages(query){
    const card=document.createElement("div");card.className="image-result";card.draggable=true;
    const image=document.createElement("img");image.loading="lazy";image.alt=item.title;image.src=item.url;
    image.onerror=function(){card.classList.add("image-result-unavailable");image.alt="Preview unavailable";};
-   const info=document.createElement("div");info.className="image-result-info";
-   const title=document.createElement("div");title.className="image-result-title";title.textContent=item.title;
-   const dateText=item.updated?new Date(item.updated).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}):"Date unavailable";
-   const meta=document.createElement("div");meta.className="image-result-meta";meta.textContent="Updated "+dateText+" · "+item.license+(item.artist?" · "+item.artist:"");
-   const actions=document.createElement("div");actions.className="image-result-actions";
-   const use=document.createElement("button");use.type="button";use.textContent="Use photo";use.addEventListener("click",function(){loadPhotoFromUrl(item.url,item.title)});
-   const source=document.createElement("a");source.href=item.source;source.target="_blank";source.rel="noopener noreferrer";source.textContent="Source ↗";
-   actions.appendChild(use);actions.appendChild(source);info.appendChild(title);info.appendChild(meta);info.appendChild(actions);card.appendChild(image);card.appendChild(info);
-   card.addEventListener("dragstart",function(event){event.dataTransfer.setData("text/uri-list",item.url);event.dataTransfer.setData("text/plain",item.url);event.dataTransfer.effectAllowed="copy"});
-   card.addEventListener("click",function(event){if(event.target===image||event.target===title)loadPhotoFromUrl(item.url,item.title)});
+    image.alt="";image.title="";
+    card.appendChild(image);
+    card.addEventListener("dragstart",function(event){event.dataTransfer.setData("text/uri-list",item.url);event.dataTransfer.setData("text/plain",item.url);event.dataTransfer.effectAllowed="copy"});
+    card.addEventListener("click",function(){loadPhotoFromUrl(item.url,"Search photo")});
    results.appendChild(card);
   });
-  setImageSearchStatus(Math.min(items.length,36)+" वटा फोटो भेटिए। मिल्दो keyword पहिले देखाइएको छ।");
+  setImageSearchStatus("");
  }catch(error){setImageSearchStatus("फोटो खोज्न समस्या भयो। Internet connection जाँचेर फेरि प्रयास गर्नुहोस्।")}
  finally{button.disabled=false;button.textContent="SEARCH"}
 }
