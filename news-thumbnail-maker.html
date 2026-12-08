@@ -93,7 +93,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
 <div class="field"><span class="field-label">Design template</span><div class="template-grid"><button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button><button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button><button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button><button class="template" type="button" data-template="documentary" aria-pressed="false"><i class="template-swatch"></i>DOCUMENTARY</button><button class="template" type="button" data-template="viral" aria-pressed="false"><i class="template-swatch"></i>VIRAL / TRENDING</button><button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button><button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button><button class="template" type="button" data-template="world" aria-pressed="false"><i class="template-swatch"></i>WORLD ALERT</button><button class="template" type="button" data-template="investigation" aria-pressed="false"><i class="template-swatch"></i>INVESTIGATION</button><button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button><button class="template" type="button" data-template="economy" aria-pressed="false"><i class="template-swatch"></i>ECONOMY</button><button class="template" type="button" data-template="parliament" aria-pressed="false"><i class="template-swatch"></i>PARLIAMENT</button><button class="template" type="button" data-template="redalert" aria-pressed="false"><i class="template-swatch"></i>RED ALERT</button><button class="template" type="button" data-template="studio" aria-pressed="false"><i class="template-swatch"></i>NEWS STUDIO</button><button class="template" type="button" data-template="editorial" aria-pressed="false"><i class="template-swatch"></i>EDITORIAL</button><button class="template" type="button" data-template="cinema" aria-pressed="false"><i class="template-swatch"></i>CINEMATIC</button></div></div>
-<div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
+<div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p><p>📋 फोटो copy गरेर यहाँ Ctrl + V थिच्नुहोस् — thumbnail मा सिधै आउँछ।</p></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
  <div class="photo-search">
   <div class="photo-search-row"><input id="photoSearchInput" type="search" maxlength="100" placeholder="Search photos (e.g. Nepal parliament, leaders)" aria-label="Search photos online"><button class="btn small" id="photoSearchBtn" type="button">SEARCH PHOTOS</button></div>
@@ -396,6 +396,30 @@ function updateSelected(){
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
 document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("accentColor").value=templates[template].accent;$("backgroundStyle").value=template==="debate"||template==="interview"?"midnight":template==="exclusive"||template==="documentary"?"gold":template==="viral"?"custom":"red";draw()})});
+// Direct clipboard image paste: copy an image anywhere, then press Ctrl+V on this page.
+document.addEventListener("paste",function(event){
+ const items=event.clipboardData&&event.clipboardData.items;
+ if(!items)return;
+ let imageFile=null;
+ for(let i=0;i<items.length;i++){
+  const item=items[i];
+  if(item.kind==="file"&&/^image\\/(png|jpeg|webp|gif)$/.test(item.type)){
+   imageFile=item.getAsFile();if(imageFile)break;
+  }
+ }
+ if(!imageFile)return;
+ event.preventDefault();
+ if(imageFile.size>20*1024*1024){setStatus("Copied image is larger than 20 MB. Please use a smaller image.");return}
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl=URL.createObjectURL(imageFile);
+ const pastedImage=new Image();
+ pastedImage.onload=function(){
+  photo=pastedImage;photoOffsetX=0;photoOffsetY=0;draw();
+  setStatus("Copied photo pasted into thumbnail. Drag to reposition or use zoom.");
+ };
+ pastedImage.onerror=function(){setStatus("Could not read the copied image. Try copying it again.");};
+ pastedImage.src=photoUrl;
+});
 $("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
 async function searchOnlinePhotos(){
  const query=$("photoSearchInput").value.trim();
