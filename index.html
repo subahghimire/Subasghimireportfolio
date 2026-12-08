@@ -219,7 +219,7 @@
       <span class="eyebrow"><i class="dot"></i> VIDEO EDITOR · VISUAL STORYTELLER</span>
       <span class="hero-clock" id="heroClock">KATHMANDU · --:-- NPT</span>
     </div>
-    <h1><span class="h1-intro">HI, I'M</span>Subas<br><em>Ghimire.</em></h1>
+    <h1><span class="h1-intro typewriter-ready" id="heroTypewriter" aria-label="Hi, I'm">HI, I'M</span>Subas<br><em>Ghimire.</em></h1>
     <p class="lead">I turn ideas into stories — through thoughtful editing, strong visuals and precise timing. <b>Broadcast news, talk shows and post-production</b>, cut in Kathmandu.</p>
     <div class="actions">
       <a class="btn primary" href="#work">EXPLORE MY WORK ↘</a>
@@ -689,5 +689,21 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 <script src="assets/sg-newsroom-portfolio.js?v=1" defer></script>
 <script src="assets/sg-portfolio-upgrade.js?v=1" defer></script>
 <script src="assets/click-sound.js?v=1" defer></script>
+
+<script>
+/* Typewriter intro on the hero; respects reduced-motion preferences. */
+(function(){
+ const el=document.getElementById('heroTypewriter');
+ if(!el)return;
+ const full='HI, I\'M';
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){el.textContent=full;return;}
+ el.textContent='';
+ let i=0;
+ const type=()=>{if(i<full.length){el.textContent+=full.charAt(i++);window.setTimeout(type,105);}else{el.classList.add('typewriter-done');}};
+ window.setTimeout(type,380);
+})();
+</script>
+
 </body>
 </html>
