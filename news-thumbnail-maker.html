@@ -289,6 +289,46 @@ function updateSelected(){
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
 document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("accentColor").value=templates[template].accent;$("backgroundStyle").value=template==="debate"?"midnight":template==="exclusive"?"gold":"red";draw()})});
+// Paste copied image directly into the live thumbnail preview with Ctrl+V.
+// Works even when the canvas itself is not focused (for example after copying from a browser tab).
+document.addEventListener("paste",function(event){
+ const clipboard=event.clipboardData;
+ if(!clipboard)return;
+ let imageFile=null;
+ const items=clipboard.items;
+ if(items){
+  for(let i=0;i<items.length;i++){
+   const item=items[i];
+   if(item.kind==="file"&&/^image\\/(png|jpeg|webp|gif)$/.test(item.type)){
+    imageFile=item.getAsFile();
+    if(imageFile)break;
+   }
+  }
+ }
+ if(!imageFile&&clipboard.files){
+  for(let i=0;i<clipboard.files.length;i++){
+   if(/^image\\/(png|jpeg|webp|gif)$/.test(clipboard.files[i].type)){
+    imageFile=clipboard.files[i];break;
+   }
+  }
+ }
+ if(!imageFile)return;
+ event.preventDefault();
+ if(imageFile.size>20*1024*1024){setStatus("Copied image is larger than 20 MB. Please use a smaller image.");return;}
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl=URL.createObjectURL(imageFile);
+ const pastedImage=new Image();
+ pastedImage.onload=function(){
+  photo=pastedImage;photoOffsetX=0;photoOffsetY=0;
+  draw();
+  setStatus("Photo pasted successfully. Drag to reposition or use the zoom slider.");
+ };
+ pastedImage.onerror=function(){
+  URL.revokeObjectURL(photoUrl);photoUrl="";
+  setStatus("Could not read the copied image. Please copy it again or upload the photo.");
+ };
+ pastedImage.src=photoUrl;
+});
 $("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
 $("addTextBtn").addEventListener("click",function(){const id="text-"+Date.now();const d=dimensions();layers.push({id:id,name:"Text "+(layers.length-3),text:"नयाँ टेक्स्ट लेख्नुहोस्",x:72,y:d.h*.52,size:42,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:d.w*.84});selectedId=id;draw();setStatus("New text layer added. Edit its position and style with the controls; text layers stay locked on the canvas.")});
 $("deleteTextBtn").addEventListener("click",function(){if(layers.length<=1){setStatus("At least one text layer must remain.");return}layers=layers.filter(function(l){return l.id!==selectedId});selectedId=layers[0].id;draw();setStatus("Selected text layer deleted.")});
