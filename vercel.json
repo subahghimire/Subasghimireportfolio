@@ -126,6 +126,14 @@
     {
       "source": "/members",
       "destination": "/api/members"
+    },
+    {
+      "source": "/reel-maker",
+      "destination": "/reel-maker.html"
+    },
+    {
+      "source": "/reel-maker/",
+      "destination": "/reel-maker.html"
     }
   ],
   "functions": {
