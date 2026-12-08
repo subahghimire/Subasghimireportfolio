@@ -22,7 +22,7 @@
   document.addEventListener("paste", (event) => {
     const target = event.target;
     if (target && (target.isContentEditable ||
-        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+        (target.tagName === "TEXTAREA" || target.tagName === "SELECT" || (target.tagName === "INPUT" && target.type !== "file")))) return;
 
     const items = Array.from(event.clipboardData?.items || []);
     const imageItem = items.find((item) => item.kind === "file" &&
