@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Remove photo backgrounds automatically and export transparent PNGs up to 4K.">
+<title>AI Background Remover — Subas Ghimire</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#111622;--line:#293244;--muted:#9aa7ba;--text:#f4f6fb;--red:#f04452;--red2:#a91e34;--green:#4bd6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#311522 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{height:72px;border-bottom:1px solid #ffffff16;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.12em;text-decoration:none;font-size:13px}.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--red),#79162c);width:34px;height:34px;border-radius:10px;margin-right:10px}.back{color:#c7d0df;text-decoration:none;font-size:13px}.hero{padding:46px 0 26px}.eyebrow{color:#ff7882;font-size:11px;font-weight:800;letter-spacing:.2em}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.045em;margin:12px 0}.hero h1 span{color:#ff6977}.hero p{max-width:650px;color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:18px;padding:18px 0 56px}.panel{background:linear-gradient(145deg,#151c29,#0e131d);border:1px solid var(--line);border-radius:20px;overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head strong{font-size:13px}.pill{font-size:10px;color:#a6f0d0;background:#17463270;border:1px solid #2c7556;padding:4px 8px;border-radius:20px}.work{padding:18px}.drop{min-height:230px;border:1.5px dashed #566176;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(135deg,#ffffff05,#ffffff00);cursor:pointer;transition:.2s}.drop.over{border-color:#ff6876;background:#e83b5012}.drop .symbol{font-size:36px;margin-bottom:8px}.drop strong{font-size:16px}.drop p{color:var(--muted);font-size:12px;margin:5px 0 14px}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:12px;cursor:pointer;background:linear-gradient(135deg,var(--red),var(--red2));color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.btn.secondary{background:#202a3a;border:1px solid #39465b;color:#e7edf8}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.preview{margin-top:16px;min-height:250px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background-color:#171e2b;background-image:linear-gradient(45deg,#ffffff0d 25%,transparent 25%),linear-gradient(-45deg,#ffffff0d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff0d 75%),linear-gradient(-45deg,transparent 75%,#ffffff0d 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0;display:grid;place-items:center;position:relative}.preview img{display:block;max-width:100%;max-height:520px;object-fit:contain}.empty{color:#8c99ad;text-align:center;padding:25px}.status{margin-top:12px;color:#bac5d6;font-size:12px;min-height:20px}.progress{height:5px;background:#222d3d;border-radius:10px;overflow:hidden;margin-top:8px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--red),#ff9b70);transition:width .2s}.settings{padding:18px}.setting{padding:14px 0;border-bottom:1px solid #ffffff12}.setting:last-child{border:0}.setting label{display:block;font-size:12px;font-weight:800;margin-bottom:8px}.setting small{display:block;color:var(--muted);font-size:11px;margin-top:6px}.choices{display:flex;gap:7px;flex-wrap:wrap}.choice{background:#1b2433;border:1px solid #3b4659;color:#e7edf8;padding:8px 11px;border-radius:9px;font-size:11px;cursor:pointer}.choice.active{border-color:#ff6876;background:#67202d66}.download{width:100%;margin-top:12px}.note{font-size:11px;color:#8794a8;margin-top:12px}.compare{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--muted)}.compare input{accent-color:var(--red)}footer{border-top:1px solid #ffffff15;padding:20px 0 32px;color:#77849a;font-size:11px}@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{padding-top:34px}.drop{min-height:200px}.settings{padding:16px}.wrap{width:min(100% - 22px,1120px)}} 
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="index.html"><b>SG</b> SUBAS GHIMIRE</a><a class="back" href="index.html">← Back to website</a></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">AI IMAGE TOOL · FREE TO TRY</div><h1>Remove the background.<br><span>Keep the subject.</span></h1><p>Paste or upload a photo. Background removal starts automatically. Export a transparent PNG or a high-resolution 4K-sized image.</p></section>
+<section class="layout">
+<div class="panel">
+ <div class="panel-head"><strong>01 / IMAGE WORKSPACE</strong><span class="pill">AUTO REMOVE</span></div>
+ <div class="work">
+  <label class="drop" id="drop" for="file"><span class="symbol">＋</span><strong>Drop, paste or choose a photo</strong><p>Click to upload · or press Ctrl + V anywhere on this page</p><span class="btn">CHOOSE PHOTO</span><input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label>
+  <div class="preview" id="preview"><div class="empty">Your transparent result will appear here</div></div>
+  <div class="status" id="status" aria-live="polite">Ready for a photo.</div><div class="progress"><i id="bar"></i></div>
+  <div class="actions"><button class="btn secondary" id="reset" disabled>RESET</button><label class="compare"><input type="checkbox" id="showOriginal"> Show original</label></div>
+ </div>
+</div>
+<aside class="panel">
+ <div class="panel-head"><strong>02 / EXPORT SETTINGS</strong><span class="pill">NO WATERMARK</span></div>
+ <div class="settings">
+  <div class="setting"><label>Export size</label><div class="choices"><button class="choice" data-size="original">Original</button><button class="choice active" data-size="4k">4K · 3840px</button></div><small>4K keeps the photo's aspect ratio and scales the longest edge to 3840px.</small></div>
+  <div class="setting"><label>File format</label><div class="choices"><button class="choice active" data-format="png">PNG · Transparent</button><button class="choice" data-format="jpg">JPG · White background</button></div></div>
+  <button class="btn download" id="download" disabled>DOWNLOAD IMAGE ↓</button>
+  <p class="note">Uses a high-quality AI segmentation model, with WebGPU acceleration when your browser supports it. The first run downloads the model; later runs reuse the browser cache. 4K export preserves the cutout but cannot invent detail missing from a small source photo.</p>
+ </div>
+</aside>
+</section>
+</main>
+<footer><div class="wrap">AI Background Remover · Browser-based processing · Subas Ghimire</div></footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+let sourceURL='',resultURL='',resultBlob=null,format='png',size='4k',busy=false;
+const fileInput=$('file'),drop=$('drop'),preview=$('preview'),status=$('status'),bar=$('bar'),download=$('download');
+function say(t,p=0){status.textContent=t;bar.style.width=Math.max(0,Math.min(100,p))+'%'}
+function clearURLs(){if(sourceURL)URL.revokeObjectURL(sourceURL);if(resultURL)URL.revokeObjectURL(resultURL);sourceURL='';resultURL='';resultBlob=null}
+function setPreview(){preview.innerHTML='';const img=document.createElement('img');img.alt='Background removed preview';img.src=$('showOriginal').checked?sourceURL:resultURL;preview.append(img)}
+async function processFile(file){
+ if(!file||!file.type.startsWith('image/')){say('Please choose a JPG, PNG or WEBP image.');return}
+ if(busy)return;busy=true;download.disabled=true;$('reset').disabled=true;clearURLs();sourceURL=URL.createObjectURL(file);$('showOriginal').checked=false;preview.innerHTML='<div class="empty">Preparing your photo…</div>';say('Loading image…',3);
+ try{
+  say('Loading high-quality AI model… (first use only)',8);
+  const {removeBackground}=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const useGPU=!!(navigator.gpu);
+  const config={model:'isnet_fp16',device:useGPU?'gpu':'cpu',output:{format:'image/png',quality:1},progress:(key,current,total)=>{if(total>0)say('Loading AI model… '+Math.round(current/total*100)+'%',8+Math.round(current/total*32));}};
+  say(useGPU?'Removing background with GPU acceleration…':'Removing background…',42);
+  let blob;
+  try{blob=await removeBackground(file,config)}catch(gpuError){if(!useGPU)throw gpuError;say('Switching to compatibility mode…',45);blob=await removeBackground(file,{...config,device:'cpu'});}
+
+  resultBlob=blob;resultURL=URL.createObjectURL(blob);setPreview();say('Background removed — original subject pixels preserved. Choose export settings.',100);download.disabled=false;$('reset').disabled=false;
+ }catch(err){console.error(err);preview.innerHTML='<div class="empty">Could not remove the background. Check your connection and try another photo.</div>';say('Processing failed. Please retry or use a smaller image.');}
+ finally{busy=false}
+}
+fileInput.addEventListener('change',e=>{if(e.target.files?.[0])processFile(e.target.files[0]);e.target.value=''});
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});drop.addEventListener('dragleave',()=>drop.classList.remove('over'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');processFile(e.dataTransfer.files?.[0])});
+window.addEventListener('paste',e=>{const items=[...(e.clipboardData?.items||[])];const item=items.find(x=>x.type.startsWith('image/'));if(item){const f=item.getAsFile();if(f)processFile(f)}});
+$('showOriginal').addEventListener('change',()=>{if(resultURL)setPreview()});
+document.querySelectorAll('[data-size]').forEach(b=>b.addEventListener('click',()=>{size=b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('active',x===b))}));
+document.querySelectorAll('[data-format]').forEach(b=>b.addEventListener('click',()=>{format=b.dataset.format;document.querySelectorAll('[data-format]').forEach(x=>x.classList.toggle('active',x===b))}));
+download.addEventListener('click',async()=>{
+ if(!resultBlob)return;download.disabled=true;say('Preparing download…',90);
+ try{
+  const img=new Image();img.src=resultURL;await img.decode();
+  const scale=size==='4k'?3840/Math.max(img.naturalWidth,img.naturalHeight):1;
+  const w=Math.max(1,Math.round(img.naturalWidth*scale)),h=Math.max(1,Math.round(img.naturalHeight*scale));
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');
+  if(format==='jpg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,format==='png'?'image/png':'image/jpeg',.96));
+  if(!blob)throw new Error('Export failed');
+  const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='background-removed-'+(size==='4k'?'4k':'original')+'.'+format;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Download ready · '+w+' × '+h+' px',100);
+ }catch(e){console.error(e);say('Could not export this image. Please try again.')}
+ finally{download.disabled=false}
+});
+$('reset').addEventListener('click',()=>{clearURLs();preview.innerHTML='<div class="empty">Your transparent result will appear here</div>';fileInput.value='';download.disabled=true;$('reset').disabled=true;say('Ready for a photo.',0)});
+</script>
+</body></html>
