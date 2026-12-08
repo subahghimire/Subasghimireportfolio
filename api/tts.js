@@ -35,6 +35,8 @@ export default async function handler(req, res) {
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
     const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
     const voiceName = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
+    const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
     if (text.length > 8000) return res.status(413).json({ error: "एक पटकमा ८,००० characters सम्मको text मात्र राख्नुहोस्।" });
     if (!languages.includes(language)) return res.status(400).json({ error: "नेपाली, हिन्दी वा English भाषा छान्नुहोस्।" });
@@ -48,7 +50,23 @@ export default async function handler(req, res) {
       detailed: "Deliver as a detailed news report, measured pace and clear emphasis on facts.",
       documentary: "Deliver as a documentary news narration, warm, steady and authoritative."
     }[style];
-    const prompt = "Read the following text exactly as written in " + languageName + ". " + styleGuide + " Use natural pronunciation, clear diction and medium pace. Preserve the original wording. Do not translate, summarize, add an introduction, or speak any instructions.\n\n" + text;
+    const emotionGuide = {
+        "neutral": "Use a natural, neutral conversational delivery.",
+        "sad": "Use a clearly sad, sorrowful and subdued emotional delivery, with gentle pauses. Do not exaggerate.",
+        "emotional": "Use a heartfelt, deeply emotional and expressive delivery with natural emphasis.",
+        "crying": "Use a tearful, trembling, near-crying delivery while keeping every word intelligible.",
+        "comedy": "Use a playful, humorous, lively comedic delivery with expressive timing and light pauses.",
+        "happy": "Use a genuinely happy, warm, smiling and upbeat delivery.",
+        "angry": "Use a firm, angry and frustrated delivery with controlled intensity; do not shout excessively.",
+        "romantic": "Use a soft, warm, affectionate and intimate romantic delivery.",
+        "motivational": "Use an inspiring, confident and uplifting motivational delivery with strong emphasis.",
+        "suspense": "Use a tense, mysterious suspenseful delivery, slower pacing and deliberate pauses.",
+        "whisper": "Whisper softly and intimately while keeping the words understandable.",
+        "energetic": "Use a high-energy, enthusiastic and dynamic delivery.",
+        "calm": "Use a soothing, gentle, relaxed and reassuring delivery.",
+        "serious": "Use a serious, authoritative and composed delivery."
+    }[emotion];
+    const prompt = "Read the following text exactly as written in " + languageName + ". " + styleGuide + " " + emotionGuide + " Use natural pronunciation, clear diction and suitable pacing. Preserve the original wording. Do not translate, summarize, add an introduction, or speak any instructions.\n\n" + text;
 
     let data = null;
     let lastStatus = 502;
