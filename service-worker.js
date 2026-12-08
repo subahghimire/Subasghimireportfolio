@@ -1,8 +1,8 @@
 /* SG Portfolio service worker — network-first pages, safe offline cache, no API/private caching. */
-const CACHE_NAME = "sg-portfolio-v108";
+const CACHE_NAME = "sg-portfolio-v109";
 
 const CORE = [
-  "./", "./index.html", "./subas-ghimire.html", "./hi.html",
+  "./", "./index.html", "./subas-ghimire.html", "./hi.html", "./IMG-20260718-WA0001.webp",
   "./pro-workspace.html", "./launchpad.html", "./studio.html",
   "./creator-tools.html", "./creative-workspace.html",
   "./newsroom-graphics-studio.html", "./news-thumbnail-maker.html",
