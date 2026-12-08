@@ -1,0 +1,53 @@
+/* Clean premium portfolio theme — graphite, jade and warm ivory. */
+:root{
+ --bg:#0b1114;--bg-2:#10191d;--panel:rgba(20,31,35,.82);--panel-2:rgba(25,39,43,.9);
+ --line:rgba(153,198,187,.16);--line-2:rgba(188,213,202,.32);
+ --ink:#f2f3ed;--muted:#a9b8b2;--accent:#77c8b7;--accent-soft:#c4e5d9;--accent-deep:#287d70;
+ --cyan:#9bd8cb;--warm:#d9bd8a;
+ --sg-bg:#0b1114;--sg-bg-soft:#10191d;--sg-surface:#152126;--sg-surface-2:#1b2b30;
+ --sg-border:rgba(177,211,199,.14);--sg-border-hot:rgba(119,200,183,.42);
+ --sg-text:#f2f3ed;--sg-muted:#a9b8b2;--sg-red:#77c8b7;--sg-red2:#287d70;--sg-red-soft:#c4e5d9;
+}
+body{background:#0b1114!important;color:#f2f3ed!important}
+body::before{background:
+ radial-gradient(ellipse 58rem 38rem at 84% -8%,rgba(79,151,136,.18),transparent 68%),
+ radial-gradient(ellipse 44rem 34rem at 0% 46%,rgba(61,111,105,.12),transparent 72%),
+ radial-gradient(ellipse 40rem 28rem at 60% 110%,rgba(163,143,105,.08),transparent 70%),
+ linear-gradient(145deg,#0b1114 0%,#111c20 52%,#0a1013 100%)!important}
+::selection{background:#287d70;color:#fff}
+a{color:inherit}
+.mark,.icon-btn{border-color:var(--line-2)!important;color:var(--accent-soft)!important}
+.mark{background:linear-gradient(145deg,rgba(119,200,183,.2),rgba(119,200,183,.035))!important}
+.nav .links>a:hover,.nav-more>summary:hover,.nav-more[open]>summary{background:rgba(119,200,183,.08)!important}
+.nav-cta,.btn.primary,.button.primary,.cta,.submit{
+ background:linear-gradient(115deg,#287d70,#4ca996 62%,#9acdbb)!important;
+ color:#081411!important;border-color:rgba(196,229,217,.22)!important;
+ box-shadow:0 10px 30px rgba(40,125,112,.22)!important}
+.nav-cta:hover,.btn.primary:hover,.button.primary:hover,.cta:hover,.submit:hover{box-shadow:0 15px 38px rgba(40,125,112,.32)!important}
+.btn.secondary,.button.secondary{border-color:var(--line-2)!important}
+.btn.secondary:hover,.button.secondary:hover{border-color:var(--accent)!important;background:rgba(119,200,183,.07)!important;color:var(--accent-soft)!important}
+.kicker,.eyebrow,.section-top .kicker,.num,.hero-status,.tag,.badge{color:var(--accent-soft)!important}
+.dot{background:var(--accent)!important;box-shadow:0 0 12px rgba(119,200,183,.7)!important}
+.hero h1 em,.about-grid h2 em,.tools-grid h2 em,.contact h2 em{color:#c4e5d9!important}
+.hero h1{ text-shadow:0 0 44px rgba(119,200,183,.13)!important}
+.orbit,.photo{border-color:rgba(153,211,194,.28)!important}
+.orbit i{background:#c4e5d9!important;box-shadow:0 0 16px #77c8b7!important}
+.photo{box-shadow:0 45px 110px rgba(0,0,0,.5),0 0 65px rgba(79,151,136,.14)!important}
+.float-tag{color:var(--accent-soft)!important;border-color:var(--line-2)!important}
+.marquee{background:linear-gradient(90deg,rgba(119,200,183,.07),transparent 35%,transparent 65%,rgba(119,200,183,.07))!important}
+.marquee-group b,.footer-mark span{color:#9bd8cb!important}
+:where(.work,.svc,.contact,.process,.tool,.job,.faq details,.panel,.tool-panel,.toolcard,.card,.case,.facts,.cta-card,.stat,.feature,.feature-card,.service-card,.result,.form-card,.box,.section-card){
+ border-color:var(--line)!important;background:linear-gradient(150deg,rgba(24,39,43,.94),rgba(13,22,25,.97))!important}
+:where(.work,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard):hover{border-color:var(--sg-border-hot)!important;box-shadow:0 20px 50px rgba(0,0,0,.28),0 0 24px rgba(119,200,183,.06)!important}
+:where(.work-art,.preview,.thumb,.visual,.card-image,.tool-preview){background:radial-gradient(ellipse at 80% 100%,rgba(119,200,183,.16),transparent 60%),linear-gradient(140deg,rgba(255,255,255,.035),rgba(119,200,183,.035))!important}
+:where(input,textarea,select,.field input,.field textarea,.field select,.chat-form textarea){border-color:var(--line)!important}
+:where(input,textarea,select):focus{outline:2px solid rgba(119,200,183,.45)!important;border-color:var(--accent)!important}
+:where(.chip,.tag,.badge,.status,.hero-status){border-color:var(--line-2)!important;background:rgba(119,200,183,.055)!important}
+:where(.progress,.scroll-progress){background:linear-gradient(90deg,#287d70,#77c8b7,#d9bd8a)!important}
+:where(.nav-more-menu,.dropdown,.menu-popover){background:#142126!important;border-color:var(--line-2)!important}
+:where(.nav-more-column a:hover,.tool-link:hover,.menu-item:hover){background:rgba(119,200,183,.08)!important;border-color:var(--sg-border-hot)!important}
+body.light-mode{--bg:#f3f5f1;--ink:#1b2926;--muted:#65756e;--accent:#287d70;--accent-soft:#287d70;--line:rgba(40,80,68,.14);background:#f3f5f1!important;color:#1b2926!important}
+body.light-mode::before{background:radial-gradient(ellipse 58rem 38rem at 84% -8%,rgba(119,200,183,.18),transparent 68%),linear-gradient(145deg,#f5f7f3,#eaf1ec 58%,#f7f8f5)!important}
+body.light-mode :where(.work,.svc,.contact,.process,.tool,.job,.faq details,.panel,.tool-panel,.toolcard,.card,.case,.facts,.cta-card,.stat,.feature,.feature-card,.service-card,.result,.form-card,.box,.section-card){background:linear-gradient(150deg,#fff,#edf3ef)!important;color:#1b2926!important}
+body.light-mode .nav-more-menu{background:#fff!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
