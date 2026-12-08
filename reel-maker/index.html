@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="Turn a supported video file link or local video into a 30–50 second vertical Reel. Preview, trim and export in your browser.">
+<title>AI Reel Maker | Subas Ghimire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#14151c;--line:#ffffff20;--ink:#f7f7fb;--muted:#a4a7b3;--red:#e5253a;--pink:#ff8792}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -5%,#a0162938,transparent 38%),var(--bg);color:var(--ink);font:15px/1.55 "DM Sans",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.top{border-bottom:1px solid var(--line);background:#09090de8;backdrop-filter:blur(16px)}nav{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font:700 13px "Space Grotesk";letter-spacing:.14em}.brand small{display:block;color:var(--muted);font:600 9px "DM Sans";letter-spacing:.16em}.navlinks{display:flex;gap:18px;font-size:12px;color:#ddd}
+.hero{padding:40px 0 24px}.eyebrow{color:var(--pink);font:700 10px ui-monospace,monospace;letter-spacing:.17em}.hero h1{font:700 clamp(38px,6vw,64px)/1.02 "Space Grotesk";letter-spacing:-.055em;margin:12px 0}.hero h1 em{font-style:normal;color:#ff6674}.hero p{max-width:720px;color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;align-items:start;padding-bottom:54px}.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#191a23,#101117);overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head h2{font:700 16px "Space Grotesk";margin:0}.tag{font:700 9px ui-monospace,monospace;letter-spacing:.12em;color:var(--pink)}.content{padding:18px;display:grid;gap:14px}.field{display:grid;gap:7px}.field label{font:700 9px ui-monospace,monospace;letter-spacing:.13em;color:#c7c8d0}.field input[type=url],.field input[type=number]{width:100%;min-width:0;background:#090b11;color:#fff;border:1px solid #ffffff2b;border-radius:9px;padding:12px;outline:none}.field input:focus{border-color:#ff6674}.filepick{border:1px dashed #ffffff40;border-radius:10px;padding:13px;background:#090b1180}.filepick input{width:100%;color:var(--muted);font-size:12px}.hint{font-size:11px;color:var(--muted);margin:0}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid #ffffff25;border-radius:999px;padding:11px 16px;background:linear-gradient(120deg,#b7192a,#ef3b4d);color:white;font:700 10px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}.btn.secondary{background:#ffffff08}.btn:disabled{opacity:.45;cursor:not-allowed}.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.range-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted)}input[type=range]{width:100%;accent-color:#ef3b4d}.preview-wrap{padding:18px;display:grid;justify-items:center;gap:12px}.stage{width:min(100%,300px);aspect-ratio:9/16;border-radius:14px;background:#050509;border:1px solid #ffffff26;overflow:hidden;display:grid;place-items:center;position:relative}.stage canvas{width:100%;height:100%;object-fit:contain}.placeholder{position:absolute;text-align:center;padding:22px;color:#a4a7b3;font-size:12px}.placeholder strong{display:block;color:white;font:700 14px "Space Grotesk";margin-bottom:6px}.preview-video{width:100%;max-height:220px;background:#000;border-radius:10px}.status{min-height:18px;color:#ff9da5;font-size:11px;white-space:pre-wrap}.progress{height:6px;background:#ffffff18;border-radius:99px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b7192a,#ff8792);transition:width .15s}.result{display:none;border:1px solid #ffffff24;border-radius:10px;padding:12px;background:#090b11}.result.show{display:grid;gap:9px}.result a{color:#ff9da5;font-weight:700;font-size:12px}.legal{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:11px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{padding-top:30px}.preview-wrap{order:-1}.stage{width:min(68vw,280px)}}@media(max-width:520px){.wrap{width:calc(100% - 22px)}nav{min-height:58px}.navlinks{gap:10px;font-size:10px}.content{padding:13px}.panel-head{padding:14px}.row2{grid-template-columns:1fr}.hero h1{font-size:42px}}
+</style>
+<link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>AI REEL MAKER</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="index.html">Portfolio</a></div></nav></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">VIDEO LINK → VERTICAL SHORT</div><h1>AI Reel <em>Maker.</em></h1><p>Paste a direct video-file link or choose a video from your phone. Trim a 30–50 second section, preview the 9:16 crop and export it.</p></section>
+<div class="layout">
+<section class="panel">
+<div class="panel-head"><h2>1. Import &amp; prepare</h2><span class="tag">30–50 SEC · 9:16</span></div>
+<div class="content">
+<div class="field"><label for="youtubeUrl">YOUTUBE VIDEO LINK</label><input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><div class="actions"><button class="btn" id="showYoutube" type="button">SHOW YOUTUBE VIDEO</button></div><div id="youtubeFrameWrap" hidden style="width:100%;aspect-ratio:16/9;background:#050509;border:1px solid #ffffff26;border-radius:10px;overflow:hidden"><iframe id="youtubeFrame" title="YouTube video preview" width="100%" height="100%" style="border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="hint">Paste a YouTube link and the video preview will appear here. To trim and export a Reel, select the original MP4/WebM file from your device below. YouTube links cannot be downloaded or extracted by this tool.</p></div>
+<div class="field"><label for="videoUrl">DIRECT VIDEO FILE LINK (OPTIONAL)</label><input id="videoUrl" type="url" placeholder="https://example.com/video.mp4" autocomplete="url"><div class="actions"><button class="btn secondary" id="loadUrl" type="button">LOAD VIDEO FILE</button></div><p class="hint">Direct MP4/WebM URLs only; the host must allow browser access (CORS).</p></div>
+<div class="field"><label for="videoFile">OR SELECT A VIDEO FROM YOUR DEVICE</label><div class="filepick"><input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"></div><p class="hint">Your local file stays in this browser. No upload to a server.</p></div>
+<video id="sourceVideo" class="preview-video" controls playsinline preload="metadata" hidden></video>
+<div class="row2">
+<div class="field"><label for="clipLength">REEL LENGTH</label><div class="range-row"><span>Clip duration</span><strong id="lengthLabel">30 sec</strong></div><input id="clipLength" type="range" min="30" max="50" step="1" value="30"></div>
+<div class="field"><label for="startTime">START TIME (SECONDS)</label><input id="startTime" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<div class="field"><div class="range-row"><span>Trim start</span><strong id="trimLabel">00:00</strong></div><input id="trimRange" type="range" min="0" max="0" step="0.1" value="0"></div>
+<div class="actions"><button class="btn secondary" id="previewClip" type="button" disabled>PREVIEW CLIP</button><button class="btn" id="exportClip" type="button" disabled>EXPORT REEL</button></div>
+<div class="progress" aria-label="Export progress"><span id="progressFill"></span></div>
+<div class="status" id="status" role="status" aria-live="polite">Paste a YouTube link to preview it, then choose the original MP4/WebM file to trim and export.</div>
+<div class="result" id="result"><strong>Reel export ready</strong><a id="downloadLink" download="subas-reel.webm">DOWNLOAD REEL</a><span class="hint" id="exportInfo"></span></div>
+</div>
+</section>
+<aside class="panel">
+<div class="panel-head"><h2>2. Vertical preview</h2><span class="tag">1080 × 1920</span></div>
+<div class="preview-wrap"><div class="stage"><canvas id="previewCanvas" width="1080" height="1920"></canvas><div class="placeholder" id="placeholder"><strong>9:16 REEL PREVIEW</strong>Import a video to see the vertical crop</div></div><p class="hint">Center crop · 30 FPS · original audio where browser capture supports it</p></div>
+</aside>
+</div>
+<div class="legal">YouTube links are displayed using the official embedded player. To trim and export, select the original MP4/WebM video file you own or have permission to edit. This tool does not download or extract videos from YouTube. MP4 is offered when supported by your browser; otherwise export uses WebM.</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),video=$('sourceVideo'),canvas=$('previewCanvas'),ctx=canvas.getContext('2d'),status=$('status');
+let objectUrl='',raf=0,recorder=null,blobUrl='',loaded=false,exporting=false;
+const setStatus=s=>status.textContent=s;
+const fmt=s=>{s=Math.max(0,Number(s)||0);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function draw(){if(!loaded||video.readyState<2)return;const vw=video.videoWidth,vh=video.videoHeight;if(!vw||!vh)return;const target=9/16,source=vw/vh;let sx=0,sy=0,sw=vw,sh=vh;if(source>target){sw=vh*target;sx=(vw-sw)/2}else{sh=vw/target;sy=(vh-sh)/2}ctx.fillStyle='#050509';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(video,sx,sy,sw,sh,0,0,canvas.width,canvas.height);raf=requestAnimationFrame(draw)}
+function updateTrim(){const dur=video.duration||0,max=Math.max(0,dur-Number($('clipLength').value));$('trimRange').max=max;$('startTime').max=max;$('startTime').value=Math.min(Number($('startTime').value)||0,max).toFixed(1);$('trimRange').value=$('startTime').value;$('trimLabel').textContent=fmt($('startTime').value);$('previewClip').disabled=!loaded||dur<30;$('exportClip').disabled=!loaded||dur<30||exporting;if(dur<30)setStatus('This video is shorter than 30 seconds. Choose a longer source video.');else setStatus('Video ready · '+fmt(dur)+' · choose a 30–50 second section.')}
+function attachSource(src,crossOrigin){loaded=false;video.pause();video.hidden=false;video.removeAttribute('src');video.load();if(crossOrigin)video.crossOrigin='anonymous';else video.removeAttribute('crossorigin');video.src=src;video.load();$('result').classList.remove('show');$('placeholder').hidden=false;setStatus('Loading video metadata…')}
+video.addEventListener('loadedmetadata',()=>{loaded=true;$('placeholder').hidden=true;updateTrim();cancelAnimationFrame(raf);draw()});
+video.addEventListener('loadeddata',()=>{cancelAnimationFrame(raf);draw()});
+video.addEventListener('play',()=>{cancelAnimationFrame(raf);draw()});
+video.addEventListener('error',()=>{loaded=false;$('previewClip').disabled=true;$('exportClip').disabled=true;setStatus('Could not load this video. Check that the link is a direct MP4/WebM file and permits CORS, or choose the file from your device.')});
+function youtubeId(raw){try{const u=new URL(raw);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be','youtube-nocookie.com','www.youtube-nocookie.com'].includes(u.hostname))return '';let id='';if(u.hostname==='youtu.be')id=u.pathname.split('/').filter(Boolean)[0]||'';else if(u.pathname==='/watch')id=u.searchParams.get('v')||'';else{const parts=u.pathname.split('/').filter(Boolean);if(['shorts','embed','live'].includes(parts[0]))id=parts[1]||''}return /^[A-Za-z0-9_-]{11}$/.test(id)?id:''}catch(e){return ''}}
+$('showYoutube').addEventListener('click',()=>{const raw=$('youtubeUrl').value.trim(),id=youtubeId(raw);if(!id){$('youtubeFrameWrap').hidden=true;$('youtubeFrame').src='about:blank';setStatus('Paste a valid YouTube video, Shorts or youtu.be link.');return}$('youtubeFrame').src='https://www.youtube-nocookie.com/embed/'+id;$('youtubeFrameWrap').hidden=false;setStatus('YouTube preview loaded in the tool. To trim/export, choose the original video file from your device.');});
+$('loadUrl').addEventListener('click',()=>{const raw=$('videoUrl').value.trim();if(!raw){setStatus('Paste a direct MP4/WebM file URL first.');return}try{const u=new URL(raw);if(!['http:','https:'].includes(u.protocol))throw 0;attachSource(u.href,true)}catch(e){setStatus('Enter a valid http or https video-file URL.')}});
+$('videoFile').addEventListener('change',()=>{const file=$('videoFile').files&&$('videoFile').files[0];if(!file)return;if(!file.type.startsWith('video/')){setStatus('Please choose a valid video file.');return}if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=URL.createObjectURL(file);attachSource(objectUrl,false)});
+$('clipLength').addEventListener('input',()=>{$('lengthLabel').textContent=$('clipLength').value+' sec';if(loaded)updateTrim()});
+$('startTime').addEventListener('input',()=>{const v=Math.max(0,Math.min(Number($('startTime').value)||0,Number($('trimRange').max)||0));$('trimRange').value=v;$('trimLabel').textContent=fmt(v)});
+$('trimRange').addEventListener('input',()=>{$('startTime').value=Number($('trimRange').value).toFixed(1);$('trimLabel').textContent=fmt($('trimRange').value)});
+let previewStopFrame=0;
+$('previewClip').addEventListener('click',async()=>{if(!loaded)return;const start=Number($('startTime').value)||0,length=Number($('clipLength').value);cancelAnimationFrame(previewStopFrame);video.pause();video.currentTime=start;const begin=()=>{video.removeEventListener('seeked',begin);video.play().then(()=>{setStatus('Previewing the selected '+length+' second section.');const stop=()=>{if(video.currentTime>=start+length){video.pause();setStatus('Preview finished.');return}previewStopFrame=requestAnimationFrame(stop)};previewStopFrame=requestAnimationFrame(stop)}).catch(()=>setStatus('Tap Play on the video preview to start playback.'))};if(Math.abs(video.currentTime-start)<.03)begin();else video.addEventListener('seeked',begin,{once:true})});
+function mimeChoice(){const types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return types.find(t=>MediaRecorder.isTypeSupported(t))||''}
+$('exportClip').addEventListener('click',async()=>{if(!loaded||exporting)return;if(!window.MediaRecorder||!canvas.captureStream){setStatus('This browser does not support video export. Try a recent Chrome browser.');return}
+const length=Number($('clipLength').value),start=Number($('startTime').value)||0;if(start+length>(video.duration||0)+.05){setStatus('Selected range exceeds the source video.');return}
+exporting=true;$('exportClip').disabled=true;$('previewClip').disabled=true;$('progressFill').style.width='0%';$('result').classList.remove('show');if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
+const mime=mimeChoice(),stream=canvas.captureStream(30);let sourceStream=null;
+try{if(typeof video.captureStream==='function'){sourceStream=video.captureStream();sourceStream.getAudioTracks().forEach(t=>stream.addTrack(t))}}catch(e){}
+try{recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6500000}:undefined)}catch(e){exporting=false;updateTrim();setStatus('This browser could not start video export. Try Chrome or select another video format.');return}
+const chunks=[];recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+recorder.onerror=()=>{exporting=false;updateTrim();setStatus('Export failed. Try a shorter source file or another browser.')};
+recorder.onstop=()=>{const type=recorder.mimeType||mime||'video/webm',blob=new Blob(chunks,{type});blobUrl=URL.createObjectURL(blob);const ext=type.includes('mp4')?'mp4':'webm';$('downloadLink').href=blobUrl;$('downloadLink').download='subas-reel-'+length+'s.'+ext;$('exportInfo').textContent=ext.toUpperCase()+' · '+(blob.size/1024/1024).toFixed(1)+' MB · '+length+' seconds';$('result').classList.add('show');$('progressFill').style.width='100%';exporting=false;stream.getTracks().forEach(t=>t.stop());if(sourceStream)sourceStream.getTracks().forEach(t=>t.stop());updateTrim();setStatus('Export complete. Your Reel is ready to download.')};
+video.pause();video.currentTime=start;
+const ready=()=>{video.removeEventListener('seeked',ready);ctx.drawImage(video,0,0,canvas.width,canvas.height);recorder.start(250);video.play().then(()=>{const began=performance.now();const tick=()=>{const elapsed=Math.min(length,Math.max(0,video.currentTime-start));$('progressFill').style.width=(elapsed/length*100)+'%';if(elapsed>=length-.04||performance.now()-began>length*1000+1800){video.pause();if(recorder.state!=='inactive')recorder.stop();return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}).catch(()=>{if(recorder.state!=='inactive')recorder.stop();setStatus('Video playback was blocked. Tap the source video Play button once, then export again.')})};
+if(Math.abs(video.currentTime-start)<.03)ready();else video.addEventListener('seeked',ready,{once:true});
+});
+window.addEventListener('beforeunload',()=>{if(objectUrl)URL.revokeObjectURL(objectUrl);if(blobUrl)URL.revokeObjectURL(blobUrl);cancelAnimationFrame(raf)});
+})();
+</script>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+</body></html>
