@@ -14,7 +14,7 @@
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"></head>
 <body>
-<header class="top"><nav class="wrap nav"><a class="brand" href="index.html">SUBAS GHIMIRE<small>CREATIVE WORKSPACE</small></a><div class="navlinks"><a href="index.html">Home</a><a href="admin.html">Admin</a></div></nav></header>
+<header class="top"><nav class="wrap nav"><a class="brand" href="index.html">SUBAS GHIMIRE<small>CREATIVE WORKSPACE</small></a><div class="navlinks"><a href="index.html">Home</a><a href="admin.html">Admin</a></div><a href="media-library.html">Media Library</a></nav></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">NEWSROOM · DESIGN · POST-PRODUCTION</div><h1>Your Creative <em>Workspace.</em></h1><p>समाचार डिजाइन, फोटो पोस्ट, भिडियो इफेक्ट, Voice Reader र दैनिक editing tools एउटै ठाउँमा। पुरानो Portfolio डिजाइन जस्ताको तस्तै राखिएको छ — यो छुट्टै workspace हो।</p></section>
 <div class="clockbar"><div><span>KATHMANDU · NEPAL TIME</span><br><strong id="clock">--:--:--</strong></div><div><span id="date">Loading date…</span><br><span>UTC +5:45 · 24-HOUR FORMAT</span></div></div>
@@ -46,4 +46,4 @@ function makePost(){const facts=$('facts').value.trim();if(!facts){$('status').t
 $('generate').addEventListener('click',makePost);$('copy').addEventListener('click',async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('status').textContent='पोस्ट copy भयो।'}catch(e){const r=document.createRange();r.selectNodeContents($('output'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='Text select भयो — Copy गर्नुहोस्।'}});$('clear').addEventListener('click',()=>{$('facts').value='';$('tags').value='';$('output').textContent='';$('output').classList.remove('show');$('copy').disabled=true;generated='';$('status').textContent='फाराम खाली गरियो।'});})();
 </script>
 <script>(()=>{const q=document.getElementById('toolSearch');if(!q)return;const cards=[...document.querySelectorAll('#toolGrid .card')];q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!v||(card.dataset.search+' '+card.textContent).toLowerCase().includes(v);card.hidden=!show;if(show)n++});document.getElementById('toolCount').textContent=n+' TOOLS FOUND'})})();</script>
-</body></html>
+<script src="assets/site-sounds.js?v=1" defer></script></body></html>
