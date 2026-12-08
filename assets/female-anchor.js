@@ -23,7 +23,7 @@ function draw(w,h,level,t){
  ctx.fillStyle="#172333";ctx.fillRect(w*.04,h*.91,w*.92,h*.09);ctx.fillStyle="#b88b51";ctx.fillRect(w*.04,h*.91,w*.92,3*u);
 }
 btn.disabled=!api.audioUrl;
-const voiceBtn=document.getElementById("generateVoice");voiceBtn?.addEventListener("click",()=>{btn.disabled=true;status.textContent="AI audio बनेपछि यहाँ क्लिक गर्नुहोस्।"});
+const voiceBtn=document.getElementById("generateVoice");voiceBtn?.addEventListener("click",()=>{btn.disabled=true;status.textContent="AI audio बनेपछि यहाँ क्लिक गर्नुहोस्।"});api.audio?.addEventListener("loadeddata",()=>{if(api.audioUrl){btn.disabled=false;status.textContent="AI audio तयार भयो। अब Generate Female Anchor Video थिच्नुहोस्।"}});
 document.getElementById("voiceText")?.addEventListener("input",()=>{btn.disabled=true;status.textContent="Script परिवर्तन भयो। नयाँ audio generate गर्नुहोस्।"});
 btn.addEventListener("click",async()=>{
  const audio=api.audio;if(!api.audioUrl||!audio?.src){status.textContent="पहिले AI Voice Audio तयार गर्नुहोस्।";return}
