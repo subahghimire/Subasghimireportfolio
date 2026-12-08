@@ -1,0 +1,75 @@
+/* SG Advanced Portfolio — refined cinematic depth, responsive polish, low-motion safe. */
+:root{
+  --sg-adv-blue:#75bfff;
+  --sg-adv-cyan:#a8e9f5;
+  --sg-adv-violet:#a99bff;
+  --sg-adv-glass:rgba(10,20,37,.72);
+  --sg-adv-edge:rgba(151,199,255,.22);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip}
+header{background:rgba(7,13,26,.78)!important;border-bottom:1px solid var(--sg-adv-edge)!important}
+.nav{min-height:72px}
+.nav .brand{gap:13px}
+.nav .mark{box-shadow:0 0 0 1px rgba(190,225,255,.25),0 8px 28px rgba(76,145,255,.22)!important}
+.nav .links>a,.nav-more>summary{transition:color .2s ease,opacity .2s ease}
+.nav-more-menu{border:1px solid var(--sg-adv-edge)!important;box-shadow:0 24px 70px rgba(0,0,0,.42)!important;backdrop-filter:blur(22px)}
+.hero{position:relative;isolation:isolate}
+.hero-copy{max-width:680px}
+.hero h1{font-size:clamp(3.6rem,8.4vw,7.8rem);line-height:.91;letter-spacing:-.078em}
+.hero h1 em{background:linear-gradient(100deg,#e5f6ff 0%,var(--sg-adv-blue) 48%,var(--sg-adv-violet) 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .lead{max-width:56ch;font-size:clamp(15px,1.35vw,18px);line-height:1.8}
+.hero-status{gap:12px;flex-wrap:wrap}
+.hero-clock{border:1px solid var(--sg-adv-edge);border-radius:999px;padding:7px 11px;background:rgba(12,26,47,.56)}
+.portrait-area{min-width:0}
+.orbit{border-color:rgba(126,190,255,.3);box-shadow:0 0 0 14px rgba(83,147,255,.025),0 0 70px rgba(76,145,255,.13)}
+.photo{isolation:isolate;border:1px solid rgba(179,220,255,.48)!important;box-shadow:0 35px 100px rgba(0,0,0,.48),0 0 0 7px rgba(91,154,255,.05),0 0 72px rgba(73,143,255,.18)!important}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transform:translateZ(0);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.photo:hover img{transform:scale(1.025);filter:saturate(1.06) contrast(1.04)}
+.photo-label{backdrop-filter:blur(16px);border-top:1px solid rgba(172,218,255,.2)}
+.float-tag{backdrop-filter:blur(18px);border-color:var(--sg-adv-edge)!important}
+.marquee{border-color:var(--sg-adv-edge)!important}
+.credits{border-bottom:1px solid var(--sg-adv-edge)}
+.block{scroll-margin-top:92px}
+.section-top .num{color:rgba(142,198,255,.6)!important}
+.work,.svc,.process,.job,.faq details,.tool,.contact{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.work{background:linear-gradient(150deg,rgba(17,31,53,.9),rgba(8,15,28,.96))!important;border-color:var(--sg-adv-edge)!important}
+.work:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 26px rgba(77,144,255,.1)!important}
+.work-art{border-bottom:1px solid rgba(151,199,255,.15)}
+.work-text h3{letter-spacing:-.035em}
+.btn,.nav-cta{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.btn:active,.nav-cta:active{transform:translateY(1px) scale(.99)}
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--sg-adv-cyan)!important;outline-offset:4px!important}
+img{height:auto}
+@media(min-width:1200px){
+  .hero{gap:clamp(56px,7vw,112px)}
+  .portrait-area{min-height:600px}
+  .photo{width:min(82%,410px)}
+}
+@media(max-width:900px){
+  .hero{gap:28px}
+  .portrait-area{min-height:430px}
+  .photo{width:min(78%,340px)}
+  .block{gap:32px}
+}
+@media(max-width:640px){
+  .wrap{width:min(100% - 32px, var(--max))}
+  .hero{padding-top:58px!important;gap:10px}
+  .hero h1{font-size:clamp(3.5rem,16vw,5.6rem)}
+  .hero-status{align-items:flex-start}
+  .hero-clock{font-size:9px}
+  .portrait-area{min-height:350px;margin-top:4px}
+  .photo{width:min(74%,290px)}
+  .float-tag{right:0;bottom:12px;font-size:8px}
+  .block{padding:68px 0;gap:22px}
+  .section-top{position:static}
+  .work-grid{grid-template-columns:1fr}
+  .work-art{height:180px}
+  .credits{grid-template-columns:1fr;gap:12px;text-align:center}
+  .credits ul{gap:12px}
+  .credits .aside{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
