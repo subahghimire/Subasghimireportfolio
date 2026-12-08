@@ -187,3 +187,85 @@ body.light-mode :where(.work,.svc,.contact,.process,.tool,.job,.faq details,.pan
 body.light-mode .nav-more-menu{background:#fff!important}
 @media(max-width:700px){.orbit{animation-duration:60s!important}.photo{will-change:auto!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* SG CINEMATIC NEXUS — immersive portfolio layer, lightweight by design */
+:root{
+ --nexus-blue:#7892ff;--nexus-cyan:#7cdcf2;--nexus-violet:#a58cff;
+ --nexus-glass:rgba(15,25,49,.68);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#070b18!important;isolation:isolate}
+body::before{
+ position:fixed!important;inset:0!important;pointer-events:none!important;z-index:-1!important;
+ background:
+  radial-gradient(ellipse 42rem 32rem at 78% 12%,rgba(89,112,235,.23),transparent 68%),
+  radial-gradient(ellipse 34rem 28rem at 4% 62%,rgba(34,173,205,.13),transparent 70%),
+  radial-gradient(ellipse 34rem 26rem at 92% 88%,rgba(139,99,232,.12),transparent 70%),
+  linear-gradient(135deg,#070b18 0%,#0d1731 48%,#080d1c 100%)!important;
+}
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(rgba(151,174,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(151,174,255,.045) 1px,transparent 1px);
+ background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+header{background:rgba(7,11,24,.78)!important;backdrop-filter:blur(22px)!important;border-bottom:1px solid rgba(151,174,255,.14)!important}
+.nav{min-height:76px}
+.mark{border-radius:15px!important;box-shadow:0 0 28px rgba(120,146,255,.18),inset 0 1px rgba(255,255,255,.16)!important}
+.nav-cta,.btn.primary{position:relative;overflow:hidden}
+.nav-cta::after,.btn.primary::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent,rgba(255,255,255,.35),transparent);transition:transform .7s}
+.nav-cta:hover::after,.btn.primary:hover::after{transform:translateX(120%)}
+.hero{min-height:min(790px,calc(100svh - 76px));align-items:center;position:relative;isolation:isolate;padding-top:clamp(64px,9vw,124px);padding-bottom:clamp(70px,10vw,130px)}
+.hero::before{content:"";position:absolute;z-index:-1;inset:7% -5% 3% 30%;border-radius:48%;background:radial-gradient(ellipse,rgba(84,110,220,.16),rgba(22,133,165,.06) 42%,transparent 70%);filter:blur(12px);pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(4.2rem,9.4vw,9.2rem)!important;line-height:.88!important;letter-spacing:-.085em!important;max-width:760px;text-wrap:balance}
+.hero h1 em{background:linear-gradient(100deg,#e7edff 2%,#8ca4ff 48%,#7cdcf2 95%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hero .lead{max-width:590px;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.85}
+.hero-status{backdrop-filter:blur(12px)}
+.portrait-area{perspective:1000px;transform-style:preserve-3d}
+.portrait-area .photo{transform:rotateY(-7deg) rotateX(2deg);transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
+.portrait-area:hover .photo{transform:rotateY(0) rotateX(0) translateY(-7px);box-shadow:0 48px 110px rgba(0,0,0,.52),0 0 70px rgba(82,111,224,.2)!important}
+.portrait-area .orbit{animation:sgNexusOrbit 34s linear infinite}
+@keyframes sgNexusOrbit{to{transform:rotate(360deg)}}
+.float-tag{backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.marquee{border-top:1px solid rgba(151,174,255,.09);border-bottom:1px solid rgba(151,174,255,.09);backdrop-filter:blur(12px)}
+.block{position:relative}
+.section-top{border-color:rgba(151,174,255,.15)!important}
+.section-body{position:relative}
+.work-grid{perspective:1200px}
+.work{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s!important}
+.work::before,.sg-skill-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 80% 0%,rgba(124,220,242,.16),transparent 48%);transition:opacity .45s}
+.work:hover{transform:translateY(-9px) rotateX(1.2deg)!important}
+.work:hover::before,.sg-skill-card:hover::before{opacity:1}
+.work-art{min-height:190px;position:relative;overflow:hidden}
+.work-art::after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(150,177,255,.22);border-radius:50%;right:-54px;bottom:-130px;box-shadow:0 0 0 22px rgba(150,177,255,.035),0 0 0 48px rgba(150,177,255,.025);transition:transform .7s}
+.work:hover .work-art::after{transform:scale(1.22) translate(-8px,-8px)}
+:where(.work,.svc,.tool,.job,.faq details,.panel,.tool-panel,.toolcard,.card,.case,.feature-card,.service-card,.form-card,.section-card){backdrop-filter:blur(14px)}
+.sg-skill-card{position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.sg-skill-card:hover{transform:translateY(-5px);border-color:rgba(124,220,242,.38)!important}
+.contact{position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:360px;height:360px;right:-130px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(120,146,255,.18),transparent 68%);pointer-events:none}
+footer{border-top:1px solid rgba(151,174,255,.14)!important}
+.reveal,.sg-upgrade-reveal{will-change:transform,opacity}
+:focus-visible{outline:2px solid #7cdcf2!important;outline-offset:4px!important}
+@media(min-width:1000px){
+ .hero{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:clamp(30px,5vw,90px)}
+ .portrait-area{max-width:580px;justify-self:end}
+ .work-grid{gap:22px}
+}
+@media(max-width:700px){
+ body::after{background-size:48px 48px;opacity:.16}
+ .hero{min-height:auto;padding-top:72px;padding-bottom:82px;gap:48px}
+ .hero::before{inset:12% -20% 28% 4%}
+ .hero h1{font-size:clamp(3.65rem,17vw,5.4rem)!important;line-height:.91!important}
+ .portrait-area .photo{transform:none}
+ .work:hover{transform:translateY(-3px)!important}
+ .work-art{min-height:150px}
+ .nav{backdrop-filter:blur(18px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .portrait-area .orbit{animation:none!important}
+ .portrait-area .photo,.work,.sg-skill-card{transition:none!important;transform:none!important}
+ .nav-cta::after,.btn.primary::after{display:none}
+}
