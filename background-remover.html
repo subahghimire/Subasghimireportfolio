@@ -31,7 +31,7 @@
   <div class="setting"><label>Export size</label><div class="choices"><button class="choice" data-size="original">Original</button><button class="choice active" data-size="4k">4K · 3840px</button></div><small>4K keeps the photo's aspect ratio and scales the longest edge to 3840px.</small></div>
   <div class="setting"><label>File format</label><div class="choices"><button class="choice active" data-format="png">PNG · Transparent</button><button class="choice" data-format="jpg">JPG · White background</button></div></div>
   <button class="btn download" id="download" disabled>DOWNLOAD IMAGE ↓</button>
-  <p class="note">Background removal runs in your browser after the AI model loads. The first run may take a little longer and needs an internet connection. 4K export enlarges pixels; it cannot restore detail absent from the original.</p>
+  <p class="note">Uses a high-quality AI segmentation model, with WebGPU acceleration when your browser supports it. The first run downloads the model; later runs reuse the browser cache. 4K export preserves the cutout but cannot invent detail missing from a small source photo.</p>
  </div>
 </aside>
 </section>
@@ -39,21 +39,24 @@
 <footer><div class="wrap">AI Background Remover · Browser-based processing · Subas Ghimire</div></footer>
 <script type="module">
 const $=id=>document.getElementById(id);
-let sourceURL='',resultURL='',resultBlob=null,originalImage=null,format='png',size='4k',busy=false;
+let sourceURL='',resultURL='',resultBlob=null,format='png',size='4k',busy=false;
 const fileInput=$('file'),drop=$('drop'),preview=$('preview'),status=$('status'),bar=$('bar'),download=$('download');
 function say(t,p=0){status.textContent=t;bar.style.width=Math.max(0,Math.min(100,p))+'%'}
-function clearURLs(){if(sourceURL)URL.revokeObjectURL(sourceURL);if(resultURL)URL.revokeObjectURL(resultURL);sourceURL='';resultURL='';resultBlob=null;originalImage=null}
+function clearURLs(){if(sourceURL)URL.revokeObjectURL(sourceURL);if(resultURL)URL.revokeObjectURL(resultURL);sourceURL='';resultURL='';resultBlob=null}
 function setPreview(){preview.innerHTML='';const img=document.createElement('img');img.alt='Background removed preview';img.src=$('showOriginal').checked?sourceURL:resultURL;preview.append(img)}
 async function processFile(file){
  if(!file||!file.type.startsWith('image/')){say('Please choose a JPG, PNG or WEBP image.');return}
  if(busy)return;busy=true;download.disabled=true;$('reset').disabled=true;clearURLs();sourceURL=URL.createObjectURL(file);$('showOriginal').checked=false;preview.innerHTML='<div class="empty">Preparing your photo…</div>';say('Loading image…',3);
  try{
-  originalImage=await createImageBitmap(file);
-  say('Loading AI background remover…',8);
-  const {removeBackground}=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-  say('Removing background… keep this tab open.',12);
-  const blob=await removeBackground(file,{output:{format:'image/png',quality:1},progress:(key,current,total)=>{if(total>0)say('Processing image… '+Math.round(current/total*100)+'%',12+Math.round(current/total*78));}});
-  resultBlob=blob;resultURL=URL.createObjectURL(blob);setPreview();say('Background removed successfully. Choose your export settings.',100);download.disabled=false;$('reset').disabled=false;
+  say('Loading high-quality AI model… (first use only)',8);
+  const {removeBackground}=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const useGPU=!!(navigator.gpu);
+  const config={model:'isnet_fp16',device:useGPU?'gpu':'cpu',output:{format:'image/png',quality:1},progress:(key,current,total)=>{if(total>0)say('Loading AI model… '+Math.round(current/total*100)+'%',8+Math.round(current/total*32));}};
+  say(useGPU?'Removing background with GPU acceleration…':'Removing background…',42);
+  let blob;
+  try{blob=await removeBackground(file,config)}catch(gpuError){if(!useGPU)throw gpuError;say('Switching to compatibility mode…',45);blob=await removeBackground(file,{...config,device:'cpu'});}
+
+  resultBlob=blob;resultURL=URL.createObjectURL(blob);setPreview();say('Background removed — original subject pixels preserved. Choose export settings.',100);download.disabled=false;$('reset').disabled=false;
  }catch(err){console.error(err);preview.innerHTML='<div class="empty">Could not remove the background. Check your connection and try another photo.</div>';say('Processing failed. Please retry or use a smaller image.');}
  finally{busy=false}
 }
