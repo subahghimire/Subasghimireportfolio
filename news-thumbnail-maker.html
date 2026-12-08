@@ -403,7 +403,7 @@ document.addEventListener("paste",function(event){
  let imageFile=null;
  for(let i=0;i<items.length;i++){
   const item=items[i];
-  if(item.kind==="file"&&/^image\\/(png|jpeg|webp|gif)$/.test(item.type)){
+  if(item.kind==="file"&&/^image\/(png|jpeg|webp|gif)$/.test(item.type)){
    imageFile=item.getAsFile();if(imageFile)break;
   }
  }
