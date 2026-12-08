@@ -52,18 +52,7 @@ body.light-mode :where(.work,.svc,.contact,.process,.tool,.job,.faq details,.pan
 body.light-mode .nav-more-menu{background:#fff!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* Refined premium layout + paired creator studios */
-.creator-studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.creator-studio-card{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;gap:13px;padding:clamp(22px,3vw,34px);overflow:hidden;border:1px solid var(--line-2);border-radius:22px;background:linear-gradient(145deg,rgba(25,43,46,.96),rgba(12,21,24,.98));text-decoration:none;box-shadow:0 18px 48px rgba(0,0,0,.2);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.creator-studio-card:before{content:"";position:absolute;inset:auto -50px -100px auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(119,200,183,.16),transparent 68%);pointer-events:none}
-.creator-studio-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 28px rgba(119,200,183,.08)}
-.creator-studio-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line-2);border-radius:14px;background:rgba(119,200,183,.1);color:var(--accent-soft);font-size:25px}
-.creator-studio-label{color:var(--accent-soft);font-size:10px;font-weight:700;letter-spacing:.16em}
-.creator-studio-card strong{font:600 clamp(24px,3vw,34px)/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
-.creator-studio-card p{max-width:44ch;margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-.creator-studio-action{margin-top:auto;padding-top:10px;color:var(--accent-soft);font-size:10px;font-weight:700;letter-spacing:.12em}
-.creator-studio-card:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-@media(max-width:680px){.creator-studio-grid{grid-template-columns:1fr;gap:12px}.creator-studio-card{min-height:225px;padding:22px;border-radius:18px}}
+
 /* Keep motion lightweight on phones and low-power devices */
 @media(max-width:700px){.orbit,.marquee-track{animation-duration:48s!important}.photo{will-change:auto!important}.reveal{transition-duration:.35s!important}}
 @media(prefers-reduced-motion:reduce){.creator-studio-card{transition:none!important}}
