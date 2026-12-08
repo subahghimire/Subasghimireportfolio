@@ -299,7 +299,7 @@ document.addEventListener("paste",function(event){
  if(items){
   for(let i=0;i<items.length;i++){
    const item=items[i];
-   if(item.kind==="file"&&/^image\\/(png|jpeg|webp|gif)$/.test(item.type)){
+   if(item.kind==="file"&&/^image\/(png|jpeg|webp|gif)$/.test(item.type)){
     imageFile=item.getAsFile();
     if(imageFile)break;
    }
@@ -307,7 +307,7 @@ document.addEventListener("paste",function(event){
  }
  if(!imageFile&&clipboard.files){
   for(let i=0;i<clipboard.files.length;i++){
-   if(/^image\\/(png|jpeg|webp|gif)$/.test(clipboard.files[i].type)){
+   if(/^image\/(png|jpeg|webp|gif)$/.test(clipboard.files[i].type)){
     imageFile=clipboard.files[i];break;
    }
   }
