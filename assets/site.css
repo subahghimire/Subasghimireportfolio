@@ -618,3 +618,17 @@ body.light-mode::before{background:radial-gradient(900px 620px at 80% -12%,rgba(
 body.light-mode .contact{background:radial-gradient(ellipse at 100% 0%,rgba(244,63,94,.13),transparent 56%),linear-gradient(160deg,var(--panel),var(--bg-2))}
 body.light-mode .btn.primary,body.light-mode .nav-cta{background:linear-gradient(115deg,#9f1239,#e11d48);box-shadow:0 10px 28px rgba(190,24,93,.2)}
 @media(hover:hover) and (pointer:fine){.photo:hover{box-shadow:0 50px 140px rgba(0,0,0,.62),0 0 90px rgba(244,63,94,.24)}}
+
+
+/* Hero intro typewriter — restored on first page load */
+.hero .h1-intro.typewriter-ready{min-height:1.2em;white-space:nowrap}
+.hero .h1-intro.typewriter-ready::after{content:"";display:inline-block;width:1px;height:1em;margin-left:5px;vertical-align:-.12em;background:var(--accent-soft);animation:sgTypeCaret .8s steps(1,end) infinite}
+.hero .hero-copy .hero-status{animation:sgIntroRise .7s ease both}
+.hero .hero-copy h1{animation:sgIntroRise .85s .12s ease both}
+.hero .hero-copy .lead{animation:sgIntroRise .9s .24s ease both}
+@keyframes sgTypeCaret{50%{opacity:0}}
+@keyframes sgIntroRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .hero .h1-intro.typewriter-ready::after{display:none}
+ .hero .hero-copy .hero-status,.hero .hero-copy h1,.hero .hero-copy .lead{animation:none!important;opacity:1;transform:none}
+}
