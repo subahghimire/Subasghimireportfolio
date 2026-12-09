@@ -326,7 +326,7 @@ async function searchOnlinePhotos(){
  const query=$("photoSearchInput").value.trim();
  if(!query){$("photoSearchStatus").textContent="पहिले फोटो खोज्ने शब्द लेख्नुहोस्।";return}
  const status=$("photoSearchStatus"),results=$("photoSearchResults"),button=$("photoSearchBtn");
- button.disabled=true;button.textContent="SEARCHING…";status.textContent="Searching Wikimedia Commons…";results.innerHTML="";
+ button.disabled=true;button.textContent="SEARCHING…";status.textContent="Searching photos…";results.innerHTML="";
  try{
   const params=new URLSearchParams({action:"query",generator:"search",gsrsearch:"filetype:bitmap "+query,gsrnamespace:"6",gsrlimit:"12",prop:"imageinfo",iiprop:"url|extmetadata",iiurlwidth:"520",format:"json",origin:"*"});
   const response=await fetch("https://commons.wikimedia.org/w/api.php?"+params.toString());
@@ -339,20 +339,20 @@ async function searchOnlinePhotos(){
    const image=document.createElement("img");image.loading="lazy";image.alt=page.title;image.crossOrigin="anonymous";image.src=info.thumburl;
    const label=document.createElement("span");label.textContent=page.title.replace(/^File:/,"").replace(/_/g," ");
    card.appendChild(image);card.appendChild(label);
-   card.addEventListener("click",function(){loadOnlinePhoto(info.thumburl,page.title,info.descriptionurl||"");});
+   card.addEventListener("click",function(){loadOnlinePhoto(info.thumburl,page.title);});
    results.appendChild(card);
   });
   status.textContent=results.children.length+" photos found · Select a photo to place it in the thumbnail.";
  }catch(error){status.textContent="Photo search failed: "+error.message+". Please try again."}
  finally{button.disabled=false;button.textContent="SEARCH PHOTOS"}
 }
-function loadOnlinePhoto(url,title,sourceUrl){
+function loadOnlinePhoto(url,title){
  const status=$("photoSearchStatus"),img=new Image();img.crossOrigin="anonymous";
  status.textContent="Loading selected photo…";
  img.onload=function(){
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=""}
   photo=img;photoOffsetX=0;photoOffsetY=0;draw();
-  status.textContent="Photo added: "+title.replace(/^File:/,"").replace(/_/g," ")+(sourceUrl?" · View source: "+sourceUrl:"");
+  status.textContent="Photo added to thumbnail.";
   setStatus("Online photo added. Drag it in the preview to reposition.");
  };
  img.onerror=function(){status.textContent="Could not load this photo. Try another result or upload a photo."};
