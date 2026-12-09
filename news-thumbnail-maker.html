@@ -101,7 +101,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .photo-search-status{font-size:10px;color:#c4c6d1;line-height:1.45;min-height:14px}
 @media(max-width:560px){.photo-search-row{grid-template-columns:1fr}.photo-search .btn{min-height:42px}.photo-results{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-result img{height:105px}}
 </style>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
+<link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1"><link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="newsroom-graphics-studio.html">Graphics Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
@@ -126,6 +126,12 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button>
 </div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
+<div class="field bg-remover-card">
+ <div class="bg-remover-heading"><span class="bg-remover-icon">✂</span><div><strong>AI BACKGROUND REMOVER</strong><small>TRANSPARENT PNG · FREE · IN BROWSER</small></div></div>
+ <p class="note">फोटोको background हटाएर transparent PNG बनाउनुहोस्। पहिलो पटक AI model डाउनलोड हुन केही समय लाग्न सक्छ। फोटो तपाईंको browser मै process हुन्छ।</p>
+ <div class="actions"><button class="btn" id="removeBgBtn" type="button" disabled>✦ REMOVE BACKGROUND</button><button class="btn secondary" id="downloadCutoutBtn" type="button" disabled>DOWNLOAD CUTOUT PNG</button></div>
+ <div class="bg-remover-progress" id="removeBgStatus" role="status" aria-live="polite">पहिले फोटो upload गर्नुहोस्।</div>
+</div>
 <div class="field"><span class="field-label">Search photos online</span>
  <div class="photo-search">
   <div class="photo-search-row"><input id="photoSearchInput" type="search" maxlength="100" placeholder="Search photos (e.g. Balen Shah, Nepal parliament)" aria-label="Search photos online"><button class="btn small" id="photoSearchBtn" type="button">SEARCH PHOTOS</button></div>
@@ -178,7 +184,7 @@ const templates={
  business:{base:"#101812",accent:"#d6ad50",gradient:["#09130f","#36543a","#111810"]},
  sports:{base:"#171018",accent:"#ff6b35",gradient:["#10121b","#642b1b","#171018"]},
 };
-let template="breaking",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
+let template="breaking",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline",sourcePhotoFile=null,cutoutBlob=null;
 let lastW=1080,lastH=1080;
 let layers=[
 {id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},
@@ -369,7 +375,39 @@ function updateSelected(){
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
 document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("accentColor").value=templates[template].accent;$("backgroundStyle").value="red";applyFormatLayout();syncLayerControls();draw()})});
-$("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
+$("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}sourcePhotoFile=file;cutoutBlob=null;$("removeBgBtn").disabled=false;$("downloadCutoutBtn").disabled=true;$("removeBgStatus").textContent="फोटो तयार छ। Background हटाउन बटन थिच्नुहोस्।";if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
+$("removeBgBtn").addEventListener("click",async function(){
+ if(!sourcePhotoFile){$("removeBgStatus").textContent="पहिले device बाट फोटो upload गर्नुहोस्।";return}
+ const button=$("removeBgBtn"),download=$("downloadCutoutBtn"),status=$("removeBgStatus");
+ button.disabled=true;download.disabled=true;button.textContent="PROCESSING…";status.textContent="AI model load हुँदैछ। पहिलो पटक केही समय लाग्न सक्छ…";
+ try{
+  const module=await import("https://esm.sh/@imgly/background-removal@1.5.5?bundle");
+  const removeBackground=module.default||module.removeBackground;
+  if(typeof removeBackground!=="function")throw new Error("Background remover engine load भएन।");
+  const result=await removeBackground(sourcePhotoFile,{
+   model:"medium",
+   publicPath:"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/",
+   output:{format:"image/png",quality:1},
+   progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;status.textContent="AI background हटाउँदैछ… "+pct+"%"}
+  });
+  cutoutBlob=result instanceof Blob?result:new Blob([result],{type:"image/png"});
+  if(!cutoutBlob.size)throw new Error("खाली PNG बन्यो। अर्को फोटो प्रयास गर्नुहोस्।");
+  if(photoUrl)URL.revokeObjectURL(photoUrl);
+  photoUrl=URL.createObjectURL(cutoutBlob);
+  const cutoutImage=new Image();
+  await new Promise((resolve,reject)=>{cutoutImage.onload=resolve;cutoutImage.onerror=()=>reject(new Error("Transparent PNG preview load भएन।"));cutoutImage.src=photoUrl});
+  photo=cutoutImage;sourcePhotoFile=new File([cutoutBlob],"background-removed.png",{type:"image/png"});
+  photoOffsetX=0;photoOffsetY=0;$("photoZoom").value=100;$("photoFit").value="contain";
+  draw();download.disabled=false;
+  status.textContent="✓ Background हटाइयो। Transparent PNG तयार भयो; अब thumbnail मा मिलाउनुहोस् वा cutout डाउनलोड गर्नुहोस्।";
+  setStatus("Background removed successfully. Transparent PNG is ready.");
+ }catch(error){console.error("Background removal failed",error);status.textContent="Background हटाउन सकिएन: "+(error.message||"network/model समस्या")+". इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।"}
+ finally{button.disabled=false;button.textContent="✦ REMOVE BACKGROUND"}
+});
+$("downloadCutoutBtn").addEventListener("click",function(){
+ if(!cutoutBlob)return;
+ const url=URL.createObjectURL(cutoutBlob),a=document.createElement("a");a.href=url;a.download="background-removed.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+});
 async function searchOnlinePhotos(){
  const query=$("photoSearchInput").value.trim();
  if(!query){$("photoSearchStatus").textContent="पहिले फोटो खोज्ने शब्द लेख्नुहोस्।";return}
@@ -450,7 +488,7 @@ function stopDrag(e){
 }
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=48;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=true;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";sourcePhotoFile=null;cutoutBlob=null;$("removeBgBtn").disabled=true;$("downloadCutoutBtn").disabled=true;$("removeBgStatus").textContent="पहिले फोटो upload गर्नुहोस्।";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=48;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=true;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
 </script>
