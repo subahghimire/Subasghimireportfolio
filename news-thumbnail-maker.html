@@ -348,8 +348,8 @@ function applyFormatLayout(){
   sports:{align:"center",y:.72,subY:.84,width:.84,size:.075,font:"Impact, sans-serif"}
  };
  const L=layouts[template]||layouts.breaking;
- if(h){h.x=L.align==="center"?W/2:L.align==="right"?W*.92:W*.08;h.y=H*L.y;h.size=W*L.size;h.maxWidth=W*L.width;h.align=L.align;h.weight="900";h.color="#ffffff";h.shadow="strong";if(L.font)h.font=L.font;}
- if(sub){sub.x=h?h.x:W*.08;sub.y=H*L.subY;sub.size=W*(L.size*.68);sub.maxWidth=W*L.width;sub.align=L.align;sub.weight="900";sub.color="#ffffff";sub.shadow="soft";sub.visible=$("showSubheadline").checked;}
+ if(h){h.x=L.align==="center"?W/2:L.align==="right"?W*.92:W*.08;h.y=H*L.y;h.size=W*L.size;h.maxWidth=W*L.width;h.align=L.align;h.weight="900";h.color="#ffffff";h.shadow="strong";h.font=L.font||"Arial, sans-serif";}
+ if(sub){sub.x=h?h.x:W*.08;sub.y=H*L.subY;sub.size=W*(L.size*.68);sub.maxWidth=W*L.width;sub.align=L.align;sub.font=L.font||"Arial, sans-serif";sub.weight="900";sub.color="#ffffff";sub.shadow="soft";sub.visible=$("showSubheadline").checked;}
 }
 function syncLayerControls(){
  const select=$("layerSelect"),previous=selectedId;select.innerHTML="";
