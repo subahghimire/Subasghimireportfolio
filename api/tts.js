@@ -91,15 +91,28 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: blockReason ? "Gemini ले यो text audio मा बदल्न अस्वीकार गर्‍यो: " + blockReason : "AI ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।" });
     }
 
-    const pcm = Buffer.from(encoded, "base64");
-    if (!pcm.length) return res.status(502).json({ error: "AI ले खाली audio फर्कायो।" });
+    const rawPcm = Buffer.from(encoded, "base64");
+    if (!rawPcm.length) return res.status(502).json({ error: "AI ले खाली audio फर्कायो।" });
     const sampleRate = 24000;
+    // Gemini can end with a short harsh PCM tail. Fade the final 140 ms smoothly
+    // and add a small silent pad so mobile audio players do not click at EOF.
+    const usableBytes = rawPcm.length - (rawPcm.length % 2);
+    const pcm = Buffer.from(rawPcm.subarray(0, usableBytes));
+    const fadeSamples = Math.min(Math.floor(sampleRate * 0.14), pcm.length / 2);
+    const fadeStart = pcm.length / 2 - fadeSamples;
+    for (let i = 0; i < fadeSamples; i++) {
+      const gain = Math.pow(1 - (i + 1) / fadeSamples, 1.7);
+      const offset = (fadeStart + i) * 2;
+      pcm.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(pcm.readInt16LE(offset) * gain))), offset);
+    }
+    const tailSilence = Buffer.alloc(Math.floor(sampleRate * 0.08) * 2);
+    const cleanPcm = Buffer.concat([pcm, tailSilence]);
     const channels = 1;
     const bitsPerSample = 16;
     const byteRate = sampleRate * channels * bitsPerSample / 8;
-    const wav = Buffer.alloc(44 + pcm.length);
+    const wav = Buffer.alloc(44 + cleanPcm.length);
     wav.write("RIFF", 0);
-    wav.writeUInt32LE(36 + pcm.length, 4);
+    wav.writeUInt32LE(36 + cleanPcm.length, 4);
     wav.write("WAVE", 8);
     wav.write("fmt ", 12);
     wav.writeUInt32LE(16, 16);
@@ -110,8 +123,8 @@ export default async function handler(req, res) {
     wav.writeUInt16LE(channels * bitsPerSample / 8, 32);
     wav.writeUInt16LE(bitsPerSample, 34);
     wav.write("data", 36);
-    wav.writeUInt32LE(pcm.length, 40);
-    pcm.copy(wav, 44);
+    wav.writeUInt32LE(cleanPcm.length, 40);
+    cleanPcm.copy(wav, 44);
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Content-Length", String(wav.length));
     res.setHeader("Cache-Control", "no-store");
