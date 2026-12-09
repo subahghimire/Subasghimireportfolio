@@ -63,4 +63,5 @@ $('reset').onclick=()=>{$('zoom').value=1;$('shift').value=0;$('headline').value
 $('download').onclick=()=>{try{const a=document.createElement('a');a.download='news-post-1229x1536.png';a.href=c.toDataURL('image/png');a.click();$('status').textContent='High-resolution PNG download तयार भयो।'}catch(e){$('status').textContent='Export असफल भयो।'}};
 document.fonts&&document.fonts.ready.then(draw);draw();
 })();
-</script></body></html>
+</script><script src="/assets/ui-feedback.js?v=1"></script>
+</body></html>
