@@ -101,7 +101,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .photo-search-status{font-size:10px;color:#c4c6d1;line-height:1.45;min-height:14px}
 @media(max-width:560px){.photo-search-row{grid-template-columns:1fr}.photo-search .btn{min-height:42px}.photo-results{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-result img{height:105px}}
 </style>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1"></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v5.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="effects.html">Effects</a><a href="newsroom-graphics-studio.html">Graphics Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
@@ -110,7 +110,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">1:1 · FACEBOOK POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">Default cinematic design · upload a photo to begin</span><span id="dimensionLabel">1080 × 1080 px</span></div><p class="note" style="margin-top:8px">🔒 Text र सबै design shapes lock छन्। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट ठूलो/सानो बनाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square" selected>Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait">Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
-<div class="field"><span class="field-label">Design template</span><div class="template-grid">
+<div class="field"><span class="field-label">Full composition templates · 13 unique designs</span><div class="template-grid">
 <button class="template" type="button" data-template="breaking" aria-pressed="true"><i class="template-swatch"></i>BREAKING</button>
 <button class="template" type="button" data-template="debate" aria-pressed="false"><i class="template-swatch"></i>POLITICAL</button>
 <button class="template" type="button" data-template="interview" aria-pressed="false"><i class="template-swatch"></i>INTERVIEW</button>
@@ -140,7 +140,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
  </div>
 </div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
-<div class="field"><label for="overlay">Photo overlay</label><input id="overlay" type="range" min="0" max="90" value="48"></div>
+
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingText" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> BREAKING text देखाउने</label><label for="breakingText">BREAKING text आफूअनुसार राख्नुहोस्</label><input id="breakingText" type="text" maxlength="32" value="BREAKING NEWS" placeholder="जस्तै: BREAKING NEWS"></div>
 <div class="two"><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingShape" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> BREAKING shape</label></div><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showAccentLine" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> Vertical shape</label></div></div>
 <div class="section-line"></div>
@@ -222,7 +222,112 @@ function renderLayer(layer){
  ctx.restore();
  hitBoxes.push({id:layer.id,left:left-14,top:top-14,right:left+maxLine+14,bottom:layer.y+Math.max(0,lines.length-1)*lineHeight+14});
 }
-function drawTemplateGraphics(W,H,accent){const A=accent||"#ed2638",s=Math.min(W,H);ctx.save();ctx.lineCap="round";const line=(x,y,x2,y2,w=5,c=A,a=.6)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()};const ring=(x,y,r,w=5,c=A,a=.5)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()};const box=(x,y,w,h,c=A,a=.2)=>{ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.restore()};switch(template){case"breaking":box(0,0,W,H*.025,A,.95);for(let i=0;i<5;i++)line(W*(.72+i*.055),0,W*(.64+i*.055),H*.13,Math.max(5,s*.012),"#fff",.28);break;case"debate":box(W*.49,0,W*.02,H,"#fff",.48);box(W*.035,H*.12,W*.37,H*.055,"#d94b56",.8);box(W*.595,H*.12,W*.37,H*.055,"#2686c7",.8);line(W*.05,H*.2,W*.45,H*.2,5,"#d94b56",.85);line(W*.55,H*.2,W*.95,H*.2,5,"#2686c7",.85);break;case"interview":ctx.globalAlpha=.72;ctx.strokeStyle=A;ctx.lineWidth=Math.max(5,s*.009);ctx.strokeRect(W*.055,H*.07,W*.89,H*.72);ctx.globalAlpha=1;ring(W*.82,H*.26,s*.14,Math.max(5,s*.012),"#31b8d2",.7);line(W*.07,H*.83,W*.34,H*.83,7,"#31b8d2",.9);break;case"documentary":ctx.globalAlpha=.7;ctx.strokeStyle=A;ctx.lineWidth=Math.max(4,s*.006);ctx.strokeRect(W*.035,H*.035,W*.93,H*.92);ctx.fillStyle=A;for(let y=H*.07;y<H*.91;y+=H*.085){ctx.fillRect(W*.045,y,W*.018,H*.035);ctx.fillRect(W*.937,y,W*.018,H*.035)}ctx.globalAlpha=1;line(W*.09,H*.13,W*.42,H*.13,3,A,.9);break;case"viral":ring(W*.78,H*.25,s*.2,Math.max(8,s*.025),"#c084fc",.55);ring(W*.78,H*.25,s*.145,Math.max(5,s*.012),"#f0abfc",.8);for(let i=0;i<4;i++)line(W*(.58+i*.09),H*.05,W*(.77+i*.09),H*.23,Math.max(5,s*.012),"#a855f7",.55);break;case"exclusive":ctx.globalAlpha=.9;ctx.strokeStyle="#d7b36a";ctx.lineWidth=Math.max(5,s*.012);ctx.strokeRect(W*.04,H*.04,W*.92,H*.92);ctx.fillStyle="#d7b36a";ctx.fillRect(W*.04,H*.04,W*.018,H*.92);ctx.globalAlpha=1;box(W*.73,H*.08,W*.21,H*.08,"#d7b36a",.9);break;case"election":box(0,H*.045,W,H*.035,"#dc143c",.95);box(0,H*.08,W,H*.025,"#fff",.9);box(0,H*.105,W,H*.025,"#123b91",.95);ctx.globalAlpha=.75;ctx.strokeStyle="#fff";ctx.lineWidth=7;ctx.strokeRect(W*.76,H*.24,W*.16,H*.16);line(W*.79,H*.28,W*.84,H*.35,8,"#fff",.9);line(W*.84,H*.35,W*.9,H*.26,8,"#fff",.9);break;case"world":ring(W*.78,H*.25,s*.22,Math.max(6,s*.012),"#29b6dc",.75);ring(W*.78,H*.25,s*.15,Math.max(4,s*.009),"#29b6dc",.6);ctx.globalAlpha=.65;ctx.strokeStyle="#29b6dc";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(W*.78,H*.25,s*.08,s*.22,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(W*.78,H*.25,s*.22,s*.075,0,0,Math.PI*2);ctx.stroke();break;case"live":box(0,H*.90,W,H*.065,"#06171b",.98);box(0,H*.90,W*.18,H*.065,"#00c6b2",.98);ring(W*.09,H*.932,s*.012,Math.max(5,s*.008),"#fff",.95);line(W*.23,H*.932,W*.9,H*.932,5,"#00c6b2",.8);break;case"crime":ctx.globalAlpha=.9;ctx.fillStyle="#f6c945";ctx.beginPath();ctx.moveTo(W*.68,0);ctx.lineTo(W*.78,0);ctx.lineTo(W*.58,H*.22);ctx.lineTo(W*.48,H*.22);ctx.closePath();ctx.fill();ring(W*.82,H*.25,s*.09,6,"#f6c945",.8);line(W*.7,H*.25,W*.94,H*.25,4,"#f6c945",.8);line(W*.82,H*.13,W*.82,H*.37,4,"#f6c945",.8);break;case"weather":ring(W*.78,H*.24,s*.2,Math.max(7,s*.014),"#8bd8f4",.5);ring(W*.78,H*.24,s*.14,Math.max(5,s*.01),"#8bd8f4",.65);ring(W*.78,H*.24,s*.075,Math.max(4,s*.008),"#8bd8f4",.85);line(W*.78,H*.02,W*.78,H*.46,3,"#8bd8f4",.5);line(W*.55,H*.24,W*.98,H*.24,3,"#8bd8f4",.5);break;case"business":ctx.globalAlpha=.75;ctx.fillStyle="#d6ad50";[.13,.22,.33,.47].forEach((v,i)=>ctx.fillRect(W*(.57+i*.085),H*(.5-v),W*.045,H*v));ctx.globalAlpha=1;line(W*.58,H*.4,W*.92,H*.12,9,"#d6ad50",.9);line(W*.92,H*.12,W*.89,H*.23,8,"#d6ad50",.9);line(W*.92,H*.12,W*.81,H*.14,8,"#d6ad50",.9);break;case"sports":for(let i=0;i<6;i++)line(W*(.54+i*.055),H*.04,W*(.82+i*.035),H*.3,Math.max(7,s*.018),"#ff6b35",.42);box(W*.68,H*.34,W*.25,H*.13,"#ff6b35",.85);line(W*.71,H*.405,W*.9,H*.405,5,"#fff",.9);break;}ctx.restore()}
+function drawTemplateGraphics(W,H,accent){
+ const A=accent||"#ed2638",s=Math.min(W,H),p=(v)=>v*W,q=(v)=>v*H;
+ const fill=(x,y,w,h,c,a=1)=>{ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.restore()};
+ const line=(x,y,x2,y2,w,c,a=1)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap="square";ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()};
+ const poly=(pts,c,a=1)=>{ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(v=>ctx.lineTo(v[0],v[1]));ctx.closePath();ctx.fill();ctx.restore()};
+ const ring=(x,y,r,w,c,a=1)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()};
+ const panel=(y,h,c,a=.94)=>{fill(0,y,W,h,c,a);fill(0,y,W,Math.max(5,H*.006),A,.95)};
+ const tag=(x,y,w,h,c,label)=>{fill(x,y,w,h,c,.98);ctx.save();ctx.fillStyle="#fff";ctx.font="900 "+Math.max(13,H*.022)+"px Arial,sans-serif";ctx.textBaseline="middle";ctx.fillText(label,x+H*.018,y+h/2);ctx.restore()};
+ const grid=(x,y,w,h,c,step)=>{ctx.save();ctx.globalAlpha=.16;ctx.strokeStyle=c;ctx.lineWidth=1;for(let xx=x;xx<x+w;xx+=step){ctx.beginPath();ctx.moveTo(xx,y);ctx.lineTo(xx,y+h);ctx.stroke()}for(let yy=y;yy<y+h;yy+=step){ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x+w,yy);ctx.stroke()}ctx.restore()};
+ ctx.save();
+ switch(template){
+ case "breaking":
+  fill(0,0,W,H*.018,A);poly([[0,H*.61],[W,H*.61],[W,H],[0,H]],"#08090e",.94);
+  poly([[W*.72,0],[W,0],[W,H*.26],[W*.88,H*.18]],A,.9);
+  for(let i=0;i<5;i++)line(W*(.73+i*.045),H*.02,W*(.62+i*.045),H*.19,Math.max(5,s*.012),"#fff",.24);
+  tag(W*.055,H*.66,W*.26,H*.055,A,"BREAKING");
+  fill(W*.055,H*.74,W*.16,H*.012,"#fff",.9);fill(W*.23,H*.74,W*.12,H*.012,A,1);
+  break;
+ case "debate":
+  fill(0,0,W*.5,H,"#071b30",.28);fill(W*.5,0,W*.5,H,"#50131d",.25);
+  poly([[W*.5,0],[W*.56,0],[W*.44,H],[W*.5,H]],"#fff",.85);
+  panel(H*.68,H*.32,"#07101d",.97);
+  tag(W*.055,H*.08,W*.22,H*.055,"#b72a3c","OPINION");
+  tag(W*.72,H*.08,W*.22,H*.055,"#176da0","RESPONSE");
+  fill(W*.05,H*.62,W*.39,H*.018,"#d94b56",.95);fill(W*.56,H*.62,W*.39,H*.018,"#2686c7",.95);
+  break;
+ case "interview":
+  panel(H*.69,H*.31,"#06121a",.95);
+  ctx.strokeStyle="#31b8d2";ctx.lineWidth=Math.max(5,s*.009);ctx.strokeRect(W*.045,H*.045,W*.91,H*.61);
+  line(W*.045,H*.12,W*.18,H*.12,Math.max(7,s*.014),"#31b8d2",1);
+  line(W*.82,H*.655,W*.955,H*.655,Math.max(7,s*.014),"#31b8d2",1);
+  ring(W*.84,H*.18,s*.09,Math.max(4,s*.009),"#31b8d2",.8);
+  tag(W*.06,H*.73,W*.25,H*.052,"#087f91","THE INTERVIEW");
+  break;
+ case "documentary":
+  panel(H*.7,H*.3,"#100e0a",.97);
+  ctx.strokeStyle="#d7b36a";ctx.lineWidth=Math.max(4,s*.006);ctx.strokeRect(W*.035,H*.035,W*.93,H*.93);
+  fill(W*.035,H*.035,W*.018,H*.93,"#d7b36a",.95);
+  for(let y=H*.09;y<H*.64;y+=H*.075)fill(W*.045,y,W*.018,H*.028,"#d7b36a",.8);
+  tag(W*.075,H*.74,W*.27,H*.05,"#8c6b35","SPECIAL REPORT");
+  line(W*.075,H*.84,W*.92,H*.84,2,"#d7b36a",.75);
+  break;
+ case "viral":
+  panel(H*.69,H*.31,"#130820",.95);
+  poly([[W*.62,0],[W*.77,0],[W*.48,H*.48],[W*.35,H*.48]],"#7c3aed",.35);
+  poly([[W*.82,0],[W*.94,0],[W*.66,H*.44],[W*.54,H*.44]],"#ec4899",.34);
+  ring(W*.79,H*.25,s*.19,Math.max(9,s*.025),"#c084fc",.55);
+  ring(W*.79,H*.25,s*.12,Math.max(5,s*.012),"#f0abfc",.85);
+  tag(W*.06,H*.75,W*.25,H*.055,"#7c3aed","TRENDING NOW");
+  break;
+ case "exclusive":
+  panel(H*.72,H*.28,"#0b0908",.98);
+  ctx.strokeStyle="#d7b36a";ctx.lineWidth=Math.max(5,s*.012);ctx.strokeRect(W*.035,H*.035,W*.93,H*.93);
+  fill(W*.035,H*.035,W*.025,H*.93,"#d7b36a",.98);
+  tag(W*.66,H*.075,W*.27,H*.06,"#a47a32","EXCLUSIVE");
+  line(W*.07,H*.83,W*.93,H*.83,3,"#d7b36a",.85);
+  break;
+ case "election":
+  fill(0,0,W,H*.035,"#dc143c",.98);fill(0,H*.035,W,H*.025,"#fff",.95);fill(0,H*.06,W,H*.025,"#123b91",.98);
+  panel(H*.68,H*.32,"#07152d",.97);
+  ctx.strokeStyle="#fff";ctx.lineWidth=Math.max(7,s*.012);ctx.strokeRect(W*.78,H*.13,W*.14,H*.14);
+  line(W*.80,H*.2,W*.84,H*.25,Math.max(7,s*.014),"#fff",1);line(W*.84,H*.25,W*.91,H*.15,Math.max(7,s*.014),"#fff",1);
+  tag(W*.055,H*.74,W*.22,H*.05,"#dc143c","ELECTION 2026");
+  break;
+ case "world":
+  panel(H*.7,H*.3,"#041423",.97);grid(W*.52,H*.04,W*.42,H*.58,"#29b6dc",Math.max(22,s*.055));
+  ring(W*.77,H*.28,s*.21,Math.max(6,s*.012),"#29b6dc",.7);ring(W*.77,H*.28,s*.14,Math.max(4,s*.009),"#29b6dc",.7);
+  ctx.save();ctx.strokeStyle="#29b6dc";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(W*.77,H*.28,s*.08,s*.21,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(W*.77,H*.28,s*.21,s*.07,0,0,Math.PI*2);ctx.stroke();ctx.restore();
+  tag(W*.06,H*.76,W*.24,H*.05,"#087ca2","WORLD UPDATE");
+  break;
+ case "live":
+  fill(0,0,W,H*.075,"#031c20",.98);fill(0,0,W*.19,H*.075,"#00a99b",1);ring(W*.095,H*.037,s*.012,Math.max(5,s*.008),"#fff",1);
+  panel(H*.72,H*.28,"#041719",.97);fill(0,H*.91,W,H*.025,"#00c6b2",.95);
+  for(let i=0;i<6;i++)line(W*(.58+i*.055),H*.12,W*(.72+i*.04),H*.27,Math.max(5,s*.01),"#00c6b2",.28);
+  tag(W*.055,H*.77,W*.2,H*.05,"#00a99b","LIVE UPDATE");
+  break;
+ case "crime":
+  panel(H*.69,H*.31,"#10090b",.97);
+  poly([[0,0],[W*.18,0],[0,H*.18]],"#f6c945",.98);poly([[W,0],[W,H*.18],[W*.82,0]],"#f6c945",.98);
+  for(let i=0;i<7;i++){line(W*(.02+i*.04),H*.02,W*(.12+i*.04),H*.12,Math.max(4,s*.008),"#15120a",.9);line(W*(.85+i*.02),H*.02,W*(.95+i*.02),H*.12,Math.max(4,s*.008),"#15120a",.9)}
+  tag(W*.055,H*.75,W*.24,H*.055,"#c51c32","CRIME REPORT");
+  ring(W*.83,H*.25,s*.08,6,"#f6c945",.8);line(W*.83,H*.15,W*.83,H*.35,4,"#f6c945",.8);
+  break;
+ case "weather":
+  panel(H*.7,H*.3,"#061a31",.96);
+  ring(W*.8,H*.23,s*.18,Math.max(7,s*.014),"#8bd8f4",.45);ring(W*.8,H*.23,s*.12,Math.max(5,s*.01),"#8bd8f4",.7);
+  for(let i=0;i<8;i++){const ang=i*Math.PI/4;line(W*.8+Math.cos(ang)*s*.2,H*.23+Math.sin(ang)*s*.2,W*.8+Math.cos(ang)*s*.25,H*.23+Math.sin(ang)*s*.25,5,"#8bd8f4",.7)}
+  tag(W*.055,H*.76,W*.24,H*.05,"#197bb3","WEATHER ALERT");
+  break;
+ case "business":
+  panel(H*.7,H*.3,"#0b1510",.97);
+  grid(W*.52,H*.06,W*.42,H*.57,"#d6ad50",Math.max(22,s*.06));
+  [0.15,.25,.37,.5,.62].forEach((v,i)=>fill(W*(.58+i*.07),H*(.58-v),W*.042,H*v,"#d6ad50",.8));
+  line(W*.56,H*.34,W*.91,H*.11,Math.max(5,s*.01),"#fff",.85);
+  tag(W*.055,H*.76,W*.22,H*.05,"#9b7838","MARKET WATCH");
+  break;
+ case "sports":
+  panel(H*.7,H*.3,"#171016",.97);
+  poly([[W*.53,0],[W*.66,0],[W*.42,H*.48],[W*.3,H*.48]],"#ff6b35",.35);
+  poly([[W*.75,0],[W*.88,0],[W*.64,H*.48],[W*.52,H*.48]],"#ff6b35",.4);
+  fill(W*.72,H*.12,W*.22,H*.13,"#e85a25",.92);fill(W*.75,H*.16,W*.16,H*.045,"#fff",.9);
+  tag(W*.055,H*.76,W*.2,H*.05,"#e85a25","SPORTS DESK");
+  break;
+ }
+ ctx.restore();
+}
 function draw(){
  const d=dimensions(),W=d.w,H=d.h;
  if(W!==lastW||H!==lastH){const sx=W/lastW,sy=H/lastH;layers.forEach(function(l){l.x*=sx;l.y*=sy;l.size=Math.max(16,l.size*sy);l.maxWidth*=sx});lastW=W;lastH=H}
@@ -245,25 +350,9 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // Apply the Photo Overlay slider uniformly to every output format.
- // This sits above the photo and below the editorial text/shape layers.
- const shade=Number($("overlay").value)/100;
- if(shade>0){
-  ctx.save();
-  ctx.fillStyle="rgba(0,0,0,"+shade+")";
-  ctx.fillRect(0,0,W,H);
-  ctx.restore();
- }
  drawTemplateGraphics(W,H,accent);
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
-  const fadeStart=H===1350?680:510;
-  const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
-  darkFade.addColorStop(0,"rgba(0,0,0,0)");
-  darkFade.addColorStop(.28,"rgba(0,0,0,.76)");
-  darkFade.addColorStop(.62,"rgba(0,0,0,.96)");
-  darkFade.addColorStop(1,"#000000");
-  ctx.fillStyle=darkFade;ctx.fillRect(0,fadeStart,W,H-fadeStart);
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=90;k.y=102;k.size=18;k.color="#ffffff";k.align="left";}
   const h=layers.find(function(l){return l.id==="headline"});
@@ -298,13 +387,6 @@ function draw(){
  }else{
   // Keep a subtle lower text-legibility gradient; the slider-controlled
   // full-frame photo darkening has already been applied consistently above.
-  const dark=ctx.createLinearGradient(0,0,0,H);
-  dark.addColorStop(0,"rgba(0,0,0,0)");
-  dark.addColorStop(.30,"rgba(0,0,0,.04)");
-  dark.addColorStop(.52,"rgba(0,0,0,.18)");
-  dark.addColorStop(.72,"rgba(0,0,0,.48)");
-  dark.addColorStop(1,"rgba(0,0,0,.76)");
-  ctx.fillStyle=dark;ctx.fillRect(0,0,W,H);
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=72;k.y=104;k.size=18;k.color="#ffffff";k.align="left";}
   const h=layers.find(function(l){return l.id==="headline"});
@@ -367,7 +449,7 @@ function syncLayerControls(){
 function updateSelected(){
  const l=currentLayer();l.text=$("layerText").value;l.font=$("fontFamily").value;l.weight=$("fontWeight").value;l.size=Number($("fontSize").value);l.color=$("textColor").value;l.align=$("textAlign").value;l.shadow=$("textShadow").value;draw()
 }
-["canvasFormat","photoFit","photoZoom","overlay","backgroundStyle","backgroundColor","accentColor"].forEach(function(id){$(id).addEventListener("input",draw);$(id).addEventListener("change",function(){if(id==="canvasFormat")applyFormatLayout();draw();if(id==="canvasFormat")syncLayerControls()})});
+["canvasFormat","photoFit","photoZoom","backgroundStyle","backgroundColor","accentColor"].forEach(function(id){$(id).addEventListener("input",draw);$(id).addEventListener("change",function(){if(id==="canvasFormat")applyFormatLayout();draw();if(id==="canvasFormat")syncLayerControls()})});
 ["breakingText","hourLabel"].forEach(function(id){$(id).addEventListener("input",draw);});
 ["showBreakingText","showBreakingShape","showAccentLine","show24Hour"].forEach(function(id){$(id).addEventListener("change",draw);});
 
@@ -488,7 +570,7 @@ function stopDrag(e){
 }
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";sourcePhotoFile=null;cutoutBlob=null;$("removeBgBtn").disabled=true;$("downloadCutoutBtn").disabled=true;$("removeBgStatus").textContent="पहिले फोटो upload गर्नुहोस्।";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("overlay").value=48;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=true;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";sourcePhotoFile=null;cutoutBlob=null;$("removeBgBtn").disabled=true;$("downloadCutoutBtn").disabled=true;$("removeBgStatus").textContent="पहिले फोटो upload गर्नुहोस्।";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="square";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="breaking";lastW=1080;lastH=1080;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:790,size:76,color:"#ffffff",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=true;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="breaking"))});draw();setStatus("Default cinematic design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
 </script>
