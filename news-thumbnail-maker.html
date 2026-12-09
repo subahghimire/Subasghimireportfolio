@@ -244,7 +244,7 @@ function draw(){
  // NNQ-inspired editorial composition using only 24 HOUR branding and editable copy.
  if(template==="editorial24"){
   const shade=ctx.createLinearGradient(0,H*.46,0,H);shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(.28,"rgba(0,0,0,.72)");shade.addColorStop(1,"rgba(0,0,0,.97)");ctx.fillStyle=shade;ctx.fillRect(0,H*.46,W,H*.54);
-  if(template!=="editorial24"&&$("show24Hour").checked&&$("hourLabel").value.trim()){
+  if($("show24Hour").checked&&$("hourLabel").value.trim()){
    const label=$("hourLabel").value.trim().toUpperCase();ctx.save();ctx.font="900 "+Math.round(W*.034)+"px Arial,sans-serif";const bw=Math.min(W*.38,ctx.measureText(label).width+W*.055),bh=H*.065,bx=W-bw-W*.045,by=H*.045;ctx.fillStyle="#ed2638";roundRect(bx,by,bw,bh,Math.max(8,W*.012));ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=5;ctx.fillText(label,bx+bw/2,by+bh/2,bw-W*.025);ctx.restore();
   }
   ctx.save();ctx.fillStyle="#ed2638";ctx.fillRect(W*.055,H*.835,W*.89,Math.max(7,H*.009));
@@ -269,7 +269,7 @@ function draw(){
   }
   // Vertical accent line follows the actual visible headline text height.
   const visibleTextLayers=[h,s].filter(function(l){return l&&l.visible!==false&&String(l.text||"").trim()});
-  if(template!=="editorial24"&&$("showAccentLine").checked&&visibleTextLayers.length);
+  if(template!=="editorial24"&&$("showAccentLine").checked&&visibleTextLayers.length){
    let top=Infinity,bottom=-Infinity;
    visibleTextLayers.forEach(function(l){
     let fs=l.size,lines=[];
@@ -283,7 +283,7 @@ function draw(){
    ctx.fillStyle=line;ctx.fillRect(54,top,8,Math.max(8,bottom-top));
   }
   // Slightly larger 24 HOUR label.
-  if($("show24Hour").checked&&$("hourLabel").value.trim()){ctx.save();ctx.font="700 23px Arial,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#ffffff";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=6;ctx.fillText($("hourLabel").value.trim(),W-34,44,Math.max(100,W-60));ctx.restore();}
+  if(template!=="editorial24"&&$("show24Hour").checked&&$("hourLabel").value.trim()){ctx.save();ctx.font="700 23px Arial,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#ffffff";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=6;ctx.fillText($("hourLabel").value.trim(),W-34,44,Math.max(100,W-60));ctx.restore();}
  }else{
   const k=layers.find(function(l){return l.id==="kicker"});
   if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=72;k.y=104;k.size=18;k.color="#ffffff";k.align="left";}
