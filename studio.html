@@ -63,4 +63,5 @@ document.querySelectorAll(".quick").forEach(btn=>btn.addEventListener("click",()
 document.getElementById("promptForm").addEventListener("submit",e=>{e.preventDefault();const subject=document.getElementById("subject").value.trim();const style=document.getElementById("style").value;const ratio=document.getElementById("ratio").value;const result="Create a "+style.toLowerCase()+" video about "+subject+". Aspect ratio: "+ratio+". Use clear visual storytelling, intentional camera movement, natural lighting, coherent scene continuity, realistic details, and purposeful transitions. Avoid on-screen text unless specifically requested.";const box=document.getElementById("promptResult");box.textContent=result;box.classList.add("show");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(result).catch(()=>{})});
 })();
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
+<script src="/assets/ui-feedback.js?v=1"></script>
 </body></html>
