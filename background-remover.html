@@ -23,12 +23,28 @@ main{padding:38px 0 70px}.eyebrow{color:#ff8792;font:800 10px ui-monospace,monos
 <aside class="panel"><div class="panel-head"><strong>AI BACKGROUND REMOVER</strong><span>ON-DEVICE</span></div><div class="controls"><div class="upload"><label for="photoInput">1. UPLOAD YOUR PHOTO</label><input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">JPG, PNG or WEBP · maximum 20 MB</span></div>
 <button class="btn" id="removeBtn" disabled>✦ REMOVE BACKGROUND</button><div class="meter"><i id="progressBar"></i></div><div class="status" id="status" role="status" aria-live="polite">Choose a photo to begin.</div>
 <div class="actions"><button class="btn secondary" id="resetBtn" type="button">RESET</button><button class="btn" id="downloadBtn" type="button" disabled>DOWNLOAD PNG ↓</button></div>
-<p class="note">First use may take longer while the AI model downloads. Keep this page open and maintain an internet connection during processing. Large images may take longer on mobile devices.</p></div></aside></div></main>
+<p class="note">The lightweight AI model is reused during this session. Very large photos are automatically resized for faster processing; output downloads as a transparent PNG.</p></div></aside></div></main>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
-let file=null,blob=null,objectUrl="",inputUrl="",busy=false;
+let file=null,blob=null,objectUrl="",inputUrl="",busy=false,removerModulePromise=null;
 function status(message){$("status").textContent=message}
+async function prepareForFastProcessing(source){
+ try{
+  const bitmap=await createImageBitmap(source);
+  const mobile=window.matchMedia("(max-width:700px)").matches;
+  const maxSide=mobile?2000:2800;
+  if(Math.max(bitmap.width,bitmap.height)<=maxSide){bitmap.close();return source}
+  const scale=maxSide/Math.max(bitmap.width,bitmap.height);
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+  const context=canvas.getContext("2d",{alpha:false});
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+  const optimized=await new Promise(resolve=>canvas.toBlob(resolve,"image/webp",.92));
+  if(!optimized||!optimized.size)return source;
+  return new File([optimized],"optimized-photo.webp",{type:"image/webp",lastModified:Date.now()});
+ }catch(_){return source}
+}
 function clearUrl(){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=""}
 $("photoInput").addEventListener("change",function(){
  const selected=this.files&&this.files[0];if(!selected)return;
@@ -42,10 +58,14 @@ $("photoInput").addEventListener("change",function(){
 $("removeBtn").addEventListener("click",async function(){
  if(!file||busy)return;busy=true;this.disabled=true;$("downloadBtn").disabled=true;this.textContent="PROCESSING…";status("Loading AI model. First use can take a little longer…");
  try{
-  const module=await import("https://esm.sh/@imgly/background-removal@1.7.0?bundle");
+  status("Preparing photo for faster processing…");
+  const processingFile=await prepareForFastProcessing(file);
+  if(!removerModulePromise)removerModulePromise=import("https://esm.sh/@imgly/background-removal@1.7.0?bundle");
+  const module=await removerModulePromise;
   const removeBackground=module.default||module.removeBackground;
   if(typeof removeBackground!=="function")throw new Error("Background removal engine could not load.");
-  const result=await removeBackground(file,{model:window.matchMedia("(max-width:700px)").matches?"small":"medium",publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",output:{format:"image/png",quality:1},progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;$("progressBar").style.width=pct+"%";status("Removing background… "+pct+"%")}});
+  status("AI ready. Removing background…");
+  const result=await removeBackground(processingFile,{model:"small",publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",output:{format:"image/png",quality:1},progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;$("progressBar").style.width=pct+"%";status("Removing background… "+pct+"%")}});
   blob=result instanceof Blob?result:new Blob([result],{type:"image/png"});if(!blob.size)throw new Error("The output PNG is empty.");
   clearUrl();objectUrl=URL.createObjectURL(blob);$("previewImage").src=objectUrl;$("previewImage").style.display="block";$("placeholder").style.display="none";$("downloadBtn").disabled=false;$("progressBar").style.width="100%";status("✓ Background removed. Transparent PNG is ready to download.");
  }catch(error){console.error(error);status("Could not remove the background: "+(error.message||"network or model error")+". Check your internet connection and try again.");}
