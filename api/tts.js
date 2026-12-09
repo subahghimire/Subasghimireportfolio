@@ -42,31 +42,9 @@ export default async function handler(req, res) {
     if (!languages.includes(language)) return res.status(400).json({ error: "नेपाली, हिन्दी वा English भाषा छान्नुहोस्।" });
     if (!styles.includes(style)) return res.status(400).json({ error: "समाचारको शैली छान्नुहोस्।" });
 
-    const languageName = language === "ne" ? "Nepali" : language === "hi" ? "Hindi" : "English";
-    const styleGuide = {
-      bulletin: "Deliver as a clear, professional television news bulletin.",
-      breaking: "Deliver as urgent breaking news, energetic and serious but not sensational.",
-      headline: "Deliver crisp headline-style news with clear pauses between headlines.",
-      detailed: "Deliver as a detailed news report, measured pace and clear emphasis on facts.",
-      documentary: "Deliver as a documentary news narration, warm, steady and authoritative."
-    }[style];
-    const emotionGuide = {
-        "neutral": "Use a natural, neutral conversational delivery.",
-        "sad": "Use a clearly sad, sorrowful and subdued emotional delivery, with gentle pauses. Do not exaggerate.",
-        "emotional": "Use a heartfelt, deeply emotional and expressive delivery with natural emphasis.",
-        "crying": "Use a tearful, trembling, near-crying delivery while keeping every word intelligible.",
-        "comedy": "Use a playful, humorous, lively comedic delivery with expressive timing and light pauses.",
-        "happy": "Use a genuinely happy, warm, smiling and upbeat delivery.",
-        "angry": "Use a firm, angry and frustrated delivery with controlled intensity; do not shout excessively.",
-        "romantic": "Use a soft, warm, affectionate and intimate romantic delivery.",
-        "motivational": "Use an inspiring, confident and uplifting motivational delivery with strong emphasis.",
-        "suspense": "Use a tense, mysterious suspenseful delivery, slower pacing and deliberate pauses.",
-        "whisper": "Whisper softly and intimately while keeping the words understandable.",
-        "energetic": "Use a high-energy, enthusiastic and dynamic delivery.",
-        "calm": "Use a soothing, gentle, relaxed and reassuring delivery.",
-        "serious": "Use a serious, authoritative and composed delivery."
-    }[emotion];
-    const prompt = "Read the following text exactly as written in " + languageName + ". " + styleGuide + " " + emotionGuide + " Use natural pronunciation, clear diction and suitable pacing. Preserve the original wording. Do not translate, summarize, add an introduction, or speak any instructions.\n\n" + text;
+    // Send only the exact script supplied by the user. No narration instructions
+    // or helper phrases are prepended, so the generated speech stays verbatim.
+    const spokenScript = text;
 
     let data = null;
     let lastStatus = 502;
@@ -80,7 +58,7 @@ export default async function handler(req, res) {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
+              contents: [{ parts: [{ text: spokenScript }] }],
               generationConfig: {
                 responseModalities: ["AUDIO"],
                 speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
