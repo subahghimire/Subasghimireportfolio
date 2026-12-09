@@ -238,7 +238,25 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // Decorative template overlays removed to keep the photo clean.
+ // Restore the original restrained black fade behind the headlines.
+ // Keep the photo visible above; darken only the lower text area.
+ if(W===1080){
+  const fadeStart=H===1350?680:510;
+  const darkFade=ctx.createLinearGradient(0,fadeStart,0,H);
+  darkFade.addColorStop(0,"rgba(0,0,0,0)");
+  darkFade.addColorStop(.28,"rgba(0,0,0,.76)");
+  darkFade.addColorStop(.62,"rgba(0,0,0,.96)");
+  darkFade.addColorStop(1,"#000000");
+  ctx.fillStyle=darkFade;ctx.fillRect(0,fadeStart,W,H-fadeStart);
+ }else{
+  const darkFade=ctx.createLinearGradient(0,0,0,H);
+  darkFade.addColorStop(0,"rgba(0,0,0,0)");
+  darkFade.addColorStop(.30,"rgba(0,0,0,.04)");
+  darkFade.addColorStop(.52,"rgba(0,0,0,.18)");
+  darkFade.addColorStop(.72,"rgba(0,0,0,.48)");
+  darkFade.addColorStop(1,"rgba(0,0,0,.76)");
+  ctx.fillStyle=darkFade;ctx.fillRect(0,0,W,H);
+ }
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
   const k=layers.find(function(l){return l.id==="kicker"});
