@@ -47,7 +47,7 @@ $("showRemoved").addEventListener("click",()=>setPreviewMode(true));
 $("photoInput").addEventListener("change",function(){
  const selected=this.files&&this.files[0];if(!selected)return;
  if(!/^image\/(png|jpeg|webp)$/.test(selected.type)||selected.size>20*1024*1024){status("Please choose a JPG, PNG or WEBP image under 20 MB.");this.value="";return}
- file=selected;blob=null;$("removeBtn").disabled=false;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";
+ file=selected;blob=null;clearUrl();if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl="";$("previewImage").removeAttribute("src");$("originalPreview").removeAttribute("src");$("previewImage").style.display="none";$("originalPreview").style.display="none";$("placeholder").style.display="block";$("showRemoved").disabled=true;$("showOriginal").classList.add("active");$("showRemoved").classList.remove("active");$("showOriginal").setAttribute("aria-pressed","true");$("showRemoved").setAttribute("aria-pressed","false");$("removeBtn").disabled=false;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";
  const url=URL.createObjectURL(file);const image=new Image();
  image.onload=()=>{if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl=url;$("originalPreview").src=url;$("dimensions").textContent=image.naturalWidth+" × "+image.naturalHeight+" px";setPreviewMode(false);status("Photo ready. Press REMOVE BACKGROUND.")};
  image.onerror=()=>status("Could not open this image. Please try another photo.");
@@ -66,6 +66,6 @@ $("removeBtn").addEventListener("click",async function(){
  finally{busy=false;$("removeBtn").disabled=!file;$("removeBtn").textContent="✦ REMOVE BACKGROUND"}
 });
 $("downloadBtn").addEventListener("click",function(){if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="background-removed.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)});
-$("resetBtn").addEventListener("click",function(){file=null;blob=null;$("photoInput").value="";$("previewImage").removeAttribute("src");$("originalPreview").removeAttribute("src");$("previewImage").style.display="none";$("originalPreview").style.display="none";$("placeholder").style.display="block";$("showRemoved").disabled=true;$("dimensions").textContent="Waiting for image";setPreviewMode(false);$("removeBtn").disabled=true;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";status("Choose a photo to begin.");if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl="";clearUrl()});
+$("resetBtn").addEventListener("click",function(){file=null;blob=null;$("photoInput").value="";$("previewImage").removeAttribute("src");$("originalPreview").removeAttribute("src");$("previewImage").style.display="none";$("originalPreview").style.display="none";$("placeholder").style.display="block";$("showRemoved").disabled=true;$("dimensions").textContent="Waiting for image";if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl="";clearUrl();setPreviewMode(false);$("removeBtn").disabled=true;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";status("Choose a photo to begin.");});
 })();
 </script></body></html>
