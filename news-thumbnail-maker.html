@@ -238,15 +238,6 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // Apply the Photo Overlay slider uniformly to every output format.
- // This sits above the photo and below the editorial text/shape layers.
- const shade=Number($("overlay").value)/100;
- if(shade>0){
-  ctx.save();
-  ctx.fillStyle="rgba(0,0,0,"+shade+")";
-  ctx.fillRect(0,0,W,H);
-  ctx.restore();
- }
  // Decorative template overlays removed to keep the photo clean.
  if(W===1080){
   // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
