@@ -22,13 +22,19 @@ function draw(w,h,level,t){
  for(const s of [-1,1]){const sx=cx+s*rx*1.38,sy=h*.69,ex=cx+s*(rx*1.55+gesture*25*u),ey=h*(.74-lift*.07),hx=ex+s*35*u,hy=ey-35*u-lift*22*u;ctx.strokeStyle="#26384a";ctx.lineWidth=36*u;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(ex,ey+20*u,hx,hy);ctx.stroke();ctx.strokeStyle="#d8a187";ctx.lineWidth=18*u;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(hx+s*8*u,hy-23*u);ctx.stroke();ctx.fillStyle="#d8a187";ctx.beginPath();ctx.arc(hx+s*8*u,hy-25*u,13*u,0,Math.PI*2);ctx.fill()}
  ctx.fillStyle="#172333";ctx.fillRect(w*.04,h*.91,w*.92,h*.09);ctx.fillStyle="#b88b51";ctx.fillRect(w*.04,h*.91,w*.92,3*u);
 }
-btn.disabled=!api.audioUrl;
+canvas.style.display="block";
+ canvas.width=720;canvas.height=1280;
+ draw(720,1280,0,0);
+ let idleRaf=0,idleStart=performance.now();
+ const idlePreview=()=>{if(canvas.dataset.recording==="true")return;const t=(performance.now()-idleStart)/1000;draw(canvas.width,canvas.height,0,t);idleRaf=requestAnimationFrame(idlePreview)};
+ idleRaf=requestAnimationFrame(idlePreview);
+ btn.disabled=!api.audioUrl;
 const voiceBtn=document.getElementById("generateVoice");voiceBtn?.addEventListener("click",()=>{btn.disabled=true;status.textContent="AI audio बनेपछि यहाँ क्लिक गर्नुहोस्।"});api.audio?.addEventListener("loadeddata",()=>{if(api.audioUrl){btn.disabled=false;status.textContent="AI audio तयार भयो। अब Generate Female Anchor Video थिच्नुहोस्।"}});
 document.getElementById("voiceText")?.addEventListener("input",()=>{btn.disabled=true;status.textContent="Script परिवर्तन भयो। नयाँ audio generate गर्नुहोस्।"});
 btn.addEventListener("click",async()=>{
  const audio=api.audio;if(!api.audioUrl||!audio?.src){status.textContent="पहिले AI Voice Audio तयार गर्नुहोस्।";return}
  if(!window.MediaRecorder||!canvas.captureStream){status.textContent="Android Chrome वा desktop Chrome मा प्रयास गर्नुहोस्।";return}
- btn.disabled=true;api.downloadVideo.hidden=true;api.videoPreview.style.display="none";
+ btn.disabled=true;canvas.dataset.recording="true";cancelAnimationFrame(idleRaf);api.downloadVideo.hidden=true;api.videoPreview.style.display="none";
  const portrait=api.videoFormat==="9:16",w=portrait?720:1280,h=portrait?1280:720;canvas.width=w;canvas.height=h;canvas.style.display="block";
  let raf=0,oldEnded=audio.onended,started=0;
  try{
@@ -39,10 +45,10 @@ btn.addEventListener("click",async()=>{
   const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw Error("Supported video format भेटिएन।");
   const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}),chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
   const paint=()=>{analyser.getByteFrequencyData(bins);let sum=0;for(const v of bins)sum+=v;const level=sum/(bins.length*255),t=(performance.now()-started)/1000;draw(w,h,level,t);if(recorder.state==="recording")raf=requestAnimationFrame(paint)};
-  const cleanup=()=>{cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());try{source.disconnect(analyser);analyser.disconnect(dest)}catch{}audio.onended=oldEnded};
+  const cleanup=()=>{cancelAnimationFrame(raf);stream.getTracks().forEach(t=>t.stop());try{source.disconnect(analyser);analyser.disconnect(dest)}catch{}audio.onended=oldEnded;canvas.dataset.recording="false";idleStart=performance.now();idleRaf=requestAnimationFrame(idlePreview)};
   recorder.onstop=async()=>{cleanup();try{const webm=new Blob(chunks,{type:mime});if(!webm.size)throw Error("खाली भिडियो बन्यो।");let blob=webm,ext="webm";try{blob=await api.convertWebmToMp4(webm);ext="mp4"}catch(e){console.warn("MP4 conversion unavailable; using WebM",e)}if(api.videoUrl)URL.revokeObjectURL(api.videoUrl);const url=URL.createObjectURL(blob);api.videoUrl=url;api.videoPreview.src=url;api.videoPreview.style.display="block";api.videoPreview.load();api.downloadVideo.href=url;api.downloadVideo.download="female-talking-anchor."+ext;api.downloadVideo.textContent="DOWNLOAD ANCHOR VIDEO ("+ext.toUpperCase()+")";api.downloadVideo.hidden=false;if(api.exportVideoBtn)api.exportVideoBtn.disabled=false;status.textContent="✓ महिला anchor video तयार भयो। Audio अनुसार मुखको चाल र हातका gestures समावेश छन्। "+ext.toUpperCase()+" डाउनलोड गर्नुहोस्।"}catch(e){status.textContent="Video export त्रुटि: "+(e.message||"फेरि प्रयास गर्नुहोस्।")}finally{btn.disabled=false}};
   audio.onended=()=>{if(recorder.state==="recording")recorder.stop()};
   await ac.resume();audio.pause();audio.currentTime=0;started=performance.now();draw(w,h,0,0);recorder.start(500);paint();await audio.play();status.textContent="महिला anchor बोलिरहेको भिडियो बनिरहेको छ… Audio सकिएपछि download तयार हुन्छ।";
- }catch(e){btn.disabled=false;status.textContent="Anchor video बनाउन सकिएन: "+(e.message||"Chrome मा फेरि प्रयास गर्नुहोस्।")}
+ }catch(e){btn.disabled=false;canvas.dataset.recording="false";idleStart=performance.now();idleRaf=requestAnimationFrame(idlePreview);status.textContent="Anchor video बनाउन सकिएन: "+(e.message||"Chrome मा फेरि प्रयास गर्नुहोस्।")}
 });
 })();
