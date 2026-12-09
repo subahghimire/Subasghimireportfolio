@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><meta name="description" content="Free AI background remover. Remove photo backgrounds in your browser and download transparent PNG images.">
+<title>AI Background Remover | Subas Ghimire</title>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#3a101a 0,transparent 42%),#090b12;color:#f7f7fb;font-family:Arial,sans-serif}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{padding:20px 0;border-bottom:1px solid #ffffff1c}.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.1em}.brand small{display:block;color:#ff8490;font-size:9px;margin-top:5px}
+main{padding:38px 0 70px}.eyebrow{color:#ff8792;font:800 10px ui-monospace,monospace;letter-spacing:.18em}h1{font-size:clamp(36px,7vw,68px);line-height:1;letter-spacing:-.055em;margin:12px 0}h1 em{font-family:Georgia,serif;font-weight:400;color:#ff6878}.intro{max-width:650px;color:#b9bbc7;line-height:1.65}
+.workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;margin-top:28px}.panel{border:1px solid #ffffff1b;border-radius:18px;background:linear-gradient(150deg,#171923,#0d0f17);overflow:hidden;min-width:0}.panel-head{padding:16px 18px;border-bottom:1px solid #ffffff17;display:flex;justify-content:space-between;gap:10px;align-items:center}.panel-head strong{font:800 11px ui-monospace,monospace;letter-spacing:.1em}.panel-head span{color:#aeb2c0;font-size:10px}
+.preview{padding:16px;display:grid;gap:12px}.checker{display:grid;place-items:center;min-height:330px;border:1px dashed #ffffff2c;border-radius:13px;background-color:#171923;background-image:linear-gradient(45deg,#242733 25%,transparent 25%),linear-gradient(-45deg,#242733 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#242733 75%),linear-gradient(-45deg,transparent 75%,#242733 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;overflow:hidden}
+.checker img{display:none;max-width:100%;max-height:560px;object-fit:contain}.placeholder{text-align:center;padding:25px;color:#aeb2c0}.placeholder b{display:block;color:#fff;font-size:16px;margin-bottom:8px}
+.controls{padding:18px;display:grid;gap:14px}.upload{display:grid;gap:8px;padding:18px;border:1px dashed #ffffff35;border-radius:12px;background:#090b12}.upload label{font-weight:800;font-size:12px}.upload input{width:100%;color:#c9cad3}.hint,.status{font-size:12px;line-height:1.55;color:#b8bbc7}.status{padding:12px;border-radius:10px;background:#080a10;border:1px solid #ffffff16;min-height:44px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:12px 14px;border:0;border-radius:10px;background:linear-gradient(110deg,#ee354b,#a90e2b);color:#fff;text-decoration:none;font-weight:900;font-size:11px;letter-spacing:.05em;cursor:pointer}.btn.secondary{background:#242632;border:1px solid #ffffff24}.btn:disabled{opacity:.42;cursor:not-allowed}.meter{height:6px;border-radius:99px;background:#ffffff18;overflow:hidden}.meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#ff596c,#ffb2a0);transition:width .2s}
+.note{color:#999eae;font-size:11px;line-height:1.6}.back{color:#ff9aa4;text-decoration:none;font-size:12px}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.checker{min-height:260px}.preview{padding:10px}.controls{padding:14px}}
+@media(max-width:420px){.actions{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}}
+</style></head><body>
+<header class="top"><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>AI IMAGE TOOLS</small></a></nav></header>
+<main class="wrap"><a class="back" href="creator-tools.html">← CREATOR TOOLS</a><div style="margin-top:26px"><div class="eyebrow">FREE · BROWSER-BASED AI TOOL</div><h1>Background <em>Remover.</em></h1><p class="intro">Upload a photo, remove its background with AI, preview the transparent cutout and download a clean PNG. Processing happens in your browser; your photo is not uploaded to our server.</p></div>
+<div class="workspace"><section class="panel"><div class="panel-head"><strong>TRANSPARENT PNG PREVIEW</strong><span id="dimensions">Waiting for image</span></div><div class="preview"><div class="checker"><div class="placeholder" id="placeholder"><b>Your cutout will appear here</b>Transparent background preview</div><img id="previewImage" alt="Background removed transparent PNG preview"></div><p class="note">Checkerboard indicates transparent pixels. The downloaded PNG keeps its transparency.</p></div></section>
+<aside class="panel"><div class="panel-head"><strong>AI BACKGROUND REMOVER</strong><span>ON-DEVICE</span></div><div class="controls"><div class="upload"><label for="photoInput">1. UPLOAD YOUR PHOTO</label><input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="hint">JPG, PNG or WEBP · maximum 20 MB</span></div>
+<button class="btn" id="removeBtn" disabled>✦ REMOVE BACKGROUND</button><div class="meter"><i id="progressBar"></i></div><div class="status" id="status" role="status" aria-live="polite">Choose a photo to begin.</div>
+<div class="actions"><button class="btn secondary" id="resetBtn" type="button">RESET</button><button class="btn" id="downloadBtn" type="button" disabled>DOWNLOAD PNG ↓</button></div>
+<p class="note">First use may take longer while the AI model downloads. Keep this page open and maintain an internet connection during processing. Large images may take longer on mobile devices.</p></div></aside></div></main>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+let file=null,blob=null,objectUrl="",inputUrl="",busy=false;
+function status(message){$("status").textContent=message}
+function clearUrl(){if(objectUrl)URL.revokeObjectURL(objectUrl);objectUrl=""}
+$("photoInput").addEventListener("change",function(){
+ const selected=this.files&&this.files[0];if(!selected)return;
+ if(!/^image\/(png|jpeg|webp)$/.test(selected.type)||selected.size>20*1024*1024){status("Please choose a JPG, PNG or WEBP image under 20 MB.");this.value="";return}
+ file=selected;blob=null;$("removeBtn").disabled=false;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";
+ const url=URL.createObjectURL(file);const image=new Image();
+ image.onload=()=>{$("previewImage").src=url;$("previewImage").style.display="block";$("placeholder").style.display="none";$("dimensions").textContent=image.naturalWidth+" × "+image.naturalHeight+" px";if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl=url;status("Photo ready. Press REMOVE BACKGROUND.")};
+ image.onerror=()=>status("Could not open this image. Please try another photo.");
+ image.src=url;
+});
+$("removeBtn").addEventListener("click",async function(){
+ if(!file||busy)return;busy=true;this.disabled=true;$("downloadBtn").disabled=true;this.textContent="PROCESSING…";status("Loading AI model. First use can take a little longer…");
+ try{
+  const module=await import("https://esm.sh/@imgly/background-removal@1.7.0?bundle");
+  const removeBackground=module.default||module.removeBackground;
+  if(typeof removeBackground!=="function")throw new Error("Background removal engine could not load.");
+  const result=await removeBackground(file,{model:window.matchMedia("(max-width:700px)").matches?"small":"medium",publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",output:{format:"image/png",quality:1},progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;$("progressBar").style.width=pct+"%";status("Removing background… "+pct+"%")}});
+  blob=result instanceof Blob?result:new Blob([result],{type:"image/png"});if(!blob.size)throw new Error("The output PNG is empty.");
+  clearUrl();objectUrl=URL.createObjectURL(blob);$("previewImage").src=objectUrl;$("previewImage").style.display="block";$("placeholder").style.display="none";$("downloadBtn").disabled=false;$("progressBar").style.width="100%";status("✓ Background removed. Transparent PNG is ready to download.");
+ }catch(error){console.error(error);status("Could not remove the background: "+(error.message||"network or model error")+". Check your internet connection and try again.");}
+ finally{busy=false;$("removeBtn").disabled=!file;$("removeBtn").textContent="✦ REMOVE BACKGROUND"}
+});
+$("downloadBtn").addEventListener("click",function(){if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="background-removed.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000)});
+$("resetBtn").addEventListener("click",function(){file=null;blob=null;$("photoInput").value="";$("previewImage").removeAttribute("src");$("previewImage").style.display="none";$("placeholder").style.display="block";$("dimensions").textContent="Waiting for image";$("removeBtn").disabled=true;$("downloadBtn").disabled=true;$("progressBar").style.width="0%";status("Choose a photo to begin.");if(inputUrl)URL.revokeObjectURL(inputUrl);inputUrl="";clearUrl()});
+})();
+</script></body></html>
