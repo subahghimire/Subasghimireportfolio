@@ -381,12 +381,12 @@ $("removeBgBtn").addEventListener("click",async function(){
  const button=$("removeBgBtn"),download=$("downloadCutoutBtn"),status=$("removeBgStatus");
  button.disabled=true;download.disabled=true;button.textContent="PROCESSING…";status.textContent="AI model load हुँदैछ। पहिलो पटक केही समय लाग्न सक्छ…";
  try{
-  const module=await import("https://esm.sh/@imgly/background-removal@1.5.5?bundle");
+  const module=await import("https://esm.sh/@imgly/background-removal@1.7.0?bundle");
   const removeBackground=module.default||module.removeBackground;
   if(typeof removeBackground!=="function")throw new Error("Background remover engine load भएन।");
   const result=await removeBackground(sourcePhotoFile,{
    model:"medium",
-   publicPath:"https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/dist/",
+   publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",
    output:{format:"image/png",quality:1},
    progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;status.textContent="AI background हटाउँदैछ… "+pct+"%"}
   });
