@@ -385,7 +385,7 @@ $("removeBgBtn").addEventListener("click",async function(){
   const removeBackground=module.default||module.removeBackground;
   if(typeof removeBackground!=="function")throw new Error("Background remover engine load भएन।");
   const result=await removeBackground(sourcePhotoFile,{
-   model:"medium",
+   model:window.matchMedia("(max-width: 700px)").matches?"small":"medium",
    publicPath:"https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/",
    output:{format:"image/png",quality:1},
    progress:(key,current,total)=>{const pct=total?Math.round(current/total*100):0;status.textContent="AI background हटाउँदैछ… "+pct+"%"}
