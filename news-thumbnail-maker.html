@@ -106,7 +106,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound &amp; Stock</a><a href="newsroom-graphics-studio.html">Graphics Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
-<div class="studio-head"><div><div class="eyebrow">SG CREATOR WORKSPACE / 01</div><h1>Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio Pro.</em></h1><p>Build bold, clean newsroom thumbnails with strong headlines and 13 distinct layouts. No photo overlays or decorative clutter — export crisp HD artwork.</p></div></div>
+<div class="studio-head"><div><div class="eyebrow">SG CREATOR WORKSPACE / 01</div><h1>Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio Pro.</em></h1><p>Build bold, clean newsroom thumbnails with strong headlines and 14 distinct layouts, restored black photo overlays and clear red text highlights — export crisp HD artwork.</p></div></div>
 <div class="workspace">
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">1:1 · FACEBOOK POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1080" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">Clean editorial design · upload a photo to begin</span><span id="dimensionLabel">1080 × 1080 px</span></div><p class="note" style="margin-top:8px">🔒 Text र सबै design shapes lock छन्। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट ठूलो/सानो बनाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
@@ -241,14 +241,19 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // NNQ-inspired editorial composition using only 24 HOUR branding and editable copy.
+ // Restore the black lower photo overlay across every classic template.
+ if(template!=="editorial24"){
+  const shade=ctx.createLinearGradient(0,H*.54,0,H);
+  shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(.25,"rgba(0,0,0,.52)");shade.addColorStop(1,"rgba(0,0,0,.94)");
+  ctx.fillStyle=shade;ctx.fillRect(0,H*.54,W,H*.46);
+ }
+ // 24 HOUR editorial composition with an actual red highlight plate, not a divider line.
  if(template==="editorial24"){
   const shade=ctx.createLinearGradient(0,H*.46,0,H);shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(.28,"rgba(0,0,0,.72)");shade.addColorStop(1,"rgba(0,0,0,.97)");ctx.fillStyle=shade;ctx.fillRect(0,H*.46,W,H*.54);
   if($("show24Hour").checked&&$("hourLabel").value.trim()){
    const label=$("hourLabel").value.trim().toUpperCase();ctx.save();ctx.font="900 "+Math.round(W*.034)+"px Arial,sans-serif";const bw=Math.min(W*.38,ctx.measureText(label).width+W*.055),bh=H*.065,bx=W-bw-W*.045,by=H*.045;ctx.fillStyle="#ed2638";roundRect(bx,by,bw,bh,Math.max(8,W*.012));ctx.fill();ctx.fillStyle="#fff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=5;ctx.fillText(label,bx+bw/2,by+bh/2,bw-W*.025);ctx.restore();
   }
-  ctx.save();ctx.fillStyle="#ed2638";ctx.fillRect(W*.055,H*.835,W*.89,Math.max(7,H*.009));
-  if($("showSubheadline").checked){ctx.fillStyle="rgba(0,0,0,.82)";roundRect(W*.045,H*.875,W*.91,H*.095,Math.max(7,W*.008));ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(W*.065,H*.895,Math.max(8,W*.009),H*.055)}ctx.restore();
+  if($("showSubheadline").checked){ctx.save();ctx.fillStyle="#ed2638";roundRect(W*.045,H*.875,W*.91,H*.095,Math.max(8,W*.012));ctx.fill();ctx.restore();}
  }
  // Decorative template overlays removed to keep the photo clean.
  if(W===1080){
@@ -337,7 +342,7 @@ function applyFormatLayout(){
  const L=layouts[template]||layouts.breaking;
  if(h){h.x=L.align==="center"?W/2:L.align==="right"?W*.92:W*.08;h.y=H*L.y;h.size=W*L.size;h.maxWidth=W*L.width;h.align=L.align;h.weight="900";h.color="#ffffff";h.shadow="strong";h.font=L.font||"Arial, sans-serif";}
  if(template==="editorial24"&&h){h.y=H*.79;h.size=W*.085;h.maxWidth=W*.87;h.color="#ffffff";h.align="left";}
- if(sub){sub.x=h?h.x:W*.08;sub.y=H*L.subY;sub.size=W*(template==="editorial24"?.031:L.size*.68);sub.maxWidth=W*(template==="editorial24"?.79:L.width);sub.align=L.align;sub.font=L.font||"Arial, sans-serif";sub.weight="900";sub.color=template==="editorial24"?"#ffe16a":"#ffffff";sub.shadow="soft";sub.visible=$("showSubheadline").checked;}
+ if(sub){sub.x=h?h.x:W*.08;sub.y=H*L.subY;sub.size=W*(template==="editorial24"?.031:L.size*.68);sub.maxWidth=W*(template==="editorial24"?.79:L.width);sub.align=L.align;sub.font=L.font||"Arial, sans-serif";sub.weight="900";sub.color="#ffffff";sub.shadow="soft";sub.visible=$("showSubheadline").checked;}
 }
 function syncLayerControls(){
  const select=$("layerSelect"),previous=selectedId;select.innerHTML="";
