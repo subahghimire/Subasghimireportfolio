@@ -12,6 +12,12 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .studio-wrap{padding:30px 0 70px}.studio-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.studio-head h1{font:700 clamp(34px,6vw,58px)/1 'Space Grotesk';letter-spacing:-.05em;margin:10px 0}.studio-head p{max-width:650px;color:var(--muted);margin:0}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}.preview-panel,.editor-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#171923,#0d0f15);overflow:hidden;box-shadow:0 22px 70px #0006}.panel-top{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-top strong{font:600 13px 'Space Grotesk'}.panel-top small{font:700 9px ui-monospace,monospace;color:#ff858d;letter-spacing:.12em}.preview-area{padding:16px}.canvas-frame{width:100%;background:#050609;border-radius:10px;overflow:hidden;border:1px solid #ffffff22}.canvas-frame canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}.canvas-frame canvas.dragging{cursor:grabbing}.preview-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:10px;margin-top:10px}
 .editor-panel{padding-bottom:14px}.editor-content{padding:15px;display:grid;gap:13px}.field{display:grid;gap:6px}.field label,.field-label{font:700 9px ui-monospace,monospace;letter-spacing:.13em;color:#c5c6d0;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;border:1px solid #ffffff24;border-radius:9px;background:#090b11;color:#fff;padding:10px;font:13px 'DM Sans',sans-serif;min-width:0}.field input[type=color]{height:40px;padding:4px}.field input[type=range]{padding:0;accent-color:#ff4654}.field textarea{resize:vertical;min-height:68px}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.template{border:1px solid #ffffff24;background:#0a0b10;border-radius:8px;padding:7px 5px;color:#eee;cursor:pointer;font-size:10px}.template[aria-pressed=true]{border-color:#ff5965;background:#43141a}.template-swatch{display:block;height:30px;border-radius:4px;margin-bottom:5px;background:linear-gradient(120deg,#12090d,#c51d2b)}.template:nth-child(2) .template-swatch{background:linear-gradient(120deg,#05070d,#344c66)}.template:nth-child(3) .template-swatch{background:linear-gradient(120deg,#09090b,#8b6a34)}
+.template[data-template="live"] .template-swatch{background:linear-gradient(120deg,#06151a,#00a9a0 58%,#092c3a)}
+.template[data-template="crime"] .template-swatch{background:linear-gradient(120deg,#10070a,#8e1728 58%,#310d17)}
+.template[data-template="weather"] .template-swatch{background:linear-gradient(120deg,#071b36,#2687c9 58%,#8ad7ec)}
+.template[data-template="business"] .template-swatch{background:linear-gradient(120deg,#101b18,#b18b35 58%,#263b2b)}
+.template[data-template="sports"] .template-swatch{background:linear-gradient(120deg,#10121b,#e85a25 58%,#6e1c13)}
+
 .upload{border:1px dashed #ff626d88;border-radius:10px;padding:13px;text-align:center;background:#ff3b4b0c}.upload input{width:100%;font-size:11px;color:var(--muted)}.upload p{font-size:10px;color:var(--muted);margin:6px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.btn{background:linear-gradient(120deg,#b7192a,#ff4d5a);color:white}.btn.secondary{background:transparent;border:1px solid #ffffff30;color:#fff}.btn.small{padding:9px 11px;font-size:11px}.note{font-size:10px;color:var(--muted);line-height:1.5;margin:0}.section-line{height:1px;background:var(--line)}.layer-row{display:flex;gap:7px}.layer-row select{flex:1}.layer-row button{white-space:nowrap}.status{min-height:15px;color:#ff9da5;font-size:10px}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}.editor-panel{order:2}.studio-head{align-items:start;flex-direction:column}}
 @media(max-width:560px){.studio-wrap{padding-top:24px}.preview-area,.editor-content{padding:11px}.panel-top{padding:13px}.preview-meta{font-size:9px}.studio-head p{font-size:13px}}
@@ -99,6 +105,11 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <button class="template" type="button" data-template="exclusive" aria-pressed="false"><i class="template-swatch"></i>PHOTO POST</button>
 <button class="template" type="button" data-template="election" aria-pressed="false"><i class="template-swatch"></i>ELECTION</button>
 <button class="template" type="button" data-template="world" aria-pressed="false"><i class="template-swatch"></i>WORLD ALERT</button>
+<button class="template" type="button" data-template="live" aria-pressed="false"><i class="template-swatch"></i>LIVE UPDATE</button>
+<button class="template" type="button" data-template="crime" aria-pressed="false"><i class="template-swatch"></i>CRIME REPORT</button>
+<button class="template" type="button" data-template="weather" aria-pressed="false"><i class="template-swatch"></i>WEATHER ALERT</button>
+<button class="template" type="button" data-template="business" aria-pressed="false"><i class="template-swatch"></i>ECONOMY</button>
+<button class="template" type="button" data-template="sports" aria-pressed="false"><i class="template-swatch"></i>SPORTS</button>
 </div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
@@ -147,6 +158,11 @@ const templates={
  exclusive:{base:"#0b0a0b",accent:"#d7b36a",gradient:["#08090b","#352719","#09090b"]},
  election:{base:"#07152d",accent:"#ef334e",gradient:["#07152d","#173d68","#0b1427"]},
  world:{base:"#061323",accent:"#18a7c9",gradient:["#061323","#0d3852","#061323"]},
+ live:{base:"#06171b",accent:"#00c6b2",gradient:["#041217","#07505a","#06171b"]},
+ crime:{base:"#16070c",accent:"#ff334d",gradient:["#10060a","#711426","#1a080e"]},
+ weather:{base:"#071a32",accent:"#55c7f2",gradient:["#06172d","#15558a","#071a32"]},
+ business:{base:"#101812",accent:"#d6ad50",gradient:["#09130f","#36543a","#111810"]},
+ sports:{base:"#171018",accent:"#ff6b35",gradient:["#10121b","#642b1b","#171018"]},
 };
 let template="breaking",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1080;
