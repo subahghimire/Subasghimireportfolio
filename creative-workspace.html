@@ -21,7 +21,7 @@
 <div class="section-title"><h2>All-in-One Creative Newsroom</h2><p>ONE DASHBOARD · ALL TOOLS</p></div>
 <div class="field" style="margin:0 0 14px"><label for="toolSearch">SEARCH TOOLS</label><input id="toolSearch" type="search" placeholder="Thumbnail, news post, effects, captions, analytics…"></div>
 <div class="grid" id="toolGrid">
-<a class="card feature" data-search="ai reel maker video link vertical shorts reels trim export" href="reel-maker.html"><span class="icon">▶</span><h3>AI Reel Maker</h3><p>Video link वा device बाट 30–50 सेकेन्डको vertical Reel तयार गरी download गर्नुहोस्।</p><span class="go">MAKE A REEL ↗</span></a>
+
 <a class="card feature" data-search="audio generate voice reader narration text to speech" href="creator-tools.html#audio-generator"><span class="icon">♫</span><h3>Audio Generate</h3><p>नेपाली वा English script बाट AI voice audio तयार गर्नुहोस्।</p><span class="go">GENERATE AUDIO ↗</span></a>
 <a class="card" data-search="news management newsroom news writing" href="news-management.html"><span class="icon">▤</span><h3>News</h3><p>समाचार लेख्ने, सम्पादन गर्ने र draft व्यवस्थापन।</p><span class="go">OPEN NEWS DESK ↗</span></a>
 <a class="card feature" data-search="thumbnail maker news thumbnail" href="news-thumbnail-maker.html"><span class="icon">▧</span><h3>Thumbnail</h3><p>फोटो, headline र graphics सहित news thumbnail तयार गर्नुहोस्।</p><span class="go">OPEN THUMBNAIL MAKER ↗</span></a>
@@ -47,4 +47,5 @@ function makePost(){const facts=$('facts').value.trim();if(!facts){$('status').t
 $('generate').addEventListener('click',makePost);$('copy').addEventListener('click',async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('status').textContent='पोस्ट copy भयो।'}catch(e){const r=document.createRange();r.selectNodeContents($('output'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='Text select भयो — Copy गर्नुहोस्।'}});$('clear').addEventListener('click',()=>{$('facts').value='';$('tags').value='';$('output').textContent='';$('output').classList.remove('show');$('copy').disabled=true;generated='';$('status').textContent='फाराम खाली गरियो।'});})();
 </script>
 <script>(()=>{const q=document.getElementById('toolSearch');if(!q)return;const cards=[...document.querySelectorAll('#toolGrid .card')];q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!v||(card.dataset.search+' '+card.textContent).toLowerCase().includes(v);card.hidden=!show;if(show)n++});document.getElementById('toolCount').textContent=n+' TOOLS FOUND'})})();</script>
+<script src="/assets/ui-feedback.js?v=1"></script>
 </body></html>

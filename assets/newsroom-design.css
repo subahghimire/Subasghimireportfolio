@@ -357,3 +357,15 @@ body:not(:has(link[href*="studio.css?v=3"])) .hero::after{animation:none!importa
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Cinematic motion and click sound toggle */
+body::before{animation:sgAmbientDrift 18s ease-in-out infinite alternate;transform-origin:50% 20%}
+@keyframes sgAmbientDrift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(0,-1.2%,0) scale(1.035)}}
+:where(.work,.svc,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard,.tool-panel,.panel){transition:transform .28s cubic-bezier(.2,.75,.25,1),border-color .28s ease,box-shadow .28s ease}
+:where(button,.btn,.button,.nav-cta,.download,.submit){transition:transform .16s ease,filter .2s ease,box-shadow .2s ease}
+:where(button,.btn,.button,.nav-cta,.download,.submit):active{transform:scale(.975)}
+:where(.card,.tool-panel,.feature-card,.service-card,.toolcard):hover{transform:translateY(-4px)}
+:where(.hero h1,.studio-head h1,.section-title h2){animation:sgTitleIn .7s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sgTitleIn{from{opacity:0;transform:translateY(13px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.sg-sound-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;min-height:38px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(12,15,24,.88);backdrop-filter:blur(14px);color:#fff;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;box-shadow:0 8px 28px rgba(0,0,0,.32);cursor:pointer}.sg-sound-toggle[aria-pressed="false"]{opacity:.72;background:rgba(70,70,80,.9)}.sg-sound-toggle:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){body::before,:where(.hero h1,.studio-head h1,.section-title h2){animation:none!important}:where(.work,.svc,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard,.tool-panel,.panel,button,.btn,.button){transition:none!important}}

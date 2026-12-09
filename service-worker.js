@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v32";
+const CACHE_NAME = "sg-portfolio-v33";
 const CORE = [
   "./",
   "./index.html",
@@ -8,7 +8,6 @@ const CORE = [
   "./launchpad.html",
   "./studio.html",
   "./creator-tools.html",
-  "./reel-maker.html",
   "./creative-workspace.html",
   "./newsroom-graphics-studio.html",
   "./news-thumbnail-maker.html",
@@ -18,7 +17,8 @@ const CORE = [
   "./site.webmanifest",
   "./assets/site.css",
   "./assets/studio.css",
-  "./assets/newsroom-design.css"
+  "./assets/newsroom-design.css",
+  "./assets/ui-feedback.js"
 ];
 
 self.addEventListener("install", event => {

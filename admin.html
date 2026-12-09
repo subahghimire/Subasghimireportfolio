@@ -30,4 +30,5 @@ document.getElementById("exportDraft").onclick=()=>{const data={title:title.valu
 document.getElementById("importDraft").onclick=()=>document.getElementById("draftFile").click();
 document.getElementById("draftFile").onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text());title.value=String(d.title||"");body.value=String(d.body||"");localStorage.setItem(key,JSON.stringify({title:title.value,body:body.value,updatedAt:new Date().toISOString()}));document.getElementById("draftStatus").textContent="Backup imported and saved in this browser."}catch(err){document.getElementById("draftStatus").textContent="Invalid JSON backup file."}e.target.value=""};
 })();
-</script></body></html>
+</script><script src="/assets/ui-feedback.js?v=1"></script>
+</body></html>
