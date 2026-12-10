@@ -181,7 +181,7 @@ function renderLayer(layer){
  else if(layer.shadow==="soft"){ctx.shadowColor="rgba(0,0,0,.65)";ctx.shadowBlur=9;ctx.shadowOffsetY=2}
  const widths=lines.map(function(line){return ctx.measureText(line).width});
  const maxLine=Math.max.apply(null,widths.concat([1])),margin=72;
- const drawX=layer.align==="center"?canvas.width/2:layer.align==="right"?canvas.width-margin:margin;
+ const drawX=layer.align==="center"?canvas.width/2:layer.align==="right"?canvas.width-margin:layer.x;
  const left=layer.align==="center"?drawX-maxLine/2:layer.align==="right"?drawX-maxLine:drawX;
  if(template==="newsfeature"&&layer.id==="headline"){
   const selected=String($("highlightWords").value||"").split(",").map(function(word){return word.trim().toLocaleLowerCase()}).filter(Boolean);
