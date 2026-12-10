@@ -192,8 +192,12 @@ header .brand{font-weight:900;letter-spacing:.04em}
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1350" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">New 24 HOUR editorial layout · upload a photo to begin</span><span id="dimensionLabel">1080 × 1350 px</span></div><p class="note" style="margin-top:8px">Preview मा फोटो, headline, 24 HOUR, माथिको label, थप text र shape औँलाले तानेर सार्नुहोस्। गोलो कुनाको handle तानेर आकार बदल्नुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square">Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait" selected>Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
-<div class="field"><span class="field-label">SELECTED TEMPLATE · EDITORIAL SIGNATURE</span><div class="template-grid single-template">
-<button class="template" type="button" data-template="newsfeature" aria-pressed="true"><i class="template-swatch"></i>01 · EDITORIAL SIGNATURE</button>
+<div class="field"><span class="field-label">SELECT TEMPLATE · 5 NEWS DESIGNS</span><div class="template-grid five-templates">
+<button class="template" type="button" data-template="redstorm" aria-pressed="true"><i class="template-swatch"></i>01 · BREAKING NEWS</button>
+<button class="template" type="button" data-template="newsfeature" aria-pressed="false"><i class="template-swatch"></i>02 · POLITICAL DESK</button>
+<button class="template" type="button" data-template="split-screen" aria-pressed="false"><i class="template-swatch"></i>03 · INTERVIEW</button>
+<button class="template" type="button" data-template="goldbrief" aria-pressed="false"><i class="template-swatch"></i>04 · DOCUMENTARY</button>
+<button class="template" type="button" data-template="bluewire" aria-pressed="false"><i class="template-swatch"></i>05 · WORLD NEWS</button>
 </div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p><button class="btn secondary small" id="removePhotoBtn" type="button">REMOVE PHOTO</button></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
@@ -233,7 +237,7 @@ header .brand{font-weight:900;letter-spacing:.04em}
 const $=function(id){return document.getElementById(id)};
 const canvas=$("thumbCanvas"),ctx=canvas.getContext("2d");
 if(!ctx){$("status").textContent="Canvas is not supported in this browser.";return}
-const templates={newsfeature:{label:"EDITORIAL SIGNATURE",accent:"#ed2638",gradient:["#08090d","#281018","#050609"]}}
+const templates={redstorm:{label:"BREAKING NEWS",accent:"#ed2638",gradient:["#090609","#42101a","#050609"]},newsfeature:{label:"POLITICAL DESK",accent:"#ed2638",gradient:["#08090d","#281018","#050609"]},"split-screen":{label:"INTERVIEW",accent:"#42c3d8",gradient:["#06111b","#123344","#050b13"]},goldbrief:{label:"DOCUMENTARY",accent:"#d9b66c",gradient:["#08090b","#44351f","#09090b"]},bluewire:{label:"WORLD NEWS",accent:"#39bde8",gradient:["#061323","#0d3852","#061323"]}}
 let template="newsfeature",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1350;
 let layers=[
@@ -330,7 +334,7 @@ function drawRichHeadlineBacking(W,H,accent){
  let size=layer.size;
  while(size>18){const f=weight+" "+size+"px "+fontFamily;if(wrap(layer.text,layer.maxWidth,f).every(function(line){ctx.font=f;return ctx.measureText(line).width<=layer.maxWidth}))break;size-=2}
  const font=weight+" "+size+"px "+fontFamily,lines=wrap(layer.text,layer.maxWidth,font),lh=size*1.2;
- const light=template==="newsfeature"||template==="flash"||template==="clean";
+ const light=false;
  const split=template==="split",A=accent||"#ed2638",pad=Math.max(12,s*.018),radius=Math.max(8,s*.012);
  ctx.save();ctx.font=font;ctx.textAlign="left";
  lines.forEach(function(line,i){
@@ -385,12 +389,12 @@ function draw(){
   const pw=iw*scale,ph=ih*scale;
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);
-  // Keep a strong cinematic black photo treatment consistent across all six styles.
+  // Keep the classic cinematic black photo treatment consistent across all five styles.
   // A subtle full-frame shade protects highlights; the lower fade adds headline contrast.
-  ctx.fillStyle="rgba(0,0,0,.18)";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(0,0,0,.24)";ctx.fillRect(0,0,W,H);
   const photoShade=ctx.createLinearGradient(0,0,0,H);
-  photoShade.addColorStop(0,"rgba(0,0,0,.10)");
-  photoShade.addColorStop(.42,"rgba(0,0,0,.24)");
+  photoShade.addColorStop(0,"rgba(0,0,0,.18)");
+  photoShade.addColorStop(.42,"rgba(0,0,0,.34)");
   photoShade.addColorStop(1,"rgba(0,0,0,.78)");
   ctx.fillStyle=photoShade;ctx.fillRect(0,0,W,H);
   ctx.restore();
