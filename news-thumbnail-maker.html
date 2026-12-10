@@ -234,11 +234,11 @@ function draw(){
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);
   // Keep the requested black photo treatment consistent across all five styles.
   // A subtle full-frame shade protects highlights; the lower fade adds headline contrast.
-  ctx.fillStyle="rgba(0,0,0,.16)";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(0,0,0,.05)";ctx.fillRect(0,0,W,H);
   const photoShade=ctx.createLinearGradient(0,0,0,H);
-  photoShade.addColorStop(0,"rgba(0,0,0,.08)");
-  photoShade.addColorStop(.48,"rgba(0,0,0,.14)");
-  photoShade.addColorStop(1,"rgba(0,0,0,.48)");
+  photoShade.addColorStop(0,"rgba(0,0,0,.02)");
+  photoShade.addColorStop(.48,"rgba(0,0,0,.07)");
+  photoShade.addColorStop(1,"rgba(0,0,0,.28)");
   ctx.fillStyle=photoShade;ctx.fillRect(0,0,W,H);
   ctx.restore();
  }
