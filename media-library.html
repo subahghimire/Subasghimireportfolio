@@ -33,73 +33,56 @@
  <p class="muted">Video editing sounds, tones, emotional cues, news stings, ambience र sound effects खोज्नुहोस्। यहीँ preview सुन्नुहोस् र direct download गर्नुहोस्। गीत/पूरा music track भन्दा छोटा production sounds लाई प्राथमिकता दिइन्छ।</p>
  <div class="sound-quick-search" aria-label="Quick sound searches"><span>QUICK SEARCH</span><button type="button" data-sound-query="emotional">Emotional</button><button type="button" data-sound-query="sad tone">Sad tone</button><button type="button" data-sound-query="suspense">Suspense</button><button type="button" data-sound-query="news alert">News alert</button><button type="button" data-sound-query="whoosh">Whoosh</button><button type="button" data-sound-query="impact hit">Impact</button><button type="button" data-sound-query="video editing">Video edit</button><button type="button" data-sound-query="crowd applause">Crowd</button><button type="button" data-sound-query="rain ambience">Rain</button></div>
  <div class="library-filters">
-  <div class="field"><label for="resourceSearch">SEARCH SOUNDS</label><input id="resourceSearch" type="search" autocomplete="off" placeholder="Emotional, suspense, sad tone, breaking news, whoosh…"></div>
-  <div class="field"><label for="resourceCategory">CATEGORY</label><select id="resourceCategory"><option value="effects" selected>Sound Effect</option><option value="video">Video</option><option value="bg">BG Music</option><option value="misc">Misc</option></select></div><button class="library-search-button" id="resourceSearchButton" type="button">SEARCH</button>
+  <div class="field"><label for="resourceSearch">SEARCH MEDIA</label><input id="resourceSearch" type="search" autocomplete="off" placeholder="Nepal, Kathmandu, Himalaya, parliament…"></div>
+  <div class="field"><label for="resourceCategory">CATEGORY</label><select id="resourceCategory"><option value="video" selected>Video</option><option value="effects">Sound Effect</option><option value="music">Music</option><option value="bg">BG Music</option><option value="misc">Misc</option></select></div><button class="library-search-button" id="resourceSearchButton" type="button">SEARCH</button>
  </div>
  <div class="resource-grid" id="resourceGrid"></div><div class="library-empty" id="resourceEmpty">Search a sound or choose a category above.</div>
 </section>
 <script>
 (()=>{'use strict';
- const $=id=>document.getElementById(id);let requestNo=0;
- const audioSong=/\\b(song|music|album|soundtrack|full track|live performance|cover version|symphony|concerto|sonata|recording of)\\b/i;
- const bgTerms=/\\b(background music|ambient music|instrumental|underscore|background track|cinematic music)\\b/i;
+ const $=id=>document.getElementById(id);
+ let requestNo=0;
+ const safeName=t=>String(t||'video').replace(/[^a-z0-9._-]+/gi,'_').slice(0,120);
  function message(t){$('resourceEmpty').style.display='block';$('resourceEmpty').textContent=t}
- const safeName=t=>[String.fromCharCode(92), '/', ':', '*', '?', '"', '<', '>', '|'].reduce((s,ch)=>s.split(ch).join('_'),t);
- function wave(title){let seed=0;for(let i=0;i<title.length;i++)seed=(seed*31+title.charCodeAt(i))>>>0;let out='';for(let i=0;i<42;i++){seed=(seed*1664525+1013904223)>>>0;out+='<i style="height:'+(7+seed%29)+'px"></i>'}return out}
- function termsFor(q,cat){
-  const t=q.trim();
-  if(cat==='video')return [t||'Nepal video',t+' video',t+' documentary video',t+' footage'];
-  if(cat==='bg')return [t+' background music',t+' ambient background music',t+' instrumental background music','background music '+t].filter(x=>x.trim());
-  if(cat==='effects')return [t+' sound effect',t+' sound effects',t+' foley effect',t+' audio fx'].filter(x=>x.trim());
-  return [t+' audio',t+' sound recording',t+' tone',t+' ambience'].filter(x=>x.trim());
+ function makeCard(item){
+  const card=document.createElement('article');card.className='resource-card';
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=item.provider+' · VIDEO';
+  const h=document.createElement('h3');h.textContent=item.title||'Untitled video';
+  const video=document.createElement('video');video.controls=true;video.preload='metadata';video.playsInline=true;
+  video.poster=item.thumbnail||'';video.style.cssText='display:block;width:100%;max-height:190px;object-fit:contain;background:#05080d;border-radius:8px;margin:8px 0';
+  const source=document.createElement('source');source.src=item.preview||item.url;source.type=item.mimeType||'video/mp4';video.append(source);
+  const meta=document.createElement('p');meta.className='license';meta.textContent=(item.duration?item.duration+' sec · ':'')+(item.provider==='Pexels'?'Pexels free video':'Pixabay free video')+' · Check provider licence before commercial use.';
+  const btn=document.createElement('a');btn.className='btn';btn.textContent='↓ OPEN / DOWNLOAD';btn.href=item.download||item.url;btn.target='_blank';btn.rel='noopener noreferrer';btn.style.cssText='display:block;text-align:center;text-decoration:none';
+  card.append(tag,h,video,meta,btn);return card;
  }
- async function searchSounds(){
-  const q=$('resourceSearch').value.trim(),cat=$('resourceCategory').value,id=++requestNo,grid=$('resourceGrid'),button=$('resourceSearchButton');
-  grid.innerHTML='';button.disabled=true;button.textContent='SEARCHING…';message('Searching '+cat+' results…');
+ async function searchMedia(){
+  const q=$('resourceSearch').value.trim(),cat=$('resourceCategory').value,id=++requestNo;
+  const grid=$('resourceGrid'),button=$('resourceSearchButton');
+  grid.innerHTML='';button.disabled=true;button.textContent='SEARCHING…';
+  if(cat!=='video'){
+   message(cat==='effects'?'Pixabay र Pexels ले Sound Effect को public search API उपलब्ध गराउँदैनन्। त्यसैले यहाँ गलत source वा नतिजा देखाइँदैन।':cat==='music'?'Pixabay र Pexels ले Music को public audio-search API उपलब्ध गराउँदैनन्।':'Pixabay र Pexels ले BG Music / Misc audio का लागि public search API उपलब्ध गराउँदैनन्।');
+   button.disabled=false;button.textContent='SEARCH';return;
+  }
+  message('Pixabay र Pexels मा भिडियो खोजिँदैछ…');
   try{
-   const terms=termsFor(q,cat),results=await Promise.all(terms.slice(0,4).map(async term=>{
-    const api=new URL('https://commons.wikimedia.org/w/api.php');
-    const type=cat==='video'?'video':'audio';
-    Object.entries({action:'query',format:'json',origin:'*',generator:'search',gsrnamespace:'6',gsrlimit:'16',gsrsearch:'filetype:'+type+' '+term,prop:'imageinfo',iiprop:'url|mime|extmetadata',iiurlwidth:'480'}).forEach(([k,v])=>api.searchParams.set(k,v));
-    const r=await fetch(api);if(!r.ok)throw Error('search');return r.json()
-   }));
+   const params=new URLSearchParams({q:q||'Nepal',category:'video'});
+   const response=await fetch('/api/media-search?'+params.toString(),{headers:{Accept:'application/json'}});
+   const data=await response.json();
    if(id!==requestNo)return;
-   const found=new Map();
-   results.forEach(data=>Object.values(data.query?.pages||{}).forEach(p=>{
-    const info=p.imageinfo?.[0],title=(p.title||'').replace(/^File:/,''),mime=info?.mime||'',desc=(info?.extmetadata?.ImageDescription?.value||'').replace(/<[^>]*>/g,' ');
-    if(!info?.url)return;
-    if(cat==='video'){if(!(mime.startsWith('video/')||/\\.(webm|ogv|ogg|mp4|mov)$/i.test(title)))return}
-    else if(!mime.startsWith('audio/'))return;
-    if(cat==='effects'&&audioSong.test(title))return;
-    if(cat==='bg'&&(!bgTerms.test(title+' '+desc)||audioSong.test(title)&&!bgTerms.test(title+' '+desc)))return;
-    if(cat==='misc'&&audioSong.test(title))return;
-    const key=p.pageid||title;if(!found.has(key))found.set(key,{page:p,info,title,desc})
-   }));
-   const words=q.toLowerCase().split(/[^a-z0-9]+/).filter(x=>x.length>2);
-   const rows=[...found.values()].map(x=>({...x,score:words.reduce((n,w)=>n+(x.title.toLowerCase().includes(w)?6:x.desc.toLowerCase().includes(w)?2:0),0)})).sort((a,b)=>b.score-a.score);
-   grid.innerHTML='';
-   rows.slice(0,30).forEach(({info,title})=>{
-    const card=document.createElement('article');card.className='resource-card';
-    const tag=document.createElement('span');tag.className='tag';tag.textContent=cat==='video'?'VIDEO · FOOTAGE':cat==='bg'?'BACKGROUND MUSIC':cat==='effects'?'SOUND EFFECT':'MISC AUDIO';
-    const h=document.createElement('h3');h.textContent=title;
-    const visual=document.createElement('div');visual.className='wave';visual.setAttribute('aria-hidden','true');visual.innerHTML=wave(title);
-    let player;
-    if(cat==='video'){player=document.createElement('video');player.controls=true;player.preload='metadata';player.playsInline=true;player.src=info.url;if(info.thumburl)player.poster=info.thumburl;player.style.cssText='display:block;width:100%;max-height:190px;object-fit:contain;background:#05080d;border-radius:8px;margin:8px 0'}
-    else{player=document.createElement('audio');player.controls=true;player.preload='none';player.src=info.url;player.setAttribute('aria-label','Play '+title)}
-    const license=document.createElement('p');license.className='license';license.textContent='Usage: '+(info.extmetadata?.LicenseShortName?.value||'Check licence terms before publishing');
-    const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent=cat==='video'?'↓ DOWNLOAD VIDEO':'↓ DOWNLOAD AUDIO';
-    btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='PREPARING DOWNLOAD…';try{const r=await fetch(info.url);if(!r.ok)throw Error('download');const blob=await r.blob(),obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=safeName(title);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),60000);btn.textContent='✓ DOWNLOADED'}catch(e){const a=document.createElement('a');a.href=info.url;a.target='_blank';a.rel='noopener';a.download=safeName(title);a.click();btn.textContent='OPEN MEDIA FILE'}finally{btn.disabled=false}});
-    card.append(tag,h);if(cat!=='video')card.append(visual);card.append(player,license,btn);grid.append(card)
-   });
-   $('resourceEmpty').style.display=rows.length?'none':'block';
-   if(!rows.length)message('यो category मा मिल्ने result भेटिएन। अर्को keyword लेखेर SEARCH थिच्नुहोस्।')
-  }catch(e){if(id===requestNo)message('Search अहिले उपलब्ध भएन। Internet connection जाँचेर फेरि प्रयास गर्नुहोस्।')}
-  finally{if(id===requestNo){button.disabled=false;button.textContent='SEARCH'}}
+   if(!response.ok)throw new Error(data.error||'Search unavailable');
+   const rows=Array.isArray(data.results)?data.results:[];
+   rows.forEach(item=>grid.append(makeCard(item)));
+   if(rows.length){$('resourceEmpty').style.display='none'}
+   else message('यो keyword का लागि भिडियो भेटिएन। अर्को keyword राखेर खोज्नुहोस्।');
+  }catch(error){
+   if(id===requestNo)message(error.message==='MEDIA_API_KEYS_MISSING'?'Video search चलाउन Vercel मा PIXABAY_API_KEY र PEXELS_API_KEY जोड्न बाँकी छ।':'अहिले भिडियो खोज्न सकिएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।');
+  }finally{if(id===requestNo){button.disabled=false;button.textContent='SEARCH'}}
  }
- $('resourceSearchButton').addEventListener('click',searchSounds);
- $('resourceSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchSounds()}});
- document.querySelectorAll('[data-sound-query]').forEach(b=>b.addEventListener('click',()=>{$('resourceSearch').value=b.dataset.soundQuery;searchSounds()}));
- searchSounds();
+ $('resourceSearchButton').addEventListener('click',searchMedia);
+ $('resourceSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchMedia()}});
+ document.querySelectorAll('[data-sound-query]').forEach(b=>b.addEventListener('click',()=>{$('resourceSearch').value=b.dataset.soundQuery;$('resourceCategory').value='video';searchMedia()}));
+ $('resourceCategory').addEventListener('change',()=>{ $('resourceGrid').innerHTML='';message('Selected category: '+$('resourceCategory').selectedOptions[0].text+'. SEARCH थिच्नुहोस्।')});
+ $('resourceGrid').innerHTML='';message('Category छान्नुहोस् र SEARCH थिच्नुहोस्।');
 })();
 </script></main><script src="/assets/ui-feedback.js?v=1"></script>
 </body></html>
