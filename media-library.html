@@ -25,11 +25,11 @@
 </style><section class="panel" id="sound-library">
  <div class="eyebrow">CREATOR AUDIO DESK</div>
  <h2>Sound Library</h2>
- <p class="muted">Tone, emotional cues, news stings, ambience र sound effects खोज्नुहोस्। यहीँ preview सुन्नुहोस् र direct download गर्नुहोस्। गीत/पूरा music track भन्दा छोटा production sounds लाई प्राथमिकता दिइन्छ।</p>
- <div class="sound-quick-search" aria-label="Quick sound searches"><span>QUICK SEARCH</span><button type="button" data-sound-query="emotional">Emotional</button><button type="button" data-sound-query="sad tone">Sad tone</button><button type="button" data-sound-query="suspense">Suspense</button><button type="button" data-sound-query="news alert">News alert</button><button type="button" data-sound-query="whoosh">Whoosh</button><button type="button" data-sound-query="impact hit">Impact</button><button type="button" data-sound-query="crowd applause">Crowd</button><button type="button" data-sound-query="rain ambience">Rain</button></div>
+ <p class="muted">Video editing sounds, tones, emotional cues, news stings, ambience र sound effects खोज्नुहोस्। यहीँ preview सुन्नुहोस् र direct download गर्नुहोस्। गीत/पूरा music track भन्दा छोटा production sounds लाई प्राथमिकता दिइन्छ।</p>
+ <div class="sound-quick-search" aria-label="Quick sound searches"><span>QUICK SEARCH</span><button type="button" data-sound-query="emotional">Emotional</button><button type="button" data-sound-query="sad tone">Sad tone</button><button type="button" data-sound-query="suspense">Suspense</button><button type="button" data-sound-query="news alert">News alert</button><button type="button" data-sound-query="whoosh">Whoosh</button><button type="button" data-sound-query="impact hit">Impact</button><button type="button" data-sound-query="video editing">Video edit</button><button type="button" data-sound-query="crowd applause">Crowd</button><button type="button" data-sound-query="rain ambience">Rain</button></div>
  <div class="library-filters">
   <div class="field"><label for="resourceSearch">SEARCH SOUNDS</label><input id="resourceSearch" type="search" autocomplete="off" placeholder="Emotional, suspense, sad tone, breaking news, whoosh…"></div>
-  <div class="field"><label for="resourceCategory">CATEGORY</label><select id="resourceCategory"><option value="all">All sound categories</option><option value="effects">Sound Effects</option><option value="tones">Tones & Alerts</option><option value="emotional">Emotional</option><option value="news">News / Broadcast</option><option value="ambience">Ambience</option><option value="nature">Nature</option><option value="crowd">Crowd & Human</option><option value="transition">Transitions / Whoosh</option></select></div>
+  <div class="field"><label for="resourceCategory">CATEGORY</label><select id="resourceCategory"><option value="all">All sound categories</option><option value="effects">Sound Effects</option><option value="video">Video / Editing Sounds</option><option value="tones">Tones & Alerts</option><option value="emotional">Emotional</option><option value="news">News / Broadcast</option><option value="ambience">Ambience</option><option value="nature">Nature</option><option value="crowd">Crowd & Human</option><option value="transition">Transitions / Whoosh</option></select></div>
  </div>
  <div class="resource-grid" id="resourceGrid"></div><div class="library-empty" id="resourceEmpty">Search a sound or choose a category above.</div>
 </section>
@@ -37,7 +37,7 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);let requestNo=0,timer;
  const categoryTerms={
-  all:q=>[q],effects:q=>[q||'sound effect',q+' sound effect',q+' fx'],
+  all:q=>[q],effects:q=>[q||'sound effect',q+' sound effect',q+' fx'],video:q=>[q||'video editing sound effect',q+' video sound effect',q+' cinematic video transition',q+' editing whoosh effect'],
   tones:q=>[q||'tone sound effect',q+' tone',q+' alert tone',q+' sting'],
   emotional:q=>{const t=q||'emotional';return [t+' sound effect',t+' tone',t+' dramatic sting','sad emotional tone','emotional impact sound']},
   news:q=>{const t=q||'news';return [t+' alert sound',t+' broadcast sting',t+' transition effect',t+' news tone']},
