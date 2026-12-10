@@ -238,7 +238,7 @@ const $=function(id){return document.getElementById(id)};
 const canvas=$("thumbCanvas"),ctx=canvas.getContext("2d");
 if(!ctx){$("status").textContent="Canvas is not supported in this browser.";return}
 const templates={redstorm:{label:"BREAKING NEWS",accent:"#ed2638",gradient:["#090609","#42101a","#050609"]},newsfeature:{label:"POLITICAL DESK",accent:"#ed2638",gradient:["#08090d","#281018","#050609"]},"split-screen":{label:"INTERVIEW",accent:"#42c3d8",gradient:["#06111b","#123344","#050b13"]},goldbrief:{label:"DOCUMENTARY",accent:"#d9b66c",gradient:["#08090b","#44351f","#09090b"]},bluewire:{label:"WORLD NEWS",accent:"#39bde8",gradient:["#061323","#0d3852","#061323"]}}
-let template="newsfeature",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
+let template="redstorm",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1350;
 let layers=[
 {id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},
