@@ -192,13 +192,8 @@ header .brand{font-weight:900;letter-spacing:.04em}
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1350" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">New 24 HOUR editorial layout · upload a photo to begin</span><span id="dimensionLabel">1080 × 1350 px</span></div><p class="note" style="margin-top:8px">Preview मा फोटो, headline, 24 HOUR, माथिको label, थप text र shape औँलाले तानेर सार्नुहोस्। गोलो कुनाको handle तानेर आकार बदल्नुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square">Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait" selected>Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
-<div class="field"><span class="field-label">CHOOSE A VISUAL STYLE · 6 DISTINCT CINEMATIC DESIGNS</span><div class="template-grid five-templates">
+<div class="field"><span class="field-label">SELECTED TEMPLATE · EDITORIAL SIGNATURE</span><div class="template-grid single-template">
 <button class="template" type="button" data-template="newsfeature" aria-pressed="true"><i class="template-swatch"></i>01 · EDITORIAL SIGNATURE</button>
-<button class="template" type="button" data-template="redstorm" aria-pressed="false"><i class="template-swatch"></i>02 · RED STORM</button>
-<button class="template" type="button" data-template="bluewire" aria-pressed="false"><i class="template-swatch"></i>03 · BLUE WIRE</button>
-<button class="template" type="button" data-template="goldbrief" aria-pressed="false"><i class="template-swatch"></i>04 · GOLD BRIEF</button>
-<button class="template" type="button" data-template="split-screen" aria-pressed="false"><i class="template-swatch"></i>05 · SPLIT SCREEN</button>
-<button class="template" type="button" data-template="livepulse" aria-pressed="false"><i class="template-swatch"></i>06 · LIVE PULSE</button>
 </div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p><button class="btn secondary small" id="removePhotoBtn" type="button">REMOVE PHOTO</button></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
@@ -238,7 +233,7 @@ header .brand{font-weight:900;letter-spacing:.04em}
 const $=function(id){return document.getElementById(id)};
 const canvas=$("thumbCanvas"),ctx=canvas.getContext("2d");
 if(!ctx){$("status").textContent="Canvas is not supported in this browser.";return}
-const templates={newsfeature:{label:"EDITORIAL SIGNATURE",accent:"#ed2638",gradient:["#08090d","#281018","#050609"]},redstorm:{label:"RED STORM",accent:"#ff263f",gradient:["#09070b","#5c101b","#10070c"]},bluewire:{label:"BLUE WIRE",accent:"#39bde8",gradient:["#03101b","#123b59","#030a13"]},goldbrief:{label:"GOLD BRIEF",accent:"#d9b66c",gradient:["#0b0907","#45351d","#090806"]},"split-screen":{label:"SPLIT SCREEN",accent:"#42c3d8",gradient:["#07131d","#163c4c","#050a10"]},livepulse:{label:"LIVE PULSE",accent:"#f42d43",gradient:["#09070c","#32101b","#06070c"]}}
+const templates={newsfeature:{label:"EDITORIAL SIGNATURE",accent:"#ed2638",gradient:["#08090d","#281018","#050609"]}}
 let template="newsfeature",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1350;
 let layers=[
