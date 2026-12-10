@@ -42,9 +42,9 @@
 (()=>{'use strict';
  const $=id=>document.getElementById(id);let requestNo=0;
  const audioSong=/\\b(song|music|album|soundtrack|full track|live performance|cover version|symphony|concerto|sonata|recording of)\\b/i;
- const effectTerms=/\\b(sound effect|sfx|fx|whoosh|swoosh|impact|hit|alert|alarm|siren|tone|sting|foley|footstep|ambience|noise|applause|crowd|rain|wind|thunder|explosion|transition)\\b/i;
  const bgTerms=/\\b(background music|ambient music|instrumental|underscore|background track|cinematic music)\\b/i;
  function message(t){$('resourceEmpty').style.display='block';$('resourceEmpty').textContent=t}
+ const safeName=t=>[String.fromCharCode(92), '/', ':', '*', '?', '"', '<', '>', '|'].reduce((s,ch)=>s.split(ch).join('_'),t);
  function wave(title){let seed=0;for(let i=0;i<title.length;i++)seed=(seed*31+title.charCodeAt(i))>>>0;let out='';for(let i=0;i<42;i++){seed=(seed*1664525+1013904223)>>>0;out+='<i style="height:'+(7+seed%29)+'px"></i>'}return out}
  function termsFor(q,cat){
   const t=q.trim();
@@ -70,7 +70,7 @@
     if(!info?.url)return;
     if(cat==='video'){if(!(mime.startsWith('video/')||/\\.(webm|ogv|ogg|mp4|mov)$/i.test(title)))return}
     else if(!mime.startsWith('audio/'))return;
-    if(cat==='effects'&&(audioSong.test(title)||!effectTerms.test(title+' '+desc)))return;
+    if(cat==='effects'&&audioSong.test(title))return;
     if(cat==='bg'&&(!bgTerms.test(title+' '+desc)||audioSong.test(title)&&!bgTerms.test(title+' '+desc)))return;
     if(cat==='misc'&&audioSong.test(title))return;
     const key=p.pageid||title;if(!found.has(key))found.set(key,{page:p,info,title,desc})
@@ -88,7 +88,7 @@
     else{player=document.createElement('audio');player.controls=true;player.preload='none';player.src=info.url;player.setAttribute('aria-label','Play '+title)}
     const license=document.createElement('p');license.className='license';license.textContent='Usage: '+(info.extmetadata?.LicenseShortName?.value||'Check licence terms before publishing');
     const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent=cat==='video'?'↓ DOWNLOAD VIDEO':'↓ DOWNLOAD AUDIO';
-    btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='PREPARING DOWNLOAD…';try{const r=await fetch(info.url);if(!r.ok)throw Error('download');const blob=await r.blob(),obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=title.replace(/[\\\\/:*?"<>|]/g,'_');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),60000);btn.textContent='✓ DOWNLOADED'}catch(e){const a=document.createElement('a');a.href=info.url;a.target='_blank';a.rel='noopener';a.download=title.replace(/[\\\\/:*?"<>|]/g,'_');a.click();btn.textContent='OPEN MEDIA FILE'}finally{btn.disabled=false}});
+    btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='PREPARING DOWNLOAD…';try{const r=await fetch(info.url);if(!r.ok)throw Error('download');const blob=await r.blob(),obj=URL.createObjectURL(blob),a=document.createElement('a');a.href=obj;a.download=safeName(title);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),60000);btn.textContent='✓ DOWNLOADED'}catch(e){const a=document.createElement('a');a.href=info.url;a.target='_blank';a.rel='noopener';a.download=safeName(title);a.click();btn.textContent='OPEN MEDIA FILE'}finally{btn.disabled=false}});
     card.append(tag,h);if(cat!=='video')card.append(visual);card.append(player,license,btn);grid.append(card)
    });
    $('resourceEmpty').style.display=rows.length?'none':'block';
