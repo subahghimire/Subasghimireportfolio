@@ -72,14 +72,15 @@ function draw(){
  const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#101722';ctx.fillRect(0,0,W,H);
  if(photo){const iw=photo.naturalWidth||photo.width,ih=photo.naturalHeight||photo.height,fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%)';if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(photo,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
- // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
+ // Stronger seamless black gradient: reaches full strength earlier for darker headline contrast, with no visible endpoint seam.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
  const shade=ctx.createLinearGradient(0,0,0,H);
  shade.addColorStop(0,'rgba(0,0,0,0)');
- shade.addColorStop(.20,'rgba(0,0,0,0)');
- shade.addColorStop(.42,'rgba(0,0,0,'+(strength*.48)+')');
- shade.addColorStop(.68,'rgba(0,0,0,'+(strength*.82)+')');
+ shade.addColorStop(.12,'rgba(0,0,0,0)');
+ shade.addColorStop(.28,'rgba(0,0,0,'+(strength*.42)+')');
+ shade.addColorStop(.46,'rgba(0,0,0,'+(strength*.78)+')');
+ shade.addColorStop(.66,'rgba(0,0,0,'+strength+')');
  shade.addColorStop(1,'rgba(0,0,0,'+strength+')');
  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
  // Clean top masthead: BREAKING left, 24 HOUR right, aligned on one baseline.
