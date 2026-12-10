@@ -36,7 +36,7 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 <div class="workspace">
 <section class="panel preview-panel"><div class="panel-head"><strong>LIVE PHOTO POST PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Facebook photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
 <aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>EDIT LIVE</small></div><div class="controls">
-<div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option></select></div><p class="note">दुवै नयाँ design मा पनि black gradient overlay कायम रहन्छ।</p></div>
+<div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option><option value="urgentstrip">10 · Redline Alert</option><option value="midnightdesk">11 · Midnight Bulletin</option></select></div><p class="note">दुवै नयाँ design मा पनि black gradient overlay कायम रहन्छ।</p></div>
 <div class="group"><div class="group-title">02 / FACEBOOK SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
 <div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
@@ -112,6 +112,24 @@ function draw(){
   ctx.fillText($('hourLabel').value.trim().toUpperCase(),W*.935,labelY);
  }
  ctx.restore();
+ // Two additional editorial treatments; keep the black gradient and split masthead.
+ if(template==='urgentstrip'){
+  ctx.save();
+  ctx.fillStyle='#ed2638';ctx.fillRect(0,0,W,Math.max(7,H*.008));
+  ctx.fillStyle='rgba(0,0,0,.38)';ctx.fillRect(0,H*.115,W,H*.003);
+  ctx.fillStyle='#ed2638';ctx.fillRect(W*.065,H*.145,W*.12,Math.max(4,H*.004));
+  ctx.restore();
+ }else if(template==='midnightdesk'){
+  ctx.save();
+  const inset=W*.035,corner=W*.075,thick=Math.max(3,W*.004);
+  ctx.strokeStyle='rgba(255,255,255,.72)';ctx.lineWidth=thick;
+  ctx.beginPath();
+  ctx.moveTo(inset,inset+corner);ctx.lineTo(inset,inset);ctx.lineTo(inset+corner,inset);
+  ctx.moveTo(W-inset-corner,inset);ctx.lineTo(W-inset,inset);ctx.lineTo(W-inset,inset+corner);
+  ctx.stroke();
+  ctx.fillStyle='#ed2638';ctx.fillRect(inset,H*.145,W*.045,Math.max(5,H*.006));
+  ctx.restore();
+ }
  $('overlayValue').textContent=Math.round(strength*100)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
