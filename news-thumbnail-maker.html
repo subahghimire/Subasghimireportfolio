@@ -263,15 +263,28 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // Restore the black lower photo overlay across every classic template.
- if(template!=="editorial24"){
+ // Strong black lower photo gradient restored to the earlier newsroom look.
+ ctx.save();
+ ctx.globalAlpha=1;
+ ctx.globalCompositeOperation="source-over";
+ if(template==="editorial24"){
+  const shade=ctx.createLinearGradient(0,H*.46,0,H);
+  shade.addColorStop(0,"rgba(0,0,0,0)");
+  shade.addColorStop(.28,"rgba(0,0,0,.72)");
+  shade.addColorStop(1,"rgba(0,0,0,.97)");
+  ctx.fillStyle=shade;
+  ctx.fillRect(0,H*.46,W,H*.54);
+ }else{
   const shade=ctx.createLinearGradient(0,H*.54,0,H);
-  shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(.25,"rgba(0,0,0,.52)");shade.addColorStop(1,"rgba(0,0,0,.94)");
-  ctx.fillStyle=shade;ctx.fillRect(0,H*.54,W,H*.46);
+  shade.addColorStop(0,"rgba(0,0,0,0)");
+  shade.addColorStop(.25,"rgba(0,0,0,.52)");
+  shade.addColorStop(1,"rgba(0,0,0,.94)");
+  ctx.fillStyle=shade;
+  ctx.fillRect(0,H*.54,W,H*.46);
  }
+ ctx.restore();
  // 24 HOUR editorial composition with an actual red highlight plate, not a divider line.
  if(template==="editorial24"){
-  const shade=ctx.createLinearGradient(0,H*.40,0,H);shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(.32,"rgba(0,0,0,.70)");shade.addColorStop(1,"rgba(0,0,0,.96)");ctx.fillStyle=shade;ctx.fillRect(0,H*.40,W,H*.60);
   if($("show24Hour").checked&&$("hourLabel").value.trim()){
    const label=$("hourLabel").value.trim().toUpperCase();ctx.save();ctx.font="900 "+Math.round(W*.036)+"px Arial,sans-serif";ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=7;const x=W*.07,y=H*.075;ctx.fillText(label,x,y);ctx.shadowBlur=0;ctx.fillStyle="#ed2638";roundRect(x,y+H*.032,W*.105,Math.max(5,W*.006),4);ctx.fill();ctx.restore();
   }
