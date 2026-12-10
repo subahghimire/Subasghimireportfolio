@@ -122,12 +122,12 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 </div>
 <div class="two"><div class="field"><label for="photoFit">Photo fit</label><select id="photoFit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="photoZoom">Photo zoom</label><input id="photoZoom" type="range" min="50" max="250" value="100"></div></div>
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingText" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> BREAKING text देखाउने</label><label for="breakingText">BREAKING text आफूअनुसार राख्नुहोस्</label><input id="breakingText" type="text" maxlength="32" value="BREAKING NEWS" placeholder="जस्तै: BREAKING NEWS"></div>
-<div class="two"><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingShape" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> BREAKING shape</label></div><div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showAccentLine" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> Vertical shape</label></div></div>
+<div class="field"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font:600 11px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showBreakingShape" type="checkbox" checked style="width:16px;height:16px;accent-color:#ed2638"> Red label plate</label></div>
 <div class="section-line"></div>
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="show24Hour" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> 24 HOUR label देखाउने</label><label for="hourLabel">24 HOUR को सट्टा आफ्नो नाम/लेबल</label><input id="hourLabel" type="text" maxlength="24" value="24 HOUR" placeholder="आफ्नो लेबल लेख्नुहोस्"></div>
 
 <div class="field"><label style="display:flex;align-items:center;gap:9px;text-transform:none;letter-spacing:0;font:600 12px 'DM Sans',sans-serif;color:#f4dfe2"><input id="showSubheadline" type="checkbox" checked style="width:17px;height:17px;accent-color:#ed2638"> तलको एक लाइन highlight देखाउने</label></div>
-<div class="field editorial-highlight-field" id="editorialHighlightField" style="display:none"><label for="highlightWords">Headline highlight words · 2–3 words</label><input id="highlightWords" type="text" maxlength="80" placeholder="जस्तै: सरकार, निर्णय, संसद"><p class="note">मुख्य headline भित्र highlight गर्नुपर्ने २–३ शब्द comma ले छुट्याएर लेख्नुहोस्।</p></div>
+<div class="field editorial-highlight-field" id="editorialHighlightField" style="display:grid"><label for="highlightWords">Highlight 2–3 headline words</label><input id="highlightWords" type="text" maxlength="80" placeholder="जस्तै: सरकार, निर्णय, संसद"><p class="note">मुख्य headline भित्र highlight गर्नुपर्ने २–३ शब्द comma ले छुट्याएर लेख्नुहोस्।</p></div>
 <div class="field"><label for="backgroundStyle">Background gradient</label><select id="backgroundStyle"><option value="red">Breaking Red</option><option value="midnight">Midnight Blue</option><option value="gold">Gold / Exclusive</option><option value="charcoal">Charcoal</option><option value="custom">Custom colour gradient</option></select></div>
 <div class="two"><div class="field"><label for="backgroundColor">Custom base colour</label><input id="backgroundColor" type="color" value="#16080d"></div><div class="field"><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#ed2638"></div></div>
 <div class="section-line"></div>
@@ -249,66 +249,25 @@ function draw(){
   ctx.fillStyle="#17191e";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(brand,bx+Math.round(W*.022),by+bh/2);
  }
  ctx.restore();
- // Decorative template overlays removed to keep the photo clean.
- if(true){
-  // Dark Facebook photo-post layout with the original vertical accent line and editable headlines.
-  const k=layers.find(function(l){return l.id==="kicker"});
-  if(k){k.visible=template!=="newsfeature"&&$("showBreakingText").checked;k.text=$("breakingText").value;k.x=90;k.y=102;k.size=18;k.color="#ffffff";k.align="left";}
-  const h=layers.find(function(l){return l.id==="headline"});
-  if(h)h.visible=true;
-  const s=layers.find(function(l){return l.id==="subheadline"});
-  if(s)s.visible=template!=="newsfeature"&&$("showSubheadline").checked;
-  const ft=layers.find(function(l){return l.id==="footer"});if(ft)ft.visible=false;
-  // Editable BREAKING label and independently switchable background plate.
-  const badgeLabel=$("breakingText").value.trim();
-  if($("showBreakingText").checked&&badgeLabel){
-   ctx.save();ctx.font="900 18px Arial,sans-serif";const plateW=ctx.measureText(badgeLabel).width+28,plateH=34,plateX=76,plateY=Math.round(H*.675);
-   if($("showBreakingShape").checked){ctx.fillStyle=accent;ctx.globalAlpha=.82;roundRect(plateX,plateY,plateW,plateH,5);ctx.fill()}
-   ctx.globalAlpha=1;ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=5;ctx.fillText(badgeLabel,plateX+14,plateY+plateH/2);ctx.restore();
-  }
-  // Vertical accent line follows the actual visible headline text height.
-  const visibleTextLayers=[h,s].filter(function(l){return l&&l.visible!==false&&String(l.text||"").trim()});
-  if(false&&$("showAccentLine").checked&&visibleTextLayers.length){
-   let top=Infinity,bottom=-Infinity;
-   visibleTextLayers.forEach(function(l){
-    let fs=l.size,lines=[];
-    while(fs>18){ctx.font=l.weight+" "+fs+"px "+l.font;lines=wrap(l.text,l.maxWidth,ctx.font);if(lines.every(function(v){return ctx.measureText(v).width<=l.maxWidth}))break;fs-=2}
-    ctx.font=l.weight+" "+fs+"px "+l.font;lines=wrap(l.text,l.maxWidth,ctx.font);
-    const lh=fs*1.2;top=Math.min(top,l.y-fs);bottom=Math.max(bottom,l.y+Math.max(0,lines.length-1)*lh+5);
-   });
-   top=Math.max(610,top-12);bottom=Math.min(H-22,bottom+12);
-   const line=ctx.createLinearGradient(0,top,0,bottom);
-   line.addColorStop(0,accent);line.addColorStop(1,accent);
-   ctx.fillStyle=line;ctx.fillRect(54,top,8,Math.max(8,bottom-top));
-  }
-  // Slightly larger 24 HOUR label.
-  if(template!=="newsfeature"&&$("show24Hour").checked&&$("hourLabel").value.trim()){ctx.save();ctx.font="700 23px Arial,sans-serif";ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#ffffff";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=6;ctx.fillText($("hourLabel").value.trim(),W-34,44,Math.max(100,W-60));ctx.restore();}
- }else{
-  const k=layers.find(function(l){return l.id==="kicker"});
-  if(k){k.visible=$("showBreakingText").checked;k.text=$("breakingText").value;k.x=72;k.y=104;k.size=18;k.color="#ffffff";k.align="left";}
-  const h=layers.find(function(l){return l.id==="headline"});
-  if(h)h.visible=true;
-  const s=layers.find(function(l){return l.id==="subheadline"});
-  if(s)s.visible=template!=="newsfeature"&&$("showSubheadline").checked;
-  const ft=layers.find(function(l){return l.id==="footer"});if(ft)ft.visible=false;
-  const badgeLabel=$("breakingText").value.trim();
-  if($("showBreakingText").checked&&badgeLabel){
-   ctx.save();ctx.font="900 18px Arial,sans-serif";const plateW=ctx.measureText(badgeLabel).width+28,plateH=34,plateX=58,plateY=Math.round(H*.675);
-   if($("showBreakingShape").checked){ctx.fillStyle=accent;ctx.globalAlpha=.82;roundRect(plateX,plateY,plateW,plateH,5);ctx.fill()}
-   ctx.globalAlpha=1;ctx.fillStyle="#ffffff";ctx.textAlign="left";ctx.textBaseline="middle";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=5;ctx.fillText(badgeLabel,plateX+14,plateY+plateH/2);ctx.restore();
-  }
-  const visibleTextLayers=[h,s].filter(function(l){return l&&l.visible!==false&&String(l.text||"").trim()});
-  if(template!=="newsfeature"&&$("showAccentLine").checked&&visibleTextLayers.length){
-   let top=Infinity,bottom=-Infinity;
-   visibleTextLayers.forEach(function(l){
-    let fs=l.size,lines=[];
-    while(fs>18){ctx.font=l.weight+" "+fs+"px "+l.font;lines=wrap(l.text,l.maxWidth,ctx.font);if(lines.every(function(v){return ctx.measureText(v).width<=l.maxWidth}))break;fs-=2}
-    ctx.font=l.weight+" "+fs+"px "+l.font;lines=wrap(l.text,l.maxWidth,ctx.font);
-    const lh=fs*1.2;top=Math.min(top,l.y-fs);bottom=Math.max(bottom,l.y+Math.max(0,lines.length-1)*lh+5);
-   });
-   top=Math.max(180,top-12);bottom=Math.min(H-18,bottom+12);
-   ctx.fillStyle=accent;ctx.fillRect(38,top,8,Math.max(8,bottom-top));
-  }
+ // One clean lower-panel information hierarchy; no old vertical-line or stacked-overlay graphics.
+ const kicker=layers.find(function(l){return l.id==="kicker"});
+ if(kicker)kicker.visible=false;
+ const headline=layers.find(function(l){return l.id==="headline"});
+ if(headline)headline.visible=true;
+ const subline=layers.find(function(l){return l.id==="subheadline"});
+ if(subline)subline.visible=$("showSubheadline").checked;
+ const footer=layers.find(function(l){return l.id==="footer"});
+ if(footer)footer.visible=false;
+ const badgeLabel=$("breakingText").value.trim();
+ if($("showBreakingText").checked&&badgeLabel){
+  ctx.save();
+  ctx.font="900 "+Math.round(W*.018)+"px Arial,sans-serif";
+  const plateH=Math.max(30,Math.round(H*.038)),plateW=ctx.measureText(badgeLabel).width+Math.round(W*.05);
+  const plateX=Math.round(W*.055),plateY=Math.round(H*.675);
+  if($("showBreakingShape").checked){ctx.fillStyle="#ed2638";roundRect(plateX,plateY,plateW,plateH,Math.round(plateH*.18));ctx.fill()}
+  ctx.fillStyle=$("showBreakingShape").checked?"#ffffff":"#ed2638";
+  ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(badgeLabel,plateX+Math.round(W*.022),plateY+plateH/2);
+  ctx.restore();
  }
  hitBoxes=[];layers.forEach(renderLayer);
  $("imageStatus").textContent=photo?"Photo loaded · "+photo.naturalWidth+" × "+photo.naturalHeight:"Clean photo canvas · upload your photo";
@@ -336,7 +295,7 @@ function updateSelected(){
 }
 ["canvasFormat","photoFit","photoZoom","backgroundStyle","backgroundColor","accentColor"].forEach(function(id){$(id).addEventListener("input",draw);$(id).addEventListener("change",function(){if(id==="canvasFormat")applyFormatLayout();draw();if(id==="canvasFormat")syncLayerControls()})});
 ["breakingText","hourLabel","highlightWords"].forEach(function(id){$(id).addEventListener("input",draw);});
-["showBreakingText","showBreakingShape","showAccentLine","show24Hour"].forEach(function(id){$(id).addEventListener("change",draw);});
+["showBreakingText","showBreakingShape","show24Hour"].forEach(function(id){$(id).addEventListener("change",draw);});
 
 ["layerText","fontFamily","fontWeight","fontSize","textColor","textAlign","textShadow"].forEach(function(id){$(id).addEventListener("input",updateSelected);$(id).addEventListener("change",updateSelected)});
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
@@ -423,7 +382,7 @@ function stopDrag(e){
 }
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("showAccentLine").checked=false;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"आजको मुख्य अपडेट · विशेष रिपोर्ट",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=true;$("showBreakingText").checked=true;$("breakingText").value="BREAKING NEWS";$("showBreakingShape").checked=true;$("unusedAccentLine").checked=false;$("show24Hour").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
 </script>
