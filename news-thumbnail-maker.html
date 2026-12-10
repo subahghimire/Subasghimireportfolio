@@ -102,11 +102,92 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .photo-search-status{font-size:10px;color:#c4c6d1;line-height:1.45;min-height:14px}
 @media(max-width:560px){.photo-search-row{grid-template-columns:1fr}.photo-search .btn{min-height:42px}.photo-results{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-result img{height:105px}}
 .five-templates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.five-templates .template{min-height:54px;text-align:left;display:flex;align-items:center;gap:9px;padding:10px;font-size:10px;letter-spacing:.04em}.five-templates .template[aria-pressed="true"]{border-color:#ed2638;background:#2a1118;box-shadow:0 0 0 1px #ed2638}.five-templates .template-swatch{flex:0 0 26px;width:26px;height:20px;border-radius:4px}.template[data-template="breaking"] .template-swatch{background:linear-gradient(180deg,#39414c,#050608 70%,#ed2638 70%)}.template[data-template="alert"] .template-swatch{background:linear-gradient(135deg,#11151d 0 62%,#f6c945 62%)}.template[data-template="dualfocus"] .template-swatch{background:linear-gradient(180deg,#36b7d5 0 8%,#0a2638 8% 100%)}.template[data-template="flash"] .template-swatch{background:linear-gradient(180deg,#ed2638 0 24%,#252831 24% 72%,#f4f0e8 72%)}.template[data-template="redframe"] .template-swatch{background:linear-gradient(135deg,#07090e 0 72%,#ed2638 72%)}.template[data-template="split"] .template-swatch{background:linear-gradient(90deg,#101923 0 49%,#e5e8eb 49% 51%,#101923 51%)}.template[data-template="clean"] .template-swatch{background:linear-gradient(180deg,#f1eee7 0 72%,#171a20 72%)}.template[data-template="night"] .template-swatch{background:radial-gradient(circle at 72% 25%,#8d1830,#080a12 65%)}.template[data-template="exclusive"] .template-swatch{background:linear-gradient(120deg,#100d0a,#d7b36a 48%,#33210e)}.template[data-template="election"] .template-swatch{background:linear-gradient(180deg,#dc143c 0 33%,#fff 33% 66%,#123b91 66%)}.template[data-template="world"] .template-swatch{background:radial-gradient(circle at 72% 45%,#29b6dc 0 18%,#0a456a 19% 28%,transparent 29%),linear-gradient(120deg,#061323,#0d3852)}.template[data-template="sports"] .template-swatch{background:repeating-linear-gradient(120deg,transparent 0 9px,#ff6b35 9px 13px),linear-gradient(120deg,#10121b,#642b1b)}@media(max-width:560px){.five-templates{grid-template-columns:1fr 1fr}.five-templates .template{font-size:9px;padding:8px}}</style>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1"></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1">
+<style id="thumbnail-studio-redesign">
+:root{--ts-bg:#090b10;--ts-panel:#121722;--ts-card:#171e2b;--ts-border:#293344;--ts-muted:#9eabbc;--ts-red:#e32636;--ts-white:#f6f7fa}
+body{background:#090b10!important;color:var(--ts-white)}
+header{background:#090b10eF!important;border-bottom:1px solid #293344!important;backdrop-filter:blur(18px)}
+header nav.wrap{max-width:1500px}
+header .brand{font-weight:900;letter-spacing:.04em}
+.studio-wrap{width:min(1500px,calc(100% - 44px));padding:28px 0 64px}
+.studio-head{padding:8px 2px 22px;border-bottom:1px solid var(--ts-border);margin-bottom:20px}
+.studio-head .eyebrow{color:#ff6975;letter-spacing:.18em;font-size:10px;font-weight:800}
+.studio-head h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.045em;margin:9px 0}
+.studio-head p{font-size:14px;line-height:1.65;color:#aeb8c6;max-width:760px}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(340px,430px);gap:18px;align-items:start}
+.preview-panel,.editor-panel{border:1px solid var(--ts-border);border-radius:14px;background:#111722;box-shadow:0 18px 55px #0007}
+.preview-panel{position:sticky;top:16px}
+.panel-top{background:#151d29;padding:15px 18px;border-bottom:1px solid var(--ts-border)}
+.panel-top strong{font-size:12px;letter-spacing:.09em}
+.panel-top small{color:#ff7b86;font-size:9px}
+.preview-area{padding:clamp(12px,2vw,22px)}
+.canvas-frame{border:1px solid #354153;border-radius:9px;background:#050609;box-shadow:0 15px 40px #0008}
+.canvas-frame canvas{touch-action:none;cursor:grab}
+.preview-meta{font-size:11px;color:#b0bdcd;margin-top:12px}
+.preview-area>.note{font-size:11px;line-height:1.55;color:#9eabbc}
+.editor-panel{overflow:visible}
+.editor-content{padding:16px;gap:15px}
+.field{gap:8px;padding:0}
+.field label,.field-label{font-size:10px;letter-spacing:.09em;color:#cbd4df}
+.field input:not([type=checkbox]):not([type=range]):not([type=color]),.field select,.field textarea,.photo-search input{background:#0b111a;border:1px solid #344155;border-radius:8px;color:#f5f7fa;min-height:42px;padding:10px 12px}
+.field textarea{min-height:86px;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus,.photo-search input:focus{outline:2px solid #e3263666;border-color:#ed5360}
+.field input[type=range]{accent-color:#ed3545;min-height:26px}
+.field input[type=color]{height:42px;border:1px solid #344155;background:#0b111a;border-radius:8px;padding:4px}
+.field input[type=checkbox]{accent-color:#ed3545;width:17px;height:17px;vertical-align:middle}
+.two{gap:10px}
+.template-grid.five-templates{grid-template-columns:1fr 1fr;gap:8px}
+.five-templates .template{min-height:58px;border:1px solid #344155;background:#0b111a;border-radius:9px;color:#e8edf4;padding:10px;font-size:10px;line-height:1.35}
+.five-templates .template[aria-pressed=true]{border-color:#f04b59;background:#28141b;box-shadow:inset 0 0 0 1px #f04b5940}
+.five-templates .template-swatch{height:25px;flex-basis:34px;width:34px}
+.upload{border:1px dashed #65748a;border-radius:9px;background:#0b111a;padding:13px}
+.upload p,.note{color:#9eabbc}
+.photo-search{border:1px solid #344155;background:#0b111a;border-radius:9px;padding:10px}
+.photo-search-row{grid-template-columns:minmax(0,1fr) auto}
+.photo-search .btn{font-size:10px}
+.photo-result{background:#151e2b;border-color:#344155}
+.section-line{height:1px;background:#2a3545;margin:2px 0}
+.actions{gap:8px}
+.btn{border:1px solid #f14b58;border-radius:8px;background:#d92335;font-weight:800;letter-spacing:.035em;min-height:40px}
+.btn:hover{filter:brightness(1.12)}
+.btn.secondary{border:1px solid #405067;background:#151e2b;color:#e7edf5}
+.btn.small{min-height:36px}
+.layer-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}
+.layer-row select{min-width:0}
+.status{font-size:11px;line-height:1.5;padding:6px 0;color:#ff9da5}
+#removePhotoBtn{margin-top:8px;width:100%}
+.editor-content>.field:has(.template-grid){padding:12px;border:1px solid #2c3748;border-radius:10px;background:#0d131d}
+.editor-content>.field:has(#photoUpload){padding:12px;border:1px solid #2c3748;border-radius:10px;background:#0d131d}
+.editor-content>.field:has(#layerSelect),.editor-content>.field:has(#shapeType){padding:12px;border:1px solid #2c3748;border-radius:10px;background:#0d131d}
+@media(max-width:900px){
+ .studio-wrap{width:min(100% - 24px,760px)}
+ .workspace{display:flex;flex-direction:column;gap:12px}
+ .preview-panel{position:relative;top:auto;width:100%;order:0}
+ .editor-panel{width:100%;order:1}
+ .preview-area{padding:12px}
+}
+@media(max-width:560px){
+ .studio-wrap{width:calc(100% - 20px);padding:14px 0 36px}
+ .studio-head{padding-bottom:15px;margin-bottom:13px}
+ .studio-head h1{font-size:34px}
+ .studio-head p{font-size:12px}
+ .panel-top{padding:12px}
+ .editor-content{padding:12px;gap:13px}
+ .five-templates{grid-template-columns:1fr 1fr}
+ .five-templates .template{min-height:54px;font-size:9px}
+ .photo-search-row{grid-template-columns:1fr}
+ .photo-search .btn{min-height:42px}
+ .actions{grid-template-columns:1fr 1fr}
+ .actions .btn{min-height:44px}
+ .layer-row{grid-template-columns:minmax(0,1fr) auto auto}
+ .layer-row .btn{font-size:9px;padding:8px 7px}
+}
+</style>
+</head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound &amp; Stock</a><a href="newsroom-graphics-studio.html">Graphics Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio-wrap">
-<div class="studio-head"><div><div class="eyebrow">SG CREATOR WORKSPACE / 01</div><h1>Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio Pro.</em></h1><p>Create five genuinely different visual styles for the same news thumbnail — each with its own composition, typography, photo treatment, colour system and headline placement.</p></div></div>
+<div class="studio-head"><div><div class="eyebrow">SG CREATOR WORKSPACE / 01</div><h1>Thumbnail <em style="font-family:'Instrument Serif';font-weight:400;color:#ff6873">Studio Pro.</em></h1><p>पूरै Newsroom Design Workspace — फोटो, headline, text, shape र लेआउट एउटै ठाउँबाट सजिलै मिलाउनुहोस्।</p></div></div>
 <div class="workspace">
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1350" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">New 24 HOUR editorial layout · upload a photo to begin</span><span id="dimensionLabel">1080 × 1350 px</span></div><p class="note" style="margin-top:8px">Preview मा फोटो, headline, 24 HOUR, माथिको label, थप text र shape औँलाले तानेर सार्नुहोस्। गोलो कुनाको handle तानेर आकार बदल्नुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
@@ -119,7 +200,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <button class="template" type="button" data-template="split-screen" aria-pressed="false"><i class="template-swatch"></i>05 · SPLIT SCREEN</button>
 <button class="template" type="button" data-template="livepulse" aria-pressed="false"><i class="template-swatch"></i>06 · LIVE PULSE</button>
 </div></div>
-<div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
+<div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p><button class="btn secondary small" id="removePhotoBtn" type="button">REMOVE PHOTO</button></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
  <div class="photo-search">
   <div class="photo-search-row"><input id="photoSearchInput" type="search" maxlength="100" placeholder="Search photos (e.g. Balen Shah, Nepal parliament)" aria-label="Search photos online"><button class="btn small" id="photoSearchBtn" type="button">SEARCH PHOTOS</button></div>
@@ -138,7 +219,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <div class="field"><label for="backgroundStyle">Background gradient</label><select id="backgroundStyle"><option value="red">Breaking Red</option><option value="midnight">Midnight Blue</option><option value="gold">Gold / Exclusive</option><option value="charcoal">Charcoal</option><option value="custom">Custom colour gradient</option></select></div>
 <div class="two"><div class="field"><label for="backgroundColor">Custom base colour</label><input id="backgroundColor" type="color" value="#16080d"></div><div class="field"><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#ed2638"></div></div>
 <div class="section-line"></div>
-<div class="field"><span class="field-label">Text layers · drag on preview</span><div class="layer-row"><select id="layerSelect" aria-label="Select text layer"></select><button class="btn small" id="addTextBtn" type="button">+ Add text</button><button class="btn secondary small" id="deleteTextBtn" type="button">Delete</button></div></div><div class="field"><span class="field-label">Geometric shape layers</span><div class="layer-row"><select id="shapeType" aria-label="Shape type"><option value="diamond">Diamond</option><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="line">Line</option></select><button class="btn small" id="addShapeBtn" type="button">+ Add shape</button><button class="btn secondary small" id="deleteShapeBtn" type="button">Delete shape</button></div></div>
+<div class="field"><span class="field-label">Text layers · drag on preview</span><div class="layer-row"><select id="layerSelect" aria-label="Select text layer"></select><button class="btn small" id="addTextBtn" type="button">+ Add text</button><button class="btn secondary small" id="deleteTextBtn" type="button">Delete</button></div></div><div class="field"><span class="field-label">Geometric shape layers</span><div class="layer-row"><select id="shapeType" aria-label="Shape type"><option value="diamond">Diamond</option><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="line">Line</option></select><button class="btn small" id="addShapeBtn" type="button">+ Add shape</button><button class="btn secondary small" id="deleteShapeBtn" type="button">Delete shape</button></div><div class="two"><div class="field"><label for="shapeColor">Selected shape colour</label><input id="shapeColor" type="color" value="#ed2638"></div><div class="field"><label for="shapeOpacity">Shape opacity</label><input id="shapeOpacity" type="range" min="10" max="100" value="82"></div></div></div>
 <div class="field"><label for="layerText">Text content</label><textarea id="layerText" rows="3" maxlength="140">नेपालको राजनीतिमा ठूलो हलचल</textarea></div>
 <div class="two"><div class="field"><label for="fontFamily">Font family</label><select id="fontFamily"><option value="Arial, sans-serif">Arial / Sans</option><option value="'Noto Sans Devanagari', Arial, sans-serif">Noto Sans Devanagari</option><option value="Impact, sans-serif">Impact</option><option value="Georgia, serif">Georgia</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></div><div class="field"><label for="fontWeight">Font weight</label><select id="fontWeight"><option value="900">Black</option><option value="700">Bold</option><option value="500">Medium</option><option value="400">Regular</option></select></div></div>
 <div class="two"><div class="field"><label for="fontSize">Font size</label><input id="fontSize" type="range" min="18" max="130" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div>
@@ -162,7 +243,7 @@ let template="newsfeature",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,
 let lastW=1080,lastH=1350;
 let layers=[
 {id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},
-{id:"headline",name:"Main headline",text:"",x:72,y:770,size:66,color:"#111111",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"center",shadow:"strong",maxWidth:960},
+{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:72,y:770,size:66,color:"#111111",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"center",shadow:"strong",maxWidth:960},
 {id:"subheadline",name:"Bottom one-line highlight",text:"",x:72,y:1240,size:28,color:"#565963",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:936,visible:false},
 {id:"footer",name:"Footer",text:"",x:72,y:1018,size:22,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}
 ];
@@ -391,6 +472,7 @@ function updateSelected(){
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
 document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("editorialHighlightField").style.display=template==="newsfeature"?"grid":"none";$("accentColor").value=templates[template].accent;applyFormatLayout();syncLayerControls();draw()})});
+$("removePhotoBtn").addEventListener("click",function(){if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=""}photo=null;photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";draw();setStatus("Photo हटाइयो।")});
 $("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
 async function searchOnlinePhotos(){
  const query=$("photoSearchInput").value.trim();
@@ -432,8 +514,11 @@ $("photoSearchBtn").addEventListener("click",searchOnlinePhotos);
 $("photoSearchInput").addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();searchOnlinePhotos()}});
 
 $("addTextBtn").addEventListener("click",function(){const id="text-"+Date.now();const d=dimensions();layers.push({id:id,name:"Text "+(layers.length-3),text:"नयाँ टेक्स्ट लेख्नुहोस्",x:d.w*.12,y:d.h*.52,size:42,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:d.w*.76});selectedId=id;selectedShapeId="";selectedSpecialId="";syncLayerControls();draw();setStatus("Text थपियो। Preview मा तानेर सार्नुहोस्; गोलो handle तानेर ठूलो/सानो बनाउनुहोस्।")});
-$("addShapeBtn").addEventListener("click",function(){const d=dimensions(),id="shape-"+Date.now();shapeLayers.push({id:id,type:$("shapeType").value,x:d.w*.68,y:d.h*.35,w:d.w*.18,h:d.h*.13,color:$("accentColor").value||"#ed2638",opacity:.82});selectedShapeId=id;selectedId="";selectedSpecialId="";draw();setStatus("Geometric shape थपियो। तानेर सार्नुहोस्, कुनाको handle तानेर आकार बदल्नुहोस्।")});
-$("deleteShapeBtn").addEventListener("click",function(){if(!selectedShapeId){setStatus("पहिले preview मा shape छान्नुहोस्।");return}shapeLayers=shapeLayers.filter(function(shape){return shape.id!==selectedShapeId});selectedShapeId="";draw();setStatus("Selected shape deleted.")});
+function syncShapeControls(){const sh=shapeLayers.find(function(item){return item.id===selectedShapeId});$("shapeColor").disabled=!sh;$("shapeOpacity").disabled=!sh;if(sh){$("shapeColor").value=sh.color;$("shapeOpacity").value=Math.round(sh.opacity*100)}}
+$("shapeColor").addEventListener("input",function(){const sh=shapeLayers.find(function(item){return item.id===selectedShapeId});if(sh){sh.color=this.value;draw()}});
+$("shapeOpacity").addEventListener("input",function(){const sh=shapeLayers.find(function(item){return item.id===selectedShapeId});if(sh){sh.opacity=Number(this.value)/100;draw()}});
+$("addShapeBtn").addEventListener("click",function(){const d=dimensions(),id="shape-"+Date.now();shapeLayers.push({id:id,type:$("shapeType").value,x:d.w*.68,y:d.h*.35,w:d.w*.18,h:d.h*.13,color:$("accentColor").value||"#ed2638",opacity:.82});selectedShapeId=id;selectedId="";selectedSpecialId="";syncShapeControls();draw();setStatus("Geometric shape थपियो। तानेर सार्नुहोस्, कुनाको handle तानेर आकार बदल्नुहोस्।")});
+$("deleteShapeBtn").addEventListener("click",function(){if(!selectedShapeId){setStatus("पहिले preview मा shape छान्नुहोस्।");return}shapeLayers=shapeLayers.filter(function(shape){return shape.id!==selectedShapeId});selectedShapeId="";syncShapeControls();draw();setStatus("Selected shape deleted.")});
 $("deleteTextBtn").addEventListener("click",function(){if(layers.length<=1){setStatus("At least one text layer must remain.");return}layers=layers.filter(function(l){return l.id!==selectedId});selectedId=layers[0].id;draw();setStatus("Selected text layer deleted.")});
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
 const activePointers=new Map();let pinchStart=null;
@@ -442,7 +527,7 @@ function hitAt(p){for(let i=hitBoxes.length-1;i>=0;i--){const b=hitBoxes[i];if(p
 canvas.addEventListener("pointerdown",function(e){
  const p=point(e);activePointers.set(e.pointerId,p);try{canvas.setPointerCapture(e.pointerId)}catch(_){}
  if(activePointers.size===1){const hit=hitAt(p);
-  if(hit){if(hit.kind==="text"){selectedId=hit.id;selectedShapeId="";selectedSpecialId=""}else if(hit.kind==="shape"){selectedShapeId=hit.id;selectedId="";selectedSpecialId=""}else{selectedSpecialId=hit.id;selectedId="";selectedShapeId=""}
+  if(hit){if(hit.kind==="text"){selectedId=hit.id;selectedShapeId="";selectedSpecialId=""}else if(hit.kind==="shape"){selectedShapeId=hit.id;selectedId="";selectedSpecialId="";syncShapeControls()}else{selectedSpecialId=hit.id;selectedId="";selectedShapeId=""}
    const obj=hit.kind==="text"?layers.find(function(l){return l.id===hit.id}):hit.kind==="shape"?shapeLayers.find(function(sh){return sh.id===hit.id}):hit.id==="brand"?brandPosition:topLabelPosition;
    const nearHandle=distance(p,{x:hit.resizeX,y:hit.resizeY})<Math.max(28,canvas.width*.035);
    drag={kind:hit.kind,mode:nearHandle?"resize":"move",id:hit.id,startX:p.x,startY:p.y,originX:obj.x,originY:obj.y,originW:obj.w,originH:obj.h,originSize:obj.size,originScale:obj.scale,baseWidth:Math.max(80,hit.right-hit.left)};
@@ -464,8 +549,8 @@ canvas.addEventListener("pointermove",function(e){
 function stopDrag(e){if(e&&activePointers.has(e.pointerId))activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===1){const entry=Array.from(activePointers.entries())[0];drag=photo?{kind:"photo",startX:entry[1].x,startY:entry[1].y,originX:photoOffsetX,originY:photoOffsetY}:null}else if(activePointers.size===0){drag=null;canvas.classList.remove("dragging")}}
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";shapeLayers=[];selectedShapeId="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=false;$("showBreakingText").checked=false;$("breakingText").value="";$("showBreakingShape").checked=true;$("show24Hour").checked=true;$("showPhoto").checked=true;$("showHeadline").checked=true;$("showDesignShapes").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
-$("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";shapeLayers=[];selectedShapeId="";syncShapeControls();photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=false;$("showBreakingText").checked=false;$("breakingText").value="";$("showBreakingShape").checked=true;$("show24Hour").checked=true;$("showPhoto").checked=true;$("showHeadline").checked=true;$("showDesignShapes").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
+$("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();if(typeof syncShapeControls==="function")syncShapeControls();draw();
 })();
 </script>
 <script src="./assets/thumbnail-clipboard-paste.js?v=1"></script>
