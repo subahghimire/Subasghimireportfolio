@@ -101,7 +101,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 .photo-result span{display:block;margin-top:5px;font-size:9px;line-height:1.35;max-height:2.7em;overflow:hidden}
 .photo-search-status{font-size:10px;color:#c4c6d1;line-height:1.45;min-height:14px}
 @media(max-width:560px){.photo-search-row{grid-template-columns:1fr}.photo-search .btn{min-height:42px}.photo-results{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-result img{height:105px}}
-</style>
+.five-templates{display:grid;grid-template-columns:1fr 1fr;gap:8px}.five-templates .template{min-height:54px;text-align:left;display:flex;align-items:center;gap:9px;padding:10px;font-size:10px;letter-spacing:.04em}.five-templates .template[aria-pressed="true"]{border-color:#ed2638;background:#2a1118;box-shadow:0 0 0 1px #ed2638}.five-templates .template-swatch{flex:0 0 26px;width:26px;height:20px;border-radius:4px}.template[data-template="breaking"] .template-swatch{background:linear-gradient(180deg,#39414c,#050608 70%,#ed2638 70%)}.template[data-template="alert"] .template-swatch{background:linear-gradient(135deg,#11151d 0 62%,#f6c945 62%)}.template[data-template="dualfocus"] .template-swatch{background:linear-gradient(180deg,#36b7d5 0 8%,#0a2638 8% 100%)}.template[data-template="flash"] .template-swatch{background:linear-gradient(180deg,#ed2638 0 24%,#252831 24% 72%,#f4f0e8 72%)}@media(max-width:560px){.five-templates{grid-template-columns:1fr 1fr}.five-templates .template{font-size:9px;padding:8px}}</style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/creator-studio.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v3.css?v=1"><link rel="stylesheet" href="assets/thumbnail-studio-v4.css?v=1"></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWS THUMBNAIL STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound &amp; Stock</a><a href="newsroom-graphics-studio.html">Graphics Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
@@ -111,7 +111,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <section class="preview-panel"><div class="panel-top"><strong>LIVE THUMBNAIL PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT POST</small></div><div class="preview-area"><div class="canvas-frame"><canvas id="thumbCanvas" width="1080" height="1350" aria-label="Thumbnail preview"></canvas></div><div class="preview-meta"><span id="imageStatus">New 24 HOUR editorial layout · upload a photo to begin</span><span id="dimensionLabel">1080 × 1350 px</span></div><p class="note" style="margin-top:8px">🔒 नयाँ editorial layout मा फोटो माथि र headline panel तल छ। फोटो मात्र preview भित्र तानेर मिलाउनुहोस्; zoom slider बाट आकार मिलाउनुहोस्।</p></div></section>
 <aside class="editor-panel"><div class="panel-top"><strong>DESIGN CONTROLS</strong><small>EDIT LIVE</small></div><div class="editor-content">
 <div class="field"><label for="canvasFormat">Output format</label><select id="canvasFormat"><option value="square">Facebook Square · 1080 × 1080 (1:1)</option><option value="portrait" selected>Facebook / Instagram Portrait · 1080 × 1350 (4:5)</option><option value="wide">YouTube Thumbnail · 1280 × 720 (16:9)</option></select></div>
-<div class="field"><span class="field-label">Design template</span><div class="template-grid single-template"><button class="template" type="button" data-template="newsfeature" aria-pressed="true"><i class="template-swatch"></i>24 HOUR · NEWS FEATURE</button></div></div>
+<div class="field"><span class="field-label">Choose 1 of 5 different designs</span><div class="template-grid five-templates"><button class="template" type="button" data-template="newsfeature" aria-pressed="true"><i class="template-swatch"></i>01 · EDITORIAL</button><button class="template" type="button" data-template="breaking" aria-pressed="false"><i class="template-swatch"></i>02 · BREAKING RED</button><button class="template" type="button" data-template="alert" aria-pressed="false"><i class="template-swatch"></i>03 · ALERT FRAME</button><button class="template" type="button" data-template="dualfocus" aria-pressed="false"><i class="template-swatch"></i>04 · DUAL FOCUS</button><button class="template" type="button" data-template="flash" aria-pressed="false"><i class="template-swatch"></i>05 · FLASH BULLETIN</button></div></div>
 <div class="field"><label for="photoUpload">Upload photo</label><div class="upload"><input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · maximum 20 MB</p></div></div>
 <div class="field"><span class="field-label">Search photos online</span>
  <div class="photo-search">
@@ -150,7 +150,7 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 const $=function(id){return document.getElementById(id)};
 const canvas=$("thumbCanvas"),ctx=canvas.getContext("2d");
 if(!ctx){$("status").textContent="Canvas is not supported in this browser.";return}
-const templates={newsfeature:{base:"#f3efe7",accent:"#ed2638",gradient:["#f3efe7","#f3efe7","#f3efe7"]}};
+const templates={newsfeature:{label:"EDITORIAL SPLIT",accent:"#ed2638"},breaking:{label:"BREAKING RED",accent:"#ed2638"},alert:{label:"ALERT FRAME",accent:"#f6c945"},dualfocus:{label:"DUAL FOCUS",accent:"#36b7d5"},flash:{label:"FLASH BULLETIN",accent:"#ed2638"}};
 let template="newsfeature",photo=null,photoUrl="",photoOffsetX=0,photoOffsetY=0,drag=null,selectedId="headline";
 let lastW=1080,lastH=1350;
 let layers=[
@@ -233,42 +233,34 @@ function draw(){
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
   ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
  }
- // New 24 HOUR split-editorial composition: full photograph above, clean ivory information panel below.
- const panelTop=Math.round(H*.62);
+ // Five genuinely different editorial compositions, all rendered into the export canvas.
+ const panelTop=Math.round(H*.62),label=$("breakingText").value.trim(),brand=$("hourLabel").value.trim().toUpperCase();
+ const topLabel= $("showBreakingText").checked && label;
+ const drawBrand=function(x,y,dark){if(!$("show24Hour").checked||!brand)return;ctx.save();ctx.font="900 "+Math.round(W*.027)+"px Arial,sans-serif";const bw=ctx.measureText(brand).width+Math.round(W*.045),bh=Math.max(28,Math.round(H*.052));ctx.fillStyle=dark?"#11151d":"#f3efe7";roundRect(x,y,bw,bh,Math.round(bh*.16));ctx.fill();ctx.fillStyle=dark?"#fff":"#17191e";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(brand,x+Math.round(W*.022),y+bh/2);ctx.restore()};
+ const drawLabel=function(x,y,bg,fg,slant){if(!topLabel)return;ctx.save();ctx.font="900 "+Math.max(18,Math.round(W*.018))+"px Arial,sans-serif";const ph=Math.max(30,Math.round(H*.038)),pw=ctx.measureText(label).width+Math.round(W*.05);ctx.fillStyle=bg;if(slant){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+pw+18,y);ctx.lineTo(x+pw,y+ph);ctx.lineTo(x,y+ph);ctx.closePath();ctx.fill()}else{roundRect(x,y,pw,ph,Math.round(ph*.12));ctx.fill()}ctx.fillStyle=fg;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(label,x+Math.round(W*.022),y+ph/2);ctx.restore()};
  ctx.save();
- ctx.fillStyle="#f3efe7";
- ctx.fillRect(0,panelTop,W,H-panelTop);
- ctx.fillStyle="#ed2638";
- ctx.fillRect(0,panelTop,W,Math.max(7,Math.round(H*.009)));
- // Small 24 HOUR brand tab sits over the photo, not as a watermark.
- if($("show24Hour").checked&&$("hourLabel").value.trim()){
-  const brand=$("hourLabel").value.trim().toUpperCase();
-  ctx.font="900 "+Math.round(W*.027)+"px Arial,sans-serif";
-  const bw=ctx.measureText(brand).width+Math.round(W*.045),bh=Math.round(H*.052),bx=Math.round(W*.055),by=Math.round(H*.055);
-  ctx.fillStyle="#f3efe7";roundRect(bx,by,bw,bh,Math.round(bh*.18));ctx.fill();
-  ctx.fillStyle="#17191e";ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(brand,bx+Math.round(W*.022),by+bh/2);
+ if(template==="newsfeature"){
+  ctx.fillStyle="#f3efe7";ctx.fillRect(0,panelTop,W,H-panelTop);ctx.fillStyle="#ed2638";ctx.fillRect(0,panelTop,W,Math.max(7,H*.009));
+  drawBrand(W*.055,H*.055,false);drawLabel(W*.055,H*.675,"#ed2638","#fff",false);
+ }else if(template==="breaking"){
+  const g=ctx.createLinearGradient(0,H*.48,0,H);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(.36,"rgba(0,0,0,.62)");g.addColorStop(1,"rgba(0,0,0,.97)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#ed2638";ctx.fillRect(0,H*.91,W,H*.09);ctx.fillStyle="#fff";ctx.fillRect(0,H*.91,W*.025,H*.09);
+  drawBrand(W*.055,H*.055,true);drawLabel(W*.055,H*.69,"#ed2638","#fff",true);
+ }else if(template==="alert"){
+  ctx.fillStyle="#10131a";ctx.fillRect(0,H*.66,W,H*.34);ctx.fillStyle="#f6c945";ctx.beginPath();ctx.moveTo(W*.68,H*.66);ctx.lineTo(W,H*.66);ctx.lineTo(W,H);ctx.lineTo(W*.52,H);ctx.closePath();ctx.fill();
+  ctx.fillStyle="#17191e";ctx.fillRect(0,H*.66,W*.018,H*.34);drawBrand(W*.055,H*.055,true);drawLabel(W*.055,H*.695,"#f6c945","#11151d",false);
+ }else if(template==="dualfocus"){
+  ctx.fillStyle="#071b2a";ctx.fillRect(0,H*.58,W,H*.42);ctx.fillStyle="#36b7d5";ctx.fillRect(0,H*.58,W*.035,H*.42);ctx.fillStyle="#0d3448";ctx.fillRect(W*.72,H*.58,W*.28,H*.42);
+  ctx.strokeStyle="#36b7d5";ctx.lineWidth=Math.max(5,W*.008);ctx.strokeRect(W*.035,H*.035,W*.93,H*.51);drawBrand(W*.06,H*.075,true);drawLabel(W*.06,H*.625,"#36b7d5","#061722",false);
+ }else if(template==="flash"){
+  ctx.fillStyle="#ed2638";ctx.fillRect(0,0,W,H*.13);ctx.fillStyle="#fff";ctx.fillRect(0,H*.13,W,H*.012);ctx.fillStyle="#f4f0e8";ctx.fillRect(0,H*.70,W,H*.30);
+  ctx.fillStyle="#ed2638";ctx.fillRect(0,H*.70,W*.045,H*.30);drawBrand(W*.055,H*.035,false);drawLabel(W*.075,H*.735,"#ed2638","#fff",true);
  }
  ctx.restore();
- // One clean lower-panel information hierarchy; no old vertical-line or stacked-overlay graphics.
- const kicker=layers.find(function(l){return l.id==="kicker"});
- if(kicker)kicker.visible=false;
- const headline=layers.find(function(l){return l.id==="headline"});
- if(headline)headline.visible=true;
- const subline=layers.find(function(l){return l.id==="subheadline"});
- if(subline)subline.visible=$("showSubheadline").checked;
- const footer=layers.find(function(l){return l.id==="footer"});
- if(footer)footer.visible=false;
- const badgeLabel=$("breakingText").value.trim();
- if($("showBreakingText").checked&&badgeLabel){
-  ctx.save();
-  ctx.font="900 "+Math.round(W*.018)+"px Arial,sans-serif";
-  const plateH=Math.max(30,Math.round(H*.038)),plateW=ctx.measureText(badgeLabel).width+Math.round(W*.05);
-  const plateX=Math.round(W*.055),plateY=Math.round(H*.675);
-  if($("showBreakingShape").checked){ctx.fillStyle="#ed2638";roundRect(plateX,plateY,plateW,plateH,Math.round(plateH*.18));ctx.fill()}
-  ctx.fillStyle=$("showBreakingShape").checked?"#ffffff":"#ed2638";
-  ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillText(badgeLabel,plateX+Math.round(W*.022),plateY+plateH/2);
-  ctx.restore();
- }
+ const kicker=layers.find(function(l){return l.id==="kicker"});if(kicker)kicker.visible=false;
+ const headline=layers.find(function(l){return l.id==="headline"});if(headline)headline.visible=true;
+ const subline=layers.find(function(l){return l.id==="subheadline"});if(subline)subline.visible=$("showSubheadline").checked;
+ const footer=layers.find(function(l){return l.id==="footer"});if(footer)footer.visible=false;
  hitBoxes=[];layers.forEach(renderLayer);
  $("imageStatus").textContent=photo?"Photo loaded · "+photo.naturalWidth+" × "+photo.naturalHeight:"Clean photo canvas · upload your photo";
 }
@@ -276,10 +268,10 @@ function applyFormatLayout(){
  const d=dimensions(),W=d.w,H=d.h;
  const h=layers.find(function(l){return l.id==="headline"});
  const sub=layers.find(function(l){return l.id==="subheadline"});
- const layouts={newsfeature:{align:"left",y:.805,subY:.94,width:.84,size:.073}};
- const L=layouts.newsfeature;
+ const layouts={newsfeature:{align:"left",y:.805,width:.84,size:.073},breaking:{align:"left",y:.79,width:.84,size:.073},alert:{align:"left",y:.82,width:.84,size:.07},dualfocus:{align:"left",y:.78,width:.65,size:.066},flash:{align:"left",y:.83,width:.84,size:.07}};
+ const L=layouts[template]||layouts.newsfeature;
  if(h){h.x=L.align==="center"?W/2:L.align==="right"?W*.92:W*.08;h.y=H*L.y;h.size=W*L.size;h.maxWidth=W*L.width;h.align=L.align;h.weight="900";h.color="#ffffff";h.shadow="strong";h.font=L.font||"Arial, sans-serif";}
- if(template==="newsfeature"&&h){h.y=H*.805;h.size=Math.min(W*.074,H*.066);h.maxWidth=W*.84;h.color="#17191e";h.align="left";h.shadow="none";}
+ if(h){const dark=template==="newsfeature"||template==="flash";h.y=H*(L.y||.805);h.size=Math.min(W*(L.size||.07),H*.066);h.maxWidth=W*(L.width||.84);h.color=dark?"#17191e":"#ffffff";h.align=L.align||"left";h.shadow=dark?"none":"strong";}
  
  if(sub){sub.x=h?h.x:W*.08;sub.y=H*.94;sub.size=Math.min(W*.026,H*.024);sub.maxWidth=W*.82;sub.align="left";sub.font="Arial, sans-serif";sub.weight="700";sub.color="#565963";sub.shadow="none";sub.visible=$("showSubheadline").checked;}
 }
@@ -300,7 +292,7 @@ function updateSelected(){
 ["layerText","fontFamily","fontWeight","fontSize","textColor","textAlign","textShadow"].forEach(function(id){$(id).addEventListener("input",updateSelected);$(id).addEventListener("change",updateSelected)});
 $("layerSelect").addEventListener("change",function(){selectedId=this.value;syncLayerControls();draw()});
 $("showSubheadline").addEventListener("change",function(){const sub=layers.find(function(l){return l.id==="subheadline"});if(sub)sub.visible=this.checked;draw()});
-document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("editorialHighlightField").style.display="grid";$("accentColor").value=templates[template].accent;$("backgroundStyle").value="red";applyFormatLayout();syncLayerControls();draw()})});
+document.querySelectorAll(".template").forEach(function(button){button.addEventListener("click",function(){template=button.dataset.template;document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b===button))});$("editorialHighlightField").style.display=template==="newsfeature"?"grid":"none";$("accentColor").value=templates[template].accent;applyFormatLayout();syncLayerControls();draw()})});
 $("photoUpload").addEventListener("change",function(){const file=this.files&&this.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>20*1024*1024){setStatus("Please choose JPG, PNG or WEBP under 20 MB.");this.value="";return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;photoOffsetX=0;photoOffsetY=0;draw();setStatus("Photo uploaded. Drag it in the preview to reposition.")};img.onerror=function(){setStatus("Could not load this photo. Try another image.")};img.src=photoUrl});
 async function searchOnlinePhotos(){
  const query=$("photoSearchInput").value.trim();
