@@ -231,7 +231,16 @@ function draw(){
   scale*=Number($("photoZoom").value)/100;
   const pw=iw*scale,ph=ih*scale;
   ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
-  ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);ctx.restore();
+  ctx.drawImage(photo,(W-pw)/2+photoOffsetX,(H-ph)/2+photoOffsetY,pw,ph);
+  // Keep the requested black photo treatment consistent across all five styles.
+  // A subtle full-frame shade protects highlights; the lower fade adds headline contrast.
+  ctx.fillStyle="rgba(0,0,0,.16)";ctx.fillRect(0,0,W,H);
+  const photoShade=ctx.createLinearGradient(0,0,0,H);
+  photoShade.addColorStop(0,"rgba(0,0,0,.08)");
+  photoShade.addColorStop(.48,"rgba(0,0,0,.14)");
+  photoShade.addColorStop(1,"rgba(0,0,0,.48)");
+  ctx.fillStyle=photoShade;ctx.fillRect(0,0,W,H);
+  ctx.restore();
  }
  // Five genuinely different editorial compositions, all rendered into the export canvas.
  const panelTop=Math.round(H*.62),label=$("breakingText").value.trim(),brand=$("hourLabel").value.trim().toUpperCase();
