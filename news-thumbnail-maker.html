@@ -65,12 +65,12 @@ function draw(){
  if($('showHeadline').checked&&$('headline').value.trim()){
   const size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.86;let fitted=size,lines;
   while(fitted>22){lines=wrapText($('headline').value,maxW,weight+' '+fitted+'px '+font);ctx.font=weight+' '+fitted+'px '+font;if(lines.every(line=>ctx.measureText(line).width<=maxW))break;fitted-=2}
-  const lh=fitted*1.24;if(!headlinePos)headlinePos={x:W*.07,y:H*.79,size:fitted};
+  const lh=fitted*1.24;if(!headlinePos){const a=$('align').value;headlinePos={x:a==='center'?W/2:a==='right'?W*.93:W*.07,y:H*.79,size:fitted}}
   const x0=headlinePos.x,y0=headlinePos.y;const highlight=$('highlight').value.split(',').map(x=>x.trim().toLocaleLowerCase()).filter(Boolean),color=$('textColor').value;
   ctx.save();ctx.font=weight+' '+fitted+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=14;ctx.shadowOffsetY=3;
   let widest=0;
   lines.forEach((line,i)=>{const lineW=ctx.measureText(line).width;widest=Math.max(widest,lineW);let x=$('align').value==='center'?W/2-lineW/2:$('align').value==='right'?W*.93-lineW:x0;const baseline=y0+i*lh;const tokens=line.split(/(\s+)/).filter(Boolean);tokens.forEach(token=>{const tw=ctx.measureText(token).width;if(/^\s+$/.test(token)){x+=tw;return}const key=token.replace(/[.,!?;:()[\]{}"'“”‘’]/g,'').toLocaleLowerCase();if(highlight.includes(key)){ctx.save();ctx.shadowColor='transparent';ctx.fillStyle=accent;rounded(x-5,baseline-fitted*.88,tw+10,fitted*1.08,Math.max(5,fitted*.08));ctx.fill();ctx.restore();ctx.font=weight+' '+fitted+'px '+font;ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=14;ctx.shadowOffsetY=3}ctx.fillStyle=color;ctx.fillText(token,x,baseline);x+=tw})});
-  ctx.restore();textBox={x:x0-14,y:y0-fitted,w:widest+28,h:lines.length*lh+24,handleX:x0+widest+10,handleY:y0+lines.length*lh};
+  ctx.restore();textBox={x:minLeft-14,y:y0-fitted,w:maxRight-minLeft+28,h:lines.length*lh+24,handleX:maxRight+10,handleY:y0+lines.length*lh};
   ctx.save();ctx.strokeStyle='rgba(103,204,255,.9)';ctx.lineWidth=Math.max(2,W*.002);ctx.setLineDash([10,8]);ctx.strokeRect(textBox.x,textBox.y,textBox.w,textBox.h);ctx.setLineDash([]);ctx.fillStyle='#fff';ctx.strokeStyle=accent;ctx.lineWidth=5;ctx.beginPath();ctx.arc(textBox.handleX,textBox.handleY,Math.max(14,W*.016),0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore();
  }
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'फोटो upload वा paste गरेर सुरु गर्नुहोस्';
