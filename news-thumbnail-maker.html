@@ -73,7 +73,6 @@ function draw(){
   ctx.fillStyle='rgba(8,12,18,.86)';ctx.fillRect(0,H*.105,W,H*.105);
   ctx.fillStyle=accent;ctx.fillRect(W*.055,H*.105,W*.19,H*.105);
   ctx.fillStyle='#fff';ctx.font='900 '+Math.round(W*.035)+'px Arial';ctx.textBaseline='middle';ctx.fillText('BREAKING NEWS',W*.075,H*.157);
-  ctx.fillStyle=accent;ctx.fillRect(W*.055,H*.235,W*.025,H*.12);
  }else if(style==='cinematic'){
   const panel=ctx.createLinearGradient(0,H*.57,0,H);panel.addColorStop(0,'rgba(0,0,0,0)');panel.addColorStop(.2,'rgba(0,0,0,.28)');panel.addColorStop(1,'rgba(0,0,0,.52)');ctx.fillStyle=panel;ctx.fillRect(0,H*.57,W,H*.43);
   ctx.fillStyle=accent;ctx.fillRect(W*.07,H*.68,W*.22,Math.max(4,H*.004));
@@ -88,7 +87,7 @@ function draw(){
   const x0=headlinePos.x,y0=headlinePos.y;const highlight=$('highlight').value.split(',').map(x=>x.trim().toLocaleLowerCase()).filter(Boolean),color=$('textColor').value;
   ctx.save();ctx.font=weight+' '+fitted+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.shadowColor=$('textShadow').checked?'rgba(0,0,0,.78)':'transparent';ctx.shadowBlur=$('textShadow').checked?14:0;ctx.shadowOffsetY=$('textShadow').checked?3:0;
   let widest=0,minLeft=W,maxRight=0;
-  lines.forEach((line,i)=>{const lineW=ctx.measureText(line).width;widest=Math.max(widest,lineW);const alignment=style==='cinematic'?'center':$('align').value;let x=alignment==='center'?x0-lineW/2:alignment==='right'?x0-lineW:x0;minLeft=Math.min(minLeft,x);maxRight=Math.max(maxRight,x+lineW);const baseline=y0+i*lh;const tokens=line.split(/(\s+)/).filter(Boolean);tokens.forEach(token=>{const tw=ctx.measureText(token).width;if(/^\s+$/.test(token)){x+=tw;return}const key=token.replace(/[.,!?;:()[\]{}"'“”‘’]/g,'').toLocaleLowerCase();if(highlight.includes(key)){ctx.save();ctx.shadowColor='transparent';ctx.fillStyle=accent;rounded(x-5,baseline-fitted*.88,tw+10,fitted*1.08,Math.max(5,fitted*.08));ctx.fill();ctx.restore();ctx.font=weight+' '+fitted+'px '+font;ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=14;ctx.shadowOffsetY=3}ctx.fillStyle=color;ctx.fillText(token,x,baseline);x+=tw})});
+  lines.forEach((line,i)=>{const lineW=ctx.measureText(line).width;widest=Math.max(widest,lineW);const alignment=style==='cinematic'?'center':$('align').value;let x=alignment==='center'?x0-lineW/2:alignment==='right'?x0-lineW:x0;minLeft=Math.min(minLeft,x);maxRight=Math.max(maxRight,x+lineW);const baseline=y0+i*lh;const tokens=line.split(/(\s+)/).filter(Boolean);tokens.forEach(token=>{const tw=ctx.measureText(token).width;if(/^\s+$/.test(token)){x+=tw;return}const key=token.replace(/[.,!?;:()[\]{}"'“”‘’]/g,'').toLocaleLowerCase();if(highlight.includes(key)){ctx.save();ctx.shadowColor='transparent';ctx.fillStyle=accent;rounded(x-5,baseline-fitted*.88,tw+10,fitted*1.08,Math.max(5,fitted*.08));ctx.fill();ctx.restore();ctx.font=weight+' '+fitted+'px '+font;ctx.shadowColor=$('textShadow').checked?'rgba(0,0,0,.78)':'transparent';ctx.shadowBlur=$('textShadow').checked?14:0;ctx.shadowOffsetY=$('textShadow').checked?3:0}ctx.fillStyle=color;ctx.fillText(token,x,baseline);x+=tw})});
   ctx.restore();
   const actualTextHeight=(lines.length-1)*lh+fitted;
   if($('sideMarker').checked){
