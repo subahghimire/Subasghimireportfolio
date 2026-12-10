@@ -1,0 +1,32 @@
+/* Ultra Motion — lightweight cinematic graphics for the main portfolio */
+:root{--motion-cyan:#8bdcff;--motion-blue:#659cff;--motion-violet:#a18cff}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.18;background-image:radial-gradient(circle,rgba(158,213,255,.55) .7px,transparent .9px),linear-gradient(115deg,transparent 48%,rgba(99,168,255,.035) 50%,transparent 52%);background-size:34px 34px,100% 100%;mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.hero{isolation:isolate}
+.hero .portrait-area{filter:drop-shadow(0 24px 42px rgba(33,111,205,.12))}
+.hero .photo{box-shadow:0 30px 90px rgba(0,0,0,.34),0 0 0 1px rgba(153,216,255,.22),0 0 55px rgba(69,153,255,.18)!important}
+.hero .photo::after{box-shadow:inset 0 0 40px rgba(90,177,255,.12)}
+.hero .portrait-area::before{content:"";position:absolute;inset:-7%;border:1px solid rgba(116,205,255,.2);border-radius:50%;transform:rotateX(66deg);box-shadow:0 0 0 18px rgba(91,161,255,.025),0 0 0 40px rgba(91,161,255,.018);animation:ultraOrbit 34s linear infinite;pointer-events:none}
+.hero .portrait-area::after{content:"";position:absolute;width:7px;height:7px;top:13%;right:8%;border-radius:50%;background:#b6f2ff;box-shadow:0 0 20px 7px rgba(110,206,255,.48);animation:ultraPulse 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes ultraOrbit{to{transform:rotateX(66deg) rotateZ(360deg)}}
+@keyframes ultraPulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+.block{position:relative}
+.block .section-body{transform:translateY(0)}
+.work,.svc,.tool,.faq details{will-change:transform}
+.work{transform:translateZ(0)}
+.work:hover{transform:translateY(-7px) scale(1.008)!important}
+.work-art{overflow:hidden}
+.work-art::after{content:"";position:absolute;inset:-40% -70%;pointer-events:none;background:linear-gradient(105deg,transparent 43%,rgba(211,242,255,.18) 50%,transparent 57%);transform:translateX(-55%) rotate(8deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .work-art::after{transform:translateX(55%) rotate(8deg)}
+.svc:hover,.tool:hover{transform:translateX(5px)}
+.section-top .num{filter:drop-shadow(0 0 9px rgba(107,197,255,.28))}
+.btn,.nav-cta{position:relative;isolation:isolate;overflow:hidden}
+.btn::after,.nav-cta::after{content:"";position:absolute;inset:-30% auto -30% -45%;width:28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .65s ease;z-index:-1}
+.btn:hover::after,.nav-cta:hover::after{left:125%}
+.credits li{transition:transform .25s,color .25s}
+.credits li:hover{transform:translateY(-3px);color:var(--motion-cyan)}
+footer{position:relative;overflow:hidden}
+footer::after{content:"";position:absolute;right:-110px;bottom:-170px;width:340px;height:340px;border:1px solid rgba(119,194,255,.12);border-radius:50%;box-shadow:0 0 0 24px rgba(95,159,255,.025),0 0 0 54px rgba(95,159,255,.018);pointer-events:none}
+@media(max-width:640px){.hero .portrait-area::before{inset:-3%;opacity:.65}.work:hover{transform:none!important}.svc:hover,.tool:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body::before,.hero .portrait-area::before,.hero .portrait-area::after{animation:none!important}.work-art::after,.btn::after,.nav-cta::after{display:none}.work,.svc,.tool,.faq details{will-change:auto;transition:none!important}}
