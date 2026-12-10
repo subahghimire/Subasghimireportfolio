@@ -131,12 +131,12 @@ body{background:radial-gradient(ellipse at 80% 0%,#8b111d30,transparent 38%),#08
 <div class="field"><label for="backgroundStyle">Background gradient</label><select id="backgroundStyle"><option value="red">Breaking Red</option><option value="midnight">Midnight Blue</option><option value="gold">Gold / Exclusive</option><option value="charcoal">Charcoal</option><option value="custom">Custom colour gradient</option></select></div>
 <div class="two"><div class="field"><label for="backgroundColor">Custom base colour</label><input id="backgroundColor" type="color" value="#16080d"></div><div class="field"><label for="accentColor">Accent colour</label><input id="accentColor" type="color" value="#ed2638"></div></div>
 <div class="section-line"></div>
-<div class="field"><span class="field-label">Text layers</span><div class="layer-row"><select id="layerSelect" aria-label="Select text layer"></select><button class="btn small" id="addTextBtn" type="button">+ Add text</button><button class="btn secondary small" id="deleteTextBtn" type="button">Delete</button></div></div>
+<div class="field"><span class="field-label">Text layers · drag on preview</span><div class="layer-row"><select id="layerSelect" aria-label="Select text layer"></select><button class="btn small" id="addTextBtn" type="button">+ Add text</button><button class="btn secondary small" id="deleteTextBtn" type="button">Delete</button></div></div><div class="field"><span class="field-label">Geometric shape layers</span><div class="layer-row"><select id="shapeType" aria-label="Shape type"><option value="diamond">Diamond</option><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="line">Line</option></select><button class="btn small" id="addShapeBtn" type="button">+ Add shape</button><button class="btn secondary small" id="deleteShapeBtn" type="button">Delete shape</button></div></div>
 <div class="field"><label for="layerText">Text content</label><textarea id="layerText" rows="3" maxlength="140">नेपालको राजनीतिमा ठूलो हलचल</textarea></div>
 <div class="two"><div class="field"><label for="fontFamily">Font family</label><select id="fontFamily"><option value="Arial, sans-serif">Arial / Sans</option><option value="'Noto Sans Devanagari', Arial, sans-serif">Noto Sans Devanagari</option><option value="Impact, sans-serif">Impact</option><option value="Georgia, serif">Georgia</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select></div><div class="field"><label for="fontWeight">Font weight</label><select id="fontWeight"><option value="900">Black</option><option value="700">Bold</option><option value="500">Medium</option><option value="400">Regular</option></select></div></div>
 <div class="two"><div class="field"><label for="fontSize">Font size</label><input id="fontSize" type="range" min="18" max="130" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div>
 <div class="two"><div class="field"><label for="textAlign">Text alignment</label><select id="textAlign"><option value="left">Left · 72 px margin</option><option value="center">Center · exact middle</option><option value="right">Right · 72 px margin</option></select></div><div class="field"><label for="textShadow">Text shadow</label><select id="textShadow"><option value="strong">Strong</option><option value="soft">Soft</option><option value="none">None</option></select></div></div>
-<p class="note">Text र design shapes fixed/locked छन्, त्यसैले गल्तीले सर्दैनन्। Text layer छानेर दायाँपट्टि content, font, size र colour मात्र परिवर्तन गर्नुहोस्। फोटो मात्र preview मा drag गर्न मिल्छ।</p>
+<p class="note">Preview मै text वा shape थिचेर तान्नुहोस्। कुनाको गोलो handle तानेर आकार घटाउनु/बढाउनुहोस्। फोटो पनि drag र pinch-zoom गर्न मिल्छ।</p>
 <div class="actions"><button class="btn secondary" id="resetBtn" type="button">RESET DESIGN</button><button class="btn" id="downloadBtn" type="button">DOWNLOAD HD PNG ↓</button></div>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <p class="note">PNG export uses the exact selected canvas size. Editing and photo processing happen locally in your browser. Use verified photos and headlines.</p>
@@ -159,7 +159,7 @@ let layers=[
 {id:"subheadline",name:"Bottom one-line highlight",text:"",x:72,y:1240,size:28,color:"#565963",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:936,visible:false},
 {id:"footer",name:"Footer",text:"",x:72,y:1018,size:22,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}
 ];
-let hitBoxes=[],exportedPngUrl="";
+let hitBoxes=[],shapeLayers=[],selectedShapeId="",exportedPngUrl="";
 function dimensions(){const format=$("canvasFormat").value;return format==="wide"?{w:1280,h:720}:format==="portrait"?{w:1080,h:1350}:{w:1080,h:1080}}
 function currentLayer(){return layers.find(function(l){return l.id===selectedId})||layers[0]}
 function setStatus(message){$("status").textContent=message}
@@ -208,7 +208,7 @@ function renderLayer(layer){
   lines.forEach(function(line,i){ctx.fillText(line,drawX,layer.y+i*lineHeight,layer.maxWidth)});
  }
  ctx.restore();
- hitBoxes.push({id:layer.id,left:left-14,top:layer.y-layer.size-14,right:left+maxLine+14,bottom:layer.y+Math.max(0,lines.length-1)*lineHeight+14});
+ hitBoxes.push({id:layer.id,kind:"text",left:left-14,top:layer.y-layer.size-14,right:left+maxLine+14,bottom:layer.y+Math.max(0,lines.length-1)*lineHeight+14,resizeX:left+maxLine+8,resizeY:layer.y+Math.max(0,lines.length-1)*lineHeight+8});
 }
 function drawTemplateGraphics(W,H,accent){const A=accent||"#ed2638",s=Math.min(W,H);ctx.save();ctx.lineCap="round";const line=(x,y,x2,y2,w=5,c=A,a=.6)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore()};const ring=(x,y,r,w=5,c=A,a=.5)=>{ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();ctx.restore()};const box=(x,y,w,h,c=A,a=.2)=>{ctx.save();ctx.globalAlpha=a;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.restore()};switch(template){case"breaking":box(0,0,W,H*.025,A,.95);for(let i=0;i<5;i++)line(W*(.72+i*.055),0,W*(.64+i*.055),H*.13,Math.max(5,s*.012),"#fff",.28);break;case"debate":box(W*.49,0,W*.02,H,"#fff",.48);box(W*.035,H*.12,W*.37,H*.055,"#d94b56",.8);box(W*.595,H*.12,W*.37,H*.055,"#2686c7",.8);line(W*.05,H*.2,W*.45,H*.2,5,"#d94b56",.85);line(W*.55,H*.2,W*.95,H*.2,5,"#2686c7",.85);break;case"interview":ctx.globalAlpha=.72;ctx.strokeStyle=A;ctx.lineWidth=Math.max(5,s*.009);ctx.strokeRect(W*.055,H*.07,W*.89,H*.72);ctx.globalAlpha=1;ring(W*.82,H*.26,s*.14,Math.max(5,s*.012),"#31b8d2",.7);line(W*.07,H*.83,W*.34,H*.83,7,"#31b8d2",.9);break;case"documentary":ctx.globalAlpha=.7;ctx.strokeStyle=A;ctx.lineWidth=Math.max(4,s*.006);ctx.strokeRect(W*.035,H*.035,W*.93,H*.92);ctx.fillStyle=A;for(let y=H*.07;y<H*.91;y+=H*.085){ctx.fillRect(W*.045,y,W*.018,H*.035);ctx.fillRect(W*.937,y,W*.018,H*.035)}ctx.globalAlpha=1;line(W*.09,H*.13,W*.42,H*.13,3,A,.9);break;case"viral":ring(W*.78,H*.25,s*.2,Math.max(8,s*.025),"#c084fc",.55);ring(W*.78,H*.25,s*.145,Math.max(5,s*.012),"#f0abfc",.8);for(let i=0;i<4;i++)line(W*(.58+i*.09),H*.05,W*(.77+i*.09),H*.23,Math.max(5,s*.012),"#a855f7",.55);break;case"exclusive":ctx.globalAlpha=.9;ctx.strokeStyle="#d7b36a";ctx.lineWidth=Math.max(5,s*.012);ctx.strokeRect(W*.04,H*.04,W*.92,H*.92);ctx.fillStyle="#d7b36a";ctx.fillRect(W*.04,H*.04,W*.018,H*.92);ctx.globalAlpha=1;box(W*.73,H*.08,W*.21,H*.08,"#d7b36a",.9);break;case"election":box(0,H*.045,W,H*.035,"#dc143c",.95);box(0,H*.08,W,H*.025,"#fff",.9);box(0,H*.105,W,H*.025,"#123b91",.95);ctx.globalAlpha=.75;ctx.strokeStyle="#fff";ctx.lineWidth=7;ctx.strokeRect(W*.76,H*.24,W*.16,H*.16);line(W*.79,H*.28,W*.84,H*.35,8,"#fff",.9);line(W*.84,H*.35,W*.9,H*.26,8,"#fff",.9);break;case"world":ring(W*.78,H*.25,s*.22,Math.max(6,s*.012),"#29b6dc",.75);ring(W*.78,H*.25,s*.15,Math.max(4,s*.009),"#29b6dc",.6);ctx.globalAlpha=.65;ctx.strokeStyle="#29b6dc";ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(W*.78,H*.25,s*.08,s*.22,0,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.ellipse(W*.78,H*.25,s*.22,s*.075,0,0,Math.PI*2);ctx.stroke();break;case"live":box(0,H*.90,W,H*.065,"#06171b",.98);box(0,H*.90,W*.18,H*.065,"#00c6b2",.98);ring(W*.09,H*.932,s*.012,Math.max(5,s*.008),"#fff",.95);line(W*.23,H*.932,W*.9,H*.932,5,"#00c6b2",.8);break;case"crime":ctx.globalAlpha=.9;ctx.fillStyle="#f6c945";ctx.beginPath();ctx.moveTo(W*.68,0);ctx.lineTo(W*.78,0);ctx.lineTo(W*.58,H*.22);ctx.lineTo(W*.48,H*.22);ctx.closePath();ctx.fill();ring(W*.82,H*.25,s*.09,6,"#f6c945",.8);line(W*.7,H*.25,W*.94,H*.25,4,"#f6c945",.8);line(W*.82,H*.13,W*.82,H*.37,4,"#f6c945",.8);break;case"weather":ring(W*.78,H*.24,s*.2,Math.max(7,s*.014),"#8bd8f4",.5);ring(W*.78,H*.24,s*.14,Math.max(5,s*.01),"#8bd8f4",.65);ring(W*.78,H*.24,s*.075,Math.max(4,s*.008),"#8bd8f4",.85);line(W*.78,H*.02,W*.78,H*.46,3,"#8bd8f4",.5);line(W*.55,H*.24,W*.98,H*.24,3,"#8bd8f4",.5);break;case"business":ctx.globalAlpha=.75;ctx.fillStyle="#d6ad50";[.13,.22,.33,.47].forEach((v,i)=>ctx.fillRect(W*(.57+i*.085),H*(.5-v),W*.045,H*v));ctx.globalAlpha=1;line(W*.58,H*.4,W*.92,H*.12,9,"#d6ad50",.9);line(W*.92,H*.12,W*.89,H*.23,8,"#d6ad50",.9);line(W*.92,H*.12,W*.81,H*.14,8,"#d6ad50",.9);break;case"sports":for(let i=0;i<6;i++)line(W*(.54+i*.055),H*.04,W*(.82+i*.035),H*.3,Math.max(7,s*.018),"#ff6b35",.42);box(W*.68,H*.34,W*.25,H*.13,"#ff6b35",.85);line(W*.71,H*.405,W*.9,H*.405,5,"#fff",.9);break;}ctx.restore()}
 function drawRichHeadlineBacking(W,H,accent){
@@ -250,6 +250,8 @@ function drawRichHeadlineBacking(W,H,accent){
  ctx.globalAlpha=.8;ctx.fillRect(W*.035,H*.94,W*.20,Math.max(5,s*.008));
  ctx.restore();
 }
+function drawShape(shape){const x=shape.x,y=shape.y,w=shape.w,h=shape.h;ctx.save();ctx.globalAlpha=shape.opacity;ctx.fillStyle=shape.color;ctx.strokeStyle=shape.color;ctx.lineWidth=Math.max(5,Math.min(w,h)*.07);if(shape.type==="diamond"){ctx.beginPath();ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h/2);ctx.lineTo(x+w/2,y+h);ctx.lineTo(x,y+h/2);ctx.closePath();ctx.fill()}else if(shape.type==="circle"){ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.fill()}else if(shape.type==="line"){ctx.beginPath();ctx.moveTo(x,y+h/2);ctx.lineTo(x+w,y+h/2);ctx.stroke()}else{ctx.fillRect(x,y,w,h)}ctx.restore();hitBoxes.push({id:shape.id,kind:"shape",left:x-12,top:y-12,right:x+w+12,bottom:y+h+12,resizeX:x+w,resizeY:y+h})}
+function drawSelectionHandles(){const box=hitBoxes.find(function(b){return b.id===selectedId&&b.kind==="text"})||hitBoxes.find(function(b){return b.id===selectedShapeId&&b.kind==="shape"});if(!box)return;ctx.save();ctx.strokeStyle="#39c5ff";ctx.lineWidth=Math.max(3,Math.min(canvas.width,canvas.height)*.003);ctx.setLineDash([10,7]);ctx.strokeRect(box.left,box.top,box.right-box.left,box.bottom-box.top);ctx.setLineDash([]);ctx.fillStyle="#fff";ctx.strokeStyle="#ed2638";ctx.lineWidth=5;ctx.beginPath();ctx.arc(box.resizeX,box.resizeY,Math.max(13,Math.min(canvas.width,canvas.height)*.018),0,Math.PI*2);ctx.fill();ctx.stroke();ctx.restore()}
 function draw(){
  const d=dimensions(),W=d.w,H=d.h;
  if(W!==lastW||H!==lastH){const sx=W/lastW,sy=H/lastH;layers.forEach(function(l){l.x*=sx;l.y*=sy;l.size=Math.max(16,l.size*sy);l.maxWidth*=sx});lastW=W;lastH=H}
@@ -322,7 +324,7 @@ function draw(){
  const headline=layers.find(function(l){return l.id==="headline"});if(headline)headline.visible=$("showHeadline").checked;
  const subline=layers.find(function(l){return l.id==="subheadline"});if(subline)subline.visible=$("showSubheadline").checked;
  const footer=layers.find(function(l){return l.id==="footer"});if(footer)footer.visible=false;
- hitBoxes=[];layers.forEach(renderLayer);
+ hitBoxes=[];shapeLayers.forEach(drawShape);layers.forEach(renderLayer);drawSelectionHandles();
  $("imageStatus").textContent=photo?"Photo loaded · "+photo.naturalWidth+" × "+photo.naturalHeight:"Clean photo canvas · upload your photo";
 }
 function applyFormatLayout(){
@@ -395,48 +397,39 @@ function loadOnlinePhoto(url,title){
 $("photoSearchBtn").addEventListener("click",searchOnlinePhotos);
 $("photoSearchInput").addEventListener("keydown",function(event){if(event.key==="Enter"){event.preventDefault();searchOnlinePhotos()}});
 
-$("addTextBtn").addEventListener("click",function(){const id="text-"+Date.now();const d=dimensions();layers.push({id:id,name:"Text "+(layers.length-3),text:"नयाँ टेक्स्ट लेख्नुहोस्",x:72,y:d.h*.52,size:42,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:d.w*.84});selectedId=id;draw();setStatus("New text layer added. Edit its position and style with the controls; text layers stay locked on the canvas.")});
+$("addTextBtn").addEventListener("click",function(){const id="text-"+Date.now();const d=dimensions();layers.push({id:id,name:"Text "+(layers.length-3),text:"नयाँ टेक्स्ट लेख्नुहोस्",x:d.w*.12,y:d.h*.52,size:42,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:d.w*.76});selectedId=id;selectedShapeId="";syncLayerControls();draw();setStatus("Text थपियो। Preview मा तानेर सार्नुहोस्; गोलो handle तानेर ठूलो/सानो बनाउनुहोस्।")});
+$("addShapeBtn").addEventListener("click",function(){const d=dimensions(),id="shape-"+Date.now();shapeLayers.push({id:id,type:$("shapeType").value,x:d.w*.68,y:d.h*.35,w:d.w*.18,h:d.h*.13,color:$("accentColor").value||"#ed2638",opacity:.82});selectedShapeId=id;selectedId="";draw();setStatus("Geometric shape थपियो। तानेर सार्नुहोस्, कुनाको handle तानेर आकार बदल्नुहोस्।")});
+$("deleteShapeBtn").addEventListener("click",function(){if(!selectedShapeId){setStatus("पहिले preview मा shape छान्नुहोस्।");return}shapeLayers=shapeLayers.filter(function(shape){return shape.id!==selectedShapeId});selectedShapeId="";draw();setStatus("Selected shape deleted.")});
 $("deleteTextBtn").addEventListener("click",function(){if(layers.length<=1){setStatus("At least one text layer must remain.");return}layers=layers.filter(function(l){return l.id!==selectedId});selectedId=layers[0].id;draw();setStatus("Selected text layer deleted.")});
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
 const activePointers=new Map();let pinchStart=null;
 function distance(a,b){const dx=a.x-b.x,dy=a.y-b.y;return Math.hypot(dx,dy)}
+function hitAt(p){for(let i=hitBoxes.length-1;i>=0;i--){const b=hitBoxes[i];if(p.x>=b.left&&p.x<=b.right&&p.y>=b.top&&p.y<=b.bottom)return b}return null}
 canvas.addEventListener("pointerdown",function(e){
- if(!photo)return;
- const p=point(e);activePointers.set(e.pointerId,p);
- try{canvas.setPointerCapture(e.pointerId)}catch(_){}
- if(activePointers.size===1){
-  drag={kind:"photo",startX:p.x,startY:p.y,originX:photoOffsetX,originY:photoOffsetY};
-  canvas.classList.add("dragging");
- }else if(activePointers.size===2){
-  const pts=Array.from(activePointers.values());
-  pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),zoom:Number($("photoZoom").value)};
-  drag=null;
- }
+ const p=point(e);activePointers.set(e.pointerId,p);try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+ if(activePointers.size===1){const hit=hitAt(p);
+  if(hit){if(hit.kind==="text"){selectedId=hit.id;selectedShapeId=""}else{selectedShapeId=hit.id;selectedId=""}
+   const obj=hit.kind==="text"?layers.find(function(l){return l.id===hit.id}):shapeLayers.find(function(sh){return sh.id===hit.id});
+   const nearHandle=distance(p,{x:hit.resizeX,y:hit.resizeY})<Math.max(28,canvas.width*.035);
+   drag={kind:hit.kind,mode:nearHandle?"resize":"move",id:hit.id,startX:p.x,startY:p.y,originX:obj.x,originY:obj.y,originW:obj.w,originH:obj.h,originSize:obj.size};
+  }else if(photo&&$("showPhoto").checked){drag={kind:"photo",startX:p.x,startY:p.y,originX:photoOffsetX,originY:photoOffsetY};canvas.classList.add("dragging")}else drag=null;draw();
+ }else if(activePointers.size===2&&photo&&$("showPhoto").checked){const pts=Array.from(activePointers.values());pinchStart={distance:Math.max(1,distance(pts[0],pts[1])),zoom:Number($("photoZoom").value)};drag=null}
  e.preventDefault();
 });
 canvas.addEventListener("pointermove",function(e){
- if(!activePointers.has(e.pointerId))return;
- const p=point(e);activePointers.set(e.pointerId,p);
- if(activePointers.size>=2&&pinchStart){
-  const pts=Array.from(activePointers.values()),next=pinchStart.zoom*distance(pts[0],pts[1])/pinchStart.distance;
-  $("photoZoom").value=Math.max(50,Math.min(250,next));
-  draw();e.preventDefault();return;
- }
- if(drag&&drag.kind==="photo"){
-  photoOffsetX=drag.originX+p.x-drag.startX;photoOffsetY=drag.originY+p.y-drag.startY;draw();e.preventDefault();
+ if(!activePointers.has(e.pointerId))return;const p=point(e);activePointers.set(e.pointerId,p);
+ if(activePointers.size>=2&&pinchStart){const pts=Array.from(activePointers.values()),next=pinchStart.zoom*distance(pts[0],pts[1])/pinchStart.distance;$("photoZoom").value=Math.max(50,Math.min(250,next));draw();e.preventDefault();return}
+ if(drag){const dx=p.x-drag.startX,dy=p.y-drag.startY;
+  if(drag.kind==="photo"){photoOffsetX=drag.originX+dx;photoOffsetY=drag.originY+dy}
+  else if(drag.kind==="text"){const l=layers.find(function(x){return x.id===drag.id});if(l){if(drag.mode==="resize")l.size=Math.max(18,Math.min(220,drag.originSize+dy*.35));else{l.x=drag.originX+dx;l.y=drag.originY+dy}}}
+  else if(drag.kind==="shape"){const sh=shapeLayers.find(function(x){return x.id===drag.id});if(sh){if(drag.mode==="resize"){sh.w=Math.max(24,Math.min(canvas.width*.8,drag.originW+dx));sh.h=Math.max(18,Math.min(canvas.height*.8,drag.originH+dy))}else{sh.x=drag.originX+dx;sh.y=drag.originY+dy}}}
+  draw();e.preventDefault();
  }
 });
-function stopDrag(e){
- if(e&&activePointers.has(e.pointerId))activePointers.delete(e.pointerId);
- if(activePointers.size<2)pinchStart=null;
- if(activePointers.size===1){
-  const entry=Array.from(activePointers.entries())[0];
-  drag={kind:"photo",startX:entry[1].x,startY:entry[1].y,originX:photoOffsetX,originY:photoOffsetY};
- }else if(activePointers.size===0){drag=null;canvas.classList.remove("dragging")}
-}
+function stopDrag(e){if(e&&activePointers.has(e.pointerId))activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===1){const entry=Array.from(activePointers.entries())[0];drag=photo?{kind:"photo",startX:entry[1].x,startY:entry[1].y,originX:photoOffsetX,originY:photoOffsetY}:null}else if(activePointers.size===0){drag=null;canvas.classList.remove("dragging")}}
 canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);canvas.addEventListener("lostpointercapture",stopDrag);
 $("downloadBtn").addEventListener("click",function(){draw();try{const d=dimensions(),name=d.h===1350?"subas-news-photo-1080x1350-portrait.png":d.w===1080?"subas-breaking-news-facebook-1080x1080.png":"subas-breaking-news-youtube-1280x720.png";canvas.toBlob(function(blob){if(!blob){setStatus("PNG export failed. Try another browser.");return}if(exportedPngUrl)URL.revokeObjectURL(exportedPngUrl);exportedPngUrl=URL.createObjectURL(blob);const a=document.createElement("a");a.href=exportedPngUrl;a.download=name;a.textContent="CLICK HERE TO DOWNLOAD PNG ↓";a.className="btn secondary small";a.style.display="inline-flex";a.style.marginTop="8px";a.style.color="#fff";const status=$("status");status.textContent="HD PNG तयार भयो · "+d.w+" × "+d.h+" px — डाउनलोड नभए तलको लिंक थिच्नुहोस्।";status.appendChild(document.createElement("br"));status.appendChild(a);a.click()}, "image/png")}catch(err){setStatus("PNG export त्रुटि: "+err.message)}});
-$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=false;$("showBreakingText").checked=false;$("breakingText").value="";$("showBreakingShape").checked=true;$("show24Hour").checked=true;$("showPhoto").checked=true;$("showHeadline").checked=true;$("showDesignShapes").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
+$("resetBtn").addEventListener("click",function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl="";shapeLayers=[];selectedShapeId="";photoOffsetX=0;photoOffsetY=0;$("photoUpload").value="";$("canvasFormat").value="portrait";$("photoFit").value="cover";$("photoZoom").value=100;$("backgroundStyle").value="red";$("backgroundColor").value="#16080d";$("accentColor").value="#ed2638";template="newsfeature";lastW=1080;lastH=1350;layers=[{id:"kicker",name:"Top label",text:"BREAKING NEWS",x:90,y:102,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:900},{id:"headline",name:"Main headline",text:"नेपालको राजनीतिमा ठूलो हलचल",x:64,y:1090,size:76,color:"#17191e",font:"'Noto Sans Devanagari', Arial, sans-serif",weight:"900",align:"left",shadow:"strong",maxWidth:950},{id:"subheadline",name:"Sub headline",text:"",x:66,y:900,size:30,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"soft",maxWidth:930},{id:"footer",name:"Footer",text:"LATEST UPDATE",x:66,y:1012,size:18,color:"#ffffff",font:"Arial, sans-serif",weight:"700",align:"left",shadow:"none",maxWidth:850}];selectedId="headline";$("showSubheadline").checked=false;$("showBreakingText").checked=false;$("breakingText").value="";$("showBreakingShape").checked=true;$("show24Hour").checked=true;$("showPhoto").checked=true;$("showHeadline").checked=true;$("showDesignShapes").checked=true;$("hourLabel").value="24 HOUR";applyFormatLayout();syncLayerControls();document.querySelectorAll(".template").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.template==="newsfeature"))});$("editorialHighlightField").style.display="grid";draw();setStatus("New 24 HOUR editorial design restored.")});
 $("year").textContent=new Date().getFullYear();applyFormatLayout();syncLayerControls();draw();
 })();
 </script>
