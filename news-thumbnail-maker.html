@@ -18,7 +18,6 @@ header{background:#090d14ed!important;border-bottom:1px solid var(--line)!import
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;background:#172333;border-bottom:1px solid var(--line)}.panel-head strong{font:800 11px ui-monospace,monospace;letter-spacing:.1em}.panel-head small{color:#7fc9e9;font:800 9px ui-monospace,monospace;letter-spacing:.1em}
 .preview{padding:clamp(10px,2vw,22px)}.canvas-shell{width:100%;border:1px solid #40516a;border-radius:9px;overflow:hidden;background:#030609;box-shadow:0 18px 44px #0009}.canvas-shell canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}.canvas-shell canvas.dragging{cursor:grabbing}
 #textDesignGroup,#brandGroup{display:none!important}
-#templateGroup{display:none!important}
 .meta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:10px}.help{color:#9eacbd;font-size:11px;line-height:1.55;margin:10px 0 0}
 .controls{padding:15px;display:grid;gap:14px}.group{padding:12px;border:1px solid #2a394b;border-radius:10px;background:#0d141e;display:grid;gap:10px}.group-title{font:800 10px ui-monospace,monospace;letter-spacing:.12em;color:#9dc8de}
 .field{display:grid;gap:7px;min-width:0}.field label,.label{font:700 10px ui-monospace,monospace;letter-spacing:.08em;color:#d1dbe6}.field input:not([type=range]):not([type=color]):not([type=checkbox]),.field select,.field textarea{width:100%;min-width:0;border:1px solid #35475c;border-radius:8px;background:#080f18;color:#fff;padding:10px 11px;font:14px 'DM Sans',Arial,sans-serif;min-height:42px}.field textarea{resize:vertical;min-height:84px;line-height:1.5}.field input[type=range]{width:100%;accent-color:#ed3545}.field input[type=color]{width:100%;height:42px;border:1px solid #35475c;border-radius:8px;background:#080f18;padding:4px}.field input[type=checkbox]{width:17px;height:17px;accent-color:#ed3545}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.check{display:flex;align-items:center;gap:8px;font:600 12px 'DM Sans',Arial,sans-serif;color:#dbe4ee}
@@ -37,13 +36,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 <div class="workspace">
 <section class="panel preview-panel"><div class="panel-head"><strong>LIVE PHOTO POST PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Facebook photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
 <aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>EDIT LIVE</small></div><div class="controls">
-<div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option></select></div><p class="note">दुवै नयाँ design मा पनि black gradient overlay कायम रहन्छ।</p></div>
+<div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option></select></div><p class="note">दुवै नयाँ design मा पनि black gradient overlay कायम रहन्छ।</p></div>
 <div class="group"><div class="group-title">02 / FACEBOOK SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
-<div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="250" value="100"></div></div>
+<div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO TREATMENT</div>
-<div class="field"><label for="overlay">Black overlay strength <span id="overlayValue">65%</span></label><input id="overlay" type="range" min="0" max="100" value="65"></div>
+<div class="field"><label for="overlay">Black overlay strength <span id="overlayValue">90%</span></label><input id="overlay" type="range" min="45" max="100" value="90"></div>
 <div class="field"><label><input id="show24Hour" type="checkbox" checked> 24 HOUR label देखाउने</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="24"></div>
 <div class="field"><label><input id="showBreakingText" type="checkbox" checked> BREAKING label देखाउने</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32"></div>
 </div><div class="group" id="headlineGroup"><div class="group-title">03 / HEADLINE</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
@@ -76,22 +75,31 @@ function draw(){
  // Restore the earlier newsroom-style black lower gradient: clear photo above, deep black behind the headline.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
- const shade=ctx.createLinearGradient(0,H*.38,0,H);
+ const shade=ctx.createLinearGradient(0,H*.24,0,H);
  shade.addColorStop(0,'rgba(0,0,0,0)');
- shade.addColorStop(.30,'rgba(0,0,0,'+(strength*.58)+')');
+ shade.addColorStop(.18,'rgba(0,0,0,'+(strength*.72)+')');
+ shade.addColorStop(.55,'rgba(0,0,0,'+(strength*.94)+')');
  shade.addColorStop(1,'rgba(0,0,0,'+strength+')');
- ctx.fillStyle=shade;ctx.fillRect(0,H*.38,W,H*.62);ctx.restore();
- // Persistent 24 HOUR + BREAKING NEWS newsroom labels.
- ctx.save();ctx.textBaseline='middle';ctx.textAlign='left';
- if($('show24Hour').checked&&$('hourLabel').value.trim()){
-  ctx.font='900 '+Math.round(W*.034)+'px Arial,sans-serif';ctx.fillStyle='#fff';
-  ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=7;ctx.fillText($('hourLabel').value.trim().toUpperCase(),W*.07,H*.075);
- }
+ ctx.fillStyle=shade;ctx.fillRect(0,H*.24,W,H*.76);ctx.restore();
+ // BREAKING stays left; 24 HOUR stays right on the same baseline.
+ ctx.save();ctx.textBaseline='middle';
+ const labelY=H*.705, template=$('template').value;
  if($('showBreakingText').checked&&$('breakingText').value.trim()){
-  const label=$('breakingText').value.trim().toUpperCase();ctx.font='900 '+Math.round(W*.031)+'px Arial,sans-serif';
-  const x=W*.07,y=H*.13,pad=W*.018,bw=ctx.measureText(label).width+pad*2,bh=H*.055;
-  ctx.shadowBlur=0;ctx.fillStyle='#ed2638';rounded(x,y,bw,bh,Math.max(4,W*.006));ctx.fill();
-  ctx.fillStyle='#fff';ctx.fillText(label,x+pad,y+bh/2);
+  const label=$('breakingText').value.trim().toUpperCase();
+  ctx.font='900 '+Math.round(W*(template==='nightalert'?.034:.031))+'px Arial,sans-serif';
+  const pad=W*.018,bw=ctx.measureText(label).width+pad*2,bh=H*.052,x=W*.07;
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=8;
+  if(template==='nightalert'){
+   ctx.textAlign='left';ctx.fillStyle='#ff4050';ctx.fillText(label,x,labelY);
+  }else{
+   ctx.textAlign='left';ctx.fillStyle='#ed2638';rounded(x,labelY-bh/2,bw,bh,Math.max(4,W*.006));ctx.fill();
+   ctx.fillStyle='#fff';ctx.fillText(label,x+pad,labelY);
+  }
+ }
+ if($('show24Hour').checked&&$('hourLabel').value.trim()){
+  ctx.font='900 '+Math.round(W*(template==='nightalert'?.036:.034))+'px Arial,sans-serif';
+  ctx.textAlign='right';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.85)';ctx.shadowBlur=8;
+  ctx.fillText($('hourLabel').value.trim().toUpperCase(),W*.93,labelY);
  }
  ctx.restore();
  $('overlayValue').textContent=Math.round(strength*100)+'%';
@@ -100,7 +108,7 @@ function draw(){
  if($('showHeadline').checked&&$('headline').value.trim()){
   let size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.84,lines=[];
   while(size>=22){lines=wrapText($('headline').value,maxW,weight+' '+size+'px '+font);ctx.font=weight+' '+size+'px '+font;if(lines.every(line=>ctx.measureText(line).width<=maxW))break;size-=2}
-  const lh=size*(Number($('lineSpacing').value)/100),x=W*.105,y=H*.79,alignment=$('align').value;
+  const lh=size*(Number($('lineSpacing').value)/100),x=W*.105,y=H*.805,alignment=$('align').value;
   ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=16;ctx.shadowOffsetY=3;
   let widest=0,minX=W,maxX=0;
   lines.forEach((line,i)=>{const lineW=ctx.measureText(line).width;let tx=alignment==='center'?(W-lineW)/2:alignment==='right'?W*.93-lineW:x;minX=Math.min(minX,tx);maxX=Math.max(maxX,tx+lineW);const baseline=y+i*lh;ctx.fillStyle=$('textColor').value||'#fff';ctx.fillText(line,tx,baseline);});
@@ -116,14 +124,28 @@ $('photoFile').addEventListener('change',e=>loadImage(e.target.files&&e.target.f
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;$('photoFile').value='';draw();status('फोटो हटाइयो।')});
-['format','fit','zoom','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='format')headlinePos=null;draw()}));
+['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='format')headlinePos=null;draw()}));
  ['show24Hour','showBreakingText'].forEach(id=>$(id).addEventListener('change',draw));
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{const p=point(e);canvas.setPointerCapture(e.pointerId);if(photo){drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY};canvas.classList.add('dragging')}else drag=null;e.preventDefault()});
-canvas.addEventListener('pointermove',e=>{if(!drag||drag.kind!=='photo')return;const p=point(e),dx=p.x-drag.x,dy=p.y-drag.y;offsetX=drag.ox+dx;offsetY=drag.oy+dy;draw();e.preventDefault()});
-function stop(){drag=null;canvas.classList.remove('dragging')}canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+const activePointers=new Map();let pinchStart=null;
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+canvas.addEventListener('pointerdown',e=>{
+ if(!photo)return;const p=point(e);activePointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
+ if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart={distance:distance(pts[0],pts[1]),zoom:Number($('zoom').value)};drag=null}
+ else{drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY};canvas.classList.add('dragging')}
+ e.preventDefault()
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,point(e));
+ if(activePointers.size>=2&&pinchStart){const pts=[...activePointers.values()],factor=distance(pts[0],pts[1])/Math.max(1,pinchStart.distance);$('zoom').value=Math.max(50,Math.min(300,Math.round(pinchStart.zoom*factor)));draw()}
+ else if(drag&&drag.kind==='photo'){const p=point(e);offsetX=drag.ox+(p.x-drag.x);offsetY=drag.oy+(p.y-drag.y);draw()}
+ e.preventDefault()
+});
+function stop(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===1){const [id,p]=[...activePointers.entries()][0];drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY}}else if(!activePointers.size){drag=null;canvas.classList.remove('dragging')}}
+canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
 $('download').addEventListener('click',()=>{try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-facebook-photo-post-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG तयार भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}});
-$('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=65;$('accent').value='#ed2638';$('brandOn').checked=true;$('brandText').value='24 HOUR';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
+$('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=90;$('accent').value='#ed2638';$('brandOn').checked=true;$('brandText').value='24 HOUR';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 $('year').textContent=new Date().getFullYear();draw();
 })();
 </script>
