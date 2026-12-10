@@ -188,7 +188,7 @@ function renderLayer(layer){
   ctx.textAlign="left";
   lines.forEach(function(line,i){
    const baseline=layer.y+i*lineHeight,tokens=line.split(/(\s+)/).filter(Boolean),lineWidth=ctx.measureText(line).width;
-   let x=layer.align==="center"?canvas.width/2-lineWidth/2:layer.align==="right"?canvas.width-margin-lineWidth:margin;
+   let x=layer.align==="center"?canvas.width/2-lineWidth/2:layer.align==="right"?canvas.width-margin-lineWidth:layer.x;
    tokens.forEach(function(token){
     const tokenWidth=ctx.measureText(token).width;
     if(/^\s+$/.test(token)){x+=tokenWidth;return}
