@@ -10,7 +10,7 @@ function send(res, status, body) {
 module.exports = async function handler(req, res) {
   const pageId = process.env.FACEBOOK_PAGE_ID;
   const pageToken = process.env.FACEBOOK_PAGE_ACCESS_TOKEN;
-  const pageName = process.env.FACEBOOK_PAGE_NAME || "Connected Facebook Page";
+  const pageName = process.env.FACEBOOK_PAGE_NAME || "24 hour";
 
   if (req.method === "GET") {
     return send(res, 200, {
