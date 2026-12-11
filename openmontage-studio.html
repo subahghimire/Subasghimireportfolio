@@ -1,44 +1,170 @@
 <!doctype html>
-<html lang="en">
+<html lang="ne">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b12">
-<meta name="description" content="OpenMontage AI Video Studio — prepare a free, open-source video production workflow for Nepali news and social video.">
+<meta name="description" content="Create free photo-and-footage videos or generate AI video clips from a prompt in OpenMontage AI Video Studio.">
 <title>OpenMontage AI Video Studio | Subas Ghimire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/studio.css?v=2"><link rel="stylesheet" href="assets/newsroom-design.css?v=2">
 <style>
 :root{--om-bg:#080b12;--om-panel:#101722;--om-line:#263446;--om-text:#eef4fa;--om-muted:#a5b3c3;--om-accent:#f08b61}
-body{background:radial-gradient(ellipse at 80% 0%,#38251f 0,transparent 36%),var(--om-bg);color:var(--om-text);font-family:"DM Sans",sans-serif}
-.om-wrap{max-width:1080px;margin:auto;padding:42px 22px 80px}.om-hero{padding:34px 0 28px}.om-kicker{color:#f5a17c;font:700 11px "Space Grotesk";letter-spacing:.16em}.om-hero h1{font:700 clamp(38px,7vw,72px)/.98 "Space Grotesk";letter-spacing:-.055em;margin:16px 0}.om-hero h1 span{color:var(--om-accent)}.om-hero p{max-width:700px;color:var(--om-muted);font-size:17px;line-height:1.7}.om-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.om-panel{background:linear-gradient(145deg,#151f2d,#0c121c);border:1px solid var(--om-line);border-radius:18px;padding:22px;min-width:0}.om-panel h2{font:600 20px "Space Grotesk";margin:0 0 16px}.om-panel label{display:grid;gap:7px;color:#b9c5d2;font:700 10px "Space Grotesk";letter-spacing:.1em;margin:14px 0}.om-panel input,.om-panel select,.om-panel textarea{width:100%;box-sizing:border-box;background:#080e17;color:#f4f7fb;border:1px solid #334357;border-radius:10px;padding:12px;font:500 14px "DM Sans"}.om-panel textarea{min-height:145px;resize:vertical;line-height:1.5}.om-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.om-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d77d58;background:linear-gradient(120deg,#e77e56,#b94d3b);color:white;text-decoration:none;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer}.om-btn.alt{background:#172334;border-color:#35465b;color:#eaf1f8}.om-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.om-output{min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;background:#080e17;border:1px solid #29394c;border-radius:10px;padding:14px;color:#dce7f2;font-size:13px;line-height:1.6}.om-note{font-size:12px;color:var(--om-muted);line-height:1.65}.om-list{padding-left:19px;color:#d4deea;line-height:1.8}.om-pill{display:inline-block;border:1px solid #48634f;border-radius:99px;padding:5px 9px;color:#b9e4c4;font-size:10px;font-weight:700;letter-spacing:.08em}.om-warning{border-left:3px solid #e69a63;padding:10px 13px;background:#2a1d19;color:#f1d5c8;font-size:13px;line-height:1.6;border-radius:0 8px 8px 0}
-@media(max-width:760px){.om-grid{grid-template-columns:1fr}.om-wrap{padding:28px 16px 60px}.om-row{grid-template-columns:1fr}.om-hero{padding-top:24px}}
+body{background:radial-gradient(ellipse at 80% 0%,#1b2938 0,transparent 38%),var(--om-bg);color:var(--om-text);font-family:"DM Sans",sans-serif}
+.om-wrap{max-width:1120px;margin:auto;padding:34px 20px 76px}.om-hero{padding:22px 0 24px}.om-kicker{color:#f5a17c;font:700 11px "Space Grotesk";letter-spacing:.16em}.om-hero h1{font:700 clamp(36px,7vw,68px)/.98 "Space Grotesk";letter-spacing:-.055em;margin:14px 0}.om-hero h1 span{color:var(--om-accent)}.om-hero p{max-width:760px;color:var(--om-muted);font-size:16px;line-height:1.7}
+.om-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.om-tab{border:1px solid #34465c;background:#111d2b;color:#dce8f4;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer}.om-tab[aria-selected=true]{background:linear-gradient(120deg,#e77e56,#b94d3b);border-color:#e88b69;color:white}
+.om-panel{background:linear-gradient(145deg,#151f2d,#0c121c);border:1px solid var(--om-line);border-radius:18px;padding:20px;min-width:0}.om-panel h2{font:600 20px "Space Grotesk";margin:0 0 14px}.om-grid{display:grid;grid-template-columns:1fr .9fr;gap:16px}.om-panel label{display:grid;gap:7px;color:#b9c5d2;font:700 10px "Space Grotesk";letter-spacing:.09em;margin:12px 0}.om-panel input,.om-panel select,.om-panel textarea{width:100%;box-sizing:border-box;background:#080e17;color:#f4f7fb;border:1px solid #334357;border-radius:10px;padding:12px;font:500 14px "DM Sans"}.om-panel input[type=file]{padding:9px}.om-panel textarea{min-height:130px;resize:vertical;line-height:1.5}.om-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.om-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d77d58;background:linear-gradient(120deg,#e77e56,#b94d3b);color:white;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:700;cursor:pointer}.om-btn.alt{background:#172334;border-color:#35465b;color:#eaf1f8}.om-btn:disabled{opacity:.45;cursor:not-allowed}.om-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.om-note{font-size:12px;color:var(--om-muted);line-height:1.65}.om-output{min-height:56px;white-space:pre-wrap;overflow-wrap:anywhere;background:#080e17;border:1px solid #29394c;border-radius:10px;padding:12px;color:#dce7f2;font-size:13px;line-height:1.6;margin-top:12px}.om-warning{border-left:3px solid #e69a63;padding:10px 13px;background:#2a1d19;color:#f1d5c8;font-size:13px;line-height:1.6;border-radius:0 8px 8px 0;margin:12px 0}.om-pill{display:inline-block;border:1px solid #48634f;border-radius:99px;padding:5px 9px;color:#b9e4c4;font-size:10px;font-weight:700;letter-spacing:.08em}
+.om-preview{width:100%;max-height:540px;background:#05080d;border:1px solid #2b3a4d;border-radius:12px;display:block}.om-preview video{width:100%;max-height:540px}.om-hidden{display:none!important}.om-check{display:flex!important;grid-template-columns:auto 1fr;align-items:start;gap:9px!important;font:500 12px "DM Sans"!important;letter-spacing:0!important}.om-check input{width:auto;margin-top:2px}.om-help{font-size:11px;color:#9fb0c2;line-height:1.6}.om-assets{display:flex;flex-wrap:wrap;gap:7px}.om-asset{font-size:11px;padding:6px 9px;background:#182638;border:1px solid #34465c;border-radius:8px;color:#dce8f4}
+@media(max-width:760px){.om-grid{grid-template-columns:1fr}.om-wrap{padding:22px 14px 56px}.om-row{grid-template-columns:1fr}.om-hero{padding-top:15px}.om-panel{padding:16px}}
 </style>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWSROOM TOOLS</small></a><div class="navlinks"><a href="creator-tools.html">All Tools</a><a href="index.html">Portfolio</a></div></nav></header>
 <main class="om-wrap">
-<section class="om-hero"><div class="om-kicker">OPEN-SOURCE VIDEO PRODUCTION WORKFLOW</div><h1>OpenMontage <span>AI Video Studio.</span></h1><p>Build a production brief for Nepali news, explainers and social videos. This page helps prepare your project and opens the official OpenMontage codebase — it does not pretend that a cloud video-rendering server is already installed on this website.</p><span class="om-pill">FREE / LOCAL-FIRST WORKFLOW</span></section>
+<section class="om-hero"><div class="om-kicker">VIDEO CREATION WORKSPACE · TWO MODES</div><h1>OpenMontage <span>AI Video Studio.</span></h1><p>एउटै ठाउँबाट आफ्नै फोटो/फुटेज जोडेर भिडियो बनाउनुहोस् वा prompt बाट AI दृश्य generate गर्नुहोस्। Reels र YouTube दुवै format उपलब्ध छन्।</p><span class="om-pill">FREE EDITOR + AI VIDEO GENERATION</span></section>
+<div class="om-tabs" role="tablist" aria-label="Video creation mode"><button class="om-tab" id="tab-free" role="tab" aria-selected="true" aria-controls="free-mode">01 · FREE VIDEO MAKER</button><button class="om-tab" id="tab-ai" role="tab" aria-selected="false" aria-controls="ai-mode">02 · AI TEXT-TO-VIDEO</button></div>
+
+<section id="free-mode" role="tabpanel" aria-labelledby="tab-free">
 <div class="om-grid">
-<section class="om-panel"><h2>01 · Create your video brief</h2>
-<label>VIDEO TOPIC<input id="topic" placeholder="उदाहरण: नेपाल एकीकरणको इतिहास" maxlength="180"></label>
-<label>NEWS SCRIPT / STORY NOTES<textarea id="script" placeholder="यहाँ नेपाली समाचार स्क्रिप्ट वा मुख्य बुँदा राख्नुहोस्…"></textarea></label>
-<div class="om-row"><label>VIDEO FORMAT<select id="format"><option value="9:16 vertical">9:16 · Facebook Reels / Shorts</option><option value="16:9 widescreen">16:9 · YouTube</option><option value="4:5 portrait">4:5 · Facebook Feed</option></select></label><label>VISUAL STYLE<select id="style"><option>Broadcast news package</option><option>Cinematic documentary</option><option>Historical explainer</option><option>Breaking news update</option><option>Social media news reel</option></select></label></div>
-<div class="om-row"><label>NARRATION<select id="voice"><option>Use my recorded Nepali voice-over</option><option>Use free local text-to-speech if installed</option><option>No narration · captions only</option></select></label><label>FOOTAGE SOURCE<select id="source"><option>Free stock + public archives</option><option>My own uploaded footage</option><option>Mix of own footage and free stock</option></select></label></div>
-<div class="om-actions"><button class="om-btn" id="build">BUILD PRODUCTION BRIEF</button><button class="om-btn alt" id="copy" type="button">COPY BRIEF</button></div>
-<div class="om-output" id="output" aria-live="polite">तपाईंको विषय र स्क्रिप्ट राखेर “Build Production Brief” थिच्नुहोस्।</div>
-</section>
-<aside class="om-panel"><h2>02 · Open the editor project</h2>
-<p class="om-note">OpenMontage is an open-source, agentic video-production project designed to run with a compatible AI coding assistant and local development environment.</p>
-<div class="om-actions"><a class="om-btn" href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener">OPEN OFFICIAL GITHUB ↗</a><a class="om-btn alt" href="https://github.com/OpenMontageInc/OpenMontage#quick-start" target="_blank" rel="noopener">QUICK START GUIDE ↗</a></div>
-<h2 style="margin-top:26px">Free workflow can include</h2><ul class="om-list"><li>Your own footage, photos and recorded narration</li><li>Free stock clips and open-archive media, subject to each source's licence</li><li>Local editing, captions and rendering tools</li><li>Vertical or widescreen export, depending on the installed pipeline</li></ul>
-<div class="om-warning"><strong>Important:</strong> “Open source” does not mean every AI feature is free. Generated video/image models and hosted speech services may require paid API access. Free/local mode uses available media and local tools; it cannot promise fully generated AI footage without a compatible model.</div>
-<p class="om-note" style="margin-top:16px">For a true one-click editor inside this website, a separate rendering backend and deployment setup are still required. This tool currently prepares the brief and links to the upstream project.</p>
+<div class="om-panel">
+<h2>Free Video Maker</h2>
+<p class="om-note">आफ्नो फोटो वा छोटो फुटेज, narration र headline जोडेर browser मै भिडियो तयार गर्नुहोस्। कुनै AI video credit लाग्दैन।</p>
+<label>फोटो / छोटो भिडियो छान्नुहोस्<input id="mediaFiles" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" multiple></label>
+<div class="om-assets" id="assetList"><span class="om-help">अहिलेसम्म media छानिएको छैन।</span></div>
+<label>Voice-over / Background audio<input id="audioFile" type="file" accept="audio/*"></label>
+<label>मुख्य headline<input id="headline" maxlength="100" placeholder="उदाहरण: नेपालमा नयाँ राजनीतिक घटनाक्रम"></label>
+<label>Subtitles / narration text<textarea id="captions" maxlength="2500" placeholder="भिडियोमा देखाउनुपर्ने छोटो script वा subtitles लेख्नुहोस्…"></textarea></label>
+<div class="om-row"><label>VIDEO FORMAT<select id="freeRatio"><option value="9:16">9:16 · Reels / Shorts</option><option value="16:9">16:9 · YouTube</option></select></label><label>VISUAL MOTION<select id="motion"><option value="cinematic">Cinematic zoom</option><option value="documentary">Slow documentary</option><option value="dynamic">Dynamic movement</option></select></label></div>
+<div class="om-actions"><button class="om-btn" id="renderFree" disabled>CREATE FREE VIDEO</button><button class="om-btn alt" id="stopFree" disabled>STOP</button></div>
+<p class="om-help">Browser support अनुसार export MP4 वा WebM हुन सक्छ। यो mode मा तपाईंले upload गरेका media मात्र प्रयोग हुन्छ; AI ले नयाँ दृश्य बनाउँदैन।</p>
+<div class="om-output" id="freeStatus" aria-live="polite">पहिले media छान्नुहोस्। Audio optional छ।</div>
+</div>
+<aside class="om-panel">
+<h2>Preview & Export</h2>
+<canvas id="freeCanvas" class="om-preview" width="720" height="1280"></canvas>
+<video id="freePreview" class="om-preview om-hidden" controls playsinline></video>
+<div class="om-actions"><a class="om-btn om-hidden" id="freeDownload" download="openmontage-free-video.webm">DOWNLOAD VIDEO</a></div>
+<p class="om-note">Rendering चल्दा preview canvas मा देखिन्छ। तयार भएपछि भिडियो यहाँ play र download गर्न मिल्छ। लामो भिडियोका लागि छोटो clips र 720p जतिको हल्का media प्रयोग गर्नु राम्रो हुन्छ।</p>
+<div class="om-warning">मोबाइल browser ले धेरै ठूलो file वा लामो render गर्दा memory limit लगाउन सक्छ। 3–8 वटा छोटा media बाट सुरु गर्नुहोस्।</div>
 </aside>
 </div>
+</section>
+
+<section id="ai-mode" role="tabpanel" aria-labelledby="tab-ai" class="om-hidden">
+<div class="om-grid">
+<div class="om-panel">
+<h2>AI Text-to-Video Generator</h2>
+<p class="om-note">तपाईंको prompt बाट Google Veo मार्फत नयाँ AI-generated video clip बनाउने। Prompt स्पष्ट र दृश्य-केन्द्रित राख्नुहोस्।</p>
+<label>VIDEO PROMPT / SCENE DESCRIPTION<textarea id="aiPrompt" maxlength="9000" placeholder="उदाहरण: Cinematic aerial view of Kathmandu valley at dawn, realistic documentary footage, slow camera movement, natural light, no text or logos."></textarea></label>
+<label>Script / narration (optional)<textarea id="aiNarration" maxlength="3000" placeholder="यो clip मा सुनाउनुपर्ने narration (optional)"></textarea></label>
+<div class="om-row"><label>VIDEO FORMAT<select id="aiRatio"><option value="9:16">9:16 · Reels / Shorts</option><option value="16:9">16:9 · YouTube</option></select></label><label>AI MODEL<select id="aiModel"><option value="veo-3.1-fast-generate-preview">Veo 3.1 Fast · Faster</option><option value="veo-3.1-lite-generate-preview">Veo 3.1 Lite · Lite</option><option value="veo-3.1-generate-preview">Veo 3.1 · Standard</option></select></label></div>
+<div class="om-row"><label>OUTPUT RESOLUTION<select id="aiResolution"><option value="720p">720p · Standard</option><option value="1080p">1080p · Higher detail</option></select></label><label>VIDEO STYLE<select id="aiStyle"><option value="realistic cinematic documentary">Realistic documentary</option><option value="broadcast news footage">Broadcast news</option><option value="historical cinematic reconstruction">Historical reconstruction</option><option value="3D animated explainer">3D animated explainer</option><option value="photorealistic cinematic">Photorealistic cinematic</option></select></label></div>
+<label class="om-check"><input id="confirmAiCost" type="checkbox"><span>म बुझ्छु: AI video generation ले Gemini/Veo API quota वा शुल्क प्रयोग गर्न सक्छ। Generate थिच्दा यो अनुरोध सुरु हुनेछ।</span></label>
+<div class="om-actions"><button class="om-btn" id="generateAi">GENERATE AI VIDEO</button><button class="om-btn alt" id="checkAiStatus" disabled>CHECK STATUS</button></div>
+<div class="om-output" id="aiStatus" aria-live="polite">AI generation सुरु गर्न prompt लेख्नुहोस् र सम्भावित API शुल्क/कोटा प्रयोग हुने कुरा स्वीकार गर्नुहोस्।</div>
+</div>
+<aside class="om-panel">
+<h2>AI Video Preview</h2>
+<video id="aiPreview" class="om-preview" controls playsinline></video>
+<div class="om-actions"><a id="aiDownload" class="om-btn om-hidden" download="openmontage-ai-video.mp4">DOWNLOAD MP4</a></div>
+<p class="om-note">AI video model ले छोटो clip generate गर्छ। लामो news package बनाउन धेरै scenes छुट्टाछुट्टै generate गरी Free Video Maker वा editing software मा जोड्न सकिन्छ।</p>
+<div class="om-warning">AI generation निःशुल्क हुने ग्यारेन्टी छैन। Gemini API key वेबसाइटको server मा configure हुनुपर्छ र तपाईंको Google AI/Gemini billing वा free quota लागू हुन्छ। API key browser मा देखाइँदैन।</div>
+</aside>
+</div>
+</section>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> SUBAS GHIMIRE</span><span><a href="creator-tools.html">All Tools</a> · <a href="index.html">Portfolio</a></span></footer>
 <script>
-(()=>{const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();let brief="";$("build").addEventListener("click",()=>{const topic=$("topic").value.trim(),script=$("script").value.trim();if(!topic&&!script){$("output").textContent="पहिले भिडियोको विषय वा स्क्रिप्ट राख्नुहोस्।";$("topic").focus();return}brief=["OPENMONTAGE VIDEO PRODUCTION BRIEF","Topic: "+(topic||"Use the story notes below"),"Format: "+$("format").value,"Style: "+$("style").value,"Narration: "+$("voice").value,"Footage: "+$("source").value,"Language: Nepali","Target: Create a clear, factual news video. Keep names, dates and claims faithful to the supplied script. Use relevant real footage; do not fabricate documentary evidence.","SCRIPT / NOTES:",script||"Develop a concise script from the topic, verify factual claims, and show sources for historical/current claims."].join("\n\n");$("output").textContent=brief});$("copy").addEventListener("click",async()=>{if(!brief){$("build").click();if(!brief)return}try{await navigator.clipboard.writeText(brief);$("copy").textContent="COPIED ✓";setTimeout(()=>$("copy").textContent="COPY BRIEF",1800)}catch(e){$("output").textContent=brief+"\n\nClipboard access blocked. Select and copy this text manually."}})})();
+(()=>{
+const $=id=>document.getElementById(id);
+$("year").textContent=new Date().getFullYear();
+const tabs=[["tab-free","free-mode"],["tab-ai","ai-mode"]];
+tabs.forEach(([tab,panel])=>$(tab).addEventListener("click",()=>{tabs.forEach(([t,p])=>{$(t).setAttribute("aria-selected",String(t===tab));$(p).classList.toggle("om-hidden",p!==panel)})}));
+let selected=[],urls=[],audioUrl="",rendering=false,operation="";
+const canvas=$("freeCanvas"),ctx=canvas.getContext("2d"),preview=$("freePreview");
+const setStatus=(id,msg)=>$(id).textContent=msg;
+function fitCanvas(){const vertical=$("freeRatio").value==="9:16";canvas.width=vertical?720:1280;canvas.height=vertical?1280:720}
+$("freeRatio").addEventListener("change",fitCanvas);fitCanvas();
+$("mediaFiles").addEventListener("change",e=>{
+urls.forEach(URL.revokeObjectURL);urls=[];selected=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("image/")||f.type.startsWith("video/")).slice(0,20);
+urls=selected.map(f=>URL.createObjectURL(f));
+$("assetList").innerHTML=selected.length?selected.map((f,i)=>'<span class="om-asset">'+(i+1)+'. '+f.name.replace(/[<>&"]/g,"").slice(0,28)+'</span>').join(""):'<span class="om-help">Media छानिएको छैन।</span>';
+$("renderFree").disabled=!selected.length;
+});
+$("audioFile").addEventListener("change",e=>{if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=e.target.files?.[0]?URL.createObjectURL(e.target.files[0]):""});
+function loadMedia(file,url){return new Promise((resolve,reject)=>{if(file.type.startsWith("image/")){const im=new Image();im.onload=()=>resolve({type:"image",el:im});im.onerror=reject;im.src=url}else{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.onloadedmetadata=()=>resolve({type:"video",el:v,duration:v.duration||5});v.onerror=reject;v.src=url;v.load()}})}
+function drawFrame(item,progress,index){const w=canvas.width,h=canvas.height;ctx.fillStyle="#05080d";ctx.fillRect(0,0,w,h);const el=item.el;if(item.type==="video"&&el.readyState>=2){if(el.paused)el.play().catch(()=>{});}const sw=item.type==="image"?el.naturalWidth:el.videoWidth,sh=item.type==="image"?el.naturalHeight:el.videoHeight;if(!sw||!sh)return;let scale=Math.max(w/sw,h/sh),zoom=$("motion").value==="dynamic"?1+progress*.14:$("motion").value==="documentary"?1+progress*.05:1+Math.sin(progress*Math.PI)*.1;scale*=zoom;const dw=sw*scale,dh=sh*scale,pan=(progress-.5)*Math.min(w*.08,60)*(index%2?1:-1);ctx.drawImage(el,(w-dw)/2+pan,(h-dh)/2,dw,dh);
+const headline=$("headline").value.trim();if(headline){ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(0,h*.76,w,h*.24);ctx.fillStyle="#fff";ctx.font="700 "+Math.round(w*.048)+"px Arial";ctx.textAlign="left";wrapText(headline,w*.06,h*.83,w*.88,Math.round(w*.06));}
+const cap=$("captions").value.trim();if(cap){const lines=cap.split(/(?<=[।.!?])\s+/).filter(Boolean),line=lines[Math.min(lines.length-1,Math.floor(progress*lines.length))]||"";ctx.fillStyle="rgba(0,0,0,.78)";ctx.fillRect(w*.05,h*.88,w*.9,h*.085);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="600 "+Math.round(w*.028)+"px Arial";wrapText(line,w*.08,h*.915,w*.84,Math.round(w*.035),true);}
+}
+function wrapText(text,x,y,maxWidth,lineHeight,center=false){const words=String(text).split(/\s+/);let line="",lines=[];for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,3).forEach((l,i)=>ctx.fillText(l,center?canvas.width/2:x,y+i*lineHeight));}
+async function getAudioDuration(){if(!audioUrl)return 0;const a=new Audio();a.src=audioUrl;await new Promise((r,j)=>{a.onloadedmetadata=r;a.onerror=j});return a.duration||0}
+$("renderFree").addEventListener("click",async()=>{
+if(rendering||!selected.length)return;rendering=true;$("renderFree").disabled=true;$("stopFree").disabled=false;preview.classList.add("om-hidden");$("freeDownload").classList.add("om-hidden");
+let stream=null,recorder=null,audioEl=null,stopRequested=false,raf=0;
+try{
+setStatus("freeStatus","Media load हुँदैछ…");
+const items=await Promise.all(selected.map((f,i)=>loadMedia(f,urls[i])));
+const audioDuration=await getAudioDuration();const total=Math.max(8,audioDuration||items.reduce((n,x)=>n+(x.type==="video"?Math.min(8,x.duration):4),0));
+const durations=items.map(x=>x.type==="video"?Math.max(2,Math.min(8,x.duration)):Math.max(3,(total-items.filter(y=>y.type==="video").reduce((n,y)=>n+Math.max(2,Math.min(8,y.duration)),0))/Math.max(1,items.filter(y=>y.type==="image").length)));
+const sequence=items.map((item,i)=>({ ...item,duration:durations[i] }));const full=sequence.reduce((n,x)=>n+x.duration,0);
+if(audioDuration&&audioDuration<full)sequence.forEach((x)=>x.duration*=audioDuration/full);
+const mime=MediaRecorder.isTypeSupported("video/mp4")?"video/mp4":MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
+stream=canvas.captureStream(25);let audioStream=null;
+if(audioUrl){audioEl=new Audio(audioUrl);audioEl.preload="auto";await new Promise((r,j)=>{audioEl.oncanplaythrough=r;audioEl.onerror=j;audioEl.load()});if(audioEl.captureStream)audioStream=audioEl.captureStream();else if(audioEl.mozCaptureStream)audioStream=audioEl.mozCaptureStream();if(audioStream)audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));}
+const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const done=new Promise(resolve=>recorder.onstop=resolve);recorder.start(500);
+if(audioEl){await audioEl.play().catch(()=>{});}
+const start=performance.now();let lastIndex=-1;
+await new Promise(resolve=>{
+const tick=now=>{
+if(stopRequested||now-start>=full*1000){cancelAnimationFrame(raf);resolve();return}
+const elapsed=(now-start)/1000;let sum=0,index=0;for(;index<sequence.length-1&&elapsed>=sum+sequence[index].duration;index++)sum+=sequence[index].duration;
+const item=sequence[index],local=Math.max(0,Math.min(1,(elapsed-sum)/item.duration));
+if(index!==lastIndex){sequence.forEach((x,i)=>{if(x.type==="video"){x.el.pause();if(i===index){try{x.el.currentTime=0;x.el.play().catch(()=>{})}catch{}}}});lastIndex=index}
+if(item.type==="video"&&item.el.readyState>=2){try{item.el.currentTime=Math.min(item.el.duration-.05,Math.max(0,local*item.el.duration))}catch{}}
+drawFrame(item,local,index);
+setStatus("freeStatus","Video बनिरहेको छ… "+Math.min(100,Math.round(elapsed/full*100))+"%");
+raf=requestAnimationFrame(tick)
+};raf=requestAnimationFrame(tick)
+});
+if(audioEl){audioEl.pause();audioEl.currentTime=0}
+recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());
+const blob=new Blob(chunks,{type:mime});if(!blob.size)throw new Error("भिडियो export हुन सकेन।");
+const url=URL.createObjectURL(blob);preview.src=url;preview.classList.remove("om-hidden");$("freeCanvas").classList.add("om-hidden");$("freeDownload").href=url;$("freeDownload").download=mime.includes("mp4")?"openmontage-free-video.mp4":"openmontage-free-video.webm";$("freeDownload").textContent=mime.includes("mp4")?"DOWNLOAD MP4":"DOWNLOAD WEBM";$("freeDownload").classList.remove("om-hidden");
+setStatus("freeStatus", "भिडियो तयार भयो। "+(mime.includes("mp4")?"MP4":"WebM")+" format मा download गर्न सक्नुहुन्छ।");
+}catch(err){setStatus("freeStatus","Video बनाउन सकिएन: "+(err?.message||"Browser media error"))}
+finally{if(stream)stream.getTracks().forEach(t=>t.stop());rendering=false;$("renderFree").disabled=!selected.length;$("stopFree").disabled=true}
+});
+$("stopFree").addEventListener("click",()=>{setStatus("freeStatus","Render रोकिँदैछ…");rendering=false;});
+const aiButton=$("generateAi"),checkButton=$("checkAiStatus");
+async function requestJson(url,options){const response=await fetch(url,options);const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Server request failed ("+response.status+")");return data}
+aiButton.addEventListener("click",async()=>{
+const prompt=$("aiPrompt").value.trim();if(!prompt){setStatus("aiStatus","पहिले video prompt लेख्नुहोस्।");$("aiPrompt").focus();return}
+if(!$("confirmAiCost").checked){setStatus("aiStatus","AI generation सुरु गर्न सम्भावित API quota/शुल्क स्वीकार गर्ने checkbox tick गर्नुहोस्।");return}
+aiButton.disabled=true;checkButton.disabled=true;setStatus("aiStatus","Veo AI video generation request पठाउँदैछ…");
+try{
+const style=$("aiStyle").value,narration=$("aiNarration").value.trim();
+const fullPrompt=prompt+"\nVisual direction: "+style+". Create a coherent short video shot. No subtitles, captions, logos, watermarks, or extra text.";
+const data=await requestJson("/api/video",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:fullPrompt,model:$("aiModel").value,aspectRatio:$("aiRatio").value,resolution:$("aiResolution").value})});
+if(!data.operation)throw new Error("Generation service ले operation ID फर्काएन।");
+operation=data.operation;checkButton.disabled=false;setStatus("aiStatus","AI generation सुरु भयो। Status जाँच हुँदैछ…");
+await pollAi();
+}catch(err){setStatus("aiStatus","AI generation सुरु हुन सकेन: "+err.message);aiButton.disabled=false}
+});
+async function pollAi(){
+if(!operation)return;checkButton.disabled=true;
+try{
+let data;for(let i=0;i<90;i++){data=await requestJson("/api/video?operation="+encodeURIComponent(operation));if(data.done)break;setStatus("aiStatus","AI video बनिरहेको छ… ("+(i+1)+"/90)");await new Promise(r=>setTimeout(r,7000))}
+if(!data?.done)throw new Error("Generation धेरै समय लाग्यो। CHECK STATUS थिचेर फेरि जाँच्नुहोस्।");
+if(data.error)throw new Error(data.error);
+if(!data.ready)throw new Error("AI video तयार भएन।");
+setStatus("aiStatus","Video तयार भयो। MP4 डाउनलोड गर्दैछ…");
+const response=await fetch("/api/video?operation="+encodeURIComponent(operation)+"&download=1");if(!response.ok){const e=await response.json().catch(()=>({}));throw new Error(e.error||"MP4 download असफल भयो")}
+const blob=await response.blob(),url=URL.createObjectURL(blob);$("aiPreview").src=url;$("aiDownload").href=url;$("aiDownload").classList.remove("om-hidden");setStatus("aiStatus","AI video तयार भयो। Preview हेर्नुहोस् वा DOWNLOAD MP4 थिच्नुहोस्।");aiButton.disabled=false;
+}catch(err){setStatus("aiStatus",""+err.message);checkButton.disabled=false;aiButton.disabled=false}
+}
+checkButton.addEventListener("click",pollAi);
+window.addEventListener("beforeunload",()=>{urls.forEach(URL.revokeObjectURL);if(audioUrl)URL.revokeObjectURL(audioUrl)});
+})();
 </script>
 </body></html>
