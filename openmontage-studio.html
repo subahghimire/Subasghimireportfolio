@@ -144,7 +144,7 @@ if(!$("confirmAiCost").checked){setStatus("aiStatus","AI generation सुरु
 aiButton.disabled=true;checkButton.disabled=true;setStatus("aiStatus","Veo AI video generation request पठाउँदैछ…");
 try{
 const style=$("aiStyle").value,narration=$("aiNarration").value.trim();
-const fullPrompt=prompt+"\nVisual direction: "+style+". Create a coherent short video shot. No subtitles, captions, logos, watermarks, or extra text.";
+const fullPrompt=prompt+"\nVisual direction: "+style+". Create a coherent short video shot. No subtitles, captions, logos, watermarks, or extra text."+(narration?"\nIf supported, include this exact narration as spoken voiceover in Nepali: "+narration:"");
 const data=await requestJson("/api/video",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:fullPrompt,model:$("aiModel").value,aspectRatio:$("aiRatio").value,resolution:$("aiResolution").value})});
 if(!data.operation)throw new Error("Generation service ले operation ID फर्काएन।");
 operation=data.operation;checkButton.disabled=false;setStatus("aiStatus","AI generation सुरु भयो। Status जाँच हुँदैछ…");
