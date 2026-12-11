@@ -133,6 +133,11 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 .mini-urgentstrip{background:linear-gradient(180deg,#273c4d 0 72%,#df263c 72%)}.mini-urgentstrip:after{content:"";position:absolute;left:0;bottom:0;width:7px;height:28%;background:#05080d}.mini-urgentstrip i{display:none}.mini-urgentstrip b{bottom:7px;z-index:1}
 .mini-midnightdesk{background:linear-gradient(145deg,#060b17,#28334c 60%,#070a12)}.mini-midnightdesk:after{content:"";position:absolute;inset:5px;border:1px solid #d8e6ff}.mini-midnightdesk i{background:#ed2638}
 
+/* Overlay slider: visible strength readout and clear 0–100 range. */
+.overlay-control{display:grid;gap:9px;padding:13px;border:1px solid #526d83;border-radius:12px;background:radial-gradient(ellipse at 100% 0%,rgba(117,185,218,.13),transparent 52%),linear-gradient(145deg,#172b3d,#0a131e)}
+.overlay-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.overlay-heading label{font:800 10px ui-monospace,monospace;letter-spacing:.12em;color:#e8f2f8}.overlay-heading output{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:6px 9px;border:1px solid #8bbbd3;border-radius:8px;background:#203c50;color:#fff;font:900 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.overlay-control input[type=range]{width:100%;margin:2px 0;accent-color:#ed3545;cursor:pointer}.overlay-scale{display:flex;justify-content:space-between;gap:8px;color:#a8bbcc;font:700 9px ui-monospace,monospace}.overlay-control .note{color:#b4c6d5}
+@media(max-width:560px){.overlay-control{padding:11px}.overlay-heading label{font-size:9px}}
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
@@ -148,8 +153,8 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 <div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
-<div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO TREATMENT</div>
-<div class="field"><label for="overlay">Black overlay strength <span id="overlayValue">100%</span></label><input id="overlay" type="range" min="0" max="100" value="100"></div>
+<div class="group" id="photoTreatmentGroup"><div class="group-title">02 / PHOTO TREATMENT</div>
+<div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
 <div class="field"><label><input id="show24Hour" type="checkbox" checked> 24 HOUR label देखाउने</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="24"></div>
 <div class="field"><label><input id="showBreakingText" type="checkbox" checked> BREAKING label देखाउने</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32"></div>
 </div><div class="group" id="headlineGroup"><div class="group-title">03 / HEADLINE</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
@@ -181,12 +186,14 @@ function draw(){
  // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
+ // Smooth cinematic black gradient: gentle at 20%, near-black across the frame at 100%.
  const shade=ctx.createLinearGradient(0,0,0,H);
- shade.addColorStop(0,'rgba(0,0,0,0)');
- shade.addColorStop(.20,'rgba(0,0,0,0)');
- shade.addColorStop(.42,'rgba(0,0,0,'+(strength*.48)+')');
- shade.addColorStop(.68,'rgba(0,0,0,'+(strength*.82)+')');
- shade.addColorStop(1,'rgba(0,0,0,'+strength+')');
+ shade.addColorStop(0,'rgba(0,0,0,'+(strength*.12)+')');
+ shade.addColorStop(.18,'rgba(0,0,0,'+(strength*.24)+')');
+ shade.addColorStop(.38,'rgba(0,0,0,'+(strength*.48)+')');
+ shade.addColorStop(.62,'rgba(0,0,0,'+(strength*.76)+')');
+ shade.addColorStop(.82,'rgba(0,0,0,'+(strength*.94)+')');
+ shade.addColorStop(1,'rgba(0,0,0,'+(strength*.995)+')');
  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
  if(!photo){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
  // Clean top masthead: BREAKING left, 24 HOUR right, aligned on one baseline.
