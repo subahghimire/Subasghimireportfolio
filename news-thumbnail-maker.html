@@ -165,6 +165,15 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 <label class="check"><input id="textShadow" type="checkbox" checked> Text shadow for readability</label>
 <p class="note">Vertical shape headline को छेउमा बस्छ र text का वास्तविक line हरूको उचाइअनुसार मात्र देखिन्छ—फिक्स ठूलो bar हुँदैन।</p></div>
 <div class="actions"><button class="btn secondary" id="reset" type="button">RESET DESIGN</button><button class="btn" id="download" type="button">DOWNLOAD HD PNG ↓</button></div>
+
+<div class="group" id="facebookPublishGroup">
+ <div class="group-title">05 / FACEBOOK DIRECT PUBLISH</div>
+ <div class="field"><label for="facebookCaption">Post caption</label><textarea id="facebookCaption" maxlength="5000" placeholder="समाचारको छोटो विवरण, caption र hashtags यहाँ लेख्नुहोस्…"></textarea></div>
+ <div class="result" id="facebookConnectionStatus" role="status" aria-live="polite">Facebook Page connection जाँच हुँदैछ…</div>
+ <div class="actions"><button class="btn secondary" id="facebookCheckConnection" type="button">CHECK CONNECTION</button><button class="btn" id="facebookPublishNow" type="button" disabled>POST NOW ↗</button></div>
+ <p class="note">Post Now ले यही LIVE PREVIEW को फोटो र caption तपाईंको जोडिएको Facebook Page मा प्रकाशित गर्छ। Page access token server मा सुरक्षित राखिन्छ; browser मा देखाइँदैन।</p>
+ <div class="status" id="facebookPublishStatus" role="status" aria-live="polite"></div>
+</div>
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Export exact selected dimensions as PNG. Photo and text editing run locally in your browser.</p>
 </div></aside>
 </div></main>
@@ -374,6 +383,45 @@ canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
 $('download').addEventListener('click',()=>{try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-facebook-photo-post-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG तयार भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}});
 $('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
+
+// Facebook Page publishing: server-side Page token; never expose credentials in the browser.
+const fbStatus=$('facebookConnectionStatus'),fbPublishStatus=$('facebookPublishStatus'),fbButton=$('facebookPublishNow');
+async function checkFacebookConnection(){
+ fbStatus.textContent='Facebook Page connection जाँच हुँदैछ…';
+ fbButton.disabled=true;
+ try{
+  const response=await fetch('/api/facebook-publish',{headers:{'Accept':'application/json'},cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Connection जाँच गर्न सकिएन।');
+  if(data.configured){
+   fbStatus.textContent='Connected · '+(data.pageName||'Facebook Page')+' · Post Now उपलब्ध छ।';
+   fbButton.disabled=false;
+  }else{
+   fbStatus.textContent='Facebook Page जोडिएको छैन। Vercel Environment Variables मा FACEBOOK_PAGE_ID र FACEBOOK_PAGE_ACCESS_TOKEN राखेपछि यहाँबाट पोस्ट गर्न मिल्छ।';
+  }
+ }catch(error){fbStatus.textContent='Connection जाँच असफल: '+error.message}
+}
+$('facebookCheckConnection').addEventListener('click',checkFacebookConnection);
+fbButton.addEventListener('click',async()=>{
+ if(!photo){fbPublishStatus.textContent='पहिले फोटो upload गर्नुहोस्।';return}
+ if(!window.confirm('यो डिजाइन र caption जोडिएको Facebook Page मा अहिले नै प्रकाशित गर्ने?'))return;
+ fbButton.disabled=true;
+ fbPublishStatus.textContent='डिजाइन तयार पारेर Facebook मा पठाउँदै…';
+ try{
+  draw();
+  const imageData=canvas.toDataURL('image/jpeg',0.92);
+  const response=await fetch('/api/facebook-publish',{
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({caption:$('facebookCaption').value.trim(),imageData})
+  });
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.error||'Facebook post सफल भएन।');
+  fbPublishStatus.textContent='सफलतापूर्वक Facebook Page मा प्रकाशित भयो।'+(result.postId?' Post ID: '+result.postId:'');
+ }catch(error){fbPublishStatus.textContent='पोस्ट गर्न सकिएन: '+error.message}
+ finally{fbButton.disabled=false}
+});
+checkFacebookConnection();
+
 $('year').textContent=new Date().getFullYear();draw();
 })();
 </script>
