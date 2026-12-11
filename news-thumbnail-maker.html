@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
-<meta name="description" content="Create Facebook photo posts with your own photos, editable headlines and HD PNG export.">
-<title>Facebook Photo Post Studio | Subas Ghimire</title>
+<meta name="description" content="Create polished news photo designs with editable headlines and HD PNG export.">
+<title>24 HOUR Photo Studio | Subas Ghimire</title>
 <link rel="stylesheet" href="assets/studio.css?v=3">
 <style>
 :root{color-scheme:dark;--bg:#090d14;--panel:#121a26;--panel2:#0d141e;--line:#29384a;--muted:#a5b1c0;--red:#ed2638;--white:#f6f8fb}
@@ -138,18 +138,76 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 .overlay-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.overlay-heading label{font:800 10px ui-monospace,monospace;letter-spacing:.12em;color:#e8f2f8}.overlay-heading output{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:6px 9px;border:1px solid #8bbbd3;border-radius:8px;background:#203c50;color:#fff;font:900 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .overlay-control input[type=range]{width:100%;margin:2px 0;accent-color:#ed3545;cursor:pointer}.overlay-scale{display:flex;justify-content:space-between;gap:8px;color:#a8bbcc;font:700 9px ui-monospace,monospace}.overlay-control .note{color:#b4c6d5}
 @media(max-width:560px){.overlay-control{padding:11px}.overlay-heading label{font-size:9px}}
+
+/* 24 HOUR PHOTO STUDIO — final premium usability pass */
+.studio{padding-bottom:76px}
+.intro{min-height:190px;display:flex;align-items:center}
+.intro:before{content:"24";position:absolute;right:8%;bottom:-.42em;font:900 clamp(150px,23vw,290px)/1 'Arial',sans-serif;letter-spacing:-.1em;color:rgba(188,220,238,.035);pointer-events:none}
+.intro>div{position:relative;z-index:1}
+.intro .kicker{display:inline-flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid #54758c;border-radius:999px;background:#152b3b;color:#b9e4f5}
+.intro h1{margin:16px 0 12px}
+.workspace{align-items:start}
+.preview-panel{position:sticky;top:18px}
+.canvas-shell{position:relative;isolation:isolate}
+.canvas-shell:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #ffffff0c;border-radius:inherit}
+.preview .meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:13px}
+.preview .meta span{padding:7px 10px;border:1px solid #3a5267;border-radius:8px;background:#0b1722}
+.controls{gap:15px}
+.group{position:relative;overflow:hidden}
+.group-title{display:flex;align-items:center;gap:9px}
+.group-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#668aa1aa,transparent)}
+.field select,.field textarea,.field input:not([type=range]):not([type=color]):not([type=checkbox]){min-height:44px;border-radius:9px}
+.field textarea{min-height:92px}
+.btn{min-height:43px;font-weight:850;letter-spacing:.035em}
+.btn:focus-visible,.template-preview:focus-visible,.upload:focus-visible{outline:3px solid #9bdcf5;outline-offset:3px}
+.actions{gap:10px}
+.actions .btn{flex:1}
+.template-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.template-preview{min-width:0}
+.template-preview strong{display:block;min-height:24px}
+.upload{padding:18px;min-height:82px}
+.status:empty{display:none}
+footer{padding-top:20px;padding-bottom:24px}
+@media(max-width:900px){
+ .preview-panel{position:static}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .preview{max-width:820px;margin:auto;width:100%}
+ .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ .controls>.group{min-width:0}
+ .controls>.group:first-child,.controls>.group:last-child{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .wrap{width:min(100% - 22px,1480px)}
+ .studio{padding-top:12px}
+ .intro{min-height:0;padding:20px 16px}
+ .intro:before{right:4%;font-size:150px}
+ .intro h1{font-size:34px}
+ .intro p{font-size:13px;line-height:1.6}
+ .workspace{gap:12px}
+ .preview{padding:10px}
+ .canvas-shell{border-radius:9px}
+ .controls{display:flex;padding:10px;gap:10px}
+ .group{padding:12px}
+ .template-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .actions{display:grid;grid-template-columns:1fr 1fr}
+ .actions .btn{min-width:0;padding-inline:8px;font-size:11px}
+ .panel-head{padding:11px 12px}
+ .panel-head strong{font-size:10px}
+ .panel-head small{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>FACEBOOK PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
+<header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio">
-<section class="intro"><div><div class="kicker">24 HOUR / FACEBOOK FEED CREATIVE DESK</div><h1>Facebook Photo <span>Studio.</span></h1><p>आफ्नो फोटो राख्नुहोस्, headline मिलाउनुहोस् र Facebook feed मा पोस्ट गर्न मिल्ने cinematic photo design तयार पार्नुहोस्। फोटो, headline, black overlay र layout सबै manually मिलाएर HD PNG export गर्नुहोस्। सबै editing यहीँ हुन्छ र HD PNG डाउनलोड गर्न सकिन्छ।</p></div></section>
+<section class="intro"><div><div class="kicker">24 HOUR / EDITORIAL DESIGN DESK</div><h1>Photo <span>Studio.</span></h1><p>आफ्नो फोटो राख्नुहोस्, headline मिलाउनुहोस् र Facebook feed मा पोस्ट गर्न मिल्ने cinematic photo design तयार पार्नुहोस्। फोटो, headline, black overlay र layout सबै manually मिलाएर HD PNG export गर्नुहोस्। सबै editing यहीँ हुन्छ र HD PNG डाउनलोड गर्न सकिन्छ।</p></div></section>
 <div class="workspace">
 <section class="panel preview-panel"><div class="panel-head"><strong>LIVE PHOTO POST PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Facebook photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
 <aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>LIVE EDITOR · HD EXPORT</small></div><div class="controls">
 <div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field template-select"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option><option value="urgentstrip">10 · Redline Alert</option><option value="midnightdesk">11 · Midnight Bulletin</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="breaking" aria-pressed="false"><span class="template-mini mini-breaking"><i></i><b></b><em></em></span><strong>Breaking Alert</strong></button><button type="button" class="template-preview" data-template="cinematic" aria-pressed="false"><span class="template-mini mini-cinematic"><i></i><b></b><em></em></span><strong>Cinematic Photo</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="splitdesk" aria-pressed="false"><span class="template-mini mini-splitdesk"><i></i><b></b><em></em></span><strong>Split Desk</strong></button><button type="button" class="template-preview" data-template="nightalert" aria-pressed="false"><span class="template-mini mini-nightalert"><i></i><b></b><em></em></span><strong>Night Alert</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button><button type="button" class="template-preview" data-template="urgentstrip" aria-pressed="false"><span class="template-mini mini-urgentstrip"><i></i><b></b><em></em></span><strong>Redline Alert</strong></button><button type="button" class="template-preview" data-template="midnightdesk" aria-pressed="false"><span class="template-mini mini-midnightdesk"><i></i><b></b><em></em></span><strong>Midnight Bulletin</strong></button></div><p class="note">Template छान्दा तलको LIVE PREVIEW तुरुन्तै update हुन्छ। सबै design मा black gradient overlay कायम छ।</p></div>
-<div class="group"><div class="group-title">02 / FACEBOOK SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
+<div class="group"><div class="group-title">02 / POST SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
 <div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
@@ -166,17 +224,6 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 <p class="note">Vertical shape headline को छेउमा बस्छ र text का वास्तविक line हरूको उचाइअनुसार मात्र देखिन्छ—फिक्स ठूलो bar हुँदैन।</p></div>
 <div class="actions"><button class="btn secondary" id="reset" type="button">RESET DESIGN</button><button class="btn" id="download" type="button">DOWNLOAD HD PNG ↓</button></div>
 
-<div class="group" id="facebookPublishGroup">
- <div class="group-title">05 / FACEBOOK DIRECT PUBLISH</div>
- <div class="field"><label for="facebookCaption">Post caption</label><textarea id="facebookCaption" maxlength="5000" placeholder="समाचारको छोटो विवरण, caption र hashtags यहाँ लेख्नुहोस्…"></textarea></div>
- <div class="result" id="facebookConnectionStatus" role="status" aria-live="polite">Facebook account जोडिएको छैन। सुरु गर्न Connect Facebook थिच्नुहोस्।</div>
- <div class="actions"><button class="btn" id="facebookConnect" type="button">CONNECT FACEBOOK</button><button class="btn secondary" id="facebookCheckConnection" type="button">REFRESH STATUS</button></div>
- <div class="field"><label for="facebookPageSelect">Facebook Page</label><select id="facebookPageSelect" disabled><option value="">पहिले Facebook जोड्नुहोस्</option></select></div>
- <div class="actions"><button class="btn secondary" id="facebookSelectPage" type="button" disabled>USE THIS PAGE</button><button class="btn secondary" id="facebookDisconnect" type="button">DISCONNECT</button></div>
- <div class="actions"><button class="btn" id="facebookPublishNow" type="button" disabled>POST NOW ↗</button></div>
- <p class="note">Connect Facebook गर्दा Meta को आधिकारिक अनुमति पृष्ठ खुल्छ। तपाईंले अनुमति दिएपछि आफ्नो “24 hour” Page छान्नुहोस्। Access token encrypted HttpOnly cookie मा राखिन्छ; browser JavaScript मा देखिँदैन।</p>
- <div class="status" id="facebookPublishStatus" role="status" aria-live="polite"></div>
-</div>
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Export exact selected dimensions as PNG. Photo and text editing run locally in your browser.</p>
 </div></aside>
 </div></main>
@@ -386,63 +433,6 @@ canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
 $('download').addEventListener('click',()=>{try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-facebook-photo-post-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG तयार भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}});
 $('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
-
-// Facebook OAuth connection and direct publishing.
-const fbStatus=$('facebookConnectionStatus'),fbPublishStatus=$('facebookPublishStatus'),fbButton=$('facebookPublishNow');
-const fbPageSelect=$('facebookPageSelect'),fbSelectButton=$('facebookSelectPage');
-async function checkFacebookConnection(){
- fbStatus.textContent='Facebook connection जाँच हुँदैछ…';
- fbButton.disabled=true;fbSelectButton.disabled=true;fbPageSelect.disabled=true;
- try{
-  const response=await fetch('/api/facebook-auth?action=status',{headers:{'Accept':'application/json'},cache:'no-store'});
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'Connection जाँच गर्न सकिएन।');
-  if(!data.configured){fbStatus.textContent='Meta App setup बाँकी छ। App Secret सुरक्षित रूपमा Vercel Preview Environment मा राखेपछि Connect Facebook चल्छ।';$('facebookConnect').disabled=true;return}
-  $('facebookConnect').disabled=false;
-  if(!data.connected){fbStatus.textContent='Facebook account जोडिएको छैन। Connect Facebook थिच्नुहोस्।';fbPageSelect.innerHTML='<option value="">Facebook account जोड्नुहोस्</option>';return}
-  const pages=data.pages||[];
-  fbPageSelect.innerHTML='';
-  if(!pages.length){fbStatus.textContent='यो Facebook account मा पोस्ट गर्न मिल्ने Page भेटिएन। Page access र permissions जाँच्नुहोस्।';return}
-  pages.forEach(page=>{const option=document.createElement('option');option.value=page.id;option.textContent=page.name;fbPageSelect.appendChild(option)});
-  fbPageSelect.disabled=false;
-  if(data.selectedPage){
-   fbPageSelect.value=data.selectedPage.id;
-   fbStatus.textContent='Facebook जोडिएको छ · '+data.selectedPage.name+' चयन गरिएको। Post Now उपलब्ध छ।';
-   fbButton.disabled=false;
-  }else{
-   fbStatus.textContent=pages.length+' वटा Page भेटिए। पोस्ट गर्ने Page छानेर USE THIS PAGE थिच्नुहोस्।';
-   fbSelectButton.disabled=false;
-  }
- }catch(error){fbStatus.textContent='Connection जाँच असफल: '+error.message}
-}
-$('facebookConnect').addEventListener('click',()=>{window.location.href='/api/facebook-auth?action=connect'});
-$('facebookCheckConnection').addEventListener('click',checkFacebookConnection);
-fbSelectButton.addEventListener('click',async()=>{
- const pageId=fbPageSelect.value;if(!pageId)return;
- fbSelectButton.disabled=true;fbStatus.textContent='Page सुरक्षित रूपमा चयन हुँदैछ…';
- try{
-  const response=await fetch('/api/facebook-auth?action=select',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({pageId})});
-  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'Page चयन गर्न सकिएन।');
-  fbStatus.textContent='Connected · '+data.pageName+' · अब Post Now गर्न सक्नुहुन्छ।';fbButton.disabled=false;
- }catch(error){fbStatus.textContent='Page चयन असफल: '+error.message;fbSelectButton.disabled=false}
-});
-$('facebookDisconnect').addEventListener('click',async()=>{
- try{await fetch('/api/facebook-auth?action=disconnect',{method:'POST',headers:{'Accept':'application/json'}})}catch(_){}
- fbButton.disabled=true;fbStatus.textContent='Facebook account disconnect गरियो।';fbPageSelect.innerHTML='<option value="">पहिले Facebook जोड्नुहोस्</option>';fbPageSelect.disabled=true;fbSelectButton.disabled=true;
-});
-fbButton.addEventListener('click',async()=>{
- if(!photo){fbPublishStatus.textContent='पहिले फोटो upload गर्नुहोस्।';return}
- if(!window.confirm('यो डिजाइन र caption चयन गरिएको Facebook Page मा अहिले नै प्रकाशित गर्ने?'))return;
- fbButton.disabled=true;fbPublishStatus.textContent='डिजाइन तयार पारेर Facebook मा पठाउँदै…';
- try{
-  draw();const imageData=canvas.toDataURL('image/jpeg',0.92);
-  const response=await fetch('/api/facebook-publish',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({caption:$('facebookCaption').value.trim(),imageData})});
-  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||'Facebook post सफल भएन।');
-  fbPublishStatus.textContent='सफलतापूर्वक Facebook Page मा प्रकाशित भयो।'+(result.postId?' Post ID: '+result.postId:'');
- }catch(error){fbPublishStatus.textContent='पोस्ट गर्न सकिएन: '+error.message}
- finally{await checkFacebookConnection()}
-});
-checkFacebookConnection();
 
 $('year').textContent=new Date().getFullYear();draw();
 })();
