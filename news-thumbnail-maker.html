@@ -169,9 +169,12 @@ header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bc
 <div class="group" id="facebookPublishGroup">
  <div class="group-title">05 / FACEBOOK DIRECT PUBLISH</div>
  <div class="field"><label for="facebookCaption">Post caption</label><textarea id="facebookCaption" maxlength="5000" placeholder="समाचारको छोटो विवरण, caption र hashtags यहाँ लेख्नुहोस्…"></textarea></div>
- <div class="result" id="facebookConnectionStatus" role="status" aria-live="polite">Facebook Page connection जाँच हुँदैछ…</div>
- <div class="actions"><button class="btn secondary" id="facebookCheckConnection" type="button">CHECK CONNECTION</button><button class="btn" id="facebookPublishNow" type="button" disabled>POST NOW ↗</button></div>
- <p class="note">Post Now ले यही LIVE PREVIEW को फोटो र caption तपाईंको जोडिएको Facebook Page मा प्रकाशित गर्छ। Page access token server मा सुरक्षित राखिन्छ; browser मा देखाइँदैन।</p>
+ <div class="result" id="facebookConnectionStatus" role="status" aria-live="polite">Facebook account जोडिएको छैन। सुरु गर्न Connect Facebook थिच्नुहोस्।</div>
+ <div class="actions"><button class="btn" id="facebookConnect" type="button">CONNECT FACEBOOK</button><button class="btn secondary" id="facebookCheckConnection" type="button">REFRESH STATUS</button></div>
+ <div class="field"><label for="facebookPageSelect">Facebook Page</label><select id="facebookPageSelect" disabled><option value="">पहिले Facebook जोड्नुहोस्</option></select></div>
+ <div class="actions"><button class="btn secondary" id="facebookSelectPage" type="button" disabled>USE THIS PAGE</button><button class="btn secondary" id="facebookDisconnect" type="button">DISCONNECT</button></div>
+ <div class="actions"><button class="btn" id="facebookPublishNow" type="button" disabled>POST NOW ↗</button></div>
+ <p class="note">Connect Facebook गर्दा Meta को आधिकारिक अनुमति पृष्ठ खुल्छ। तपाईंले अनुमति दिएपछि आफ्नो “24 hour” Page छान्नुहोस्। Access token encrypted HttpOnly cookie मा राखिन्छ; browser JavaScript मा देखिँदैन।</p>
  <div class="status" id="facebookPublishStatus" role="status" aria-live="polite"></div>
 </div>
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Export exact selected dimensions as PNG. Photo and text editing run locally in your browser.</p>
@@ -384,41 +387,60 @@ canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom'
 $('download').addEventListener('click',()=>{try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-facebook-photo-post-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG तयार भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}});
 $('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
-// Facebook Page publishing: server-side Page token; never expose credentials in the browser.
+// Facebook OAuth connection and direct publishing.
 const fbStatus=$('facebookConnectionStatus'),fbPublishStatus=$('facebookPublishStatus'),fbButton=$('facebookPublishNow');
+const fbPageSelect=$('facebookPageSelect'),fbSelectButton=$('facebookSelectPage');
 async function checkFacebookConnection(){
- fbStatus.textContent='Facebook Page connection जाँच हुँदैछ…';
- fbButton.disabled=true;
+ fbStatus.textContent='Facebook connection जाँच हुँदैछ…';
+ fbButton.disabled=true;fbSelectButton.disabled=true;fbPageSelect.disabled=true;
  try{
-  const response=await fetch('/api/facebook-publish',{headers:{'Accept':'application/json'},cache:'no-store'});
+  const response=await fetch('/api/facebook-auth?action=status',{headers:{'Accept':'application/json'},cache:'no-store'});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||'Connection जाँच गर्न सकिएन।');
-  if(data.configured){
-   fbStatus.textContent='Connected · '+(data.pageName||'Facebook Page')+' · Post Now उपलब्ध छ।';
+  if(!data.configured){fbStatus.textContent='Meta App setup बाँकी छ। App Secret सुरक्षित रूपमा Vercel Preview Environment मा राखेपछि Connect Facebook चल्छ।';$('facebookConnect').disabled=true;return}
+  $('facebookConnect').disabled=false;
+  if(!data.connected){fbStatus.textContent='Facebook account जोडिएको छैन। Connect Facebook थिच्नुहोस्।';fbPageSelect.innerHTML='<option value="">Facebook account जोड्नुहोस्</option>';return}
+  const pages=data.pages||[];
+  fbPageSelect.innerHTML='';
+  if(!pages.length){fbStatus.textContent='यो Facebook account मा पोस्ट गर्न मिल्ने Page भेटिएन। Page access र permissions जाँच्नुहोस्।';return}
+  pages.forEach(page=>{const option=document.createElement('option');option.value=page.id;option.textContent=page.name;fbPageSelect.appendChild(option)});
+  fbPageSelect.disabled=false;
+  if(data.selectedPage){
+   fbPageSelect.value=data.selectedPage.id;
+   fbStatus.textContent='Facebook जोडिएको छ · '+data.selectedPage.name+' चयन गरिएको। Post Now उपलब्ध छ।';
    fbButton.disabled=false;
   }else{
-   fbStatus.textContent='Facebook Page जोडिएको छैन। Vercel Environment Variables मा FACEBOOK_PAGE_ID र FACEBOOK_PAGE_ACCESS_TOKEN राखेपछि यहाँबाट पोस्ट गर्न मिल्छ।';
+   fbStatus.textContent=pages.length+' वटा Page भेटिए। पोस्ट गर्ने Page छानेर USE THIS PAGE थिच्नुहोस्।';
+   fbSelectButton.disabled=false;
   }
  }catch(error){fbStatus.textContent='Connection जाँच असफल: '+error.message}
 }
+$('facebookConnect').addEventListener('click',()=>{window.location.href='/api/facebook-auth?action=connect'});
 $('facebookCheckConnection').addEventListener('click',checkFacebookConnection);
+fbSelectButton.addEventListener('click',async()=>{
+ const pageId=fbPageSelect.value;if(!pageId)return;
+ fbSelectButton.disabled=true;fbStatus.textContent='Page सुरक्षित रूपमा चयन हुँदैछ…';
+ try{
+  const response=await fetch('/api/facebook-auth?action=select',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({pageId})});
+  const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||'Page चयन गर्न सकिएन।');
+  fbStatus.textContent='Connected · '+data.pageName+' · अब Post Now गर्न सक्नुहुन्छ।';fbButton.disabled=false;
+ }catch(error){fbStatus.textContent='Page चयन असफल: '+error.message;fbSelectButton.disabled=false}
+});
+$('facebookDisconnect').addEventListener('click',async()=>{
+ try{await fetch('/api/facebook-auth?action=disconnect',{method:'POST',headers:{'Accept':'application/json'}})}catch(_){}
+ fbButton.disabled=true;fbStatus.textContent='Facebook account disconnect गरियो।';fbPageSelect.innerHTML='<option value="">पहिले Facebook जोड्नुहोस्</option>';fbPageSelect.disabled=true;fbSelectButton.disabled=true;
+});
 fbButton.addEventListener('click',async()=>{
  if(!photo){fbPublishStatus.textContent='पहिले फोटो upload गर्नुहोस्।';return}
- if(!window.confirm('यो डिजाइन र caption जोडिएको Facebook Page मा अहिले नै प्रकाशित गर्ने?'))return;
- fbButton.disabled=true;
- fbPublishStatus.textContent='डिजाइन तयार पारेर Facebook मा पठाउँदै…';
+ if(!window.confirm('यो डिजाइन र caption चयन गरिएको Facebook Page मा अहिले नै प्रकाशित गर्ने?'))return;
+ fbButton.disabled=true;fbPublishStatus.textContent='डिजाइन तयार पारेर Facebook मा पठाउँदै…';
  try{
-  draw();
-  const imageData=canvas.toDataURL('image/jpeg',0.92);
-  const response=await fetch('/api/facebook-publish',{
-   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({caption:$('facebookCaption').value.trim(),imageData})
-  });
-  const result=await response.json();
-  if(!response.ok||!result.success)throw new Error(result.error||'Facebook post सफल भएन।');
+  draw();const imageData=canvas.toDataURL('image/jpeg',0.92);
+  const response=await fetch('/api/facebook-publish',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({caption:$('facebookCaption').value.trim(),imageData})});
+  const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error||'Facebook post सफल भएन।');
   fbPublishStatus.textContent='सफलतापूर्वक Facebook Page मा प्रकाशित भयो।'+(result.postId?' Post ID: '+result.postId:'');
  }catch(error){fbPublishStatus.textContent='पोस्ट गर्न सकिएन: '+error.message}
- finally{fbButton.disabled=false}
+ finally{await checkFacebookConnection()}
 });
 checkFacebookConnection();
 
