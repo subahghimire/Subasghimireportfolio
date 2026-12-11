@@ -80,7 +80,7 @@ const $=id=>document.getElementById(id);
 $("year").textContent=new Date().getFullYear();
 const tabs=[["tab-free","free-mode"],["tab-ai","ai-mode"]];
 tabs.forEach(([tab,panel])=>$(tab).addEventListener("click",()=>{tabs.forEach(([t,p])=>{$(t).setAttribute("aria-selected",String(t===tab));$(p).classList.toggle("om-hidden",p!==panel)})}));
-let selected=[],urls=[],audioUrl="",rendering=false,operation="";
+let selected=[],urls=[],audioUrl="",rendering=false,operation="",stopFreeRender=()=>{};
 const canvas=$("freeCanvas"),ctx=canvas.getContext("2d"),preview=$("freePreview");
 const setStatus=(id,msg)=>$(id).textContent=msg;
 function fitCanvas(){const vertical=$("freeRatio").value==="9:16";canvas.width=vertical?720:1280;canvas.height=vertical?1280:720}
@@ -101,14 +101,14 @@ function wrapText(text,x,y,maxWidth,lineHeight,center=false){const words=String(
 async function getAudioDuration(){if(!audioUrl)return 0;const a=new Audio();a.src=audioUrl;await new Promise((r,j)=>{a.onloadedmetadata=r;a.onerror=j});return a.duration||0}
 $("renderFree").addEventListener("click",async()=>{
 if(rendering||!selected.length)return;rendering=true;$("renderFree").disabled=true;$("stopFree").disabled=false;preview.classList.add("om-hidden");$("freeDownload").classList.add("om-hidden");
-let stream=null,recorder=null,audioEl=null,stopRequested=false,raf=0;
+let stream=null,recorder=null,audioEl=null,stopRequested=false,raf=0;stopFreeRender=()=>{stopRequested=true;};canvas.classList.remove("om-hidden");
 try{
 setStatus("freeStatus","Media load हुँदैछ…");
 const items=await Promise.all(selected.map((f,i)=>loadMedia(f,urls[i])));
 const audioDuration=await getAudioDuration();const total=Math.max(8,audioDuration||items.reduce((n,x)=>n+(x.type==="video"?Math.min(8,x.duration):4),0));
 const durations=items.map(x=>x.type==="video"?Math.max(2,Math.min(8,x.duration)):Math.max(3,(total-items.filter(y=>y.type==="video").reduce((n,y)=>n+Math.max(2,Math.min(8,y.duration)),0))/Math.max(1,items.filter(y=>y.type==="image").length)));
 const sequence=items.map((item,i)=>({ ...item,duration:durations[i] }));const full=sequence.reduce((n,x)=>n+x.duration,0);
-if(audioDuration&&audioDuration<full)sequence.forEach((x)=>x.duration*=audioDuration/full);
+if(audioDuration)sequence.forEach((x)=>x.duration*=audioDuration/full);
 const mime=MediaRecorder.isTypeSupported("video/mp4")?"video/mp4":MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")?"video/webm;codecs=vp9,opus":"video/webm";
 stream=canvas.captureStream(25);let audioStream=null;
 if(audioUrl){audioEl=new Audio(audioUrl);audioEl.preload="auto";await new Promise((r,j)=>{audioEl.oncanplaythrough=r;audioEl.onerror=j;audioEl.load()});if(audioEl.captureStream)audioStream=audioEl.captureStream();else if(audioEl.mozCaptureStream)audioStream=audioEl.mozCaptureStream();if(audioStream)audioStream.getAudioTracks().forEach(t=>stream.addTrack(t));}
@@ -121,7 +121,7 @@ if(stopRequested||now-start>=full*1000){cancelAnimationFrame(raf);resolve();retu
 const elapsed=(now-start)/1000;let sum=0,index=0;for(;index<sequence.length-1&&elapsed>=sum+sequence[index].duration;index++)sum+=sequence[index].duration;
 const item=sequence[index],local=Math.max(0,Math.min(1,(elapsed-sum)/item.duration));
 if(index!==lastIndex){sequence.forEach((x,i)=>{if(x.type==="video"){x.el.pause();if(i===index){try{x.el.currentTime=0;x.el.play().catch(()=>{})}catch{}}}});lastIndex=index}
-if(item.type==="video"&&item.el.readyState>=2){try{item.el.currentTime=Math.min(item.el.duration-.05,Math.max(0,local*item.el.duration))}catch{}}
+
 drawFrame(item,local,index);
 setStatus("freeStatus","Video बनिरहेको छ… "+Math.min(100,Math.round(elapsed/full*100))+"%");
 raf=requestAnimationFrame(tick)
@@ -135,7 +135,7 @@ setStatus("freeStatus", "भिडियो तयार भयो। "+(mime.in
 }catch(err){setStatus("freeStatus","Video बनाउन सकिएन: "+(err?.message||"Browser media error"))}
 finally{if(stream)stream.getTracks().forEach(t=>t.stop());rendering=false;$("renderFree").disabled=!selected.length;$("stopFree").disabled=true}
 });
-$("stopFree").addEventListener("click",()=>{setStatus("freeStatus","Render रोकिँदैछ…");rendering=false;});
+$("stopFree").addEventListener("click",()=>{setStatus("freeStatus","Render रोकिँदैछ…");stopFreeRender();});
 const aiButton=$("generateAi"),checkButton=$("checkAiStatus");
 async function requestJson(url,options){const response=await fetch(url,options);const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Server request failed ("+response.status+")");return data}
 aiButton.addEventListener("click",async()=>{
