@@ -2,7 +2,7 @@
 <html lang="ne">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d14">
+<meta name="theme-color" content="#0b1119">
 <meta name="description" content="Create Facebook photo posts with your own photos, editable headlines and HD PNG export.">
 <title>Facebook Photo Post Studio | Subas Ghimire</title>
 <link rel="stylesheet" href="assets/studio.css?v=3">
@@ -90,16 +90,59 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 @media(max-width:560px){.intro{padding:17px 15px;border-radius:14px}.intro:after{display:none}.intro h1{font-size:32px}.panel{border-radius:14px}.panel-head{min-height:52px}.template-mini{height:56px}.controls{padding:10px}.group{padding:11px}}
 @media(prefers-reduced-motion:reduce){.template-preview,.btn{transition:none}}
 
+
+/* CINEMATIC PHOTO POST STUDIO — editorial slate, restrained light, responsive workspace. */
+:root{--bg:#0b1119;--panel:#111c29;--panel2:#0c1520;--line:#304255;--muted:#a9bacb;--white:#f3f7fb;--red:#ed2638}
+body{background:radial-gradient(ellipse at 14% 4%,rgba(76,142,180,.18),transparent 34%),radial-gradient(ellipse at 92% 26%,rgba(193,150,92,.10),transparent 32%),linear-gradient(145deg,#0b1119 0%,#101a27 48%,#080e16 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(160,190,215,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,215,.055) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{background:rgba(8,14,22,.84)!important;border-bottom-color:#33485c!important;box-shadow:0 10px 34px #0004}
+header .brand{font-size:13px;letter-spacing:.12em}header .brand small{color:#9bcbe4;letter-spacing:.17em}
+.studio{padding-top:30px}
+.intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,3vw,38px);border:1px solid #415a70;border-radius:20px;background:radial-gradient(ellipse at 88% 10%,rgba(117,185,218,.19),transparent 38%),linear-gradient(120deg,rgba(22,39,56,.97),rgba(11,19,29,.97));box-shadow:0 28px 76px #0006,inset 0 1px rgba(255,255,255,.06)}
+.intro:after{content:"";position:absolute;z-index:-1;right:5%;top:-90px;width:270px;height:270px;border:1px solid rgba(151,203,230,.19);border-radius:50%;box-shadow:0 0 0 22px rgba(151,203,230,.025),0 0 0 58px rgba(151,203,230,.018),inset 0 0 55px rgba(151,203,230,.07)}
+.intro .kicker{color:#a8dcf4}.intro h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.06em;text-shadow:0 12px 36px #0009}.intro h1 span{background:linear-gradient(100deg,#f1f5f8 5%,#9dd7ee 55%,#d5b68c);background-clip:text;-webkit-background-clip:text;color:transparent}.intro p{max-width:800px;color:#c5d2df}
+.workspace{grid-template-columns:minmax(0,1fr) minmax(340px,405px);gap:22px}
+.panel{border-color:#344b60;border-radius:18px;background:linear-gradient(150deg,rgba(20,33,48,.97),rgba(9,16,25,.98));box-shadow:0 24px 70px #0007,inset 0 1px rgba(255,255,255,.035)}
+.panel-head{min-height:60px;padding:16px 20px;background:linear-gradient(100deg,#1b3044,#122131);border-bottom-color:#3a5065}.panel-head small{color:#a9dcf2}
+.preview{padding:clamp(14px,2.4vw,28px)}.canvas-shell{border-color:#66839b;border-radius:13px;box-shadow:0 24px 60px #000b,0 0 0 5px rgba(129,183,214,.04)}
+.meta{font:700 10px ui-monospace,monospace;letter-spacing:.04em;color:#c0d0df}.help{color:#9fb4c8}
+.controls{padding:17px;gap:13px}.group{padding:14px;border-color:#354c61;border-radius:13px;background:linear-gradient(145deg,#142538,#0c1622);box-shadow:inset 0 1px rgba(255,255,255,.025)}.group-title{color:#a8d8ef;letter-spacing:.15em}
+.field label,.label{color:#e0eaf2}.field input:not([type=range]):not([type=color]):not([type=checkbox]),.field select,.field textarea{border-color:#40576d;background:#09131e}.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#8bc9e8;box-shadow:0 0 0 3px #6cb5dc24}
+.field input[type=range]{accent-color:#9bcfe8}.upload{border-color:#62839d;background:linear-gradient(130deg,#23415a55,#0a1520);border-radius:12px}
+.template-preview{border-color:#3a5066;background:linear-gradient(145deg,#1a2e42,#0b1622)}.template-preview:hover{border-color:#93c8e3}.template-preview[aria-pressed=true]{border-color:#9bd8f4;background:linear-gradient(145deg,#244a63,#102438);box-shadow:0 0 0 1px #8bc9e844,0 12px 28px #0008}.template-preview strong{color:#e8f2f8}
+.btn{border-color:#b95b55;background:linear-gradient(120deg,#a83c43,#d85b5a);border-radius:10px;box-shadow:0 8px 22px #0005;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.08);box-shadow:0 13px 28px #0006}.btn.secondary{background:linear-gradient(145deg,#20384d,#122333);border-color:#506a80;color:#eef6fb}
+.status{color:#f3b1a9}footer{border-top-color:#34495c;color:#a7b7c7}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.intro{padding:22px}.intro:after{right:-65px;top:-110px}}
+@media(max-width:560px){.studio{padding-top:15px}.intro{padding:18px 15px;border-radius:15px}.intro h1{font-size:34px}.panel{border-radius:14px}.panel-head{min-height:52px;padding:12px 14px}.controls{padding:10px}.group{padding:11px}.template-mini{height:58px}}
+@media(prefers-reduced-motion:reduce){.btn,.template-preview{transition:none}}
+
+
+/* Individual thumbnail swatches: distinct visual signatures matching the actual canvas presets. */
+.template-mini.mini-classic{background:linear-gradient(180deg,#50677d 0 53%,#111b27 54%)}.mini-classic b{bottom:12px}.mini-classic em{background:#ed2638}
+.mini-breaking{background:linear-gradient(180deg,#273e52 0 65%,#080c12 66%)}.mini-breaking:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:#d51f35}.mini-breaking b{bottom:7px;z-index:1}.mini-breaking em{display:none}
+.mini-cinematic{background:linear-gradient(160deg,#8c9eac,#1c2934 70%,#070a0e)}.mini-cinematic:after{content:"";position:absolute;left:7px;right:7px;bottom:20px;height:1px;background:#e6d3af}.mini-cinematic b{bottom:5px;height:11px;background:#fff}
+.mini-redstorm{background:linear-gradient(150deg,#171d27 0 60%,#b9182b 61%)}.mini-redstorm:after{content:"";position:absolute;left:-8%;bottom:0;width:120%;height:35%;background:#bd182c;transform:skewY(-8deg)}
+.mini-political{background:linear-gradient(180deg,#394d5d,#121b24 65%)}.mini-political:after{content:"";position:absolute;left:5px;right:5px;bottom:5px;height:25%;border:1px solid #d5b56d;background:#0a111acc}.mini-political i,.mini-political em{background:#d5b56d}
+.mini-interview{background:linear-gradient(90deg,#6b879a 0 38%,#101b28 38%)}.mini-interview:after{content:"";position:absolute;left:40%;right:0;bottom:0;height:35%;background:#07111b}.mini-interview b{left:47%;bottom:10px;width:43%;z-index:1}.mini-interview em{left:47%;background:#75c5e8}
+.mini-documentary{background:linear-gradient(180deg,#7b898b,#303b3d 60%,#090e12)}.mini-documentary:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:#030608b8}.mini-documentary b{height:6px;bottom:11px}.mini-documentary i{background:#e9e4d8}
+.mini-world{background:linear-gradient(180deg,#204e70,#0c1b2c 66%,#06101b)}.mini-world:after{content:"";position:absolute;left:0;bottom:0;width:5px;height:34%;background:#53bce9}.mini-world i,.mini-world em{background:#53bce9}
+.mini-splitdesk{background:linear-gradient(90deg,#516c80 0 34%,#0a1724 34%)}.mini-splitdesk:after{content:"";position:absolute;left:34%;right:0;bottom:0;height:40%;background:#07111b;border-top:2px solid #e8f1f7}.mini-splitdesk i{left:45%;width:36%}
+.mini-nightalert{background:linear-gradient(180deg,#050c1b,#1c3d5b 60%,#06101e)}.mini-nightalert:after{content:"";position:absolute;inset:5px;border:1px solid #69c8ff}.mini-nightalert i{background:#69c8ff}
+.mini-editorial{background:linear-gradient(180deg,#6e8493 0 64%,#e9e7df 65%)}.mini-editorial:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:#eeece4}.mini-editorial b{background:#111923;bottom:10px;z-index:1}.mini-editorial i{z-index:2}
+.mini-globaldesk{background:linear-gradient(180deg,#173e5c,#071522 70%)}.mini-globaldesk:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:#041a2c;border-top:3px solid #287eae}.mini-globaldesk i{background:#ed2638}
+.mini-urgentstrip{background:linear-gradient(180deg,#273c4d 0 72%,#df263c 72%)}.mini-urgentstrip:after{content:"";position:absolute;left:0;bottom:0;width:7px;height:28%;background:#05080d}.mini-urgentstrip i{display:none}.mini-urgentstrip b{bottom:7px;z-index:1}
+.mini-midnightdesk{background:linear-gradient(145deg,#060b17,#28334c 60%,#070a12)}.mini-midnightdesk:after{content:"";position:absolute;inset:5px;border:1px solid #d8e6ff}.mini-midnightdesk i{background:#ed2638}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>FACEBOOK PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap studio">
-<section class="intro"><div><div class="kicker">24 HOUR / SOCIAL PHOTO WORKSPACE</div><h1>Facebook Photo <span>Studio.</span></h1><p>आफ्नो फोटो राख्नुहोस्, headline मिलाउनुहोस् र Facebook photo post का लागि सफा, आकर्षक design तयार पार्नुहोस्। सबै editing यहीँ हुन्छ र HD PNG डाउनलोड गर्न सकिन्छ।</p></div></section>
+<section class="intro"><div><div class="kicker">24 HOUR / FACEBOOK FEED CREATIVE DESK</div><h1>Facebook Photo <span>Studio.</span></h1><p>आफ्नो फोटो राख्नुहोस्, headline मिलाउनुहोस् र Facebook feed मा पोस्ट गर्न मिल्ने cinematic photo design तयार पार्नुहोस्। फोटो, headline, black overlay र layout सबै manually मिलाएर HD PNG export गर्नुहोस्। सबै editing यहीँ हुन्छ र HD PNG डाउनलोड गर्न सकिन्छ।</p></div></section>
 <div class="workspace">
 <section class="panel preview-panel"><div class="panel-head"><strong>LIVE PHOTO POST PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Facebook photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
-<aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>EDIT LIVE</small></div><div class="controls">
+<aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>LIVE EDITOR · HD EXPORT</small></div><div class="controls">
 <div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field template-select"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option><option value="urgentstrip">10 · Redline Alert</option><option value="midnightdesk">11 · Midnight Bulletin</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="breaking" aria-pressed="false"><span class="template-mini mini-breaking"><i></i><b></b><em></em></span><strong>Breaking Alert</strong></button><button type="button" class="template-preview" data-template="cinematic" aria-pressed="false"><span class="template-mini mini-cinematic"><i></i><b></b><em></em></span><strong>Cinematic Photo</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="splitdesk" aria-pressed="false"><span class="template-mini mini-splitdesk"><i></i><b></b><em></em></span><strong>Split Desk</strong></button><button type="button" class="template-preview" data-template="nightalert" aria-pressed="false"><span class="template-mini mini-nightalert"><i></i><b></b><em></em></span><strong>Night Alert</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button><button type="button" class="template-preview" data-template="urgentstrip" aria-pressed="false"><span class="template-mini mini-urgentstrip"><i></i><b></b><em></em></span><strong>Redline Alert</strong></button><button type="button" class="template-preview" data-template="midnightdesk" aria-pressed="false"><span class="template-mini mini-midnightdesk"><i></i><b></b><em></em></span><strong>Midnight Bulletin</strong></button></div><p class="note">Template छान्दा तलको LIVE PREVIEW तुरुन्तै update हुन्छ। सबै design मा black gradient overlay कायम छ।</p></div>
 <div class="group"><div class="group-title">02 / FACEBOOK SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
 <div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
@@ -197,17 +240,99 @@ function draw(){
  $('overlayValue').textContent=Math.round(strength*100)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
+ const accent=$('accent').value||'#ed2638';
+ const templateStyle=$('template').value;
+ // Each preset has its own editorial composition, not just a different colour.
+ ctx.save();
+ if(templateStyle==='breaking'){
+  ctx.fillStyle='rgba(4,7,12,.86)';ctx.fillRect(0,H*.68,W,H*.32);
+  ctx.fillStyle='#e51f35';ctx.fillRect(0,H*.68,W,H*.014);
+  ctx.fillStyle='#e51f35';ctx.fillRect(0,H*.72,W*.018,H*.22);
+ }else if(templateStyle==='cinematic'){
+  ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,H*.60,W,H*.40);
+  ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=Math.max(2,W*.002);
+  ctx.beginPath();ctx.moveTo(W*.08,H*.70);ctx.lineTo(W*.92,H*.70);ctx.stroke();
+  ctx.fillStyle='#d8bd91';ctx.fillRect(W*.08,H*.735,W*.075,Math.max(4,H*.005));
+ }else if(templateStyle==='redstorm'){
+  ctx.fillStyle='#c8172c';ctx.beginPath();ctx.moveTo(0,H*.70);ctx.lineTo(W,H*.61);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,H*.79,W,H*.21);
+ }else if(templateStyle==='political'){
+  ctx.fillStyle='rgba(5,12,20,.82)';ctx.fillRect(W*.055,H*.66,W*.89,H*.28);
+  ctx.fillStyle='#d5b56d';ctx.fillRect(W*.055,H*.66,W*.012,H*.28);
+  ctx.strokeStyle='#d5b56d';ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.055,H*.66,W*.89,H*.28);
+ }else if(templateStyle==='interview'){
+  ctx.fillStyle='rgba(4,10,17,.88)';ctx.fillRect(W*.39,H*.64,W*.61,H*.36);
+  ctx.fillStyle='#75c5e8';ctx.fillRect(W*.39,H*.64,W*.012,H*.36);
+  ctx.fillStyle='#75c5e8';ctx.fillRect(W*.44,H*.70,W*.10,Math.max(4,H*.006));
+ }else if(templateStyle==='documentary'){
+  ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,H*.73,W,H*.27);
+  ctx.fillStyle='#e9e4d8';ctx.fillRect(W*.065,H*.70,W*.11,Math.max(3,H*.004));
+ }else if(templateStyle==='world'){
+  ctx.fillStyle='rgba(4,18,32,.84)';ctx.fillRect(0,H*.69,W,H*.31);
+  ctx.fillStyle='#53bce9';ctx.fillRect(0,H*.69,W*.022,H*.31);
+  ctx.fillStyle='#53bce9';ctx.fillRect(W*.07,H*.735,W*.16,Math.max(4,H*.005));
+ }else if(templateStyle==='splitdesk'){
+  ctx.fillStyle='rgba(5,13,22,.92)';ctx.fillRect(W*.34,H*.62,W*.66,H*.38);
+  ctx.fillStyle='#e8f1f7';ctx.fillRect(W*.34,H*.62,W*.66,Math.max(3,H*.004));
+  ctx.fillStyle='#ed2638';ctx.fillRect(W*.34,H*.62,W*.10,Math.max(5,H*.008));
+ }else if(templateStyle==='nightalert'){
+  ctx.strokeStyle='#69c8ff';ctx.lineWidth=Math.max(3,W*.004);
+  const m=W*.045,l=W*.09;
+  ctx.beginPath();ctx.moveTo(m,H*.76);ctx.lineTo(m,H-m);ctx.lineTo(m+l,H-m);ctx.moveTo(W-m-l,H-m);ctx.lineTo(W-m,H-m);ctx.lineTo(W-m,H*.76);ctx.stroke();
+  ctx.fillStyle='rgba(5,16,32,.76)';ctx.fillRect(W*.07,H*.72,W*.86,H*.22);
+ }else if(templateStyle==='editorial'){
+  ctx.fillStyle='rgba(242,240,232,.94)';ctx.fillRect(W*.055,H*.68,W*.89,H*.25);
+  ctx.fillStyle='#b51e30';ctx.fillRect(W*.055,H*.68,W*.012,H*.25);
+ }else if(templateStyle==='globaldesk'){
+  ctx.fillStyle='rgba(3,20,37,.92)';ctx.fillRect(0,H*.72,W,H*.28);
+  ctx.fillStyle='#287eae';ctx.fillRect(0,H*.72,W,Math.max(5,H*.009));
+  ctx.fillStyle='#ed2638';ctx.fillRect(W*.07,H*.77,W*.13,Math.max(5,H*.008));
+ }else if(templateStyle==='urgentstrip'){
+  ctx.fillStyle='#ed2638';ctx.fillRect(0,H*.76,W,H*.24);
+  ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,H*.76,W*.025,H*.24);
+ }else if(templateStyle==='midnightdesk'){
+  ctx.strokeStyle='rgba(231,241,255,.82)';ctx.lineWidth=Math.max(2,W*.0025);
+  ctx.strokeRect(W*.045,H*.045,W*.91,H*.91);
+  ctx.fillStyle='#ed2638';ctx.fillRect(W*.075,H*.72,W*.055,Math.max(5,H*.008));
+  ctx.fillStyle='rgba(3,7,16,.60)';ctx.fillRect(W*.06,H*.75,W*.88,H*.18);
+ }
+ ctx.restore();
  if($('showHeadline').checked&&$('headline').value.trim()){
   let size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.84,lines=[];
-  while(size>=22){lines=wrapText($('headline').value,maxW,weight+' '+size+'px '+font);ctx.font=weight+' '+size+'px '+font;if(lines.every(line=>ctx.measureText(line).width<=maxW))break;size-=2}
-  const lh=size*(Number($('lineSpacing').value)/100),x=W*.105,y=H*.805,alignment=$('align').value;
-  ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=16;ctx.shadowOffsetY=3;
+  const cfg={
+   classic:{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font},
+   breaking:{x:W*.075,y:H*.80,align:'left',color:'#fff',face:font},
+   cinematic:{x:W*.09,y:H*.82,align:'left',color:'#fff',face:"Georgia,serif"},
+   redstorm:{x:W*.075,y:H*.86,align:'left',color:'#fff',face:font},
+   political:{x:W*.09,y:H*.80,align:'left',color:'#f5e6bd',face:"Georgia,serif"},
+   interview:{x:W*.45,y:H*.79,align:'left',color:'#fff',face:font},
+   documentary:{x:W*.075,y:H*.85,align:'left',color:'#fff',face:"Georgia,serif"},
+   world:{x:W*.085,y:H*.84,align:'left',color:'#fff',face:font},
+   splitdesk:{x:W*.40,y:H*.80,align:'left',color:'#fff',face:font},
+   nightalert:{x:W*.10,y:H*.86,align:'left',color:'#e8f5ff',face:font},
+   editorial:{x:W*.09,y:H*.80,align:'left',color:'#101923',face:"Georgia,serif"},
+   globaldesk:{x:W*.075,y:H*.86,align:'left',color:'#fff',face:font},
+   urgentstrip:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
+   midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"}
+  }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
+  font=cfg.face;
+  const maxWidth=(templateStyle==='interview'||templateStyle==='splitdesk')?W*.49:W*.84;
+  while(size>=22){lines=wrapText($('headline').value,maxWidth,weight+' '+size+'px '+font);ctx.font=weight+' '+size+'px '+font;if(lines.every(line=>ctx.measureText(line).width<=maxWidth))break;size-=2}
+  let lh=size*(Number($('lineSpacing').value)/100);
+  if(['urgentstrip','redstorm'].includes(templateStyle))lh=Math.min(lh,size*1.12);
+  ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.shadowColor=templateStyle==='editorial'?'rgba(255,255,255,.10)':'rgba(0,0,0,.88)';ctx.shadowBlur=templateStyle==='editorial'?0:15;ctx.shadowOffsetY=3;
   let widest=0,minX=W,maxX=0;
-  lines.forEach((line,i)=>{const lineW=ctx.measureText(line).width;let tx=alignment==='center'?(W-lineW)/2:alignment==='right'?W*.93-lineW:x;minX=Math.min(minX,tx);maxX=Math.max(maxX,tx+lineW);const baseline=y+i*lh;ctx.fillStyle=$('textColor').value||'#fff';ctx.fillText(line,tx,baseline);});
+  lines.forEach((line,i)=>{
+   const lineW=ctx.measureText(line).width;
+   let tx=cfg.align==='center'?(W-lineW)/2:cfg.align==='right'?W*.93-lineW:cfg.x;
+   minX=Math.min(minX,tx);maxX=Math.max(maxX,tx+lineW);
+   ctx.fillStyle=cfg.color;ctx.fillText(line,tx,cfg.y+i*lh);
+  });
   ctx.restore();
   const actualHeight=(lines.length-1)*lh+size,markerW=Math.max(5,Number($('markerWidth').value));
-  const markerX=Math.max(W*.025,minX-Number($('markerGap').value)-markerW),markerY=y-size*.88;
-  if($('sideMarker').checked){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
+  const markerX=Math.max(W*.025,minX-Number($('markerGap').value)-markerW),markerY=cfg.y-size*.88;
+  if($('sideMarker').checked&&templateStyle==='classic'){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
  }
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'फोटो upload वा paste गरेर सुरु गर्नुहोस्';
 }
