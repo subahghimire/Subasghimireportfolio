@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="OpenMontage AI Video Studio — prepare a free, open-source video production workflow for Nepali news and social video.">
+<title>OpenMontage AI Video Studio | Subas Ghimire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/studio.css?v=2"><link rel="stylesheet" href="assets/newsroom-design.css?v=2">
+<style>
+:root{--om-bg:#080b12;--om-panel:#101722;--om-line:#263446;--om-text:#eef4fa;--om-muted:#a5b3c3;--om-accent:#f08b61}
+body{background:radial-gradient(ellipse at 80% 0%,#38251f 0,transparent 36%),var(--om-bg);color:var(--om-text);font-family:"DM Sans",sans-serif}
+.om-wrap{max-width:1080px;margin:auto;padding:42px 22px 80px}.om-hero{padding:34px 0 28px}.om-kicker{color:#f5a17c;font:700 11px "Space Grotesk";letter-spacing:.16em}.om-hero h1{font:700 clamp(38px,7vw,72px)/.98 "Space Grotesk";letter-spacing:-.055em;margin:16px 0}.om-hero h1 span{color:var(--om-accent)}.om-hero p{max-width:700px;color:var(--om-muted);font-size:17px;line-height:1.7}.om-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.om-panel{background:linear-gradient(145deg,#151f2d,#0c121c);border:1px solid var(--om-line);border-radius:18px;padding:22px;min-width:0}.om-panel h2{font:600 20px "Space Grotesk";margin:0 0 16px}.om-panel label{display:grid;gap:7px;color:#b9c5d2;font:700 10px "Space Grotesk";letter-spacing:.1em;margin:14px 0}.om-panel input,.om-panel select,.om-panel textarea{width:100%;box-sizing:border-box;background:#080e17;color:#f4f7fb;border:1px solid #334357;border-radius:10px;padding:12px;font:500 14px "DM Sans"}.om-panel textarea{min-height:145px;resize:vertical;line-height:1.5}.om-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.om-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d77d58;background:linear-gradient(120deg,#e77e56,#b94d3b);color:white;text-decoration:none;padding:12px 17px;border-radius:10px;font-weight:700;cursor:pointer}.om-btn.alt{background:#172334;border-color:#35465b;color:#eaf1f8}.om-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.om-output{min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;background:#080e17;border:1px solid #29394c;border-radius:10px;padding:14px;color:#dce7f2;font-size:13px;line-height:1.6}.om-note{font-size:12px;color:var(--om-muted);line-height:1.65}.om-list{padding-left:19px;color:#d4deea;line-height:1.8}.om-pill{display:inline-block;border:1px solid #48634f;border-radius:99px;padding:5px 9px;color:#b9e4c4;font-size:10px;font-weight:700;letter-spacing:.08em}.om-warning{border-left:3px solid #e69a63;padding:10px 13px;background:#2a1d19;color:#f1d5c8;font-size:13px;line-height:1.6;border-radius:0 8px 8px 0}
+@media(max-width:760px){.om-grid{grid-template-columns:1fr}.om-wrap{padding:28px 16px 60px}.om-row{grid-template-columns:1fr}.om-hero{padding-top:24px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>NEWSROOM TOOLS</small></a><div class="navlinks"><a href="creator-tools.html">All Tools</a><a href="index.html">Portfolio</a></div></nav></header>
+<main class="om-wrap">
+<section class="om-hero"><div class="om-kicker">OPEN-SOURCE VIDEO PRODUCTION WORKFLOW</div><h1>OpenMontage <span>AI Video Studio.</span></h1><p>Build a production brief for Nepali news, explainers and social videos. This page helps prepare your project and opens the official OpenMontage codebase — it does not pretend that a cloud video-rendering server is already installed on this website.</p><span class="om-pill">FREE / LOCAL-FIRST WORKFLOW</span></section>
+<div class="om-grid">
+<section class="om-panel"><h2>01 · Create your video brief</h2>
+<label>VIDEO TOPIC<input id="topic" placeholder="उदाहरण: नेपाल एकीकरणको इतिहास" maxlength="180"></label>
+<label>NEWS SCRIPT / STORY NOTES<textarea id="script" placeholder="यहाँ नेपाली समाचार स्क्रिप्ट वा मुख्य बुँदा राख्नुहोस्…"></textarea></label>
+<div class="om-row"><label>VIDEO FORMAT<select id="format"><option value="9:16 vertical">9:16 · Facebook Reels / Shorts</option><option value="16:9 widescreen">16:9 · YouTube</option><option value="4:5 portrait">4:5 · Facebook Feed</option></select></label><label>VISUAL STYLE<select id="style"><option>Broadcast news package</option><option>Cinematic documentary</option><option>Historical explainer</option><option>Breaking news update</option><option>Social media news reel</option></select></label></div>
+<div class="om-row"><label>NARRATION<select id="voice"><option>Use my recorded Nepali voice-over</option><option>Use free local text-to-speech if installed</option><option>No narration · captions only</option></select></label><label>FOOTAGE SOURCE<select id="source"><option>Free stock + public archives</option><option>My own uploaded footage</option><option>Mix of own footage and free stock</option></select></label></div>
+<div class="om-actions"><button class="om-btn" id="build">BUILD PRODUCTION BRIEF</button><button class="om-btn alt" id="copy" type="button">COPY BRIEF</button></div>
+<div class="om-output" id="output" aria-live="polite">तपाईंको विषय र स्क्रिप्ट राखेर “Build Production Brief” थिच्नुहोस्।</div>
+</section>
+<aside class="om-panel"><h2>02 · Open the editor project</h2>
+<p class="om-note">OpenMontage is an open-source, agentic video-production project designed to run with a compatible AI coding assistant and local development environment.</p>
+<div class="om-actions"><a class="om-btn" href="https://github.com/OpenMontageInc/OpenMontage" target="_blank" rel="noopener">OPEN OFFICIAL GITHUB ↗</a><a class="om-btn alt" href="https://github.com/OpenMontageInc/OpenMontage#quick-start" target="_blank" rel="noopener">QUICK START GUIDE ↗</a></div>
+<h2 style="margin-top:26px">Free workflow can include</h2><ul class="om-list"><li>Your own footage, photos and recorded narration</li><li>Free stock clips and open-archive media, subject to each source's licence</li><li>Local editing, captions and rendering tools</li><li>Vertical or widescreen export, depending on the installed pipeline</li></ul>
+<div class="om-warning"><strong>Important:</strong> “Open source” does not mean every AI feature is free. Generated video/image models and hosted speech services may require paid API access. Free/local mode uses available media and local tools; it cannot promise fully generated AI footage without a compatible model.</div>
+<p class="om-note" style="margin-top:16px">For a true one-click editor inside this website, a separate rendering backend and deployment setup are still required. This tool currently prepares the brief and links to the upstream project.</p>
+</aside>
+</div>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> SUBAS GHIMIRE</span><span><a href="creator-tools.html">All Tools</a> · <a href="index.html">Portfolio</a></span></footer>
+<script>
+(()=>{const $=id=>document.getElementById(id);$("year").textContent=new Date().getFullYear();let brief="";$("build").addEventListener("click",()=>{const topic=$("topic").value.trim(),script=$("script").value.trim();if(!topic&&!script){$("output").textContent="पहिले भिडियोको विषय वा स्क्रिप्ट राख्नुहोस्।";$("topic").focus();return}brief=["OPENMONTAGE VIDEO PRODUCTION BRIEF","Topic: "+(topic||"Use the story notes below"),"Format: "+$("format").value,"Style: "+$("style").value,"Narration: "+$("voice").value,"Footage: "+$("source").value,"Language: Nepali","Target: Create a clear, factual news video. Keep names, dates and claims faithful to the supplied script. Use relevant real footage; do not fabricate documentary evidence.","SCRIPT / NOTES:",script||"Develop a concise script from the topic, verify factual claims, and show sources for historical/current claims."].join("\n\n");$("output").textContent=brief});$("copy").addEventListener("click",async()=>{if(!brief){$("build").click();if(!brief)return}try{await navigator.clipboard.writeText(brief);$("copy").textContent="COPIED ✓";setTimeout(()=>$("copy").textContent="COPY BRIEF",1800)}catch(e){$("output").textContent=brief+"\n\nClipboard access blocked. Select and copy this text manually."}})})();
+</script>
+</body></html>
