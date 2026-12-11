@@ -59,10 +59,9 @@
   const clean=String(raw).replace(/<[^>]*>/g,' ').trim();
   const hms=clean.match(/(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)/);
   if(hms)return (Number(hms[1]||0)*3600)+(Number(hms[2])*60)+Number(hms[3]);
-  const sec=clean.match(/(\d+(?:\.\d+)?)\s*(?:s|sec|second)/i);
-  if(sec)return Number(sec[1]);
   const min=clean.match(/(\d+(?:\.\d+)?)\s*(?:min|minute)/i);
-  if(min)return Number(min[1])*60;
+  const sec=clean.match(/(\d+(?:\.\d+)?)\s*(?:s|sec|second)/i);
+  if(min||sec)return Number(min?.[1]||0)*60+Number(sec?.[1]||0);
   return null;
  }
  function formatDuration(seconds){if(seconds===null)return 'Duration unavailable';if(seconds<60)return Math.round(seconds)+' sec';return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')}
