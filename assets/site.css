@@ -660,3 +660,36 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* Desktop layout recovery: keep the editorial desktop composition on laptop widths.
+   Tablet/mobile stacking remains active below 901 CSS pixels. */
+@media (min-width:901px){
+  .wrap{width:min(var(--max),calc(100% - 56px))}
+  .hero{
+    grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)!important;
+    gap:clamp(28px,4vw,56px)!important;
+    padding:54px 0 78px!important;
+    min-height:min(720px,calc(100svh - 76px))!important;
+  }
+  .hero .portrait-area{min-height:500px!important}
+  .hero .photo{width:min(82%,372px)!important}
+  .block{
+    grid-template-columns:minmax(145px,190px) minmax(0,1fr)!important;
+    gap:clamp(28px,4vw,56px)!important;
+    padding:88px 0!important;
+  }
+  .block>*{grid-column:2!important}
+  .block>.section-top{grid-column:1!important;grid-row:1!important}
+  .section-top{position:sticky!important;top:104px!important;flex-direction:column!important;align-items:flex-start!important}
+  .about-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)!important}
+  .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .tools-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important}
+  .contact{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)!important}
+  .process-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .credits{grid-template-columns:auto minmax(0,1fr) auto!important}
+  .credits .aside{display:block!important}
+  .job{grid-template-columns:112px minmax(0,1fr) auto!important}
+  .job span{display:block!important}
+}
