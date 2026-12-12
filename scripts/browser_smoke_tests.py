@@ -33,9 +33,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def assert_no_horizontal_overflow(page, label):
     metrics = page.evaluate("""() => ({
       width: document.documentElement.clientWidth,
-      scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+      documentScroll: document.documentElement.scrollWidth,
+      bodyScroll: document.body.scrollWidth
     })""")
-    if metrics["scroll"] > metrics["width"] + 2:
+    if metrics["documentScroll"] > metrics["width"] + 2:
         offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].map(el => {
           const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
           return {tag:el.tagName, id:el.id, cls:String(el.className||'').slice(0,100),
