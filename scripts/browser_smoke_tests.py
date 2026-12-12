@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Desktop + mobile-emulated browser smoke tests for the portfolio tools.
+
+AI endpoints are stubbed with a short WAV fixture so browser playback and local
+MediaRecorder/export can be tested without spending Gemini/Veo quota.
+"""
+from __future__ import annotations
+import base64, io, math, struct, threading, wave
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+PIXEL = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=")
+
+def wav_fixture(seconds=0.65, rate=24000):
+    out = io.BytesIO()
+    with wave.open(out, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate)
+        frames = bytearray()
+        for i in range(int(seconds * rate)):
+            value = int(5000 * math.sin(2 * math.pi * 440 * i / rate))
+            frames.extend(struct.pack("<h", value))
+        w.writeframes(frames)
+    return out.getvalue()
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+    def log_message(self, *_args):
+        pass
+
+def assert_no_horizontal_overflow(page, label):
+    metrics = page.evaluate("""() => ({
+      width: document.documentElement.clientWidth,
+      scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+    })""")
+    assert metrics["scroll"] <= metrics["width"] + 2, f"{label}: horizontal overflow {metrics}"
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True)
+        mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
+        for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
+            page = context.new_page()
+            page.on("pageerror", lambda err: errors.append(str(err)))
+            for path in ["/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"]:
+                response = page.goto(base + path, wait_until="domcontentloaded")
+                assert response and response.status == 200, f"{label} {path}: HTTP {response.status if response else 'none'}"
+                page.wait_for_timeout(150)
+                assert_no_horizontal_overflow(page, f"{label} {path}")
+            page.close()
+
+        # Thumbnail Studio: image upload, canvas rendering and PNG download.
+        page = desktop.new_page()
+        page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        page.locator("#photoFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        page.wait_for_timeout(250)
+        assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
+        with page.expect_download(timeout=10000):
+            page.locator("#download").click()
+        page.close()
+
+        # Background Remover: upload/preview gate. The external ML model is not
+        # invoked here; that would require a live model download and hardware.
+        page = desktop.new_page()
+        page.goto(base + "/background-remover.html", wait_until="domcontentloaded")
+        page.locator("#photoInput").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        expect(page.locator("#removeBtn")).to_be_enabled(timeout=5000)
+        expect(page.locator("#previewImage")).to_be_visible(timeout=5000)
+        page.close()
+
+        # AI Voice: stub TTS, validate WAV playback, then browser MediaRecorder
+        # video creation and a downloadable WebM/MP4 artifact.
+        page = desktop.new_page()
+        page.route("**/api/tts", lambda route: route.fulfill(status=200, content_type="audio/wav", body=wav_fixture()))
+        page.goto(base + "/creator-tools.html#audio-generator", wait_until="domcontentloaded")
+        page.locator("#voiceText").fill("यो स्वचालित परीक्षणका लागि छोटो आवाज हो।")
+        page.locator("#generateVoice").click()
+        expect(page.locator("#downloadVoice")).to_be_visible(timeout=10000)
+        expect(page.locator("#playVoice")).to_be_enabled()
+        page.locator("#playVoice").click()
+        page.wait_for_function("() => { const a=document.querySelector('#generatedAudio'); return a && !a.paused && a.currentTime > 0 }", timeout=5000)
+        page.locator("#makeVideo").click()
+        expect(page.locator("#downloadVideo")).to_be_visible(timeout=20000)
+        href = page.locator("#downloadVideo").get_attribute("href")
+        assert href and href.startswith("blob:"), "video export did not create a downloadable blob"
+        page.close()
+
+        # Mobile Photo Studio: image upload and touch-capable canvas presence.
+        page = mobile.new_page()
+        page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        page.locator("#photoFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        page.wait_for_timeout(250)
+        assert page.locator("#postCanvas").is_visible()
+        assert_no_horizontal_overflow(page, "mobile thumbnail editor")
+        page.close()
+
+        browser.close()
+    server.shutdown()
+    assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
+    print("Browser smoke tests passed: desktop + mobile emulation, 7 page routes, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback and local video export.")
+    print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
+
+if __name__ == "__main__":
+    main()
