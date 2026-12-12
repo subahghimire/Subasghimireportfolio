@@ -35,7 +35,15 @@ def assert_no_horizontal_overflow(page, label):
       width: document.documentElement.clientWidth,
       scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
     })""")
-    assert metrics["scroll"] <= metrics["width"] + 2, f"{label}: horizontal overflow {metrics}"
+    if metrics["scroll"] > metrics["width"] + 2:
+        offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].map(el => {
+          const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
+          return {tag:el.tagName, id:el.id, cls:String(el.className||'').slice(0,100),
+            left:Math.round(r.left), right:Math.round(r.right), width:Math.round(r.width),
+            position:cs.position, overflowX:cs.overflowX};
+        }).filter(x => x.right > innerWidth + 2 || x.left < -2)
+          .sort((a,b) => b.right-a.right).slice(0,20)""")
+        raise AssertionError(f"{label}: horizontal overflow {metrics}; offending elements: {offenders}")
 
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
