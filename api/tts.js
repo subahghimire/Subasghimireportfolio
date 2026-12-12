@@ -92,9 +92,23 @@ export default async function handler(req, res) {
     }
 
     const pcm = Buffer.from(encoded, "base64");
-    if (!pcm.length) return res.status(502).json({ error: "AI ले खाली audio फर्कायो।" });
+    if (!pcm.length || pcm.length < 2) return res.status(502).json({ error: "AI ले खाली audio फर्कायो।" });
+
+    // Gemini TTS can leave a faint reverberant/echo tail at the end of a take.
+    // Apply a short linear fade to the final PCM samples so the narration ends cleanly
+    // without changing the spoken words or the rest of the recording.
     const sampleRate = 24000;
     const channels = 1;
+    const bytesPerSample = 2;
+    const fadeSamples = Math.min(Math.floor(sampleRate * 0.35), Math.floor(pcm.length / bytesPerSample));
+    const totalSamples = Math.floor(pcm.length / bytesPerSample);
+    for (let i = 0; i < fadeSamples; i++) {
+      const sampleIndex = totalSamples - fadeSamples + i;
+      const offset = sampleIndex * bytesPerSample;
+      const sample = pcm.readInt16LE(offset);
+      const gain = 1 - (i + 1) / fadeSamples;
+      pcm.writeInt16LE(Math.round(sample * gain), offset);
+    }
     const bitsPerSample = 16;
     const byteRate = sampleRate * channels * bitsPerSample / 8;
     const wav = Buffer.alloc(44 + pcm.length);
