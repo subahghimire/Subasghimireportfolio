@@ -72,7 +72,8 @@ export default async function handler(req, res) {
     "https://subahghimire.github.io",
     "https://subas-ghimire.vercel.app",
     "https://subas-ghimire.com.np",
-    "https://www.subas-ghimire.com.np"
+    "https://www.subas-ghimire.com.np",
+    "https://subas-ghimire-git-feature-24-hour-studio-free-hub-my-voice-ai.vercel.app"
   ]);
   const origin = req.headers.origin || "";
 
