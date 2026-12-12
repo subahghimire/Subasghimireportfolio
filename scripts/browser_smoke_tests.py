@@ -71,6 +71,15 @@ def main():
         page.locator("#photoFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         page.wait_for_timeout(250)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
+        canvas = page.locator("#postCanvas")
+        box = canvas.bounding_box()
+        assert box, "thumbnail canvas has no visible bounds"
+        page.mouse.move(box["x"] + box["width"] * .35, box["y"] + box["height"] * .35)
+        page.mouse.down()
+        assert canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not activate"
+        page.mouse.move(box["x"] + box["width"] * .55, box["y"] + box["height"] * .50, steps=4)
+        page.mouse.up()
+        assert not canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not finish cleanly"
         with page.expect_download(timeout=10000):
             page.locator("#download").click()
         page.close()
