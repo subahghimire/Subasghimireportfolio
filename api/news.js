@@ -25,13 +25,21 @@ export default async function handler(req,res){
   const domain=source==="ekantipur"?"site:ekantipur.com":source==="onlinekhabar"?"site:onlinekhabar.com":"(site:ekantipur.com OR site:onlinekhabar.com)";
   const feed="https://news.google.com/rss/search?q="+encodeURIComponent(q+" "+domain)+"&hl=ne&gl=NP&ceid=NP:ne";
   const {text:xml}=await fetchText(feed,10000);
-  const items=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].map(m=>{
-   const block=m[1],title=strip(tag(block,"title")),rawUrl=tag(block,"link"),date=strip(tag(block,"pubDate")),description=strip(tag(block,"description")),src=strip(tag(block,"source"));
-   let url=rawUrl;try{const u=new URL(rawUrl);if(u.hostname==="news.google.com"){const m2=block.match(/<link[^>]*>(https?:[^<]+)<\/link>/i);if(m2)url=decode(m2[1])}}catch{}
-   let host="";try{host=new URL(url).hostname.replace(/^www\./,"")}catch{}
-   if(!title||!ALLOWED.has(host)&&!host.endsWith(".ekantipur.com")&&!host.endsWith(".onlinekhabar.com"))return null;
-   return {title,url,date,source:host.includes("ekantipur")?"eKantipur":"Onlinekhabar",excerpt:description.slice(0,300)||src};
-  }).filter(Boolean).slice(0,12);
+  const rawItems=[...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)].map(m=>{
+   const block=m[1],title=strip(tag(block,"title")),url=tag(block,"link"),date=strip(tag(block,"pubDate")),description=strip(tag(block,"description")),src=strip(tag(block,"source"));
+   return {title,url,date,description,src};
+  }).filter(x=>x.title&&x.url).slice(0,12);
+  const items=(await Promise.all(rawItems.map(async item=>{
+   let finalUrl=item.url;
+   try{
+    const response=await fetch(item.url,{redirect:"follow",headers:{"User-Agent":"Mozilla/5.0 (compatible; 24HourStudioNews/1.0)"},signal:AbortSignal.timeout(5000)});
+    finalUrl=response.url||item.url;
+    if(response.body)response.body.cancel().catch(()=>{});
+   }catch{}
+   let host="";try{host=new URL(finalUrl).hostname.replace(/^www\./,"")}catch{}
+   if(!host.endsWith("ekantipur.com")&&!host.endsWith("onlinekhabar.com"))return null;
+   return {title:item.title,url:finalUrl,date:item.date,source:host.includes("ekantipur")?"eKantipur":"Onlinekhabar",excerpt:item.description.slice(0,300)||item.src};
+  }))).filter(Boolean);
   return res.status(200).json({query:q,items});
  }catch(error){console.error("News search error:",error);return res.status(502).json({error:"समाचार स्रोत अहिले उपलब्ध छैन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।"})}
 }
