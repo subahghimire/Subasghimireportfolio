@@ -206,6 +206,13 @@ footer{padding-top:20px;padding-bottom:24px}
 @media(max-width:900px){.workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.preview-panel,.editor-panel{width:100%;min-width:0}.panel,.controls,.group{min-width:0}}
 @media(max-width:560px){.wrap{width:calc(100% - 24px)!important}.studio{padding-top:14px}.canvas-shell{width:100%;touch-action:pan-y}.canvas-shell canvas{width:100%;height:auto;touch-action:none}.field{min-width:0}.actions>*{max-width:100%;min-width:0}.panel-head{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.video-upload-box{display:grid;gap:9px;padding:13px;margin-top:12px;border:1px solid #40576d;border-radius:12px;background:linear-gradient(145deg,#142538,#0c1622)}
+.video-upload-box input{width:100%;color:#c5d2df;font-size:12px}
+.video-upload-box video{display:block;width:100%;max-height:420px;border:1px solid #526b84;border-radius:9px;background:#000}
+.video-upload-box video[hidden]{display:none}
+.video-upload-box .actions{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.video-upload-box .actions{grid-template-columns:1fr}.video-upload-box video{max-height:280px}}
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
@@ -218,7 +225,15 @@ footer{padding-top:20px;padding-bottom:24px}
 <aside class="panel editor-panel"><div class="panel-head"><strong>PHOTO POST CONTROLS</strong><small>LIVE EDITOR · HD EXPORT</small></div><div class="controls">
 <div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field template-select"><label for="template">Choose a photo post style</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking Alert</option><option value="cinematic">Cinematic Photo</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="splitdesk">06 · Split Desk</option><option value="nightalert">07 · Night Alert</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option><option value="urgentstrip">10 · Redline Alert</option><option value="midnightdesk">11 · Midnight Bulletin</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="breaking" aria-pressed="false"><span class="template-mini mini-breaking"><i></i><b></b><em></em></span><strong>Breaking Alert</strong></button><button type="button" class="template-preview" data-template="cinematic" aria-pressed="false"><span class="template-mini mini-cinematic"><i></i><b></b><em></em></span><strong>Cinematic Photo</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="splitdesk" aria-pressed="false"><span class="template-mini mini-splitdesk"><i></i><b></b><em></em></span><strong>Split Desk</strong></button><button type="button" class="template-preview" data-template="nightalert" aria-pressed="false"><span class="template-mini mini-nightalert"><i></i><b></b><em></em></span><strong>Night Alert</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button><button type="button" class="template-preview" data-template="urgentstrip" aria-pressed="false"><span class="template-mini mini-urgentstrip"><i></i><b></b><em></em></span><strong>Redline Alert</strong></button><button type="button" class="template-preview" data-template="midnightdesk" aria-pressed="false"><span class="template-mini mini-midnightdesk"><i></i><b></b><em></em></span><strong>Midnight Bulletin</strong></button></div><p class="note">Template छान्दा तलको LIVE PREVIEW तुरुन्तै update हुन्छ। सबै design मा black gradient overlay कायम छ।</p></div>
 <div class="group"><div class="group-title">02 / POST SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
-<div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
+<div class="group"><div class="group-title">02 / YOUR PHOTO</div><div class="upload"><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp"><p>JPG, PNG or WEBP · up to 20 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE PHOTO</button></div>
+<div class="video-upload-box" id="videoUploadBox">
+ <div class="group-title">OR UPLOAD A VIDEO</div>
+ <input id="photoVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
+ <p class="note">MP4 · WEBM · MOV — भिडियो यहीँ preview गर्नुहोस् र मूल भिडियो डाउनलोड गर्नुहोस्।</p>
+ <video id="photoVideoPreview" controls playsinline preload="metadata" hidden></video>
+ <div class="actions"><button class="btn secondary" id="removeVideo" type="button" disabled>REMOVE VIDEO</button><button class="btn" id="downloadVideoSource" type="button" disabled>DOWNLOAD VIDEO ↓</button></div>
+ <div class="status" id="videoStatus" role="status" aria-live="polite"></div>
+</div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">02 / PHOTO TREATMENT</div>
@@ -453,4 +468,38 @@ $('year').textContent=new Date().getFullYear();draw();
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
+<script>
+(()=>{'use strict';
+ const input=document.getElementById('photoVideoFile');
+ const video=document.getElementById('photoVideoPreview');
+ const download=document.getElementById('downloadVideoSource');
+ const remove=document.getElementById('removeVideo');
+ const status=document.getElementById('videoStatus');
+ if(!input||!video||!download||!remove)return;
+ let currentUrl='',currentName='video';
+ const say=t=>{status.textContent=t};
+ input.addEventListener('change',()=>{
+  const file=input.files&&input.files[0]; if(!file)return;
+  if(!file.type.startsWith('video/')){say('कृपया video file छान्नुहोस्।');input.value='';return}
+  if(file.size>500*1024*1024){say('५०० MB भन्दा सानो भिडियो छान्नुहोस्।');input.value='';return}
+  if(currentUrl)URL.revokeObjectURL(currentUrl);
+  currentUrl=URL.createObjectURL(file);currentName=file.name||'video';
+  video.src=currentUrl;video.hidden=false;video.load();
+  download.disabled=false;remove.disabled=false;
+  say('Video तयार भयो · '+(file.size/1024/1024).toFixed(1)+' MB · Preview गरेर डाउनलोड गर्नुहोस्।');
+ });
+ download.addEventListener('click',()=>{
+  if(!currentUrl)return;
+  const a=document.createElement('a');a.href=currentUrl;a.download=currentName;
+  document.body.appendChild(a);a.click();a.remove();
+  say('भिडियो डाउनलोड सुरु भयो।');
+ });
+ remove.addEventListener('click',()=>{
+  video.pause();video.removeAttribute('src');video.load();video.hidden=true;
+  if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl='';
+  input.value='';download.disabled=true;remove.disabled=true;say('भिडियो हटाइयो।');
+ });
+ window.addEventListener('pagehide',()=>{if(currentUrl)URL.revokeObjectURL(currentUrl)});
+})();
+</script>
 </body></html>
