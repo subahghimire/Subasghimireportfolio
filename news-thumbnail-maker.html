@@ -313,7 +313,7 @@ function draw(){
   ctx.fillStyle='#ed2638';ctx.fillRect(inset,H*.145,W*.045,Math.max(5,H*.006));
   ctx.restore();
  }
- $('download').disabled=!photo&&!video;$('downloadPreview').disabled=!photo&&!video;const downloadLabel=video?'DOWNLOAD VIDEO · WEBM ↓':'DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
+ $('download').disabled=!photo&&!video;$('downloadPreview').disabled=!photo&&!video;const downloadLabel=video?'DOWNLOAD VIDEO · MP4 ↓':'DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
  $('overlayValue').textContent=Math.round(strength*100)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
