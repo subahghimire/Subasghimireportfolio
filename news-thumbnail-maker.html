@@ -231,7 +231,9 @@ footer{padding-top:20px;padding-bottom:24px}
  <input id="photoVideoFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/*">
  <p class="note">MP4 · WEBM · MOV — भिडियो यहीँ preview गर्नुहोस् र मूल भिडियो डाउनलोड गर्नुहोस्।</p>
  <video id="photoVideoPreview" controls playsinline preload="metadata" hidden></video>
- <div class="actions"><button class="btn secondary" id="removeVideo" type="button" disabled>REMOVE VIDEO</button><button class="btn" id="downloadVideoSource" type="button" disabled>DOWNLOAD VIDEO ↓</button></div>
+ <div class="actions"><button class="btn secondary" id="removeVideo" type="button" disabled>REMOVE VIDEO</button><button class="btn secondary" id="downloadVideoSource" type="button" disabled>DOWNLOAD ORIGINAL ↓</button></div>
+ <div class="actions"><button class="btn" id="exportVideo" type="button" disabled>EXPORT TEMPLATE VIDEO ↓</button><button class="btn secondary" id="stopVideoExport" type="button" disabled>STOP EXPORT</button></div>
+ <p class="note">भिडियो टेम्प्लेटमा live preview हुन्छ। Export गर्दा headline, overlay र template सहित WebM video बन्छ।</p>
  <div class="status" id="videoStatus" role="status" aria-live="polite"></div>
 </div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
@@ -256,7 +258,7 @@ footer{padding-top:20px;padding-bottom:24px}
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('postCanvas'),ctx=canvas.getContext('2d');
-let photo=null,photoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
+let photo=null,photoUrl='',videoLoaded=false,videoRecording=false,recordedChunks=[],offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
 function status(s){$('status').textContent=s}
@@ -266,7 +268,7 @@ let textBox=null;
 function draw(){
  const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#101722';ctx.fillRect(0,0,W,H);
- if(photo){const iw=photo.naturalWidth||photo.width,ih=photo.naturalHeight||photo.height,fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%)';if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(photo,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
+ const videoEl=$('photoVideoPreview');const useVideo=videoLoaded&&videoEl.readyState>=2;const media=useVideo?videoEl:photo;if(media){const iw=useVideo?(videoEl.videoWidth||W):(photo.naturalWidth||photo.width),ih=useVideo?(videoEl.videoHeight||H):(photo.naturalHeight||photo.height),fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%)';if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(media,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
  // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
@@ -279,7 +281,7 @@ function draw(){
  shade.addColorStop(.82,'rgba(0,0,0,'+(strength*.94)+')');
  shade.addColorStop(1,'rgba(0,0,0,'+(strength*.995)+')');
  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
- if(!photo){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
+ if(!photo&&!videoLoaded){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
  // Clean top masthead: BREAKING left, 24 HOUR right, aligned on one baseline.
  ctx.save();ctx.textBaseline='middle';
  const template=$('template').value,labelY=H*.085;
@@ -328,7 +330,7 @@ function draw(){
   ctx.fillStyle='#ed2638';ctx.fillRect(inset,H*.145,W*.045,Math.max(5,H*.006));
   ctx.restore();
  }
- $('download').disabled=!photo;$('downloadPreview').disabled=!photo;
+ $('download').disabled=!(photo||videoLoaded);$('downloadPreview').disabled=!(photo||videoLoaded);
  $('overlayValue').textContent=Math.round(strength*100)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
@@ -432,13 +434,22 @@ function draw(){
   const markerY=Math.max(H*.025,Math.min(H-actualHeight-H*.025,cfg.y-size*.88));
   if($('sideMarker').checked){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
  }
- $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'फोटो upload वा paste गरेर सुरु गर्नुहोस्';
+ $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=videoLoaded?'Video ready · '+(videoEl.videoWidth||0)+' × '+(videoEl.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'फोटो upload वा paste गरेर सुरु गर्नुहोस्';
 }
 function loadImage(file){if(!file||!file.type.startsWith('image/')){status('Image file छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=url;photo=img;offsetX=0;offsetY=0;$('zoom').value=100;draw();status('फोटो तयार भयो। Preview मा तानेर position मिलाउनुहोस्।')};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।')};img.src=url}
 $('photoFile').addEventListener('change',e=>loadImage(e.target.files&&e.target.files[0]));
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;$('photoFile').value='';draw();status('फोटो हटाइयो।')});
+const videoInput=$('photoVideoFile'),videoEl=$('photoVideoPreview'),videoDownload=$('downloadVideoSource'),videoRemove=$('removeVideo'),videoStatus=$('videoStatus');let videoUrl='',videoName='video';
+function videoSay(t){videoStatus.textContent=t}
+videoInput.addEventListener('change',()=>{const file=videoInput.files&&videoInput.files[0];if(!file)return;if(!file.type.startsWith('video/')){videoSay('कृपया video file छान्नुहोस्।');videoInput.value='';return}if(file.size>500*1024*1024){videoSay('५०० MB भन्दा सानो भिडियो छान्नुहोस्।');videoInput.value='';return}if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(file);videoName=file.name||'video';videoLoaded=false;videoEl.src=videoUrl;videoEl.hidden=false;videoEl.load();videoEl.onloadeddata=()=>{videoLoaded=true;offsetX=offsetY=0;$('zoom').value=100;draw();videoSay('भिडियो टेम्प्लेटमा राखियो। Preview play गर्नुहोस्, अनि Drag/Zoom मिलाउनुहोस्।');status('भिडियो टेम्प्लेटमा तयार भयो।')};videoDownload.disabled=false;videoRemove.disabled=false});
+videoEl.addEventListener('play',()=>{const tick=()=>{if(videoEl.paused||videoEl.ended)return;draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+videoRemove.addEventListener('click',()=>{videoEl.pause();videoEl.removeAttribute('src');videoEl.load();videoEl.hidden=true;videoLoaded=false;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl='';videoInput.value='';videoDownload.disabled=true;videoRemove.disabled=true;$('exportVideo').disabled=true;draw();videoSay('भिडियो हटाइयो। फोटो भए फेरि देखिनेछ।')});
+videoDownload.addEventListener('click',()=>{if(!videoUrl)return;const a=document.createElement('a');a.href=videoUrl;a.download=videoName;document.body.appendChild(a);a.click();a.remove();videoSay('Original video download सुरु भयो।')});
+videoEl.addEventListener('loadedmetadata',()=>{$('exportVideo').disabled=false});window.addEventListener('pagehide',()=>{if(videoUrl)URL.revokeObjectURL(videoUrl)});
+$('exportVideo').addEventListener('click',()=>{if(!videoLoaded||videoRecording)return;const capture=canvas.captureStream(30);const tracks=[...capture.getVideoTracks()];const sourceStream=videoEl.captureStream?videoEl.captureStream():videoEl.mozCaptureStream?videoEl.mozCaptureStream():null;if(sourceStream)sourceStream.getAudioTracks().forEach(t=>tracks.push(t));const stream=new MediaStream(tracks);const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';if(!window.MediaRecorder){videoSay('यो browser मा video export उपलब्ध छैन।');return}try{const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recordedChunks=[];videoRecording=true;window.__studioRecorder=recorder;$('exportVideo').disabled=true;$('stopVideoExport').disabled=false;recorder.ondataavailable=e=>{if(e.data&&e.data.size)recordedChunks.push(e.data)};recorder.onerror=()=>{videoRecording=false;$('exportVideo').disabled=false;$('stopVideoExport').disabled=true;videoSay('Video export मा समस्या आयो। अर्को browser मा प्रयास गर्नुहोस्।')};recorder.onstop=()=>{videoRecording=false;$('exportVideo').disabled=false;$('stopVideoExport').disabled=true;const blob=new Blob(recordedChunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(videoName.replace(/\\.[^.]+$/,'')||'24-hour-template')+'-edited.webm';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);videoSay('Template सहित edited video download भयो। '+(sourceStream&&sourceStream.getAudioTracks().length?'Audio सहित।':'(यो browser ले audio capture उपलब्ध गराएन।)'));stream.getTracks().forEach(t=>t.stop())};videoEl.currentTime=0;draw();recorder.start(250);videoEl.play().catch(()=>{recorder.stop();videoSay('पहिले भिडियो Play अनुमति दिनुहोस् र फेरि export गर्नुहोस्।')});videoEl.onended=()=>{if(recorder.state!=='inactive')recorder.stop()};}catch(err){videoRecording=false;$('exportVideo').disabled=false;$('stopVideoExport').disabled=true;videoSay('Export सुरु हुन सकेन: '+err.message)}});
+$('stopVideoExport').addEventListener('click',()=>{if(window.__studioRecorder&&window.__studioRecorder.state!=='inactive')window.__studioRecorder.stop()});
 ['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','textShadow','highlight','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='format')headlinePos=null;if(id==='overlay')$('overlayValue').textContent=$('overlay').value+'%';draw()}));
  ['show24Hour','showBreakingText'].forEach(id=>$(id).addEventListener('change',draw));
 document.querySelectorAll('.template-preview').forEach(btn=>btn.addEventListener('click',()=>{$('template').value=btn.dataset.template;document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw();const preview=document.querySelector('.preview-panel');if(preview&&window.matchMedia('(max-width:900px)').matches)preview.scrollIntoView({behavior:'smooth',block:'start'});}));
@@ -447,7 +458,7 @@ function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.l
 const activePointers=new Map();let pinchStart=null;
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.addEventListener('pointerdown',e=>{
- if(!photo)return;const p=point(e);activePointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
+ if(!photo&&!videoLoaded)return;const p=point(e);activePointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
  if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart={distance:distance(pts[0],pts[1]),zoom:Number($('zoom').value)};drag=null}
  else{drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY};canvas.classList.add('dragging')}
  e.preventDefault()
@@ -460,46 +471,13 @@ canvas.addEventListener('pointermove',e=>{
 });
 function stop(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===1){const [id,p]=[...activePointers.entries()][0];drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY}}else if(!activePointers.size){drag=null;canvas.classList.remove('dragging')}}
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
-canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
-function downloadDesign(){try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-photo-design-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG डाउनलोड भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}}$('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
+canvas.addEventListener('wheel',e=>{if(!photo&&!videoLoaded)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
+function downloadDesign(){try{if(videoLoaded){status('भिडियोका लागि EXPORT VIDEO थिच्नुहोस्।');return}draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-photo-design-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG डाउनलोड भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}}$('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
 $('reset').addEventListener('click',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;headlinePos=null;$('photoFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();draw();
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
-<script>
-(()=>{'use strict';
- const input=document.getElementById('photoVideoFile');
- const video=document.getElementById('photoVideoPreview');
- const download=document.getElementById('downloadVideoSource');
- const remove=document.getElementById('removeVideo');
- const status=document.getElementById('videoStatus');
- if(!input||!video||!download||!remove)return;
- let currentUrl='',currentName='video';
- const say=t=>{status.textContent=t};
- input.addEventListener('change',()=>{
-  const file=input.files&&input.files[0]; if(!file)return;
-  if(!file.type.startsWith('video/')){say('कृपया video file छान्नुहोस्।');input.value='';return}
-  if(file.size>500*1024*1024){say('५०० MB भन्दा सानो भिडियो छान्नुहोस्।');input.value='';return}
-  if(currentUrl)URL.revokeObjectURL(currentUrl);
-  currentUrl=URL.createObjectURL(file);currentName=file.name||'video';
-  video.src=currentUrl;video.hidden=false;video.load();
-  download.disabled=false;remove.disabled=false;
-  say('Video तयार भयो · '+(file.size/1024/1024).toFixed(1)+' MB · Preview गरेर डाउनलोड गर्नुहोस्।');
- });
- download.addEventListener('click',()=>{
-  if(!currentUrl)return;
-  const a=document.createElement('a');a.href=currentUrl;a.download=currentName;
-  document.body.appendChild(a);a.click();a.remove();
-  say('भिडियो डाउनलोड सुरु भयो।');
- });
- remove.addEventListener('click',()=>{
-  video.pause();video.removeAttribute('src');video.load();video.hidden=true;
-  if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl='';
-  input.value='';download.disabled=true;remove.disabled=true;say('भिडियो हटाइयो।');
- });
- window.addEventListener('pagehide',()=>{if(currentUrl)URL.revokeObjectURL(currentUrl)});
-})();
-</script>
+
 </body></html>
