@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0b1119">
 <meta name="description" content="Create polished news photo designs with editable headlines and HD PNG export.">
 <title>24 HOUR Photo Studio | Subas Ghimire</title>
-<link rel="stylesheet" href="assets/studio.css?v=3">
+<link rel="stylesheet" href="assets/studio.css?v=4">
 <style>
 :root{color-scheme:dark;--bg:#090d14;--panel:#121a26;--panel2:#0d141e;--line:#29384a;--muted:#a5b1c0;--red:#ed2638;--white:#f6f8fb}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#16314a55,transparent 42%),#090d14;color:var(--white);font-family:'DM Sans',Arial,sans-serif}
@@ -196,6 +196,11 @@ footer{padding-top:20px;padding-bottom:24px}
  .panel-head small{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Responsive editor safeguards: desktop two-panel, mobile single-column. */
+@media(max-width:900px){.workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important}.preview-panel,.editor-panel{width:100%;min-width:0}.panel,.controls,.group{min-width:0}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)!important}.studio{padding-top:14px}.canvas-shell{width:100%;touch-action:pan-y}.canvas-shell canvas{width:100%;height:auto;touch-action:none}.field{min-width:0}.actions>*{max-width:100%;min-width:0}.panel-head{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>

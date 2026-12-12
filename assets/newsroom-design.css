@@ -369,3 +369,36 @@ body::before{animation:sgAmbientDrift 18s ease-in-out infinite alternate;transfo
 @keyframes sgTitleIn{from{opacity:0;transform:translateY(13px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .sg-sound-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;min-height:38px;padding:8px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(12,15,24,.88);backdrop-filter:blur(14px);color:#fff;font:700 10px/1 Arial,sans-serif;letter-spacing:.08em;box-shadow:0 8px 28px rgba(0,0,0,.32);cursor:pointer}.sg-sound-toggle[aria-pressed="false"]{opacity:.72;background:rgba(70,70,80,.9)}.sg-sound-toggle:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){body::before,:where(.hero h1,.studio-head h1,.section-title h2){animation:none!important}:where(.work,.svc,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard,.tool-panel,.panel,button,.btn,.button){transition:none!important}}
+
+
+/* 2026-12 full-site responsive and performance safeguards */
+:where(*, *::before, *::after){box-sizing:border-box}
+:where(img,video,canvas,iframe,svg){max-width:100%}
+:where(.wrap,.container,.page,.shell,.workspace,.tool-grid,.grid,.row,.panel,.card,.tool-panel){min-width:0}
+:where(input,select,textarea,button){max-width:100%}
+:where(pre,pre code){max-width:100%;overflow-x:auto}
+:where(table){max-width:100%}
+html{overflow-x:clip;scroll-padding-top:76px}
+body{overflow-x:clip}
+:where(button,a,.btn,[role="button"],input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(button,.btn,[role="button"]){touch-action:manipulation}
+@media(max-width:900px){
+  :where(.workspace,.tool-grid,.editor-layout,.studio-layout,.main-grid,.tool-layout){grid-template-columns:minmax(0,1fr)!important}
+  :where(.workspace,.tool-grid,.editor-layout,.studio-layout,.main-grid,.tool-layout)>*{min-width:0;width:100%}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:64px}
+  :where(input,select,textarea){font-size:16px!important}
+  :where(button,.btn,[role="button"]){min-height:44px}
+  :where(img,video,canvas,iframe){height:auto}
+  :where(.panel,.tool-panel,.card,.workspace){max-width:100%}
+  :where(.actions,.button-row,.toolbar){flex-wrap:wrap}
+  .sg-sound-toggle{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40}
+  body::before,body::after{animation:none!important;filter:none!important}
+  :where(.work,.svc,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard,.tool-panel,.panel){animation:none!important;view-timeline-name:none!important;transform:none!important}
+  :where(.work,.svc,.tool,.job,.card,.case,.feature-card,.service-card,.toolcard,.tool-panel,.panel):hover{transform:none!important}
+  :where(header,.nav,.nav-more-menu){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
