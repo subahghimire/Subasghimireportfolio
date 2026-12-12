@@ -76,7 +76,7 @@ function drawSlide(index,progress=0,transition='fade',previousIndex=null){
   vctx.drawImage(im,(vc.width-w)/2+panX*vc.width,(vc.height-h)/2+panY*vc.height,w,h);vctx.restore();
  };
  const im=videoFiles[index];drawImage(im,index,progress,1,0);
- if(previousIndex!==null&&transition==='fade'&&progress<.2){vctx.save();vctx.globalAlpha=(.2-progress)/.2;drawImage(videoFiles[previousIndex],previousIndex,1,1,0);vctx.restore()}
+ if(previousIndex!==null&&progress<.2){const alpha=1-progress/.2;drawImage(videoFiles[previousIndex],previousIndex,1,alpha,transition==='slide'?-(progress/.2):0)}
  const grad=vctx.createLinearGradient(0,vc.height*.62,0,vc.height);grad.addColorStop(0,'#0000');grad.addColorStop(1,'#000e');vctx.fillStyle=grad;vctx.fillRect(0,vc.height*.58,vc.width,vc.height*.42);
  const title=$('videoTitle').value.trim();if(title){vctx.fillStyle='#fff';vctx.font='bold '+Math.round(vc.width*.055)+'px Arial';vctx.textAlign='left';const words=title.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(vctx.measureText(test).width>vc.width*.86&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((t,i)=>vctx.fillText(t,vc.width*.07,vc.height*.82+i*vc.width*.07))}
 }
@@ -101,8 +101,6 @@ $('exportVideo').onclick=async()=>{
     const p=frame/(framesPerSlide-1);
     const tr=i%3===0?'fade':i%3===1?'slide':'zoom';
     drawSlide(i,p,tr,prev);
-    if(tr==='slide'&&frame<transitionFrames&&prev!==null){vctx.save();vctx.globalAlpha=1-frame/transitionFrames;vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);vctx.restore()}
-    if(tr==='zoom'&&frame<transitionFrames&&prev!==null){vctx.save();vctx.globalAlpha=1-frame/transitionFrames;vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);vctx.restore()}
     await new Promise(resolve=>setTimeout(resolve,1000/fps));
    }
    $('videoStatus').textContent='Video render: '+(i+1)+' / '+videoFiles.length+' फोटो';
@@ -130,8 +128,9 @@ async function searchNews(source='all'){
  }catch(e){$('newsStatus').textContent=e.message+' (RSS वा search service अस्थायी रूपमा अनुपलब्ध हुन सक्छ।)'}
 }
 async function openArticle(item){
- $('newsReader').hidden=false;$('readerTitle').textContent=item.title;$('readerMeta').textContent=(item.source||'')+' · '+(item.date||'');$('readerText').textContent=item.excerpt||'छोटो अंश उपलब्ध छैन।';$('readerSource').href=item.url;$('readerSource').onclick=e=>{e.preventDefault();window.location.href=item.url};
+ $('newsReader').hidden=false;$('readerTitle').textContent=item.title;$('readerMeta').textContent=(item.source||'')+' · '+(item.date||'');$('readerText').textContent='समाचारको अंश लोड हुँदैछ…';$('readerSource').href=item.url;$('readerSource').onclick=e=>{e.preventDefault();window.location.href=item.url};
  $('newsReader').scrollIntoView({behavior:'smooth',block:'start'});
+ try{const r=await fetch('/api/news?url='+encodeURIComponent(item.url));const d=await r.json();if(!r.ok)throw new Error(d.error||'अंश उपलब्ध भएन');$('readerText').textContent=d.excerpt||item.excerpt||'छोटो अंश उपलब्ध छैन।';$('readerTitle').textContent=d.title||item.title;$('readerMeta').textContent=(item.source||'')+' · '+(item.date||'')}catch(e){$('readerText').textContent=item.excerpt||'प्रकाशकको अंश अहिले उपलब्ध भएन। मूल समाचार पढ्न तलको लिंक प्रयोग गर्नुहोस्।'}
 }
 $('closeReader').onclick=()=>$('newsReader').hidden=true;
 $('searchAll').onclick=()=>searchNews('all');$('searchEkantipur').onclick=()=>searchNews('ekantipur');$('searchOnlinekhabar').onclick=()=>searchNews('onlinekhabar');
