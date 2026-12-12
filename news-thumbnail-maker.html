@@ -450,7 +450,86 @@ function stop(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pin
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
 canvas.addEventListener('wheel',e=>{if(!photo&&!video)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
 function downloadDesign(){if(video){exportVideo();return}try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-photo-design-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG डाउनलोड भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}}
-async function exportVideo(){if(!video)return;if(!window.MediaRecorder||!canvas.captureStream){status('यो browser मा video export support छैन। Chrome मा प्रयास गर्नुहोस्।');return}const mime=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime){status('यो browser मा MP4 वा WebM video export support छैन।');return}try{video.pause();video.currentTime=0;draw();const stream=canvas.captureStream(30);if(video.captureStream){const source=video.captureStream();source.getAudioTracks().forEach(t=>stream.addTrack(t))}const chunks=[],recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};recorder.onerror=()=>status('Video export असफल भयो। फेरि प्रयास गर्नुहोस्।');recorder.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:mime});if(!blob.size){status('Video export खाली आयो। फेरि प्रयास गर्नुहोस्।');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='24-hour-video-design-'+dims().join('x')+(blob.type.includes('mp4')?'.mp4':'.webm');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status(blob.type.includes('mp4')?'MP4 भिडियो डाउनलोड भयो।':'यस browser ले MP4 support गर्दैन; WebM भिडियो डाउनलोड भयो।')};recorder.start(250);await video.play();status('Video export हुँदैछ… भिडियो पूरा भएपछि download सुरु हुन्छ।');video.onended=()=>{if(recorder.state!=='inactive')recorder.stop()};}catch(e){status('Video export error: '+e.message)}}
+async function ensureWebmDurationFix(){
+ if(window.ysFixWebmDuration)return;
+ await new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/fix-webm-duration@1.0.6/fix-webm-duration.js';
+  script.onload=resolve;script.onerror=()=>reject(new Error('Video duration repair library load भएन।'));
+  document.head.appendChild(script);
+ });
+ if(typeof window.ysFixWebmDuration!=='function')throw new Error('Video duration repair उपलब्ध भएन।');
+}
+async function exportVideo(){
+ if(!video){status('पहिले भिडियो upload गर्नुहोस्।');return}
+ if(!window.MediaRecorder||!canvas.captureStream){status('यो browser मा video export support छैन। Chrome update गरेर प्रयास गर्नुहोस्।');return}
+ const android=/Android/i.test(navigator.userAgent);
+ let mime='';
+ try{
+  const supported=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'].filter(t=>MediaRecorder.isTypeSupported(t));
+  mime=android?(supported.find(t=>t.includes('webm'))||''):(supported.find(t=>t.includes('mp4'))||supported.find(t=>t.includes('webm'))||'');
+ }catch(e){}
+ if(!mime){status('यो browser मा supported video format भेटिएन। Chrome update गरेर प्रयास गर्नुहोस्।');return}
+ const isWebm=mime.includes('webm');
+ const buttons=[$('download'),$('downloadPreview')];buttons.forEach(b=>b.disabled=true);
+ let stream=null,recorder=null,finished=false,timeoutId=null,startedAt=0;
+ const [W,H]=dims();
+ const cleanup=()=>{if(timeoutId)clearTimeout(timeoutId);if(stream)stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});exportingVideo=false;buttons.forEach(b=>b.disabled=false);draw()};
+ const finish=()=>{
+  if(finished)return;finished=true;
+  try{draw()}catch(e){}
+  if(recorder&&recorder.state!=='inactive'){
+   try{recorder.requestData()}catch(e){}
+   setTimeout(()=>{if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(e){cleanup();status('Video recording बन्द गर्न सकिएन।')}}},250);
+  }
+ };
+ try{
+  video.pause();
+  if(video.readyState<2)await new Promise((resolve,reject)=>{video.addEventListener('loadeddata',resolve,{once:true});video.addEventListener('error',()=>reject(new Error('भिडियो पढ्न सकिएन।')),{once:true});setTimeout(resolve,5000)});
+  video.currentTime=0;
+  if(video.currentTime!==0)await new Promise(resolve=>{video.addEventListener('seeked',resolve,{once:true});setTimeout(resolve,2000)});
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  draw();exportingVideo=true;
+  stream=canvas.captureStream(30);
+  const capture=video.captureStream||video.webkitCaptureStream;
+  if(capture){try{const source=capture.call(video);source.getAudioTracks().forEach(t=>{try{stream.addTrack(t)}catch(e){}})}catch(e){}}
+  const chunks=[];
+  const bitrate=android?Math.min(8000000,Math.max(5000000,Math.round(W*H*4))):Math.min(16000000,Math.max(8000000,Math.round(W*H*6)));
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate,audioBitsPerSecond:128000});
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onerror=()=>{cleanup();status('Video export मा समस्या आयो। फेरि प्रयास गर्नुहोस्।')};
+  recorder.onstop=async()=>{
+   const elapsed=Math.max(1,Math.round(performance.now()-startedAt));
+   const rawBlob=new Blob(chunks,{type:recorder.mimeType||mime});
+   try{
+    if(!rawBlob.size)throw new Error('Video file खाली आयो। फेरि प्रयास गर्नुहोस्।');
+    let finalBlob=rawBlob,extension=isWebm?'webm':'mp4';
+    if(isWebm){
+     status('Video duration मिलाउँदैछ…');
+     await ensureWebmDurationFix();
+     finalBlob=await window.ysFixWebmDuration(rawBlob,elapsed,{logger:false});
+    }
+    if(!finalBlob||!finalBlob.size)throw new Error('Final video file तयार भएन।');
+    const url=URL.createObjectURL(finalBlob),link=document.createElement('a');
+    link.href=url;link.download='24-hour-video-design-'+W+'x'+H+'.'+extension;link.style.display='none';
+    document.body.appendChild(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),180000);
+    status((isWebm?'Duration मिलाइएको WebM':'MP4')+' डाउनलोड सुरु भयो · '+W+' × '+H+' px · '+Math.round(elapsed/1000)+' sec');
+   }catch(e){status('Video तयार गर्न सकिएन: '+(e&&e.message?e.message:'अज्ञात त्रुटि'))}
+   finally{cleanup()}
+  };
+  video.addEventListener('ended',()=>{draw();requestAnimationFrame(()=>finish())},{once:true});
+  video.addEventListener('error',()=>{finish();status('Source video मा playback समस्या आयो।')},{once:true});
+  recorder.start(1000);startedAt=performance.now();
+  status((isWebm?'Mobile-compatible WebM':'MP4')+' तयार हुँदैछ… भिडियो पूरा नहुँदासम्म पेज खुलै राख्नुहोस्।');
+  await video.play();requestAnimationFrame(renderVideoFrame);
+  const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:60;
+  timeoutId=setTimeout(finish,Math.min(600000,Math.max(20000,duration*1000+15000)));
+ }catch(e){
+  if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(err){}}
+  cleanup();status('Video download सुरु हुन सकेन: '+(e&&e.message?e.message:'अज्ञात त्रुटि'));
+ }
+}
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
 $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
