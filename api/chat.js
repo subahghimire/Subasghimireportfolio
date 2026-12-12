@@ -76,12 +76,19 @@ export default async function handler(req, res) {
     "https://subas-ghimire-git-feature-24-hour-studio-free-hub-my-voice-ai.vercel.app"
   ]);
   const origin = req.headers.origin || "";
+  let allowedOrigin = allowedOrigins.has(origin);
+  try {
+    const host = new URL(origin).hostname;
+    // Vercel creates a unique hostname for each preview deployment.
+    // Restrict wildcard access to this project's own Vercel deployment namespace.
+    if (host.endsWith(".vercel.app") && host.startsWith("subas-ghimire-")) allowedOrigin = true;
+  } catch {}
 
-  if (origin && !allowedOrigins.has(origin)) {
+  if (origin && !allowedOrigin) {
     return res.status(403).json({ reply: "यो वेबसाइटबाट अनुरोध गर्न अनुमति छैन।" });
   }
 
-  if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
+  if (origin && allowedOrigin) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Vary", "Origin");
