@@ -36,13 +36,13 @@ header{border-bottom:1px solid var(--line);background:#080d16ed;backdrop-filter:
 </div>
 <div class="stack">
 <section class="panel" id="voice"><div class="head"><strong>AI NEWS VOICE</strong><small>GEMINI + BROWSER VOICE</small></div><form class="body" id="voiceForm" style="display:grid;gap:10px"><div class="field"><label for="script">SCRIPT</label><textarea id="script" maxlength="8000" placeholder="आवाज बनाउनुपर्ने समाचार स्क्रिप्ट यहाँ राख्नुहोस्..."></textarea></div><div class="two"><div class="field"><label for="language">LANGUAGE</label><select id="language"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option></select></div><div class="field"><label for="voice">GEMINI VOICE</label><select id="voice"><option>Charon</option><option>Fenrir</option><option>Orus</option><option>Puck</option><option>Kore</option><option>Aoede</option><option>Zephyr</option></select></div></div><div class="actions"><button class="btn primary" id="makeVoice" type="submit">AI Audio बनाउनुहोस्</button><button class="btn" id="browserVoice" type="button">Free Browser Voice ▶</button></div><div id="voiceStatus" class="hint">AI audio का लागि configured Gemini free quota आवश्यक हुन्छ। Browser Voice device मा उपलब्ध voice प्रयोग गर्छ।</div><audio id="audio" controls hidden></audio><a id="downloadAudio" class="btn" hidden download="24-hour-news-voice.wav">Audio Download</a></form></section>
-<section class="panel" id="video"><div class="head"><strong>VIDEO STUDIO</strong><small>LOCAL SLIDESHOW EXPORT</small></div><div class="body" style="display:grid;gap:10px"><div class="notice">फोटोहरूबाट browser मै साधारण slideshow video बनाउने सुविधा। Export WebM format मा हुन्छ; यो पूर्ण multi-track editor होइन।</div><div class="field"><label for="videoImages">PHOTOS (MULTIPLE)</label><input id="videoImages" type="file" accept="image/*" multiple></div><div class="two"><div class="field"><label for="videoTitle">HEADLINE OVERLAY</label><input id="videoTitle" maxlength="120" placeholder="समाचारको शीर्षक"></div><div class="field"><label for="slideSeconds">SECONDS PER PHOTO</label><select id="slideSeconds"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option></select></div></div><div class="field"><label for="videoRatio">FORMAT</label><select id="videoRatio"><option value="9:16">Vertical 9:16 (Reels)</option><option value="16:9">Landscape 16:9</option><option value="1:1">Square 1:1</option></select></div><div class="canvaswrap"><canvas id="videoCanvas" width="720" height="1280"></canvas><span class="hint" id="videoEmpty">फोटोहरू छान्नुहोस्।</span></div><div class="actions"><button class="btn" id="previewVideo" type="button">Preview</button><button class="btn primary" id="exportVideo" type="button" disabled>Export WebM</button></div><div class="hint" id="videoStatus">मोबाइल browser ले MediaRecorder support गर्नुपर्छ। लामो भिडियोमा device performance अनुसार समय लाग्न सक्छ।</div><video id="videoResult" controls playsinline hidden style="width:100%;border-radius:10px"></video><a id="downloadVideo" class="btn" hidden download="24-hour-studio-video.webm">Video Download</a></div></section>
+<section class="panel" id="video"><div class="head"><strong>VIDEO STUDIO</strong><small>LOCAL SLIDESHOW EXPORT</small></div><div class="body" style="display:grid;gap:10px"><div class="notice">फोटोहरूबाट browser मै साधारण slideshow video बनाउने सुविधा। Export WebM format मा हुन्छ; यो पूर्ण multi-track editor होइन।</div><div class="field"><label for="videoImages">PHOTOS (MULTIPLE)</label><input id="videoImages" type="file" accept="image/*" multiple></div><div class="two"><div class="field"><label for="videoTitle">HEADLINE OVERLAY</label><input id="videoTitle" maxlength="120" placeholder="समाचारको शीर्षक"></div><div class="field"><label for="slideSeconds">SECONDS PER PHOTO</label><select id="slideSeconds"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option></select></div></div><div class="field"><label for="videoRatio">FORMAT</label><select id="videoRatio"><option value="9:16">Vertical 9:16 (Reels)</option><option value="16:9">Landscape 16:9</option><option value="1:1">Square 1:1</option></select></div><div class="canvaswrap"><canvas id="videoCanvas" width="720" height="1280"></canvas><span class="hint" id="videoEmpty">फोटोहरू छान्नुहोस्।</span></div><div class="actions"><button class="btn primary" id="exportVideo" type="button" disabled>Export WebM</button></div><div class="hint" id="videoStatus">मोबाइल browser ले MediaRecorder support गर्नुपर्छ। लामो भिडियोमा device performance अनुसार समय लाग्न सक्छ।</div><video id="videoResult" controls playsinline hidden style="width:100%;border-radius:10px"></video><a id="downloadVideo" class="btn" hidden download="24-hour-studio-video.webm">Video Download</a></div></section>
 <section class="panel" id="subtitles"><div class="head"><strong>SUBTITLE STUDIO</strong><small>SRT GENERATOR</small></div><div class="body" style="display:grid;gap:10px"><div class="field"><label for="subtitleText">ONE SUBTITLE PER LINE</label><textarea id="subtitleText" placeholder="पहिलो subtitle\nदोस्रो subtitle\nतेस्रो subtitle"></textarea></div><div class="two"><div class="field"><label for="subtitleDuration">SECONDS PER LINE</label><input id="subtitleDuration" type="number" min="1" max="30" value="3"></div><div class="field"><label for="subtitleStart">START TIME (SECONDS)</label><input id="subtitleStart" type="number" min="0" value="0"></div></div><div class="actions"><button class="btn primary" id="makeSrt" type="button">Generate SRT</button><button class="btn" id="downloadSrt" type="button" disabled>Download .srt</button></div><pre class="result" id="srtResult">SRT यहाँ देखिनेछ।</pre><div class="hint">यो सरल timing-based subtitle generator हो; वास्तविक speech synchronization का लागि समय manually मिलाउनुहोस्।</div></div></section>
-<section class="panel" id="research"><div class="head"><strong>NEWS RESEARCH</strong><small>PUBLIC WEB SEARCH</small></div><div class="body" style="display:grid;gap:10px"><div class="field"><label for="researchQuery">SEARCH TOPIC</label><input id="researchQuery" placeholder="जस्तै: काठमाडौं सार्वजनिक बस भाडा"></div><div class="two"><button class="btn primary" id="searchAll" type="button">Search Web</button><button class="btn" id="searchEkantipur" type="button">eKantipur Search</button></div><button class="btn" id="searchOnlinekhabar" type="button">Onlinekhabar Search</button><div class="notice">Search नतिजा बाह्य वेबसाइटमा खुल्छ। समाचारको दाबीलाई कम्तीमा दुई स्वतन्त्र स्रोतबाट जाँच्नुहोस्; यो स्वतः fact-check भएको प्रमाण होइन।</div></div></section>
+<section class="panel" id="research"><div class="head"><strong>NEWS RESEARCH DESK</strong><small>IN-PAGE RESULTS</small></div><div class="body" style="display:grid;gap:10px"><div class="field"><label for="researchQuery">समाचार खोज्नुहोस्</label><input id="researchQuery" placeholder="जस्तै: काठमाडौं सार्वजनिक बस भाडा"></div><div class="two"><button class="btn primary" id="searchAll" type="button">समाचार खोज्नुहोस्</button><button class="btn" id="searchEkantipur" type="button">कान्तिपुर मात्र</button></div><button class="btn" id="searchOnlinekhabar" type="button">Onlinekhabar मात्र</button><div id="newsStatus" class="hint">नतिजा यही पेजमा देखिन्छ।</div><div id="newsResults" style="display:grid;gap:9px"></div><article id="newsReader" class="panel" hidden><div class="head"><strong id="readerTitle">समाचार</strong><button class="btn" id="closeReader" type="button">बन्द गर्नुहोस्</button></div><div class="body" style="display:grid;gap:9px"><div class="hint" id="readerMeta"></div><div id="readerText" class="result"></div><div class="notice">यो स्रोतको शीर्षक र छोटो अंश/सारांश हो। प्रकाशकको प्रतिलिपि अधिकारका कारण पूरा लेख यहाँ पुनःप्रकाशित गरिएको छैन। मूल समाचार यही ट्याबमा खोल्न सकिन्छ।</div><a id="readerSource" class="btn primary" href="#" rel="noopener">मूल समाचार यही ट्याबमा पढ्नुहोस् ↗</a></div></article></div></section>
 </div>
 </div>
 </main>
-<footer class="wrap"><span>24 HOUR STUDIO · SUBAS GHIMIRE</span><span>Zero-cost-first · Local processing where available · Production unchanged</span></footer>
+<footer class="wrap"><span>24 HOUR STUDIO · SUBAS GHIMIRE</span><span>Zero-cost-first · Local processing where available</span></footer>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -63,17 +63,79 @@ $('resetPhoto').onclick=()=>{['brightness','contrast','saturation'].forEach(id=>
 $('downloadPhoto').onclick=()=>{if(!photoImg)return;pc.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='24-hour-photo-edit.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')};
 function fitCanvas(c,ratio){const dims=ratio==='16:9'?[1280,720]:ratio==='1:1'?[900,900]:[720,1280];c.width=dims[0];c.height=dims[1]}
 const vc=$('videoCanvas'),vctx=vc.getContext('2d');
-function drawSlide(index){vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);const im=videoFiles[index];if(im){const s=Math.max(vc.width/im.width,vc.height/im.height),w=im.width*s,h=im.height*s;vctx.drawImage(im,(vc.width-w)/2,(vc.height-h)/2,w,h)}const grad=vctx.createLinearGradient(0,vc.height*.62,0,vc.height);grad.addColorStop(0,'#0000');grad.addColorStop(1,'#000d');vctx.fillStyle=grad;vctx.fillRect(0,vc.height*.58,vc.width,vc.height*.42);const title=$('videoTitle').value.trim();if(title){vctx.fillStyle='#fff';vctx.font='bold '+Math.round(vc.width*.055)+'px Arial';vctx.textAlign='left';const words=title.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(vctx.measureText(test).width>vc.width*.86&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((t,i)=>vctx.fillText(t,vc.width*.07,vc.height*.82+i*vc.width*.07))}}
+function drawSlide(index,progress=0,transition='fade',previousIndex=null){
+ vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);
+ const drawImage=(im,idx,p,alpha=1,shift=0)=>{
+  if(!im)return;const base=Math.max(vc.width/im.width,vc.height/im.height);
+  const mode=idx%4,zoom=1.04+0.14*(mode%2?p:1-p);
+  const w=im.width*base*zoom,h=im.height*base*zoom;
+  const panX=mode===0?(-.035+.07*p):mode===1?(.035-.07*p):mode===2?(-.02+.04*p):(.02-.04*p);
+  const panY=mode===2?(-.035+.07*p):mode===3?(.035-.07*p):0;
+  vctx.save();vctx.globalAlpha=alpha;
+  if(transition==='slide'&&shift)vctx.translate(shift*vc.width,0);
+  vctx.drawImage(im,(vc.width-w)/2+panX*vc.width,(vc.height-h)/2+panY*vc.height,w,h);vctx.restore();
+ };
+ const im=videoFiles[index];drawImage(im,index,progress,1,0);
+ if(previousIndex!==null&&transition==='fade'&&progress<.2){vctx.save();vctx.globalAlpha=(.2-progress)/.2;drawImage(videoFiles[previousIndex],previousIndex,1,1,0);vctx.restore()}
+ const grad=vctx.createLinearGradient(0,vc.height*.62,0,vc.height);grad.addColorStop(0,'#0000');grad.addColorStop(1,'#000e');vctx.fillStyle=grad;vctx.fillRect(0,vc.height*.58,vc.width,vc.height*.42);
+ const title=$('videoTitle').value.trim();if(title){vctx.fillStyle='#fff';vctx.font='bold '+Math.round(vc.width*.055)+'px Arial';vctx.textAlign='left';const words=title.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(vctx.measureText(test).width>vc.width*.86&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((t,i)=>vctx.fillText(t,vc.width*.07,vc.height*.82+i*vc.width*.07))}
+}
 $('videoImages').onchange=async e=>{videoUrls.forEach(URL.revokeObjectURL);videoUrls=[];videoFiles=[];const files=[...e.target.files].slice(0,20);for(const f of files){const u=URL.createObjectURL(f);videoUrls.push(u);const im=new Image();im.src=u;await new Promise(resolve=>{im.onload=resolve;im.onerror=resolve});if(im.naturalWidth)videoFiles.push(im)}fitCanvas(vc,$('videoRatio').value);if(videoFiles.length){drawSlide(0);$('videoEmpty').hidden=true;$('exportVideo').disabled=false;$('videoStatus').textContent=videoFiles.length+' फोटो तयार छन्।'}else{$('videoEmpty').hidden=false;$('exportVideo').disabled=true}};
 $('videoRatio').onchange=()=>{fitCanvas(vc,$('videoRatio').value);if(videoFiles.length)drawSlide(0)};
 $('videoTitle').oninput=()=>{if(videoFiles.length)drawSlide(0)};
-$('previewVideo').onclick=()=>{if(videoFiles.length)drawSlide(0);$('videoStatus').textContent=videoFiles.length+' फोटोको Preview देखाइएको छ।'};
-$('exportVideo').onclick=async()=>{if(!videoFiles.length)return;if(!('MediaRecorder'in window)||!vc.captureStream){$('videoStatus').textContent='यो browser मा WebM recording support छैन।';return}const stream=vc.captureStream(24);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime){$('videoStatus').textContent='WebM format support छैन।';return}videoChunks=[];$('exportVideo').disabled=true;$('videoStatus').textContent='Video render हुँदैछ… कृपया यो पेज खुला राख्नुहोस्।';try{videoRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3500000});videoRecorder.ondataavailable=e=>{if(e.data.size)videoChunks.push(e.data)};videoRecorder.onstop=()=>{const blob=new Blob(videoChunks,{type:mime});if(videoBlobUrl)URL.revokeObjectURL(videoBlobUrl);videoBlobUrl=URL.createObjectURL(blob);$('videoResult').src=videoBlobUrl;$('videoResult').hidden=false;$('downloadVideo').href=videoBlobUrl;$('downloadVideo').hidden=false;$('videoStatus').textContent='Video तयार भयो। WebM download गर्नुहोस्।';$('exportVideo').disabled=false;stream.getTracks().forEach(t=>t.stop())};videoRecorder.start();const ms=Math.max(1,Math.min(10,Number($('slideSeconds').value)||3))*1000;for(let i=0;i<videoFiles.length;i++){drawSlide(i);await new Promise(resolve=>setTimeout(resolve,ms))}videoRecorder.stop()}catch(err){$('videoStatus').textContent='Export असफल: '+err.message;$('exportVideo').disabled=false;stream.getTracks().forEach(t=>t.stop())}};
+$('exportVideo').onclick=async()=>{
+ if(!videoFiles.length)return;
+ if(!('MediaRecorder'in window)||!vc.captureStream){$('videoStatus').textContent='यो browser मा WebM recording support छैन।';return}
+ const stream=vc.captureStream(30),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime){$('videoStatus').textContent='WebM format support छैन।';return}
+ videoChunks=[];$('exportVideo').disabled=true;$('videoStatus').textContent='Automatic zoom, pan र transitions सहित video बनिरहेको छ। पेज खुला राख्नुहोस्…';
+ try{
+  videoRecorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5000000});
+  videoRecorder.ondataavailable=e=>{if(e.data.size)videoChunks.push(e.data)};
+  videoRecorder.onstop=()=>{const blob=new Blob(videoChunks,{type:mime});if(videoBlobUrl)URL.revokeObjectURL(videoBlobUrl);videoBlobUrl=URL.createObjectURL(blob);$('videoResult').src=videoBlobUrl;$('videoResult').hidden=false;$('downloadVideo').href=videoBlobUrl;$('downloadVideo').hidden=false;$('videoStatus').textContent='Automatic motion र transition सहित WebM तयार भयो।';$('exportVideo').disabled=false;stream.getTracks().forEach(t=>t.stop())};
+  videoRecorder.start(500);
+  const seconds=Math.max(2,Math.min(10,Number($('slideSeconds').value)||3)),fps=30,framesPerSlide=seconds*fps,transitionFrames=18;
+  for(let i=0;i<videoFiles.length;i++){
+   const prev=i>0?i-1:null;
+   for(let frame=0;frame<framesPerSlide;frame++){
+    const p=frame/(framesPerSlide-1);
+    const tr=i%3===0?'fade':i%3===1?'slide':'zoom';
+    drawSlide(i,p,tr,prev);
+    if(tr==='slide'&&frame<transitionFrames&&prev!==null){vctx.save();vctx.globalAlpha=1-frame/transitionFrames;vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);vctx.restore()}
+    if(tr==='zoom'&&frame<transitionFrames&&prev!==null){vctx.save();vctx.globalAlpha=1-frame/transitionFrames;vctx.fillStyle='#080d16';vctx.fillRect(0,0,vc.width,vc.height);vctx.restore()}
+    await new Promise(resolve=>setTimeout(resolve,1000/fps));
+   }
+   $('videoStatus').textContent='Video render: '+(i+1)+' / '+videoFiles.length+' फोटो';
+  }
+  videoRecorder.stop();
+ }catch(err){$('videoStatus').textContent='Export असफल: '+err.message;$('exportVideo').disabled=false;stream.getTracks().forEach(t=>t.stop());if(videoRecorder&&videoRecorder.state!=='inactive')videoRecorder.stop()}
+};
 function stamp(ms){const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000),x=ms%1000;return [h,m,s].map(v=>String(v).padStart(2,'0')).join(':')+','+String(x).padStart(3,'0')}
 $('makeSrt').onclick=()=>{const lines=$('subtitleText').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!lines.length){$('srtResult').textContent='Subtitle लेख्नुहोस्।';return}const duration=Math.max(1,Number($('subtitleDuration').value)||3)*1000;let t=Math.max(0,Number($('subtitleStart').value)||0)*1000;srtText=lines.map((line,i)=>{const a=stamp(t),b=stamp(t+duration);t+=duration;return (i+1)+'\n'+a+' --> '+b+'\n'+line}).join('\n\n');$('srtResult').textContent=srtText;$('downloadSrt').disabled=false};
 $('downloadSrt').onclick=()=>{if(!srtText)return;const blob=new Blob([srtText],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='24-hour-subtitles.srt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)};
-function searchNews(domain){const q=$('researchQuery').value.trim();if(!q){$('researchQuery').focus();return}const url='https://www.google.com/search?q='+encodeURIComponent(q+(domain?' site:'+domain:''));window.open(url,'_blank','noopener,noreferrer')}
-$('searchAll').onclick=()=>searchNews('');$('searchEkantipur').onclick=()=>searchNews('ekantipur.com');$('searchOnlinekhabar').onclick=()=>searchNews('onlinekhabar.com');$('researchQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchNews('')});
+async function searchNews(source='all'){
+ const q=$('researchQuery').value.trim();if(!q){$('researchQuery').focus();return}
+ $('newsStatus').textContent='समाचार खोजिँदैछ…';$('newsResults').innerHTML='';$('newsReader').hidden=true;
+ try{
+  const r=await fetch('/api/news?q='+encodeURIComponent(q)+'&source='+encodeURIComponent(source));
+  const d=await r.json();if(!r.ok)throw new Error(d.error||'समाचार खोज्न सकिएन।');
+  const items=d.items||[];$('newsStatus').textContent=items.length+' समाचार भेटिए। नतिजा यही पेजमा छन्।';
+  if(!items.length){$('newsResults').textContent='यो विषयमा उपलब्ध नतिजा भेटिएन।';return}
+  items.forEach((item,i)=>{
+   const card=document.createElement('div');card.className='tool';card.innerHTML='<em>NEWS '+(i+1)+' · '+(item.source||'समाचार स्रोत')+'</em>';
+   const title=document.createElement('b');title.textContent=item.title;const excerpt=document.createElement('span');excerpt.textContent=item.excerpt||'समाचार पढ्न खोल्नुहोस्।';const meta=document.createElement('small');meta.className='hint';meta.textContent=item.date||'';
+   const btn=document.createElement('button');btn.className='btn primary';btn.textContent='यहीँ पढ्नुहोस्';btn.onclick=()=>openArticle(item);
+   card.append(title,excerpt,meta,btn);$('newsResults').appendChild(card);
+  });
+ }catch(e){$('newsStatus').textContent=e.message+' (RSS वा search service अस्थायी रूपमा अनुपलब्ध हुन सक्छ।)'}
+}
+async function openArticle(item){
+ $('newsReader').hidden=false;$('readerTitle').textContent=item.title;$('readerMeta').textContent=(item.source||'')+' · '+(item.date||'');$('readerText').textContent=item.excerpt||'छोटो अंश उपलब्ध छैन।';$('readerSource').href=item.url;$('readerSource').onclick=e=>{e.preventDefault();window.location.href=item.url};
+ $('newsReader').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('closeReader').onclick=()=>$('newsReader').hidden=true;
+$('searchAll').onclick=()=>searchNews('all');$('searchEkantipur').onclick=()=>searchNews('ekantipur');$('searchOnlinekhabar').onclick=()=>searchNews('onlinekhabar');
+$('researchQuery').addEventListener('keydown',e=>{if(e.key==='Enter')searchNews('all')});
 })();
 </script>
 </body></html>
