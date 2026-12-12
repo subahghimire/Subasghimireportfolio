@@ -57,7 +57,7 @@ def main():
         mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
         for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
             page = context.new_page()
-            page.on("pageerror", lambda err: errors.append(str(err)))
+            page.on("pageerror", lambda err, current=page: errors.append(current.url + " :: " + str(err)))
             for path in ["/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"]:
                 response = page.goto(base + path, wait_until="domcontentloaded")
                 assert response and response.status == 200, f"{label} {path}: HTTP {response.status if response else 'none'}"
