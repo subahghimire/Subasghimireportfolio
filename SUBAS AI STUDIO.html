@@ -457,6 +457,18 @@
           </div>
         </div>
 
+        <!-- Free Wikimedia Commons photo/video search -->
+        <div class="pt-3 border-t border-borderSubtle space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Search Photos & Videos</div>
+          <div class="flex gap-1">
+            <input id="commons-search-query" class="min-w-0 flex-1 px-2 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-white" placeholder="Kathmandu, parliament, earthquake..."/>
+            <select id="commons-search-type" class="w-20 px-1 rounded-lg bg-obsidian border border-borderSubtle text-xs text-white"><option value="image">Photo</option><option value="video">Video</option></select>
+          </div>
+          <button id="commons-search-btn" type="button" class="w-full py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Search free media</button>
+          <div id="commons-search-results" class="space-y-2 text-xs text-slate-300"></div>
+          <p class="text-[10px] text-slate-500">Wikimedia Commons results. Check each file's licence and attribution requirements before publishing.</p>
+        </div>
+
         <!-- Clips Bin Header -->
         <div class="pt-2 border-t border-borderSubtle">
           <div class="flex items-center justify-between mb-2.5">
@@ -920,14 +932,23 @@
               </label>
             </div>
             <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-2">
-              <div class="text-xs font-bold text-white">Lower-half black caption panel</div>
-              <p class="text-[10px] text-slate-400">Video ko tala ko 50% full black हुन्छ। माथि होइन, यही भागमा आफ्नो headline लेख्नुहोस्।</p>
+              <div class="flex items-center justify-between"><div class="text-xs font-bold text-white">Gradient Caption Overlay</div><span class="text-[10px] text-cyan-300">Bottom 30%</span></div>
+              <p class="text-[10px] text-slate-400">तलको ३०% भागमा soft black gradient; माथि भिडियो स्पष्ट देखिन्छ।</p>
               <textarea id="bottom-panel-text" rows="3" maxlength="220" class="w-full px-3 py-2 rounded-lg bg-panel border border-borderSubtle text-sm font-nepali text-white" placeholder="यहाँ आफ्नो समाचारको टेक्स्ट लेख्नुहोस्..."></textarea>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ आवाजमा सुन्नुहोस्</button>
-                <button id="bottom-panel-stop" type="button" class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">आवाज रोक्नुहोस्</button>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-caption-align="left" class="caption-align-btn py-2 rounded-lg bg-indigo-600 text-white text-xs">Left</button>
+                <button type="button" data-caption-align="center" class="caption-align-btn py-2 rounded-lg bg-slate-700 text-white text-xs">Center</button>
+                <button type="button" data-caption-align="right" class="caption-align-btn py-2 rounded-lg bg-slate-700 text-white text-xs">Right</button>
               </div>
-              <p class="text-[10px] text-amber-300">Voice preview browser को उपलब्ध Nepali/English voice बाट चल्छ। यो browser speech export फाइलमा मिसिँदैन; export मा राख्न TTS audio backend चाहिन्छ।</p>
+              <label class="block text-[10px] text-slate-400">Text position</label><input id="caption-y" type="range" min="55" max="94" value="76" class="w-full"/>
+              <label class="block text-[10px] text-slate-400">Text size</label><input id="caption-size" type="range" min="2" max="7" value="4.5" step=".1" class="w-full"/>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ Speech preview</button>
+                <button id="bottom-panel-stop" type="button" class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">Stop</button>
+              </div>
+              <label class="block text-[10px] text-slate-300">Use this same speech audio in export (upload generated MP3/WAV)</label>
+              <input id="caption-audio-file" type="file" accept="audio/*" class="w-full text-xs text-slate-300"/>
+              <p id="caption-audio-status" class="text-[10px] text-amber-300">Browser speech preview cannot be extracted as a file. Upload the generated speech audio here to include that exact audio in exported video.</p>
             </div>
           </div>
           <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
@@ -1194,6 +1215,8 @@
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
         blackOverlay: { enabled:true, opacity:1 },
         bottomPanelText: '',
+        captionAlign: 'left', captionY: 0.76, captionSize: 0.045,
+        mediaOverlayImage: null, narrationAudio: null, narrationObjectUrl: '',
 
         // Export
         exportRes: 720,
@@ -1598,32 +1621,36 @@
           }
         }
 
-        // Full-width solid black lower-half caption panel, included in preview and export.
+        // Optional searched photo overlay (included in preview and export).
+        if (state.mediaOverlayImage && state.mediaOverlayImage.complete) {
+          targetCtx.save(); targetCtx.globalAlpha = 0.92;
+          const iw=state.mediaOverlayImage.naturalWidth||targetW, ih=state.mediaOverlayImage.naturalHeight||targetH;
+          const scale=Math.min(targetW/iw,targetH/ih); const dw=iw*scale, dh=ih*scale;
+          targetCtx.drawImage(state.mediaOverlayImage,(targetW-dw)/2,(targetH-dh)/2,dw,dh); targetCtx.restore();
+        }
+        // Soft lower-third gradient: fades in from 70% height and ends at the bottom.
         targetCtx.save();
-        targetCtx.fillStyle = '#000000';
-        targetCtx.fillRect(0, targetH * 0.5, targetW, targetH * 0.5);
+        const gradient = targetCtx.createLinearGradient(0, targetH * 0.68, 0, targetH);
+        gradient.addColorStop(0, 'rgba(0,0,0,0)');
+        gradient.addColorStop(0.28, 'rgba(0,0,0,0.34)');
+        gradient.addColorStop(1, 'rgba(0,0,0,0.88)');
+        targetCtx.fillStyle = gradient;
+        targetCtx.fillRect(0, targetH * 0.68, targetW, targetH * 0.32);
         const caption = (state.bottomPanelText || '').trim();
         if (caption) {
           const maxWidth = targetW * 0.84;
-          const fontSize = Math.max(22, Math.round(targetW * 0.045));
+          const fontSize = Math.max(20, Math.round(targetW * state.captionSize));
           targetCtx.fillStyle = '#ffffff';
-          targetCtx.textAlign = 'center';
+          targetCtx.textAlign = state.captionAlign || 'left';
           targetCtx.textBaseline = 'middle';
           targetCtx.font = '700 ' + fontSize + 'px "Noto Sans Devanagari", sans-serif';
-          const words = caption.split(/\\s+/);
-          const lines = [];
-          let line = '';
-          for (const word of words) {
-            const test = line ? line + ' ' + word : word;
-            if (targetCtx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
-            else line = test;
-          }
-          if (line) lines.push(line);
-          const lineHeight = fontSize * 1.35;
-          const maxLines = Math.max(1, Math.floor((targetH * 0.38) / lineHeight));
-          const visibleLines = lines.slice(0, maxLines);
-          const centerY = targetH * 0.75;
-          visibleLines.forEach((txt, idx) => targetCtx.fillText(txt, targetW / 2, centerY + (idx - (visibleLines.length - 1) / 2) * lineHeight, maxWidth));
+          const words = caption.split(/\\s+/); const lines=[]; let line='';
+          for (const word of words) { const test=line?line+' '+word:word; if(targetCtx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test; }
+          if(line) lines.push(line);
+          const lineHeight=fontSize*1.28, maxLines=Math.max(1,Math.floor(targetH*0.27/lineHeight));
+          const visibleLines=lines.slice(0,maxLines), x=state.captionAlign==='left'?targetW*0.08:state.captionAlign==='right'?targetW*0.92:targetW/2;
+          const y=targetH*state.captionY, drawX=state.captionAlign==='left'?x:state.captionAlign==='right'?x:x;
+          visibleLines.forEach((txt,idx)=>targetCtx.fillText(txt,drawX,y+(idx-(visibleLines.length-1)/2)*lineHeight,maxWidth));
         }
         targetCtx.restore();
 
@@ -2375,9 +2402,20 @@
             }
           }
 
+          // Include the exact uploaded narration audio file in the exported video.
+          let narrationTrack = null;
+          if (state.narrationAudio && state.narrationAudio.captureStream) {
+            try {
+              state.narrationAudio.currentTime = 0;
+              const narrationStream = state.narrationAudio.captureStream();
+              narrationTrack = narrationStream.getAudioTracks()[0] || null;
+              if (narrationTrack) combinedTracks.push(narrationTrack);
+            } catch (_) {}
+          }
           const finalStream = new MediaStream(combinedTracks);
           const options = state.detectedMime ? { mimeType: state.detectedMime, videoBitsPerSecond: state.exportRes === 1080 ? 5000000 : 2800000 } : {};
           const recorder = new MediaRecorder(finalStream, options);
+          if (state.narrationAudio && narrationTrack) { state.narrationAudio.currentTime=0; state.narrationAudio.play().catch(()=>{}); }
           state.exportRecorder = recorder;
 
           const chunks = [];
@@ -2386,6 +2424,7 @@
           };
 
           recorder.onstop = async () => {
+            if (state.narrationAudio) { state.narrationAudio.pause(); state.narrationAudio.currentTime=0; }
             if (state.exportCancelFlag) {
               finishExportUI();
               showToast('Export cancelled.', 'warn');
@@ -2617,6 +2656,58 @@
           window.speechSynthesis.speak(utterance);
         });
         stopSpeech?.addEventListener('click', () => window.speechSynthesis?.cancel());
+
+        const refreshCaption = () => { if (!state.isPlaying && !state.isExporting) drawFrameToTarget(el.canvas.getContext('2d'),el.canvas.width,el.canvas.height,state.currentTime); };
+        bottomText?.addEventListener('input',()=>{state.bottomPanelText=bottomText.value;refreshCaption();});
+        document.querySelectorAll('[data-caption-align]').forEach(btn=>btn.addEventListener('click',()=>{
+          state.captionAlign=btn.dataset.captionAlign;
+          document.querySelectorAll('[data-caption-align]').forEach(b=>b.className='caption-align-btn py-2 rounded-lg '+(b===btn?'bg-indigo-600':'bg-slate-700')+' text-white text-xs');
+          refreshCaption();
+        }));
+        document.getElementById('caption-y')?.addEventListener('input',e=>{state.captionY=Number(e.target.value)/100;refreshCaption();});
+        document.getElementById('caption-size')?.addEventListener('input',e=>{state.captionSize=Number(e.target.value)/100;refreshCaption();});
+        document.getElementById('caption-audio-file')?.addEventListener('change',e=>{
+          const file=e.target.files?.[0]; if(!file)return;
+          if(state.narrationObjectUrl)URL.revokeObjectURL(state.narrationObjectUrl);
+          state.narrationObjectUrl=URL.createObjectURL(file);
+          state.narrationAudio=new Audio(state.narrationObjectUrl); state.narrationAudio.preload='auto';
+          const status=document.getElementById('caption-audio-status');
+          if(status)status.textContent='Loaded: '+file.name+' — this audio will be added to the export.';
+          showToast('Speech audio ready for export.','success');
+        });
+        // Search public-domain / freely licensed media in Wikimedia Commons.
+        const mediaQuery=document.getElementById('commons-search-query');
+        const mediaType=document.getElementById('commons-search-type');
+        const mediaResults=document.getElementById('commons-search-results');
+        document.getElementById('commons-search-btn')?.addEventListener('click',async()=>{
+          const q=(mediaQuery?.value||'').trim(); if(!q){showToast('Search keyword राख्नुहोस्।','warn');return;}
+          mediaResults.innerHTML='<p class="text-cyan-300">Searching Commons…</p>';
+          try{
+            const isVideo=mediaType.value==='video';
+            const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:'+ (isVideo?'video':'bitmap')+' '+q)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=320&format=json&origin=*';
+            const response=await fetch(api); if(!response.ok)throw new Error('Search request failed');
+            const data=await response.json(); const pages=Object.values(data.query?.pages||{});
+            if(!pages.length){mediaResults.innerHTML='<p>No matching media found. Try another keyword.</p>';return;}
+            mediaResults.innerHTML='';
+            pages.forEach(page=>{
+              const info=page.imageinfo?.[0]; if(!info)return;
+              const url=info.url||''; const thumb=info.thumburl||url;
+              const card=document.createElement('div');card.className='rounded-lg border border-borderSubtle bg-card p-2 space-y-2';
+              const title=document.createElement('div');title.className='font-semibold text-white';title.textContent=page.title.replace(/^File:/,'');card.appendChild(title);
+              if(!isVideo&&thumb){const img=document.createElement('img');img.src=thumb;img.alt=title.textContent;img.loading='lazy';img.className='w-full max-h-36 object-cover rounded';card.appendChild(img);}
+              const actions=document.createElement('div');actions.className='flex gap-2';
+              const use=document.createElement('button');use.type='button';use.className='flex-1 rounded bg-indigo-600 py-2 text-white';use.textContent=isVideo?'Use video':'Use photo';
+              use.addEventListener('click',()=>{
+                if(isVideo){el.video.src=url;el.video.crossOrigin='anonymous';el.video.load();state.mode='video';state.fileName=title.textContent;el.video.play().catch(()=>{});showToast('Video source selected; check preview.','success');}
+                else{const imageEl=new Image();imageEl.crossOrigin='anonymous';imageEl.onload=()=>{state.mediaOverlayImage=imageEl;refreshCaption();showToast('Photo added to preview/export.','success');};imageEl.onerror=()=>showToast('This image cannot be loaded into canvas. Open/download it instead.','warn');imageEl.src=url;}
+              });
+              const open=document.createElement('a');open.href=info.descriptionurl||url;open.target='_blank';open.rel='noopener';open.className='rounded bg-slate-700 px-3 py-2 text-white';open.textContent='Open / Download';
+              actions.append(use,open);card.appendChild(actions);
+              const license=document.createElement('div');license.className='text-[10px] text-slate-400';license.textContent='Licence: '+(info.extmetadata?.LicenseShortName?.value||'Check file page');card.appendChild(license);
+              mediaResults.appendChild(card);
+            });
+          }catch(err){mediaResults.innerHTML='<p class="text-rose-300">Search failed. Try again later.</p>';}
+        });
 
         // Upload & Drag/Drop
         el.dropZone.addEventListener('click', () => el.fileInput.click());
