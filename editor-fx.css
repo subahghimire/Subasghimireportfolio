@@ -1,0 +1,28 @@
+/* Editing-suite graphics and page transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:fx-out .25s ease both}
+::view-transition-new(root){animation:fx-in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fx-out{to{opacity:0;transform:scale(.98)}}
+@keyframes fx-in{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+
+.fx-suite{margin-block:28px 40px;border-radius:18px;background:#0b1020;color:#dbe7ff;border:1px solid #2b3a63;box-shadow:0 30px 70px -30px #1d3a8a99;overflow:hidden;font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em}
+.fx-bar{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #223055}
+.fx-rec::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ff4d5e;animation:fx-blink 1.2s steps(2,start) infinite}
+.fx-time{color:#7dd3fc;font-variant-numeric:tabular-nums}
+.fx-timeline{position:relative;padding:14px 0;display:grid;gap:8px}
+.fx-track{display:grid;grid-template-columns:40px 1fr;align-items:center}
+.fx-track b{text-align:center;color:#7f91bd;font-size:10px}
+.fx-lane{display:flex;gap:4px;height:28px;padding-right:12px}
+.fx-clip{flex:var(--w) 1 0;min-width:0;border-radius:6px;background:linear-gradient(135deg,var(--a),var(--b));opacity:.9}
+.fx-wave .fx-clip{background:repeating-linear-gradient(90deg,#34d399 0 2px,transparent 2px 5px),#0f3b33;-webkit-mask:linear-gradient(#0000,#000 30% 70%,#0000);mask:linear-gradient(#0000,#000 30% 70%,#0000)}
+.fx-scrub{position:absolute;inset:0 12px 0 40px;pointer-events:none}
+.fx-head{position:absolute;top:0;bottom:0;left:0;width:2px;background:#ff4d5e;box-shadow:0 0 14px #ff4d5e;animation:fx-play 10s linear infinite}
+.fx-head::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#ff4d5e}
+@keyframes fx-play{to{left:100%}}
+@keyframes fx-blink{to{visibility:hidden}}
+
+.hero h1 em{background:linear-gradient(100deg,#2563eb,#7c3aed,#db2777,#2563eb);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:fx-hue 7s linear infinite}
+@keyframes fx-hue{to{background-position:250% 0}}
+.work,.svc,.tool{transition:transform .35s ease,box-shadow .35s ease}
+@media(hover:hover){.work:hover,.svc:hover,.tool:hover{box-shadow:0 24px 50px -24px #3b5bdb99}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root),.fx-head,.fx-rec::before,.hero h1 em{animation:none!important}}

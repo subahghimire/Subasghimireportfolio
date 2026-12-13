@@ -149,7 +149,6 @@ The Pro Workspace project list and preview files are stored in the current brows
 ├── api/
 │   ├── chat.js                 # Gemini chat endpoint
 │   └── video.js                # Veo 3.1 video generation endpoint
-├── assets/social/              # Facebook, Instagram, TikTok, WhatsApp icons
 ├── effects/                    # LUTs, overlays, transitions, motion assets
 ├── CV/                         # CV in PDF + HTML
 ├── robots.txt · sitemap.xml    # SEO
