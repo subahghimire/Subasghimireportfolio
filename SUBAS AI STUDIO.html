@@ -2535,9 +2535,20 @@
           if (e.target === el.statusModal) el.statusModal.classList.add('hidden');
         });
 
-        // Responsive Resize Sync
+        // Responsive layout sync — ignore virtual-keyboard height resizes on mobile.
+        // Rebuilding the active tab on every resize hides/unhides its pane and blurs
+        // the focused input, which closes the keyboard while typing a headline.
+        let lastLayoutWidth = window.innerWidth;
         window.addEventListener('resize', () => {
-          setMobileTab(state.activeMobileTab);
+          const nextWidth = window.innerWidth;
+          const crossedDesktopBreakpoint =
+            (lastLayoutWidth < 1024 && nextWidth >= 1024) ||
+            (lastLayoutWidth >= 1024 && nextWidth < 1024);
+          const meaningfulWidthChange = Math.abs(nextWidth - lastLayoutWidth) > 120;
+          if (crossedDesktopBreakpoint || meaningfulWidthChange) {
+            lastLayoutWidth = nextWidth;
+            setMobileTab(state.activeMobileTab);
+          }
         });
       }
 
