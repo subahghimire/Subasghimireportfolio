@@ -2658,10 +2658,16 @@
         if (blackOverlayOpacity) blackOverlayOpacity.value = String(Math.round(state.blackOverlay.opacity*100));
         blackOverlayToggle?.addEventListener('change', () => {
           state.blackOverlay.enabled = blackOverlayToggle.checked;
+          if (blackOverlayToggle.checked && state.blackOverlay.opacity === 0) {
+            state.blackOverlay.opacity = 0.5;
+            if (blackOverlayOpacity) blackOverlayOpacity.value = '50';
+          }
           redrawOverlayPreview();
         });
         blackOverlayOpacity?.addEventListener('input', () => {
           state.blackOverlay.opacity = Number(blackOverlayOpacity.value) / 100;
+          state.blackOverlay.enabled = state.blackOverlay.opacity > 0;
+          if (blackOverlayToggle) blackOverlayToggle.checked = state.blackOverlay.enabled;
           redrawOverlayPreview();
         });
 
