@@ -2553,6 +2553,14 @@
               curT = el.video.currentTime;
             }
 
+            if(state.captionAudioUrl){
+              const audioEnd=state.captionAudioStart+(Number.isFinite(el.captionAudio.duration)?el.captionAudio.duration:999999);
+              if(curT>=state.captionAudioStart && curT<audioEnd){
+                const desired=Math.max(0,curT-state.captionAudioStart);
+                if(el.captionAudio.paused){try{el.captionAudio.currentTime=desired;el.captionAudio.play().catch(()=>{});}catch(_){}}
+              }else if(!el.captionAudio.paused){el.captionAudio.pause();}
+            }
+
             const pct = Math.min(100, Math.max(0, ((curT - state.trimStart) / clipDuration) * 100));
             el.exportProgressBar.style.width = `${pct.toFixed(1)}%`;
             el.exportProgressPct.textContent = `${Math.round(pct)}%`;
@@ -2797,7 +2805,7 @@
               else if(id==='text-overlay')item={start:state.bottomPanelStart||0};
               else {const a=state.mediaTimeline.find(x=>x.id===id);if(a)item={start:a.start};}
               if(!item)return;
-              drag={id,pointerId:e.pointerId,x:e.clientX,start:item.start,span:timelineSpan(),width:layerTimeline.getBoundingClientRect().width,track:clip.dataset.track};
+              drag={id,pointerId:e.pointerId,x:e.clientX,start:item.start,span:timelineSpan(),width:clip.parentElement.getBoundingClientRect().width,track:clip.dataset.track};
               try{layerTimeline.setPointerCapture(e.pointerId);}catch(_){}
               e.preventDefault();
             });
