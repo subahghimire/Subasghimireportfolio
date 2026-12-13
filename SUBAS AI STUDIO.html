@@ -919,9 +919,15 @@
                 On
               </label>
             </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px]"><label for="black-overlay-opacity" class="text-slate-400">Overlay Opacity</label><span id="black-overlay-value" class="font-mono text-slate-200">35%</span></div>
-              <input id="black-overlay-opacity" type="range" min="0" max="85" step="1" value="35" class="w-full accent-indigo-500" />
+            <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-2">
+              <div class="text-xs font-bold text-white">Lower-half black caption panel</div>
+              <p class="text-[10px] text-slate-400">Video ko tala ko 50% full black हुन्छ। माथि होइन, यही भागमा आफ्नो headline लेख्नुहोस्।</p>
+              <textarea id="bottom-panel-text" rows="3" maxlength="220" class="w-full px-3 py-2 rounded-lg bg-panel border border-borderSubtle text-sm font-nepali text-white" placeholder="यहाँ आफ्नो समाचारको टेक्स्ट लेख्नुहोस्..."></textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ आवाजमा सुन्नुहोस्</button>
+                <button id="bottom-panel-stop" type="button" class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">आवाज रोक्नुहोस्</button>
+              </div>
+              <p class="text-[10px] text-amber-300">Voice preview browser को उपलब्ध Nepali/English voice बाट चल्छ। यो browser speech export फाइलमा मिसिँदैन; export मा राख्न TTS audio backend चाहिन्छ।</p>
             </div>
           </div>
           <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
@@ -1186,7 +1192,8 @@
           bgStyle: 'pill',    // 'pill' | 'outline' | 'none'
         },
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
-        blackOverlay: { enabled:false, opacity:0.35 },
+        blackOverlay: { enabled:true, opacity:1 },
+        bottomPanelText: '',
 
         // Export
         exportRes: 720,
@@ -1591,14 +1598,34 @@
           }
         }
 
-        // Apply the black overlay to footage only; subtitles and motion graphics stay crisp.
-        if (state.blackOverlay.enabled && state.blackOverlay.opacity > 0) {
-          targetCtx.save();
-          targetCtx.globalAlpha = state.blackOverlay.opacity;
-          targetCtx.fillStyle = '#000000';
-          targetCtx.fillRect(0, 0, targetW, targetH);
-          targetCtx.restore();
+        // Full-width solid black lower-half caption panel, included in preview and export.
+        targetCtx.save();
+        targetCtx.fillStyle = '#000000';
+        targetCtx.fillRect(0, targetH * 0.5, targetW, targetH * 0.5);
+        const caption = (state.bottomPanelText || '').trim();
+        if (caption) {
+          const maxWidth = targetW * 0.84;
+          const fontSize = Math.max(22, Math.round(targetW * 0.045));
+          targetCtx.fillStyle = '#ffffff';
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.font = '700 ' + fontSize + 'px "Noto Sans Devanagari", sans-serif';
+          const words = caption.split(/\\s+/);
+          const lines = [];
+          let line = '';
+          for (const word of words) {
+            const test = line ? line + ' ' + word : word;
+            if (targetCtx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+          const lineHeight = fontSize * 1.35;
+          const maxLines = Math.max(1, Math.floor((targetH * 0.38) / lineHeight));
+          const visibleLines = lines.slice(0, maxLines);
+          const centerY = targetH * 0.75;
+          visibleLines.forEach((txt, idx) => targetCtx.fillText(txt, targetW / 2, centerY + (idx - (visibleLines.length - 1) / 2) * lineHeight, maxWidth));
         }
+        targetCtx.restore();
 
         // Draw Burned-in Subtitles
         drawSubtitlesOnCanvas(targetCtx, targetW, targetH, currentTimeSec);
@@ -2568,6 +2595,28 @@
           state.blackOverlay.opacity = Number(blackOverlayOpacity.value) / 100;
           redrawOverlayPreview();
         });
+
+        // Editable lower-third caption panel and browser voice preview.
+        const bottomText = document.getElementById('bottom-panel-text');
+        const speakText = document.getElementById('bottom-panel-speak');
+        const stopSpeech = document.getElementById('bottom-panel-stop');
+        bottomText?.addEventListener('input', () => {
+          state.bottomPanelText = bottomText.value;
+          if (!state.isPlaying && !state.isExporting && el.canvas) {
+            drawFrameToTarget(el.canvas.getContext('2d'), el.canvas.width, el.canvas.height, state.currentTime);
+          }
+        });
+        speakText?.addEventListener('click', () => {
+          const text = (bottomText?.value || '').trim();
+          if (!text) { showToast('पहिले टेक्स्ट लेख्नुहोस्।', 'warn'); return; }
+          if (!('speechSynthesis' in window)) { showToast('यो browser मा Text-to-Speech उपलब्ध छैन।', 'error'); return; }
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = /[\\u0900-\\u097F]/.test(text) ? 'ne-NP' : 'en-US';
+          utterance.rate = 0.94;
+          window.speechSynthesis.speak(utterance);
+        });
+        stopSpeech?.addEventListener('click', () => window.speechSynthesis?.cancel());
 
         // Upload & Drag/Drop
         el.dropZone.addEventListener('click', () => el.fileInput.click());
