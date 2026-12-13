@@ -2529,7 +2529,7 @@
             el.exportProgressBar.style.width = `${pct.toFixed(1)}%`;
             el.exportProgressPct.textContent = `${Math.round(pct)}%`;
 
-            state.mediaTimeline.forEach(asset=>{if(asset.type==='video'&&asset.element){const active=curT>=asset.start&&curT<asset.start+asset.duration;if(active){try{asset.element.currentTime=Math.max(0,curT-asset.start);asset.element.play().catch(()=>{});}catch(_){}}else asset.element.pause();}});\n            // Draw to export canvas AND mirror to preview canvas
+            state.mediaTimeline.forEach(asset=>{if(asset.type==='video'&&asset.element){const active=curT>=asset.start&&curT<asset.start+asset.duration;if(active){if(!asset._exportActive){try{asset.element.currentTime=Math.max(0,curT-asset.start);asset.element.play().catch(()=>{});}catch(_){}asset._exportActive=true;}}else{asset.element.pause();asset._exportActive=false;}}});\n            // Draw to export canvas AND mirror to preview canvas
             drawFrameToTarget(expCtx, dims.width, dims.height, curT);
             drawFrameToTarget(ctx, el.canvas.width, el.canvas.height, curT);
 
@@ -2739,7 +2739,7 @@
               const info=p.imageinfo[0];const isVideo=(info.mime||'').startsWith('video/');
               const card=document.createElement('div');card.className='rounded-lg overflow-hidden border border-borderSubtle bg-panel';
               const preview=document.createElement(isVideo?'video':'img');
-              if(isVideo){preview.src=info.thumburl||info.url;preview.muted=true;preview.playsInline=true;preview.preload='metadata';}
+              if(isVideo){preview.src=info.url;preview.muted=true;preview.playsInline=true;preview.preload='metadata';}
               else {preview.src=info.thumburl||info.url;preview.alt=p.title;}
               preview.className='w-full h-20 object-cover bg-black';card.appendChild(preview);
               const title=document.createElement('div');title.className='p-2 text-[10px] text-slate-200 line-clamp-2';title.textContent=(isVideo?'VIDEO • ':'PHOTO • ')+p.title.replace(/^File:/,'');card.appendChild(title);
