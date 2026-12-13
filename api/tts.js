@@ -93,7 +93,7 @@ export default async function handler(req, res) {
               contents: [{ parts: [{ text: spokenScript, speechMetadata: { style: speechStyle } }] }],
               generationConfig: {
                 responseModalities: ["AUDIO"],
-                speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+                speechConfig: { voiceConfig: { voice: voiceName } }
               }
             }),
             signal: AbortSignal.timeout(42000)
