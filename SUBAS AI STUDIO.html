@@ -367,7 +367,8 @@
 <body class="font-sans bg-obsidian text-slate-200 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
   <!-- Hidden Native Video Element for Decoding Local Uploads -->
-  <video id="source-video" class="hidden" playsinline crossorigin="anonymous" preload="auto"></video>\n  <audio id="caption-audio" class="hidden" preload="auto"></audio>
+  <video id="source-video" class="hidden" playsinline crossorigin="anonymous" preload="auto"></video>
+  <audio id="caption-audio" class="hidden" preload="auto"></audio>
 
   <!-- ==================== TOP HEADER BAR ==================== -->
   <header class="sticky top-0 z-40 h-14 bg-panel/95 backdrop-blur-md border-b border-borderSubtle px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0">
@@ -1234,7 +1235,8 @@
        * 2. DOM REFERENCES
        * ===================================================================== */
       const el = {
-        video: document.getElementById('source-video'),\n        captionAudio: document.getElementById('caption-audio'),
+        video: document.getElementById('source-video'),
+        captionAudio: document.getElementById('caption-audio'),
         canvas: document.getElementById('preview-canvas'),
         stageEmpty: document.getElementById('stage-empty-overlay'),
         stageRecBadge: document.getElementById('stage-recording-badge'),
