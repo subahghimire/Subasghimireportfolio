@@ -297,6 +297,71 @@
       #btn-create-clip { padding-left: 9px; padding-right: 9px; }
     }
 
+
+    /* MOBILE-FIRST TOUCH WORKSPACE FIXES */
+    @media (max-width: 1023px) {
+      body { min-width: 320px; }
+      header { position: sticky; top: 0; }
+      main.flex-1 { gap: 0; }
+      #panel-stage { flex: none; }
+      #canvas-stage-container {
+        height: min(52svh, 430px);
+        min-height: 250px;
+        padding: 8px;
+      }
+      #preview-canvas {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+      }
+      #panel-stage > .bg-panel.border-t { overflow: visible; }
+      #panel-stage button, #panel-inspector button, #panel-media button,
+      #panel-stage input, #panel-inspector input, #panel-media input,
+      #panel-stage select, #panel-inspector select, #panel-media select,
+      #panel-stage textarea, #panel-inspector textarea, #panel-media textarea {
+        min-height: 40px;
+      }
+      #panel-stage input[type="range"], #panel-inspector input[type="range"] {
+        min-height: 32px;
+        padding: 8px 0;
+      }
+      #panel-inspector { min-width: 0; }
+      #panel-inspector .inspector-pane:not(.hidden) {
+        min-height: 0;
+        padding: 14px 12px 28px;
+      }
+      #panel-inspector .inspector-pane > * { min-width: 0; }
+      #panel-inspector input, #panel-inspector textarea, #panel-inspector select {
+        max-width: 100%;
+      }
+      #panel-media:not(.hidden) { display: flex !important; }
+      #panel-inspector:not(.hidden) { display: flex !important; }
+      nav.grid {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 60;
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        min-height: 64px;
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding: 4px 2px env(safe-area-inset-bottom);
+        background: rgba(18, 22, 32, .97);
+      }
+      .mobile-nav-btn { min-height: 54px; }
+      #toast-container { top: 4.25rem; right: .5rem; width: min(90vw, 22rem); }
+      #status-modal > div { max-height: calc(100svh - 2rem); }
+    }
+    @media (max-width: 420px) {
+      header { padding-left: 8px; padding-right: 8px; }
+      #btn-header-export { padding-left: 9px; padding-right: 9px; }
+      #canvas-stage-container { height: 46svh; min-height: 240px; }
+      #panel-stage .ratio-btn, #panel-stage .fit-btn {
+        padding-left: 7px; padding-right: 7px; font-size: 10px;
+      }
+      nav.grid span { font-size: 9px; }
+    }
+
   </style>
 </head>
 <body class="font-sans bg-obsidian text-slate-200 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
