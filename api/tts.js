@@ -123,44 +123,56 @@ export default async function handler(req, res) {
       return res.status(502).json({ error: blockReason ? "Gemini ले यो text audio मा बदल्न अस्वीकार गर्‍यो: " + blockReason : "AI ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।" });
     }
 
-    const pcm = Buffer.from(encoded, "base64");
-    if (!pcm.length || pcm.length < 2) return res.status(502).json({ error: "AI ले खाली audio फर्कायो।" });
-
-    // Gemini TTS can leave a faint reverberant/echo tail at the end of a take.
-    // Apply a short linear fade to the final PCM samples so the narration ends cleanly
-    // without changing the spoken words or the rest of the recording.
-    const sampleRate = 24000;
-    const channels = 1;
-    const bytesPerSample = 2;
-    const fadeSamples = Math.min(Math.floor(sampleRate * 0.35), Math.floor(pcm.length / bytesPerSample));
-    const totalSamples = Math.floor(pcm.length / bytesPerSample);
-    for (let i = 0; i < fadeSamples; i++) {
-      const sampleIndex = totalSamples - fadeSamples + i;
-      const offset = sampleIndex * bytesPerSample;
-      const sample = pcm.readInt16LE(offset);
-      const gain = 1 - (i + 1) / fadeSamples;
-      pcm.writeInt16LE(Math.round(sample * gain), offset);
+    const audioBytes = Buffer.from(encoded, "base64");
+    if (!audioBytes.length || audioBytes.length < 46) {
+      return res.status(502).json({ error: "AI ले खाली वा अपूर्ण audio फर्कायो। फेरि Generate गर्नुहोस्।" });
     }
-    const bitsPerSample = 16;
-    const byteRate = sampleRate * channels * bitsPerSample / 8;
-    const wav = Buffer.alloc(44 + pcm.length);
-    wav.write("RIFF", 0);
-    wav.writeUInt32LE(36 + pcm.length, 4);
-    wav.write("WAVE", 8);
-    wav.write("fmt ", 12);
-    wav.writeUInt32LE(16, 16);
-    wav.writeUInt16LE(1, 20);
-    wav.writeUInt16LE(channels, 22);
-    wav.writeUInt32LE(sampleRate, 24);
-    wav.writeUInt32LE(byteRate, 28);
-    wav.writeUInt16LE(channels * bitsPerSample / 8, 32);
-    wav.writeUInt16LE(bitsPerSample, 34);
-    wav.write("data", 36);
-    wav.writeUInt32LE(pcm.length, 40);
-    pcm.copy(wav, 44);
+
+    // Unary Gemini 3.8 TTS responses are already complete WAV files.
+    // Preserve those bytes exactly: wrapping a WAV file as PCM a second time
+    // corrupts the header and can damage playback near the end of the recording.
+    const isCompleteWav =
+      audioBytes.toString("ascii", 0, 4) === "RIFF" &&
+      audioBytes.toString("ascii", 8, 12) === "WAVE";
+    let wav;
+    if (isCompleteWav) {
+      const declaredSize = audioBytes.readUInt32LE(4) + 8;
+      if (declaredSize > audioBytes.length || declaredSize < 44) {
+        return res.status(502).json({ error: "Gemini बाट आएको WAV audio अपूर्ण छ। फेरि Generate गर्नुहोस्।" });
+      }
+      // Do not fade, trim, resample or rewrite the generated WAV.
+      wav = audioBytes.subarray(0, declaredSize);
+    } else {
+      // Compatibility fallback for headerless 16-bit little-endian PCM.
+      const mimeType = part?.inlineData?.mimeType || part?.inline_data?.mime_type || "";
+      const rateMatch = /(?:rate|sample-rate)\s*=\s*(\d+)/i.exec(mimeType);
+      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+      const channels = 1;
+      const bitsPerSample = 16;
+      if (![24000, 48000].includes(sampleRate) || audioBytes.length % 2 !== 0) {
+        return res.status(502).json({ error: "Gemini audio को format बुझ्न सकिएन। फेरि Generate गर्नुहोस्।" });
+      }
+      const byteRate = sampleRate * channels * bitsPerSample / 8;
+      wav = Buffer.alloc(44 + audioBytes.length);
+      wav.write("RIFF", 0);
+      wav.writeUInt32LE(36 + audioBytes.length, 4);
+      wav.write("WAVE", 8);
+      wav.write("fmt ", 12);
+      wav.writeUInt32LE(16, 16);
+      wav.writeUInt16LE(1, 20);
+      wav.writeUInt16LE(channels, 22);
+      wav.writeUInt32LE(sampleRate, 24);
+      wav.writeUInt32LE(byteRate, 28);
+      wav.writeUInt16LE(channels * bitsPerSample / 8, 32);
+      wav.writeUInt16LE(bitsPerSample, 34);
+      wav.write("data", 36);
+      wav.writeUInt32LE(audioBytes.length, 40);
+      audioBytes.copy(wav, 44);
+    }
+
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Content-Length", String(wav.length));
-    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("Cache-Control", "no-store, no-transform");
     res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.wav"');
     return res.status(200).send(wav);
   } catch (error) {

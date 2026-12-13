@@ -68,7 +68,7 @@ def main():
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
-        page.locator("#photoFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        page.locator("#mediaFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         page.wait_for_timeout(250)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
@@ -113,7 +113,7 @@ def main():
         # Mobile Photo Studio: image upload and touch-capable canvas presence.
         page = mobile.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
-        page.locator("#photoFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        page.locator("#mediaFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         page.wait_for_timeout(250)
         assert page.locator("#postCanvas").is_visible()
         assert_no_horizontal_overflow(page, "mobile thumbnail editor")
