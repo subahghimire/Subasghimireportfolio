@@ -1839,6 +1839,7 @@
           seekTo(state.trimStart);
         }
         state.isPlaying = true;
+        if (state.captionAudioUrl) { try { el.captionAudio.currentTime=Math.max(0,state.currentTime-state.trimStart); el.captionAudio.play().catch(()=>{}); } catch(_){} }
         if (state.mode === 'video') {
           el.video.play().catch(() => {
             state.isPlaying = false;
@@ -1850,6 +1851,7 @@
 
       function pausePlayback() {
         state.isPlaying = false;
+        try { el.captionAudio.pause(); } catch(_){}
         if (state.mode === 'video') {
           el.video.pause();
         }
@@ -2478,6 +2480,7 @@
             await el.video.play();
           }
 
+          if (state.captionAudioUrl) { try { el.captionAudio.currentTime=0; await el.captionAudio.play(); } catch(_){} }
           recorder.start(150);
           const exportStartPerf = performance.now();
 
@@ -2522,6 +2525,7 @@
 
       function finishExportUI() {
         state.isExporting = false;
+        try { el.captionAudio.pause(); } catch(_){}
         state.exportRecorder = null;
         el.btnStartExport.disabled = false;
         el.btnCancelExport.classList.add('hidden');
