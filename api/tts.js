@@ -108,8 +108,15 @@ export default async function handler(req, res) {
       if (response.ok) break;
       lastStatus = response.status;
       lastMessage = data?.error?.message || "Gemini TTS request असफल भयो।";
-      // Try the backup configured key for invalid-key, access, quota and transient service errors.
-      if (![400, 413].includes(response.status) && index < apiKeys.length - 1) continue;
+      // A stale/invalid primary key can be reported as HTTP 400 by the
+      // Gemini Developer API. Try the configured backup key for explicit
+      // authentication/key failures, while keeping ordinary malformed-input
+      // errors (and oversized requests) from being retried unnecessarily.
+      const keyFailure = /api.?key|invalid.?key|authentication|unauthorized|permission|access denied/i.test(lastMessage);
+      const shouldTryBackup = index < apiKeys.length - 1 &&
+        (response.status !== 400 || keyFailure) &&
+        response.status !== 413;
+      if (shouldTryBackup) continue;
       return res.status(lastStatus).json({ error: lastMessage });
     }
 
