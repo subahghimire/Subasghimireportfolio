@@ -149,6 +149,17 @@ export default async function handler(req, res) {
       return res.status(lastStatus).json({ error: lastMessage, code, requestId });
     }
 
+    // If every configured key failed before Gemini returned a JSON response,
+    // preserve the real network/timeout status instead of reporting "no audio".
+    if (!data) {
+      const code = lastStatus === 504 ? "GEMINI_TIMEOUT" : "GEMINI_NETWORK_FAILURE";
+      console.error("[tts] No response received from Gemini", {
+        requestId, lastStatus, code, model: "gemini-3.8-flash-lite-tts",
+        language, voiceName, textLength: text.length
+      });
+      return res.status(lastStatus).json({ error: lastMessage, code, requestId });
+    }
+
     const part = (data?.candidates?.[0]?.content?.parts || [])
       .find(p => p?.inlineData?.data || p?.inline_data?.data);
     const encoded = part?.inlineData?.data || part?.inline_data?.data;
