@@ -33,8 +33,11 @@ export default async function handler(req, res) {
     const style = typeof body?.style === "string" ? body.style : "bulletin";
     const languages = ["ne", "hi", "en"];
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
-    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
-    const voiceName = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr", "Kanchi"];
+    const selectedVoice = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    // Kanchi is a named youthful Nepali female preset built on Gemini Zephyr.
+    // Gemini currently exposes only its prebuilt voice IDs, not a separate Kanchi ID.
+    const voiceName = selectedVoice === "Kanchi" ? "Zephyr" : selectedVoice;
     const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
@@ -72,7 +75,8 @@ export default async function handler(req, res) {
       calm: "calm and soothing",
       serious: "serious and authoritative"
     };
-    const speechStyle = `Speak in ${languageLabel} with authentic, clear pronunciation. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
+    const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
+    const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
     let data = null;
     let lastStatus = 502;
