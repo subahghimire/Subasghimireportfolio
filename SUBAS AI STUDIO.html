@@ -297,6 +297,71 @@
       #btn-create-clip { padding-left: 9px; padding-right: 9px; }
     }
 
+
+    /* MOBILE-FIRST TOUCH WORKSPACE FIXES */
+    @media (max-width: 1023px) {
+      body { min-width: 320px; }
+      header { position: sticky; top: 0; }
+      main.flex-1 { gap: 0; }
+      #panel-stage { flex: none; }
+      #canvas-stage-container {
+        height: min(52svh, 430px);
+        min-height: 250px;
+        padding: 8px;
+      }
+      #preview-canvas {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 100% !important;
+      }
+      #panel-stage > .bg-panel.border-t { overflow: visible; }
+      #panel-stage button, #panel-inspector button, #panel-media button,
+      #panel-stage input, #panel-inspector input, #panel-media input,
+      #panel-stage select, #panel-inspector select, #panel-media select,
+      #panel-stage textarea, #panel-inspector textarea, #panel-media textarea {
+        min-height: 40px;
+      }
+      #panel-stage input[type="range"], #panel-inspector input[type="range"] {
+        min-height: 32px;
+        padding: 8px 0;
+      }
+      #panel-inspector { min-width: 0; }
+      #panel-inspector .inspector-pane:not(.hidden) {
+        min-height: 0;
+        padding: 14px 12px 28px;
+      }
+      #panel-inspector .inspector-pane > * { min-width: 0; }
+      #panel-inspector input, #panel-inspector textarea, #panel-inspector select {
+        max-width: 100%;
+      }
+      #panel-media:not(.hidden) { display: flex !important; }
+      #panel-inspector:not(.hidden) { display: flex !important; }
+      nav.grid {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        z-index: 60;
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        min-height: 64px;
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding: 4px 2px env(safe-area-inset-bottom);
+        background: rgba(18, 22, 32, .97);
+      }
+      .mobile-nav-btn { min-height: 54px; }
+      #toast-container { top: 4.25rem; right: .5rem; width: min(90vw, 22rem); }
+      #status-modal > div { max-height: calc(100svh - 2rem); }
+    }
+    @media (max-width: 420px) {
+      header { padding-left: 8px; padding-right: 8px; }
+      #btn-header-export { padding-left: 9px; padding-right: 9px; }
+      #canvas-stage-container { height: 46svh; min-height: 240px; }
+      #panel-stage .ratio-btn, #panel-stage .fit-btn {
+        padding-left: 7px; padding-right: 7px; font-size: 10px;
+      }
+      nav.grid span { font-size: 9px; }
+    }
+
   </style>
 </head>
 <body class="font-sans bg-obsidian text-slate-200 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -854,9 +919,15 @@
                 On
               </label>
             </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-[11px]"><label for="black-overlay-opacity" class="text-slate-400">Overlay Opacity</label><span id="black-overlay-value" class="font-mono text-slate-200">35%</span></div>
-              <input id="black-overlay-opacity" type="range" min="0" max="85" step="1" value="35" class="w-full accent-indigo-500" />
+            <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-2">
+              <div class="text-xs font-bold text-white">Lower-half black caption panel</div>
+              <p class="text-[10px] text-slate-400">Video ko tala ko 50% full black हुन्छ। माथि होइन, यही भागमा आफ्नो headline लेख्नुहोस्।</p>
+              <textarea id="bottom-panel-text" rows="3" maxlength="220" class="w-full px-3 py-2 rounded-lg bg-panel border border-borderSubtle text-sm font-nepali text-white" placeholder="यहाँ आफ्नो समाचारको टेक्स्ट लेख्नुहोस्..."></textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ आवाजमा सुन्नुहोस्</button>
+                <button id="bottom-panel-stop" type="button" class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">आवाज रोक्नुहोस्</button>
+              </div>
+              <p class="text-[10px] text-amber-300">Voice preview browser को उपलब्ध Nepali/English voice बाट चल्छ। यो browser speech export फाइलमा मिसिँदैन; export मा राख्न TTS audio backend चाहिन्छ।</p>
             </div>
           </div>
           <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
@@ -965,6 +1036,56 @@
               ffmpeg -i subas-ai-studio-clip.webm -c:v libx264 -preset fast -crf 20 -c:a aac -b:a 192k output.mp4
             </code>
           </div>
+
+          <!-- BACKEND EXPORT ROADMAP -->
+          <section id="export-backend-roadmap" class="rounded-xl bg-card border border-amber-500/30 p-3.5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300">
+                  <i data-lucide="server" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="text-xs font-bold text-white">Cloud Export &amp; AI Upgrades</h3>
+                  <p class="text-[10px] text-slate-400">Backend roadmap · planned, not connected yet</p>
+                </div>
+              </div>
+              <span class="shrink-0 text-[10px] px-2 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">Roadmap</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="audio-lines" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">AI Speech-to-Text</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Automatic Nepali and multilingual transcription from uploaded video audio using a Whisper-compatible service.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="film" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Server-Side FFmpeg Rendering</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">High-bitrate MP4 export with reliable processing for older and lower-powered phones.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="wand-sparkles" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Cloud AI Script &amp; Title Assistant</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Generate hooks, scripts, captions and contextual titles from the video's transcript and topic.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="cloud-upload" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Cloud Projects &amp; Social Publishing</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Sync editable projects and publish directly to YouTube Shorts and Instagram Reels after account authorization.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-2.5">
+              <p class="text-[11px] text-amber-200 font-semibold">Backend connection required</p>
+              <p class="text-[10px] text-amber-100/70 leading-relaxed mt-1">These upgrades need secure server endpoints, background processing, storage and authorized API credentials. Current browser-based export remains available; no cloud feature is represented as active.</p>
+            </div>
+          </section>
         </div>
 
         <!-- ===== TAB 4: MVP STATUS (WORKING VS BACKEND NEEDED) ===== -->
@@ -1071,7 +1192,8 @@
           bgStyle: 'pill',    // 'pill' | 'outline' | 'none'
         },
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
-        blackOverlay: { enabled:false, opacity:0.35 },
+        blackOverlay: { enabled:true, opacity:1 },
+        bottomPanelText: '',
 
         // Export
         exportRes: 720,
@@ -1476,14 +1598,34 @@
           }
         }
 
-        // Apply the black overlay to footage only; subtitles and motion graphics stay crisp.
-        if (state.blackOverlay.enabled && state.blackOverlay.opacity > 0) {
-          targetCtx.save();
-          targetCtx.globalAlpha = state.blackOverlay.opacity;
-          targetCtx.fillStyle = '#000000';
-          targetCtx.fillRect(0, 0, targetW, targetH);
-          targetCtx.restore();
+        // Full-width solid black lower-half caption panel, included in preview and export.
+        targetCtx.save();
+        targetCtx.fillStyle = '#000000';
+        targetCtx.fillRect(0, targetH * 0.5, targetW, targetH * 0.5);
+        const caption = (state.bottomPanelText || '').trim();
+        if (caption) {
+          const maxWidth = targetW * 0.84;
+          const fontSize = Math.max(22, Math.round(targetW * 0.045));
+          targetCtx.fillStyle = '#ffffff';
+          targetCtx.textAlign = 'center';
+          targetCtx.textBaseline = 'middle';
+          targetCtx.font = '700 ' + fontSize + 'px "Noto Sans Devanagari", sans-serif';
+          const words = caption.split(/\\s+/);
+          const lines = [];
+          let line = '';
+          for (const word of words) {
+            const test = line ? line + ' ' + word : word;
+            if (targetCtx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+            else line = test;
+          }
+          if (line) lines.push(line);
+          const lineHeight = fontSize * 1.35;
+          const maxLines = Math.max(1, Math.floor((targetH * 0.38) / lineHeight));
+          const visibleLines = lines.slice(0, maxLines);
+          const centerY = targetH * 0.75;
+          visibleLines.forEach((txt, idx) => targetCtx.fillText(txt, targetW / 2, centerY + (idx - (visibleLines.length - 1) / 2) * lineHeight, maxWidth));
         }
+        targetCtx.restore();
 
         // Draw Burned-in Subtitles
         drawSubtitlesOnCanvas(targetCtx, targetW, targetH, currentTimeSec);
@@ -2376,21 +2518,9 @@
             </ul>
           </div>
 
-          <!-- NEEDS BACKEND -->
-          <div class="rounded-xl bg-amber-950/25 border border-amber-500/30 p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                <i data-lucide="server" class="w-4 h-4"></i>
-                <span>NEEDS BACKEND (Future Upgrade)</span>
-              </span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Roadmap</span>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Automatic AI Speech-to-Text from Video Audio (e.g., Open-Source Whisper API)</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Server-Side FFmpeg High-Bitrate MP4 Rendering across all older devices</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Cloud LLM Script, Hook &amp; Contextual Title Generation</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Cloud Project Sync &amp; Direct YouTube Shorts / Instagram Reels Publishing</span></li>
-            </ul>
+          <div class="rounded-xl bg-obsidian border border-borderSubtle p-3 space-y-1.5">
+            <p class="text-xs font-semibold text-slate-200">Backend upgrades moved to Export</p>
+            <p class="text-[11px] leading-relaxed text-slate-400">Open the Export tab to view the planned cloud processing, AI transcription, project sync and publishing upgrades.</p>
           </div>
         `;
         el.statusTabContent.innerHTML = html;
@@ -2465,6 +2595,28 @@
           state.blackOverlay.opacity = Number(blackOverlayOpacity.value) / 100;
           redrawOverlayPreview();
         });
+
+        // Editable lower-third caption panel and browser voice preview.
+        const bottomText = document.getElementById('bottom-panel-text');
+        const speakText = document.getElementById('bottom-panel-speak');
+        const stopSpeech = document.getElementById('bottom-panel-stop');
+        bottomText?.addEventListener('input', () => {
+          state.bottomPanelText = bottomText.value;
+          if (!state.isPlaying && !state.isExporting && el.canvas) {
+            drawFrameToTarget(el.canvas.getContext('2d'), el.canvas.width, el.canvas.height, state.currentTime);
+          }
+        });
+        speakText?.addEventListener('click', () => {
+          const text = (bottomText?.value || '').trim();
+          if (!text) { showToast('पहिले टेक्स्ट लेख्नुहोस्।', 'warn'); return; }
+          if (!('speechSynthesis' in window)) { showToast('यो browser मा Text-to-Speech उपलब्ध छैन।', 'error'); return; }
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = /[\\u0900-\\u097F]/.test(text) ? 'ne-NP' : 'en-US';
+          utterance.rate = 0.94;
+          window.speechSynthesis.speak(utterance);
+        });
+        stopSpeech?.addEventListener('click', () => window.speechSynthesis?.cancel());
 
         // Upload & Drag/Drop
         el.dropZone.addEventListener('click', () => el.fileInput.click());
