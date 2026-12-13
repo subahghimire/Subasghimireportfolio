@@ -2529,7 +2529,8 @@
             el.exportProgressBar.style.width = `${pct.toFixed(1)}%`;
             el.exportProgressPct.textContent = `${Math.round(pct)}%`;
 
-            state.mediaTimeline.forEach(asset=>{if(asset.type==='video'&&asset.element){const active=curT>=asset.start&&curT<asset.start+asset.duration;if(active){if(!asset._exportActive){try{asset.element.currentTime=Math.max(0,curT-asset.start);asset.element.play().catch(()=>{});}catch(_){}asset._exportActive=true;}}else{asset.element.pause();asset._exportActive=false;}}});\n            // Draw to export canvas AND mirror to preview canvas
+            state.mediaTimeline.forEach(asset=>{if(asset.type==='video'&&asset.element){const active=curT>=asset.start&&curT<asset.start+asset.duration;if(active){if(!asset._exportActive){try{asset.element.currentTime=Math.max(0,curT-asset.start);asset.element.play().catch(()=>{});}catch(_){}asset._exportActive=true;}}else{asset.element.pause();asset._exportActive=false;}}});
+            // Draw to export canvas AND mirror to preview canvas
             drawFrameToTarget(expCtx, dims.width, dims.height, curT);
             drawFrameToTarget(ctx, el.canvas.width, el.canvas.height, curT);
 
