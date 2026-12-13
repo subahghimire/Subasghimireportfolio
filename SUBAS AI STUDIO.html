@@ -1947,7 +1947,6 @@
         state.trimStart = 0;
         state.trimEnd = state.duration;
         state.activeClipId = null;
-        renderLayerTimeline();
 
         // Update UI elements
         el.stageEmpty.classList.add('hidden');
@@ -2889,6 +2888,7 @@
         renderLayerTimeline();
 
         // Upload & Drag/Drop
+        el.video.addEventListener('loadeddata',()=>renderLayerTimeline());
         el.dropZone.addEventListener('click', () => el.fileInput.click());
         el.btnStageUpload.addEventListener('click', () => el.fileInput.click());
         el.fileInput.addEventListener('change', (e) => {
@@ -2915,8 +2915,8 @@
         });
 
         // Demo Loaders
-        el.btnLoadDemo.addEventListener('click', loadDemoVideo);
-        el.btnStageDemo.addEventListener('click', loadDemoVideo);
+        el.btnLoadDemo.addEventListener('click', () => { loadDemoVideo(); renderLayerTimeline(); });
+        el.btnStageDemo.addEventListener('click', () => { loadDemoVideo(); renderLayerTimeline(); });
 
         // Aspect Ratio Switcher
         document.querySelectorAll('.ratio-btn').forEach(btn => {
