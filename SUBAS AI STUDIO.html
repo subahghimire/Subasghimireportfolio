@@ -162,10 +162,13 @@
         overflow: hidden;
         order: 3 !important;
       }
-      #panel-inspector > .inspector-pane:not(.hidden) {
+      #panel-inspector > .flex-1.overflow-y-auto {
         min-height: 0;
         overflow-y: auto;
         overscroll-behavior: contain;
+      }
+      #panel-inspector .inspector-pane:not(.hidden) {
+        min-height: 0;
         padding: 16px;
       }
     }
@@ -230,7 +233,14 @@
         border-left: 0;
         order: 2 !important;
       }
-      #panel-inspector > .inspector-pane:not(.hidden) {
+      #panel-inspector > .flex-1.overflow-y-auto {
+        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+      }
+      #panel-inspector .inspector-pane:not(.hidden) {
         display: block;
         width: 100%;
         min-height: 45vh;
