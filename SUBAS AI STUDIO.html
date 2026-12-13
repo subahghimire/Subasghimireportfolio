@@ -1237,6 +1237,7 @@
         bottomPanelStart: 0,
         bottomPanelDuration: 9999,
         captionAudioStart: 0,
+        captionAudioTrack: 'A1',
         baseVideoStart: 0,
 
         // Export
@@ -1860,6 +1861,13 @@
               state.currentTime = state.trimStart;
             }
           }
+          if(state.captionAudioUrl && state.isPlaying){
+            const audioEnd=state.captionAudioStart+(Number.isFinite(el.captionAudio.duration)?el.captionAudio.duration:999999);
+            if(state.currentTime>=state.captionAudioStart && state.currentTime<audioEnd){
+              const desired=Math.max(0,state.currentTime-state.captionAudioStart);
+              if(el.captionAudio.paused){try{el.captionAudio.currentTime=desired;el.captionAudio.play().catch(()=>{});}catch(_){}}
+            }else if(!el.captionAudio.paused){el.captionAudio.pause();}
+          }
           updateTimelineUI();
         }
 
@@ -1887,7 +1895,6 @@
           seekTo(state.trimStart);
         }
         state.isPlaying = true;
-        if (state.captionAudioUrl) { try { el.captionAudio.currentTime=Math.max(0,state.currentTime-state.trimStart); el.captionAudio.play().catch(()=>{}); } catch(_){} }
         if (state.mode === 'video') {
           el.video.play().catch(() => {
             state.isPlaying = false;
@@ -1940,6 +1947,7 @@
         state.trimStart = 0;
         state.trimEnd = state.duration;
         state.activeClipId = null;
+        renderLayerTimeline();
 
         // Update UI elements
         el.stageEmpty.classList.add('hidden');
@@ -2528,7 +2536,7 @@
             await el.video.play();
           }
 
-          if (state.captionAudioUrl) { try { el.captionAudio.currentTime=0; await el.captionAudio.play(); } catch(_){} }
+          if (state.captionAudioUrl && state.captionAudioStart <= state.trimStart) { try { el.captionAudio.currentTime=Math.max(0,state.trimStart-state.captionAudioStart); await el.captionAudio.play(); } catch(_){} }
           recorder.start(150);
           const exportStartPerf = performance.now();
 
@@ -2762,8 +2770,8 @@
             lane.style.backgroundImage='repeating-linear-gradient(90deg,rgba(148,163,184,.12) 0,rgba(148,163,184,.12) 1px,transparent 1px,transparent 10%)';
             const clips=[];
             if(track.id==='V1'&&state.mode==='video'&&state.duration>0)clips.push({id:'base-video',title:'Source video',start:state.baseVideoStart||0,duration:Math.max(1,state.duration-(state.baseVideoStart||0)),color:'#0e7490'});
-            if(track.id==='V2')state.mediaTimeline.forEach(a=>clips.push({id:a.id,title:a.title,start:a.start,duration:a.duration,color:a.type==='video'?'#4f46e5':'#6366f1'}));
-            if(track.id==='A1'&&state.captionAudioUrl)clips.push({id:'audio-track',title:state.captionAudioName||'Uploaded audio',start:state.captionAudioStart||0,duration:Number.isFinite(el.captionAudio.duration)?Math.max(1,el.captionAudio.duration):Math.max(5,state.duration||5),color:'#047857'});
+            if(['V1','V2'].includes(track.id))state.mediaTimeline.filter(a=>(a.track||'V2')===track.id).forEach(a=>clips.push({id:a.id,title:a.title,start:a.start,duration:a.duration,color:a.type==='video'?'#4f46e5':'#6366f1'}));
+            if(track.id===state.captionAudioTrack&&state.captionAudioUrl)clips.push({id:'audio-track',title:state.captionAudioName||'Uploaded audio',start:state.captionAudioStart||0,duration:Number.isFinite(el.captionAudio.duration)?Math.max(1,el.captionAudio.duration):Math.max(5,state.duration||5),color:'#047857'});
             if(track.id==='T1'&&(state.bottomPanelText||'').trim())clips.push({id:'text-overlay',title:'Text / Caption',start:state.bottomPanelStart||0,duration:state.bottomPanelDuration||Math.max(5,state.duration||5),color:'#a21caf'});
             clips.forEach(clip=>{
               const node=document.createElement('div');
@@ -2791,7 +2799,7 @@
               else {const a=state.mediaTimeline.find(x=>x.id===id);if(a)item={start:a.start};}
               if(!item)return;
               drag={id,pointerId:e.pointerId,x:e.clientX,start:item.start,span:timelineSpan(),width:layerTimeline.getBoundingClientRect().width,track:clip.dataset.track};
-              try{clip.setPointerCapture(e.pointerId);}catch(_){}
+              try{layerTimeline.setPointerCapture(e.pointerId);}catch(_){}
               e.preventDefault();
             });
             layerTimeline.addEventListener('pointermove',e=>{
@@ -2801,9 +2809,14 @@
               const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.multi-track-row');
               const track=hit?.dataset.track||drag.track;
               if(drag.id==='base-video')state.baseVideoStart=next;
-              else if(drag.id==='audio-track')state.captionAudioStart=next;
-              else if(drag.id==='text-overlay')state.bottomPanelStart=next;
-              else {const a=state.mediaTimeline.find(x=>x.id===drag.id);if(a)a.start=next;}
+              else if(drag.id==='audio-track'){
+                state.captionAudioStart=next;
+                if(['A1','A2'].includes(track))state.captionAudioTrack=track;
+              } else if(drag.id==='text-overlay')state.bottomPanelStart=next;
+              else {
+                const a=state.mediaTimeline.find(x=>x.id===drag.id);
+                if(a){a.start=next;if(['V1','V2'].includes(track))a.track=track;}
+              }
               renderLayerTimeline();
             });
             const finish=()=>{if(!drag)return;drag=null;redrawCaption();};
