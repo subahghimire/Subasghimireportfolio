@@ -33,8 +33,11 @@ export default async function handler(req, res) {
     const style = typeof body?.style === "string" ? body.style : "bulletin";
     const languages = ["ne", "hi", "en"];
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
-    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
-    const voiceName = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr", "Kanchi"];
+    const selectedVoice = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    // Kanchi is a named youthful Nepali female preset built on Gemini Zephyr.
+    // Gemini currently exposes only its prebuilt voice IDs, not a separate Kanchi ID.
+    const voiceName = selectedVoice === "Kanchi" ? "Zephyr" : selectedVoice;
     const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
@@ -45,6 +48,35 @@ export default async function handler(req, res) {
     // Send only the exact script supplied by the user. No narration instructions
     // or helper phrases are prepended, so the generated speech stays verbatim.
     const spokenScript = text;
+    // Gemini TTS detects the spoken language from the supplied transcript.
+    // Use turn-level speech metadata for accent, newsroom delivery and emotion;
+    // keep the transcript itself verbatim so no instructions are spoken aloud.
+    const languageLabel = { ne: "Nepali (Nepal)", hi: "Hindi", en: "English" }[language];
+    const deliveryByStyle = {
+      bulletin: "professional broadcast news bulletin, clear diction and steady pacing",
+      breaking: "urgent breaking-news bulletin, firm projection and crisp pacing",
+      headline: "concise headline delivery, confident and direct",
+      detailed: "measured news report, articulate and informative",
+      documentary: "calm documentary narration, expressive but restrained"
+    };
+    const emotionByStyle = {
+      neutral: "natural and neutral",
+      sad: "sad and subdued",
+      emotional: "warm and emotional",
+      crying: "tearful and trembling",
+      comedy: "light and comedic",
+      happy: "bright and happy",
+      angry: "angry and forceful",
+      romantic: "gentle and affectionate",
+      motivational: "inspiring and motivational",
+      suspense: "tense and suspenseful",
+      whisper: "soft whisper",
+      energetic: "energetic and lively",
+      calm: "calm and soothing",
+      serious: "serious and authoritative"
+    };
+    const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
+    const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
     let data = null;
     let lastStatus = 502;
@@ -58,7 +90,7 @@ export default async function handler(req, res) {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: spokenScript }] }],
+              contents: [{ parts: [{ text: spokenScript, speechMetadata: { style: speechStyle } }] }],
               generationConfig: {
                 responseModalities: ["AUDIO"],
                 speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
