@@ -68,3 +68,10 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(32,113,104,.22),transpa
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
+/* Keep every Creator Tools destination reachable on narrow screens. */
+@media(max-width:560px){
+  body>header nav,.tool-wrap~header nav{min-height:0;display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:10px}
+  .navlinks{display:flex!important;order:3;width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .navlinks a,.navlinks a:not(:last-child){display:inline-flex!important;font-size:10px;line-height:1.4}
+  .brand{font-size:12px}
+}
