@@ -1,3 +1,5 @@
-fastapi>=0.110
-uvicorn[standard]>=0.27
-python-multipart>=0.0.9
+flask
+moviepy==1.0.3
+numpy
+imageio-ffmpeg
+gunicorn
