@@ -85,22 +85,22 @@ export default async function handler(req, res) {
       let response;
       try {
         response = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
           {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
             body: JSON.stringify({
-              model: "gemini-3.8-flash-lite-tts",
-              input: [{
-                type: "user_input",
-                content: [{
-                  type: "text",
+              contents: [{
+                role: "user",
+                parts: [{
                   text: spokenScript,
-                  annotations: [{ type: "speech_metadata", style: speechStyle }]
+                  speechMetadata: { style: speechStyle }
                 }]
               }],
-              response_format: { type: "audio" },
-              generation_config: { speech_config: [{ voice: voiceName }] }
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: { voiceConfig: { voice: voiceName } }
+              }
             }),
             signal: AbortSignal.timeout(42000)
           }
@@ -126,17 +126,17 @@ export default async function handler(req, res) {
       return res.status(lastStatus).json({ error: lastMessage });
     }
 
-    const audioOutput = (data?.steps || [])
-      .flatMap(step => step?.content || [])
-      .filter(item => item?.type === "audio" && item?.data)
-      .at(-1);
-    // Keep a compatibility fallback for older generateContent-shaped responses.
-    const legacyPart = (data?.candidates?.[0]?.content?.parts || [])
+    const part = (data?.candidates?.[0]?.content?.parts || [])
       .find(p => p?.inlineData?.data || p?.inline_data?.data);
-    const encoded = audioOutput?.data || legacyPart?.inlineData?.data || legacyPart?.inline_data?.data;
+    const encoded = part?.inlineData?.data || part?.inline_data?.data;
     if (!encoded) {
+      const blockReason = data?.promptFeedback?.blockReason;
       const apiMessage = data?.error?.message || data?.message;
-      return res.status(502).json({ error: apiMessage || "Gemini TTS ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।" });
+      return res.status(502).json({
+        error: apiMessage || (blockReason
+          ? "Gemini ले यो text audio मा बदल्न अस्वीकार गर्‍यो: " + blockReason
+          : "Gemini TTS ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।")
+      });
     }
 
     const audioBytes = Buffer.from(encoded, "base64");
