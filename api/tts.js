@@ -17,11 +17,16 @@ export default async function handler(req, res) {
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
+  const requestId = `tts-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  res.setHeader("X-Request-Id", requestId);
   const apiKeys = [...new Set([
     process.env.GEMINI_API_KEY,
     process.env.SUBAS_ASSISTANCE
   ].map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
-  if (!apiKeys.length) return res.status(503).json({ error: "Vercel मा GEMINI_API_KEY वा SUBAS_ASSISTANCE configure गरिएको छैन।" });
+  if (!apiKeys.length) {
+    console.error("[tts] API key configuration missing", { requestId, model: "gemini-3.8-flash-lite-tts" });
+    return res.status(503).json({ error: "Vercel मा GEMINI_API_KEY वा SUBAS_ASSISTANCE configure गरिएको छैन।", code: "TTS_API_KEY_MISSING", requestId });
+  }
 
   try {
     let body = req.body;
@@ -108,12 +113,23 @@ export default async function handler(req, res) {
       } catch (error) {
         lastStatus = error?.name === "TimeoutError" ? 504 : 502;
         lastMessage = error?.name === "TimeoutError" ? "Audio बनाउन धेरै समय लाग्यो। छोटो script राखेर फेरि प्रयास गर्नुहोस्।" : "Gemini सेवा सँग जडान हुन सकेन।";
+        console.error("[tts] Gemini network failure", {
+          requestId, keySlot: index === 0 ? "primary" : "backup",
+          errorName: error?.name || "Error", model: "gemini-3.8-flash-lite-tts",
+          language, voiceName, textLength: text.length
+        });
         continue;
       }
       data = await response.json().catch(() => ({}));
       if (response.ok) break;
       lastStatus = response.status;
       lastMessage = data?.error?.message || "Gemini TTS request असफल भयो।";
+      console.error("[tts] Gemini API rejected request", {
+        requestId, keySlot: index === 0 ? "primary" : "backup",
+        httpStatus: response.status, googleStatus: data?.error?.status || null,
+        googleCode: data?.error?.code || null, message: String(lastMessage).slice(0, 500),
+        model: "gemini-3.8-flash-lite-tts", language, voiceName, textLength: text.length
+      });
       // A stale/invalid primary key can be reported as HTTP 400 by the
       // Gemini Developer API. Try the configured backup key for explicit
       // authentication/key failures, while keeping ordinary malformed-input
@@ -123,7 +139,14 @@ export default async function handler(req, res) {
         (response.status !== 400 || keyFailure) &&
         response.status !== 413;
       if (shouldTryBackup) continue;
-      return res.status(lastStatus).json({ error: lastMessage });
+      const lowerMessage = String(lastMessage).toLowerCase();
+      const code = lastStatus === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT"
+        : (lastStatus === 401 || lastStatus === 403 || /api.?key|invalid.?key|authentication|unauthorized|permission|access denied/.test(lowerMessage)) ? "GEMINI_AUTH_OR_PERMISSION"
+        : lastStatus === 404 ? "GEMINI_MODEL_OR_ENDPOINT_NOT_FOUND"
+        : lastStatus === 400 ? "GEMINI_BAD_REQUEST"
+        : lastStatus === 504 ? "GEMINI_TIMEOUT"
+        : "GEMINI_REQUEST_FAILED";
+      return res.status(lastStatus).json({ error: lastMessage, code, requestId });
     }
 
     const part = (data?.candidates?.[0]?.content?.parts || [])
@@ -132,10 +155,18 @@ export default async function handler(req, res) {
     if (!encoded) {
       const blockReason = data?.promptFeedback?.blockReason;
       const apiMessage = data?.error?.message || data?.message;
+      console.error("[tts] Gemini response contained no audio", {
+        requestId, model: "gemini-3.8-flash-lite-tts",
+        blockReason: blockReason || null,
+        finishReason: data?.candidates?.[0]?.finishReason || null,
+        candidateCount: data?.candidates?.length || 0,
+        language, voiceName, textLength: text.length
+      });
       return res.status(502).json({
         error: apiMessage || (blockReason
           ? "Gemini ले यो text audio मा बदल्न अस्वीकार गर्‍यो: " + blockReason
-          : "Gemini TTS ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।")
+          : "Gemini TTS ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।"),
+        code: "GEMINI_NO_AUDIO", requestId
       });
     }
 
@@ -186,13 +217,26 @@ export default async function handler(req, res) {
       audioBytes.copy(wav, 44);
     }
 
+    console.info("[tts] Audio generated successfully", {
+      requestId, model: "gemini-3.8-flash-lite-tts",
+      bytes: wav.length, wav: true, voiceName, language,
+      durationMs: Date.now() - Number.parseInt(requestId.split("-")[1], 36)
+    });
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Content-Length", String(wav.length));
     res.setHeader("Cache-Control", "no-store, no-transform");
     res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.wav"');
     return res.status(200).send(wav);
   } catch (error) {
-    console.error("Gemini TTS error:", error);
-    return res.status(500).json({ error: error?.name === "TimeoutError" ? "Audio बनाउन समय लाग्यो। छोटो text राखेर प्रयास गर्नुहोस्।" : "Audio बनाउन सकिएन। API key, model access र quota जाँच गर्नुहोस्।" });
+    console.error("[tts] Unhandled TTS failure", {
+      requestId, errorName: error?.name || "Error",
+      message: String(error?.message || "unknown").slice(0, 500),
+      model: "gemini-3.8-flash-lite-tts"
+    });
+    return res.status(500).json({
+      error: error?.name === "TimeoutError" ? "Audio बनाउन समय लाग्यो। छोटो text राखेर प्रयास गर्नुहोस्।" : "Audio बनाउन सकिएन। Vercel runtime log मा request ID सहित कारण टिपिएको छ।",
+      code: error?.name === "TimeoutError" ? "GEMINI_TIMEOUT" : "TTS_INTERNAL_ERROR",
+      requestId
+    });
   }
 }
