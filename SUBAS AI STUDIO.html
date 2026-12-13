@@ -367,7 +367,7 @@
 <body class="font-sans bg-obsidian text-slate-200 min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
   <!-- Hidden Native Video Element for Decoding Local Uploads -->
-  <video id="source-video" class="hidden" playsinline crossorigin="anonymous" preload="auto"></video>
+  <video id="source-video" class="hidden" playsinline crossorigin="anonymous" preload="auto"></video>\n  <audio id="caption-audio" class="hidden" preload="auto"></audio>
 
   <!-- ==================== TOP HEADER BAR ==================== -->
   <header class="sticky top-0 z-40 h-14 bg-panel/95 backdrop-blur-md border-b border-borderSubtle px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0">
@@ -919,15 +919,29 @@
                 On
               </label>
             </div>
-            <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-2">
-              <div class="text-xs font-bold text-white">Lower-half black caption panel</div>
-              <p class="text-[10px] text-slate-400">Video ko tala ko 50% full black हुन्छ। माथि होइन, यही भागमा आफ्नो headline लेख्नुहोस्।</p>
-              <textarea id="bottom-panel-text" rows="3" maxlength="220" class="w-full px-3 py-2 rounded-lg bg-panel border border-borderSubtle text-sm font-nepali text-white" placeholder="यहाँ आफ्नो समाचारको टेक्स्ट लेख्नुहोस्..."></textarea>
+            <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-3">
+              <div class="text-xs font-bold text-white">Gradient Caption Overlay</div>
+              <p class="text-[10px] text-slate-400">तलको ३०% भागमा हल्का gradient; पूरा कालो block होइन।</p>
+              <textarea id="bottom-panel-text" rows="3" maxlength="500" class="w-full px-3 py-2 rounded-lg bg-panel border border-borderSubtle text-sm font-nepali text-white" placeholder="यहाँ आफ्नो समाचारको टेक्स्ट लेख्नुहोस्..."></textarea>
               <div class="grid grid-cols-2 gap-2">
-                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ आवाजमा सुन्नुहोस्</button>
+                <label class="text-[10px] text-slate-400">Text alignment<select id="bottom-panel-align" class="mt-1 w-full px-2 py-2 rounded-lg bg-panel border border-borderSubtle text-xs text-white"><option value="left">Left</option><option value="center" selected>Center</option><option value="right">Right</option></select></label>
+                <label class="text-[10px] text-slate-400">Text size<select id="bottom-panel-size" class="mt-1 w-full px-2 py-2 rounded-lg bg-panel border border-borderSubtle text-xs text-white"><option value="0.034">Small</option><option value="0.042" selected>Medium</option><option value="0.052">Large</option></select></label>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="bottom-panel-speak" type="button" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">▶ Text सुनाउनुहोस्</button>
                 <button id="bottom-panel-stop" type="button" class="py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold">आवाज रोक्नुहोस्</button>
               </div>
-              <p class="text-[10px] text-amber-300">Voice preview browser को उपलब्ध Nepali/English voice बाट चल्छ। यो browser speech export फाइलमा मिसिँदैन; export मा राख्न TTS audio backend चाहिन्छ।</p>
+              <div class="border-t border-borderSubtle pt-3 space-y-2">
+                <div class="text-xs font-bold text-white">Use your own voice / audio</div>
+                <input id="caption-audio-file" type="file" accept="audio/*" class="block w-full text-xs text-slate-300" />
+                <p id="caption-audio-status" class="text-[10px] text-slate-400">Audio file upload गरेपछि preview र exported video मा त्यही audio track जोडिन्छ।</p>
+              </div>
+            </div>
+            <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-2">
+              <div class="text-xs font-bold text-white">Search photos &amp; videos</div>
+              <div class="flex gap-2"><input id="media-search-query" class="min-w-0 flex-1 px-2 py-2 rounded-lg bg-panel border border-borderSubtle text-xs text-white" placeholder="Place / topic खोज्नुहोस्..." /><button id="media-search-btn" class="px-3 rounded-lg bg-cyan-600 text-white text-xs font-bold" type="button">Search</button></div>
+              <div id="media-search-results" class="grid grid-cols-2 gap-2 text-[10px] text-slate-400">Wikimedia Commons मा free-use media खोज्नुहोस्।</div>
+              <p class="text-[10px] text-slate-500">Search results Wikimedia Commons बाट आउँछन्; license/attribution प्रत्येक file मा जाँच्नुहोस्।</p>
             </div>
           </div>
           <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
@@ -1194,6 +1208,11 @@
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
         blackOverlay: { enabled:true, opacity:1 },
         bottomPanelText: '',
+        bottomPanelAlign: 'center',
+        bottomPanelSize: 0.042,
+        captionAudioUrl: null,
+        captionAudioName: '',
+        overlayImage: null,
 
         // Export
         exportRes: 720,
@@ -1215,7 +1234,7 @@
        * 2. DOM REFERENCES
        * ===================================================================== */
       const el = {
-        video: document.getElementById('source-video'),
+        video: document.getElementById('source-video'),\n        captionAudio: document.getElementById('caption-audio'),
         canvas: document.getElementById('preview-canvas'),
         stageEmpty: document.getElementById('stage-empty-overlay'),
         stageRecBadge: document.getElementById('stage-recording-badge'),
@@ -1598,16 +1617,24 @@
           }
         }
 
-        // Full-width solid black lower-half caption panel, included in preview and export.
-        targetCtx.save();
-        targetCtx.fillStyle = '#000000';
-        targetCtx.fillRect(0, targetH * 0.5, targetW, targetH * 0.5);
+        // 30% lower gradient caption panel with adjustable alignment and uploaded image layer.
+        if (state.overlayImage && state.overlayImage.complete && state.overlayImage.naturalWidth) {
+          const iw=targetW*0.34, ih=iw*state.overlayImage.naturalHeight/state.overlayImage.naturalWidth;
+          targetCtx.drawImage(state.overlayImage,targetW-iw-18,18,iw,Math.min(ih,targetH*0.28));
+        }
+        const panelTop = targetH * 0.70;
+        const gradient = targetCtx.createLinearGradient(0, panelTop-targetH*0.06, 0, targetH);
+        gradient.addColorStop(0, 'rgba(0,0,0,0)');
+        gradient.addColorStop(0.22, 'rgba(0,0,0,0.28)');
+        gradient.addColorStop(1, 'rgba(0,0,0,0.88)');
+        targetCtx.fillStyle = gradient;
+        targetCtx.fillRect(0, panelTop-targetH*0.06, targetW, targetH-panelTop+targetH*0.06);
         const caption = (state.bottomPanelText || '').trim();
         if (caption) {
-          const maxWidth = targetW * 0.84;
-          const fontSize = Math.max(22, Math.round(targetW * 0.045));
+          const maxWidth = targetW * 0.86;
+          const fontSize = Math.max(20, Math.round(targetW * state.bottomPanelSize));
           targetCtx.fillStyle = '#ffffff';
-          targetCtx.textAlign = 'center';
+          targetCtx.textAlign = state.bottomPanelAlign || 'center';
           targetCtx.textBaseline = 'middle';
           targetCtx.font = '700 ' + fontSize + 'px "Noto Sans Devanagari", sans-serif';
           const words = caption.split(/\\s+/);
@@ -1619,13 +1646,12 @@
             else line = test;
           }
           if (line) lines.push(line);
-          const lineHeight = fontSize * 1.35;
-          const maxLines = Math.max(1, Math.floor((targetH * 0.38) / lineHeight));
-          const visibleLines = lines.slice(0, maxLines);
-          const centerY = targetH * 0.75;
-          visibleLines.forEach((txt, idx) => targetCtx.fillText(txt, targetW / 2, centerY + (idx - (visibleLines.length - 1) / 2) * lineHeight, maxWidth));
+          const lineHeight = fontSize * 1.28;
+          const visibleLines = lines.slice(0, Math.max(1, Math.floor((targetH * 0.25) / lineHeight)));
+          const centerY = targetH * 0.84;
+          const textX = state.bottomPanelAlign === 'left' ? targetW*0.08 : state.bottomPanelAlign === 'right' ? targetW*0.92 : targetW/2;
+          visibleLines.forEach((txt, idx) => targetCtx.fillText(txt, textX, centerY + (idx-(visibleLines.length-1)/2)*lineHeight, maxWidth));
         }
-        targetCtx.restore();
 
         // Draw Burned-in Subtitles
         drawSubtitlesOnCanvas(targetCtx, targetW, targetH, currentTimeSec);
@@ -2375,6 +2401,15 @@
             }
           }
 
+          // Add the user's uploaded narration/music file to the exported video stream.
+          if (state.captionAudioUrl) {
+            try {
+              el.captionAudio.pause();
+              el.captionAudio.currentTime = 0;
+              const aStream = el.captionAudio.captureStream ? el.captionAudio.captureStream() : (el.captionAudio.mozCaptureStream ? el.captionAudio.mozCaptureStream() : null);
+              if (aStream) aStream.getAudioTracks().forEach(track => combinedTracks.push(track));
+            } catch (_) {}
+          }
           const finalStream = new MediaStream(combinedTracks);
           const options = state.detectedMime ? { mimeType: state.detectedMime, videoBitsPerSecond: state.exportRes === 1080 ? 5000000 : 2800000 } : {};
           const recorder = new MediaRecorder(finalStream, options);
@@ -2617,6 +2652,48 @@
           window.speechSynthesis.speak(utterance);
         });
         stopSpeech?.addEventListener('click', () => window.speechSynthesis?.cancel());
+        const captionAlign = document.getElementById('bottom-panel-align');
+        const captionSize = document.getElementById('bottom-panel-size');
+        captionAlign?.addEventListener('change', () => { state.bottomPanelAlign=captionAlign.value; redrawCaption(); });
+        captionSize?.addEventListener('change', () => { state.bottomPanelSize=Number(captionSize.value)||0.042; redrawCaption(); });
+        const redrawCaption = () => { if (!state.isPlaying && !state.isExporting && el.canvas) drawFrameToTarget(el.canvas.getContext('2d'),el.canvas.width,el.canvas.height,state.currentTime); };
+        document.getElementById('caption-audio-file')?.addEventListener('change', e => {
+          const file=e.target.files?.[0]; if(!file) return;
+          if(state.captionAudioUrl) URL.revokeObjectURL(state.captionAudioUrl);
+          state.captionAudioUrl=URL.createObjectURL(file); state.captionAudioName=file.name;
+          el.captionAudio.src=state.captionAudioUrl; el.captionAudio.load();
+          document.getElementById('caption-audio-status').textContent='Loaded: '+file.name+' • Preview र export मा जोडिनेछ।';
+          showToast('Audio loaded. Play गरेर sync जाँच्नुहोस्।','success');
+        });
+        const mediaSearchBtn=document.getElementById('media-search-btn');
+        const mediaSearchQuery=document.getElementById('media-search-query');
+        const mediaResults=document.getElementById('media-search-results');
+        const runMediaSearch=async()=>{
+          const q=(mediaSearchQuery?.value||'').trim(); if(!q){showToast('Search keyword लेख्नुहोस्।','warn');return;}
+          mediaResults.textContent='Searching Wikimedia Commons…';
+          try{
+            const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filemime:image OR filemime:video')+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=240&format=json&origin=*';
+            const data=await (await fetch(api)).json();
+            const pages=Object.values(data.query?.pages||{});
+            mediaResults.innerHTML='';
+            pages.forEach(p=>{
+              const info=p.imageinfo?.[0]; if(!info)return;
+              const isVideo=(info.mime||'').startsWith('video/');
+              const card=document.createElement('button'); card.type='button';
+              card.className='rounded-lg overflow-hidden border border-borderSubtle bg-panel text-left';
+              if(!isVideo && info.thumburl){const img=document.createElement('img');img.src=info.thumburl;img.alt=p.title;img.className='w-full h-20 object-cover';card.appendChild(img);}
+              const label=document.createElement('span');label.className='block p-2 text-[10px] text-slate-200';label.textContent=(isVideo?'▶ VIDEO • ':'PHOTO • ')+p.title.replace(/^File:/,'').slice(0,55);card.appendChild(label);
+              card.addEventListener('click',async()=>{
+                if(isVideo){window.open(info.url,'_blank','noopener');showToast('Video source नयाँ tab मा खुल्यो; download गरेर upload गर्न सक्नुहुन्छ।','info');return;}
+                const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{state.overlayImage=im;redrawCaption();showToast('Photo preview मा थपियो; export मा पनि देखिन्छ।','success');};im.onerror=()=>showToast('यो photo load भएन।','error');im.src=info.thumburl||info.url;
+              });
+              mediaResults.appendChild(card);
+            });
+            if(!pages.length)mediaResults.textContent='No results found.';
+          }catch(err){mediaResults.textContent='Search failed. फेरि प्रयास गर्नुहोस्।';}
+        };
+        mediaSearchBtn?.addEventListener('click',runMediaSearch);
+        mediaSearchQuery?.addEventListener('keydown',e=>{if(e.key==='Enter')runMediaSearch();});
 
         // Upload & Drag/Drop
         el.dropZone.addEventListener('click', () => el.fileInput.click());
