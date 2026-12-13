@@ -2023,18 +2023,51 @@
             if (e.data && e.data.size > 0) chunks.push(e.data);
           };
 
-          recorder.onstop = () => {
-            finishExportUI();
+          recorder.onstop = async () => {
             if (state.exportCancelFlag) {
+              finishExportUI();
               showToast('Export cancelled.', 'warn');
               return;
             }
             const mimeOut = state.detectedMime || 'video/webm';
             const blob = new Blob(chunks, { type: mimeOut });
             const ratioSlug = state.aspectRatio.replace(':', 'x');
-            const filename = `subas-ai-studio-${ratioSlug}-${state.exportRes}p.${state.detectedExt}`;
-            triggerBlobDownload(blob, filename);
-            showToast(`Export complete! Saved ${filename}`, 'success');
+            const ext = mimeOut.includes('mp4') ? 'mp4' : 'webm';
+            const filename = `subas-ai-studio-${ratioSlug}-${state.exportRes}p.mp4`;
+            const apiBase = 'https://subas-auto-video-editor.onrender.com';
+            el.exportProgressBar.style.width = '99%';
+            el.exportProgressPct.textContent = 'Finalizing MP4…';
+            try {
+              const form = new FormData();
+              form.append('videos', blob, `studio-export.${ext}`);
+              form.append('ratio', state.aspectRatio);
+              const response = await fetch(`${apiBase}/edit`, { method: 'POST', body: form });
+              const payload = await response.json();
+              if (!response.ok || !payload.job) throw new Error(payload.error || 'Render upload failed');
+              const started = Date.now();
+              let result = null;
+              while (Date.now() - started < 240000) {
+                await new Promise(resolve => setTimeout(resolve, 1800));
+                const check = await fetch(`${apiBase}/status/${encodeURIComponent(payload.job)}`);
+                result = await check.json();
+                if (result.status === 'done') break;
+                if (result.status === 'error') throw new Error(result.error || 'MP4 rendering failed');
+              }
+              if (!result || result.status !== 'done' || !result.file) throw new Error('Server render timed out. Please retry with a shorter clip.');
+              const downloadResponse = await fetch(`${apiBase}/download/${encodeURIComponent(result.file)}`);
+              if (!downloadResponse.ok) throw new Error('Could not download the rendered MP4');
+              const mp4 = await downloadResponse.blob();
+              triggerBlobDownload(mp4, filename);
+              finishExportUI();
+              el.exportProgressBar.style.width = '100%';
+              el.exportProgressPct.textContent = '100%';
+              showToast(`MP4 export complete! Saved ${filename}`, 'success');
+            } catch (err) {
+              // Keep a working local-export fallback if the free backend sleeps or is unavailable.
+              triggerBlobDownload(blob, `subas-ai-studio-${ratioSlug}-${state.exportRes}p.${ext}`);
+              finishExportUI();
+              showToast(`Server MP4 conversion unavailable; downloaded browser export instead. ${err.message || ''}`, 'warn');
+            }
           };
 
           // Seek to trimStart before recording
