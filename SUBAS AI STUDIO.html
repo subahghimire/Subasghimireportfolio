@@ -844,6 +844,22 @@
           <div class="flex items-center justify-between"><h2 class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2"><i data-lucide="clapperboard" class="w-4 h-4 text-fuchsia-400"></i> Motion Graphics Lab</h2><span class="text-[9px] px-2 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">LIVE CANVAS</span></div>
           <p class="text-[11px] text-slate-400 leading-relaxed">Animated news titles, lower-thirds, map routes and particles. Graphics render into preview and export.</p>
           <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="layers" class="w-4 h-4 text-slate-200"></i>
+                <div><div class="text-xs font-bold text-white">Black Overlay</div><div class="text-[10px] text-slate-400">Darken video without hiding captions or graphics</div></div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs text-slate-300">
+                <input id="black-overlay-enabled" type="checkbox" class="accent-indigo-500 w-4 h-4" />
+                On
+              </label>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px]"><label for="black-overlay-opacity" class="text-slate-400">Overlay Opacity</label><span id="black-overlay-value" class="font-mono text-slate-200">35%</span></div>
+              <input id="black-overlay-opacity" type="range" min="0" max="85" step="1" value="35" class="w-full accent-indigo-500" />
+            </div>
+          </div>
+          <div class="rounded-xl bg-card border border-borderSubtle p-3 space-y-3">
             <span class="text-xs font-bold text-white">01 / Title System</span>
             <label class="block text-[10px] text-slate-400">Headline</label><textarea id="mg-title" rows="2" maxlength="110" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-sm font-nepali text-white" placeholder="मुख्य समाचारको शीर्षक यहाँ लेख्नुहोस्"></textarea>
             <label class="block text-[10px] text-slate-400">Eyebrow / Category</label><input id="mg-kicker" maxlength="42" value="BREAKING NEWS" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle text-xs text-white" />
@@ -1055,6 +1071,7 @@
           bgStyle: 'pill',    // 'pill' | 'outline' | 'none'
         },
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
+        blackOverlay: { enabled:false, opacity:0.35 },
 
         // Export
         exportRes: 720,
@@ -1457,6 +1474,15 @@
             fgY = (targetH - fgH) / 2;
             targetCtx.drawImage(sourceEl, fgX, fgY, fgW, fgH);
           }
+        }
+
+        // Apply the black overlay to footage only; subtitles and motion graphics stay crisp.
+        if (state.blackOverlay.enabled && state.blackOverlay.opacity > 0) {
+          targetCtx.save();
+          targetCtx.globalAlpha = state.blackOverlay.opacity;
+          targetCtx.fillStyle = '#000000';
+          targetCtx.fillRect(0, 0, targetW, targetH);
+          targetCtx.restore();
         }
 
         // Draw Burned-in Subtitles
@@ -2420,6 +2446,26 @@
        * 14. EVENT LISTENERS WIRING
        * ===================================================================== */
       function bindEvents() {
+        // Exported black overlay: applies to the footage layer while keeping text/graphics legible.
+        const blackOverlayToggle = document.getElementById('black-overlay-enabled');
+        const blackOverlayOpacity = document.getElementById('black-overlay-opacity');
+        const blackOverlayValue = document.getElementById('black-overlay-value');
+        const redrawOverlayPreview = () => {
+          if (blackOverlayValue) blackOverlayValue.textContent = Math.round(state.blackOverlay.opacity * 100) + '%';
+          if (!state.isPlaying && !state.isExporting && el.canvas) {
+            const ctx = el.canvas.getContext('2d');
+            drawFrameToTarget(ctx, el.canvas.width, el.canvas.height, state.currentTime);
+          }
+        };
+        blackOverlayToggle?.addEventListener('change', () => {
+          state.blackOverlay.enabled = blackOverlayToggle.checked;
+          redrawOverlayPreview();
+        });
+        blackOverlayOpacity?.addEventListener('input', () => {
+          state.blackOverlay.opacity = Number(blackOverlayOpacity.value) / 100;
+          redrawOverlayPreview();
+        });
+
         // Upload & Drag/Drop
         el.dropZone.addEventListener('click', () => el.fileInput.click());
         el.btnStageUpload.addEventListener('click', () => el.fileInput.click());
