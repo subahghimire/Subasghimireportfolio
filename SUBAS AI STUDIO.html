@@ -1030,6 +1030,56 @@
               ffmpeg -i subas-ai-studio-clip.webm -c:v libx264 -preset fast -crf 20 -c:a aac -b:a 192k output.mp4
             </code>
           </div>
+
+          <!-- BACKEND EXPORT ROADMAP -->
+          <section id="export-backend-roadmap" class="rounded-xl bg-card border border-amber-500/30 p-3.5 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-300">
+                  <i data-lucide="server" class="w-4 h-4"></i>
+                </span>
+                <div>
+                  <h3 class="text-xs font-bold text-white">Cloud Export &amp; AI Upgrades</h3>
+                  <p class="text-[10px] text-slate-400">Backend roadmap · planned, not connected yet</p>
+                </div>
+              </div>
+              <span class="shrink-0 text-[10px] px-2 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">Roadmap</span>
+            </div>
+            <div class="space-y-2">
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="audio-lines" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">AI Speech-to-Text</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Automatic Nepali and multilingual transcription from uploaded video audio using a Whisper-compatible service.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="film" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Server-Side FFmpeg Rendering</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">High-bitrate MP4 export with reliable processing for older and lower-powered phones.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="wand-sparkles" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Cloud AI Script &amp; Title Assistant</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Generate hooks, scripts, captions and contextual titles from the video's transcript and topic.</p>
+                </div>
+              </div>
+              <div class="flex gap-2.5 rounded-lg bg-obsidian/70 border border-borderSubtle p-2.5">
+                <i data-lucide="cloud-upload" class="w-4 h-4 mt-0.5 text-cyan-300 shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-200">Cloud Projects &amp; Social Publishing</p>
+                  <p class="text-[11px] text-slate-400 leading-relaxed">Sync editable projects and publish directly to YouTube Shorts and Instagram Reels after account authorization.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-lg border border-amber-500/20 bg-amber-950/20 p-2.5">
+              <p class="text-[11px] text-amber-200 font-semibold">Backend connection required</p>
+              <p class="text-[10px] text-amber-100/70 leading-relaxed mt-1">These upgrades need secure server endpoints, background processing, storage and authorized API credentials. Current browser-based export remains available; no cloud feature is represented as active.</p>
+            </div>
+          </section>
         </div>
 
         <!-- ===== TAB 4: MVP STATUS (WORKING VS BACKEND NEEDED) ===== -->
@@ -2441,21 +2491,9 @@
             </ul>
           </div>
 
-          <!-- NEEDS BACKEND -->
-          <div class="rounded-xl bg-amber-950/25 border border-amber-500/30 p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                <i data-lucide="server" class="w-4 h-4"></i>
-                <span>NEEDS BACKEND (Future Upgrade)</span>
-              </span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Roadmap</span>
-            </div>
-            <ul class="space-y-1.5 text-xs text-slate-300">
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Automatic AI Speech-to-Text from Video Audio (e.g., Open-Source Whisper API)</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Server-Side FFmpeg High-Bitrate MP4 Rendering across all older devices</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Cloud LLM Script, Hook &amp; Contextual Title Generation</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-400 mt-0.5">●</span><span>Cloud Project Sync &amp; Direct YouTube Shorts / Instagram Reels Publishing</span></li>
-            </ul>
+          <div class="rounded-xl bg-obsidian border border-borderSubtle p-3 space-y-1.5">
+            <p class="text-xs font-semibold text-slate-200">Backend upgrades moved to Export</p>
+            <p class="text-[11px] leading-relaxed text-slate-400">Open the Export tab to view the planned cloud processing, AI transcription, project sync and publishing upgrades.</p>
           </div>
         `;
         el.statusTabContent.innerHTML = html;
