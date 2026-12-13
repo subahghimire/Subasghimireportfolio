@@ -1657,6 +1657,11 @@
           targetCtx.drawImage(media,(targetW-dw)/2,(targetH-dh)/2,dw,dh);
         });
 
+        // 30% lower gradient caption panel with adjustable alignment and uploaded image layer.
+        if (state.overlayImage && state.overlayImage.complete && state.overlayImage.naturalWidth) {
+          const iw=targetW*0.34, ih=iw*state.overlayImage.naturalHeight/state.overlayImage.naturalWidth;
+          targetCtx.drawImage(state.overlayImage,targetW-iw-18,18,iw,Math.min(ih,targetH*0.28));
+        }
         // Full-frame black overlay is composited AFTER all video/photo layers so 100% covers every pixel.
         if (state.blackOverlay.enabled && state.blackOverlay.opacity > 0) {
           targetCtx.save();
@@ -1666,11 +1671,6 @@
           targetCtx.restore();
         }
 
-        // 30% lower gradient caption panel with adjustable alignment and uploaded image layer.
-        if (state.overlayImage && state.overlayImage.complete && state.overlayImage.naturalWidth) {
-          const iw=targetW*0.34, ih=iw*state.overlayImage.naturalHeight/state.overlayImage.naturalWidth;
-          targetCtx.drawImage(state.overlayImage,targetW-iw-18,18,iw,Math.min(ih,targetH*0.28));
-        }
         const panelTop = targetH * 0.70;
         const gradient = targetCtx.createLinearGradient(0, panelTop-targetH*0.06, 0, targetH);
         gradient.addColorStop(0, 'rgba(0,0,0,0)');
