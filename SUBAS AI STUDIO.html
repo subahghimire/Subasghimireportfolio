@@ -432,12 +432,18 @@
         <div id="drop-zone"
           class="relative group rounded-xl border-2 border-dashed border-borderSubtle hover:border-indigo-500/70 bg-card/60 hover:bg-card p-4 text-center transition-all cursor-pointer">
           <input id="video-file-input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden" />
+          <input id="add-media-files" type="file" accept="video/*,image/*" multiple class="hidden" />
           <div class="w-10 h-10 mx-auto mb-2 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
             <i data-lucide="upload-cloud" class="w-5 h-5"></i>
           </div>
           <p class="text-xs font-semibold text-white">Drop video or tap to upload</p>
           <p class="text-[11px] text-slate-400 mt-0.5">MP4, WebM, MOV • 100% Local</p>
         </div>
+
+        <button id="add-more-media" type="button" class="w-full mt-2 py-2.5 px-3 rounded-xl bg-cyan-600/15 hover:bg-cyan-600/25 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Add More Photos / Videos (multiple files)
+        </button>
+        <p class="text-[10px] text-slate-500 mt-1">पहिलो upload पछि पनि यो बटनबाट जति चाहिन्छ media थप्न सकिन्छ।</p>
 
         <!-- Load Demo Video Button -->
         <button id="btn-load-demo" type="button"
@@ -927,7 +933,7 @@
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <i data-lucide="layers" class="w-4 h-4 text-slate-200"></i>
-                <div><div class="text-xs font-bold text-white">Black Overlay</div><div class="text-[10px] text-slate-400">Enable गरेर opacity 100% सम्म बढाउनुहोस्</div></div>
+                <div><div class="text-xs font-bold text-white">Black Overlay</div><div class="text-[10px] text-slate-400">तलको ३०% भागमा मात्र black overlay; strength मिलाउनुहोस्</div></div>
               </div>
               <label class="inline-flex items-center gap-2 text-xs text-slate-300">
                 <input id="black-overlay-enabled" type="checkbox" class="accent-indigo-500 w-4 h-4" />
@@ -936,7 +942,7 @@
             </div>
             <div class="px-3 py-2 rounded-lg bg-obsidian border border-borderSubtle space-y-1">
               <div class="flex justify-between text-[10px] text-slate-400"><label for="black-overlay-opacity">Black overlay strength</label><span id="black-overlay-value">0%</span></div>
-              <input id="black-overlay-opacity" type="range" min="0" max="100" value="0" class="w-full accent-indigo-500" />
+              <input id="black-overlay-opacity" type="range" min="0" max="100" value="30" class="w-full accent-indigo-500" />
             </div>
             <div class="rounded-lg border border-borderSubtle bg-obsidian p-3 space-y-3">
               <div class="text-xs font-bold text-white">Gradient Caption Overlay</div>
@@ -1226,7 +1232,7 @@
           bgStyle: 'pill',    // 'pill' | 'outline' | 'none'
         },
         graphics: { enabled:false, title:'', kicker:'BREAKING NEWS', style:'broadcast', animation:'slide', color:'#ff3b54', scale:1, start:0, duration:5, lowerThird:true, map:false, particles:false },
-        blackOverlay: { enabled:false, opacity:0 },
+        blackOverlay: { enabled:false, opacity:0.3 },
         bottomPanelText: '',
         bottomPanelAlign: 'center',
         bottomPanelSize: 0.042,
@@ -1662,12 +1668,12 @@
           const iw=targetW*0.34, ih=iw*state.overlayImage.naturalHeight/state.overlayImage.naturalWidth;
           targetCtx.drawImage(state.overlayImage,targetW-iw-18,18,iw,Math.min(ih,targetH*0.28));
         }
-        // Full-frame black overlay is composited AFTER all video/photo layers so 100% covers every pixel.
+        // Black overlay is limited to the lower 30% band, never the full frame.
         if (state.blackOverlay.enabled && state.blackOverlay.opacity > 0) {
           targetCtx.save();
           targetCtx.globalAlpha = Math.max(0,Math.min(1,state.blackOverlay.opacity));
           targetCtx.fillStyle = '#000000';
-          targetCtx.fillRect(0,0,targetW,targetH);
+          targetCtx.fillRect(0,targetH*0.70,targetW,targetH*0.30);
           targetCtx.restore();
         }
 
@@ -2696,8 +2702,8 @@
         blackOverlayToggle?.addEventListener('change', () => {
           state.blackOverlay.enabled = blackOverlayToggle.checked;
           if (blackOverlayToggle.checked && state.blackOverlay.opacity === 0) {
-            state.blackOverlay.opacity = 0.5;
-            if (blackOverlayOpacity) blackOverlayOpacity.value = '50';
+            state.blackOverlay.opacity = 0.3;
+            if (blackOverlayOpacity) blackOverlayOpacity.value = '30';
           }
           redrawOverlayPreview();
         });
@@ -2894,6 +2900,29 @@
         mediaSearchBtn?.addEventListener('click',runMediaSearch);
         mediaSearchQuery?.addEventListener('keydown',e=>{if(e.key==='Enter')runMediaSearch();});
         renderLayerTimeline();
+
+        // Add as many extra local photos/videos as needed; every upload becomes its own V2 timeline clip.
+        const addMoreMedia=document.getElementById('add-more-media');
+        const addMediaFiles=document.getElementById('add-media-files');
+        addMoreMedia?.addEventListener('click',()=>addMediaFiles?.click());
+        addMediaFiles?.addEventListener('change',async(e)=>{
+          const files=Array.from(e.target.files||[]);
+          for(const file of files){
+            if(file.type.startsWith('image/')){
+              const url=URL.createObjectURL(file),im=new Image();
+              im.onload=()=>addSearchAsset({type:'image',title:file.name,element:im,sourceUrl:url,localUrl:url});
+              im.onerror=()=>showToast('Photo load भएन: '+file.name,'error');
+              im.src=url;
+            }else if(file.type.startsWith('video/')){
+              const url=URL.createObjectURL(file),v=document.createElement('video');
+              v.src=url;v.preload='metadata';v.muted=true;v.playsInline=true;
+              v.onloadedmetadata=()=>addSearchAsset({type:'video',title:file.name,element:v,duration:Math.min(30,Math.max(1,v.duration||5)),sourceUrl:url,localUrl:url});
+              v.onerror=()=>showToast('Video load भएन: '+file.name,'error');
+              v.load();
+            }else showToast('यो file type support भएन: '+file.name,'warn');
+          }
+          e.target.value='';
+        });
 
         // Upload & Drag/Drop
         el.video.addEventListener('loadeddata',()=>renderLayerTimeline());
