@@ -983,7 +983,8 @@ canvas.addEventListener('pointermove',e=>{
 
 $('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}else status('Undo गर्न बाँकी परिवर्तन छैन।')});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}else status('Redo गर्न बाँकी परिवर्तन छैन।')});
 ['format','fit','zoom','headline','highlight','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','textShadow','brightness','contrast','flipPhoto','hourLabel','breakingText','show24Hour','showBreakingText'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',saveHistory)});
-window.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedObject>=0&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){studioObjects.splice(selectedObject,1);selectedObject=-1;saveHistory();draw();showTool('layers');e.preventDefault()}});\nshowTool('design');saveHistory();
+window.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedObject>=0&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){studioObjects.splice(selectedObject,1);selectedObject=-1;saveHistory();draw();showTool('layers');e.preventDefault()}});
+showTool('design');saveHistory();
 
 })();
 </script>
