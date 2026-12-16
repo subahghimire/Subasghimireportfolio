@@ -17,6 +17,8 @@ jobs:
           node-version: "22"
       - name: Run HTML, links, JSON, service-worker and inline-JS audit
         run: python scripts/site_audit.py
+      - name: Test Gemini API request and response contracts with mocked upstream responses
+        run: node scripts/api-contract-tests.mjs
 
   browser-smoke-tests:
     runs-on: ubuntu-latest
