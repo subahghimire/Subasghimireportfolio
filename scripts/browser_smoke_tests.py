@@ -76,8 +76,8 @@ def main():
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True)
-        mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
+        desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True, service_workers="block")
+        mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True, service_workers="block")
         all_routes = sorted(
             "/" + item.relative_to(ROOT).as_posix()
             for item in ROOT.rglob("*.html")
