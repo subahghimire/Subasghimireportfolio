@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>24 Hour — Fast Thumbnail Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--panel:#192536;--line:#304258;--red:#e53945;--white:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,Arial,sans-serif}
+header{padding:14px 16px;background:#131e2d;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header strong{font-size:17px}header small{display:block;color:#aebdd0;margin-top:3px}
+main{max-width:1050px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.canvas-wrap{width:100%;display:grid;place-items:center;background:#0b111a;border-radius:10px;overflow:hidden;min-height:280px}
+canvas{display:block;width:min(100%,650px);height:auto;touch-action:manipulation}
+.controls{display:grid;gap:10px}.group{display:grid;gap:6px}label{font-size:13px;color:#c5d2e1}input,select,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#101a28;color:white;width:100%;min-width:0}
+button{background:#263a52;font-weight:650;cursor:pointer}button.primary{background:var(--red);border-color:var(--red)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hint{font-size:12px;color:#aebdd0;line-height:1.5}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:9px;gap:9px}.stage,.panel{padding:9px}.canvas-wrap{min-height:180px}header{padding:11px 13px}.controls{grid-template-columns:1fr 1fr}.controls .wide{grid-column:1/-1}}
+</style></head>
+<body>
+<header><strong>24 HOUR · FAST THUMBNAIL STUDIO</strong><small>Lightweight editor · Photo upload only · Mobile friendly</small></header>
+<main>
+<section class="stage"><div class="canvas-wrap"><canvas id="art" width="1080" height="1350"></canvas></div><p class="hint">Photo select गरेपछि headline लेख्नुहोस्। Text र photo तुरुन्त canvas मा देखिन्छ।</p></section>
+<aside class="panel"><div class="controls">
+<div class="group wide"><label for="photo">Upload photo</label><input id="photo" type="file" accept="image/*"></div>
+<div class="group wide"><label for="headline">Headline</label><input id="headline" maxlength="180" placeholder="यहाँ समाचारको शीर्षक लेख्नुहोस्"></div>
+<div class="group"><label for="size">Text size</label><input id="size" type="range" min="42" max="110" value="76"></div>
+<div class="group"><label for="color">Text colour</label><input id="color" type="color" value="#ffffff"></div>
+<div class="group"><label for="layout">Format</label><select id="layout"><option value="portrait">1080 × 1350</option><option value="square">1080 × 1080</option><option value="landscape">1280 × 720</option></select></div>
+<div class="group"><label for="overlay">Dark overlay</label><input id="overlay" type="range" min="0" max="85" value="48"></div>
+<div class="group wide"><button id="template">Apply breaking-news style</button></div>
+<div class="two wide"><button id="clear">Clear</button><button class="primary" id="save">Download PNG</button></div>
+</div></aside>
+</main>
+<script>
+(()=>{'use strict';
+const c=document.getElementById('art'),ctx=c.getContext('2d'),photo=document.getElementById('photo'),headline=document.getElementById('headline'),size=document.getElementById('size'),color=document.getElementById('color'),layout=document.getElementById('layout'),overlay=document.getElementById('overlay');
+let img=null,breaking=true;
+function draw(){const w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#172335';ctx.fillRect(0,0,w,h);
+if(img){const s=Math.max(w/img.width,h/img.height),iw=img.width*s,ih=img.height*s;ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih)}
+ctx.fillStyle='rgba(0,0,0,'+(Number(overlay.value)/100)+')';ctx.fillRect(0,0,w,h);
+if(breaking){ctx.fillStyle='#e53945';ctx.fillRect(0,h*.72,w,h*.105);ctx.fillStyle='#fff';ctx.font='bold 42px system-ui';ctx.fillText('BREAKING NEWS',48,h*.79)}
+const text=headline.value.trim();if(text){ctx.fillStyle=color.value;ctx.font='800 '+size.value+'px system-ui';ctx.textBaseline='top';let words=text.split(/\s+/),lines=[],line='',max=w-100;for(const word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);let y=breaking?h*.48:h*.68;const lineH=Number(size.value)*1.18;for(const ln of lines.slice(0,5)){ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.fillText(ln,50,y);y+=lineH}ctx.shadowBlur=0}
+}
+photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('कृपया फोटो मात्र छान्नुहोस्।');photo.value='';return}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{img=im;draw();URL.revokeObjectURL(u)};im.onerror=()=>{URL.revokeObjectURL(u);alert('यो फोटो खोल्न सकिएन। अर्को फोटो छान्नुहोस्।')};im.src=u});
+[headline,size,color,overlay].forEach(el=>el.addEventListener('input',draw));
+layout.addEventListener('change',()=>{const v=layout.value;c.width=v==='square'?1080:v==='landscape'?1280:1080;c.height=v==='square'?1080:v==='landscape'?720:1350;draw()});
+document.getElementById('template').addEventListener('click',()=>{breaking=!breaking;draw()});
+document.getElementById('clear').addEventListener('click',()=>{img=null;photo.value='';headline.value='';draw()});
+document.getElementById('save').addEventListener('click',()=>{const a=document.createElement('a');a.download='24-hour-thumbnail.png';a.href=c.toDataURL('image/png');a.click()});
+draw();
+})();
+</script></body></html>
