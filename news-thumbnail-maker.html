@@ -550,7 +550,7 @@ async function exportVideo(){
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
 $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='breaking';document.querySelectorAll('.template-preview').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template==='breaking')));$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;$('headlineX').value=7.5;$('headlineY').value=80;$('mastheadY').value=8.5;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
-$('year').textContent=new Date().getFullYear();draw();
+draw();
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
