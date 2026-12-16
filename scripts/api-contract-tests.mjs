@@ -115,7 +115,7 @@ try {
   await transcribe({ method: "POST", headers: {}, body: { audioBase64: "AAECAw==", mimeType: "audio/webm" } }, transcribeRes);
   assert.equal(transcribeRes.code, 200);
   assert.equal(transcribeRes.jsonBody.transcript, "यो परीक्षणको transcript हो।");
-  assert.match(transcriptionUrl, /gemini-3\\.8-flash:generateContent/);
+  assert.ok(transcriptionUrl.includes('gemini-3.8-flash:generateContent'));
 
   // News scene search: retry a throttled primary key using the configured backup.
   const newsImages = await loadHandler("api/news-images.js");
