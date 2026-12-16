@@ -17,7 +17,11 @@ function parseBody(req) {
   return {};
 }
 function getVideoContent(interaction) {
-  for (const step of interaction?.steps || []) {
+  const root = interaction?.interaction || interaction;
+  const direct = root?.output_video || root?.outputVideo;
+  if (direct?.type === "video" && typeof direct.data === "string" && direct.data) return direct;
+  if (typeof direct?.data === "string" && direct.data) return { ...direct, type: "video" };
+  for (const step of root?.steps || interaction?.steps || []) {
     if (step?.type !== "model_output") continue;
     for (const item of step?.content || []) {
       if (item?.type === "video" && typeof item.data === "string" && item.data) return item;
@@ -120,7 +124,7 @@ export default async function handler(req, res) {
       const message = data?.error?.message || data?.message || "Video status जाँच गर्न सकिएन।";
       return fail(res, response.status, message, "VIDEO_STATUS_FAILED");
     }
-    const status = data?.status || data?.interaction?.status || "";
+    const status = data?.interaction?.status || data?.status || "";
     if (status === "failed") {
       const message = data?.errors?.[0]?.message || data?.error?.message || "AI video generation असफल भयो। Prompt परिवर्तन गरेर फेरि प्रयास गर्नुहोस्।";
       return res.status(200).json({ done: true, error: message, code: "VIDEO_GENERATION_FAILED" });
