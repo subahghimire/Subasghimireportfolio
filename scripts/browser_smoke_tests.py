@@ -131,6 +131,7 @@ def main():
         expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").is_visible()
         assert_no_horizontal_overflow(page, "mobile thumbnail editor")
+        page.locator("#postCanvas").scroll_into_view_if_needed()
         mobile_box = page.locator("#postCanvas").bounding_box()
         assert mobile_box, "mobile thumbnail canvas has no visible bounds"
         touch = mobile.new_cdp_session(page)
