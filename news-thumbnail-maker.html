@@ -494,6 +494,17 @@ footer{display:none!important}
  .preview-download{position:sticky!important;bottom:8px!important;z-index:5!important;padding:8px!important;background:rgba(248,249,251,.96)!important;border:1px solid #dce3eb!important;border-radius:10px!important}
 }
 
+
+/* Expanded searchable template collection — distinct category accents. */
+.mini-election{background:linear-gradient(135deg,#314b60,#111a25 60%,#b99b5c)}.mini-parliament{background:linear-gradient(135deg,#34566b,#101c2a 65%,#72b9dc)}
+.mini-economy{background:linear-gradient(135deg,#15564b,#0a1c1b 68%,#63c7a4)}.mini-business{background:linear-gradient(135deg,#4c4a35,#151b21 65%,#c7ae6b)}
+.mini-sports{background:linear-gradient(135deg,#285b38,#101d17 65%,#8be16a)}.mini-scoreboard{background:linear-gradient(135deg,#344b64,#0b1522 65%,#f0d24d)}
+.mini-crime{background:linear-gradient(135deg,#622b36,#1a1018 65%,#ed5360)}.mini-justice{background:linear-gradient(135deg,#5b5144,#1d1a17 65%,#d7c19f)}
+.mini-technology{background:linear-gradient(135deg,#194f71,#0a1729 65%,#70c8f2)}.mini-science{background:linear-gradient(135deg,#3d376f,#151329 65%,#9f9bff)}
+.mini-livebulletin{background:linear-gradient(135deg,#692b3a,#121622 65%,#ff4d5d)}.mini-exclusive{background:linear-gradient(135deg,#655337,#161c24 65%,#f1d38a)}
+.mini-factcheck{background:linear-gradient(135deg,#285d4a,#0d1d19 65%,#75d6a6)}.mini-featurestory{background:linear-gradient(135deg,#6a5749,#1d1b1a 65%,#e4c5a2)}
+.mini-quote{background:linear-gradient(135deg,#496477,#101925 65%,#d9e8f2)}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 <style id="thumbnail-studio-mobile-refinement">
@@ -725,6 +736,28 @@ function draw(){
   ctx.strokeRect(W*.045,H*.045,W*.91,H*.91);
   ctx.fillStyle='#ed2638';ctx.fillRect(W*.075,H*.72,W*.055,Math.max(5,H*.008));
   ctx.fillStyle='rgba(3,7,16,.60)';ctx.fillRect(W*.06,H*.75,W*.88,H*.18);
+ }else if(['election','parliament','economy','business','sports','scoreboard','crime','justice','technology','science','livebulletin','exclusive','factcheck','featurestory','quote'].includes(templateStyle)){
+  const designs={
+   election:['#d9b66d','rgba(5,16,28,.90)',.66],parliament:['#77b8d8','rgba(4,15,27,.92)',.70],
+   economy:['#65c9a7','rgba(4,24,22,.91)',.68],business:['#d2b66c','rgba(15,22,28,.92)',.72],
+   sports:['#8ee06b','rgba(5,19,12,.92)',.66],scoreboard:['#f2d34f','rgba(5,12,22,.94)',.70],
+   crime:['#ef5360','rgba(20,5,10,.92)',.68],justice:['#d9c3a0','rgba(18,15,12,.92)',.70],
+   technology:['#70c8f2','rgba(4,14,30,.92)',.67],science:['#9f9bff','rgba(12,8,31,.92)',.70],
+   livebulletin:['#ff4d5d','rgba(8,13,22,.94)',.73],exclusive:['#f1d38a','rgba(10,15,22,.94)',.68],
+   factcheck:['#75d6a6','rgba(5,20,16,.93)',.70],featurestory:['#e4c5a2','rgba(16,17,18,.88)',.72],
+   quote:['#d9e8f2','rgba(7,15,25,.91)',.65]
+  };
+  const [tone,shade,top]=designs[templateStyle];
+  ctx.fillStyle=shade;ctx.fillRect(0,H*top,W,H*(1-top));
+  ctx.fillStyle=tone;
+  if(templateStyle==='election'||templateStyle==='parliament'){ctx.fillRect(W*.06,H*(top+.04),W*.18,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.055,H*(top+.02),W*.89,H*.25);}
+  else if(templateStyle==='economy'||templateStyle==='business'){ctx.fillRect(W*.07,H*(top+.05),W*.025,H*.22);ctx.fillRect(W*.11,H*(top+.05),W*.12,Math.max(5,H*.008));ctx.fillRect(W*.78,H*(top+.08),W*.13,Math.max(4,H*.006));}
+  else if(templateStyle==='sports'||templateStyle==='scoreboard'){ctx.beginPath();ctx.moveTo(0,H*top);ctx.lineTo(W,H*(top-.07));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.fillStyle=shade;ctx.fillRect(W*.06,H*(top+.12),W*.88,H*.12);}
+  else if(templateStyle==='crime'||templateStyle==='justice'){ctx.fillRect(0,H*top,W,Math.max(6,H*.012));ctx.fillRect(W*.06,H*(top+.07),W*.035,H*.19);}
+  else if(templateStyle==='technology'||templateStyle==='science'){ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.003);ctx.strokeRect(W*.05,H*(top+.05),W*.90,H*.22);ctx.beginPath();ctx.moveTo(W*.72,H*(top+.05));ctx.lineTo(W*.90,H*(top+.27));ctx.stroke();}
+  else if(templateStyle==='livebulletin'){ctx.fillRect(0,H*.94,W,H*.06);ctx.fillStyle='#fff';ctx.fillRect(W*.06,H*(top+.05),W*.14,Math.max(5,H*.009));}
+  else if(templateStyle==='exclusive'||templateStyle==='factcheck'){ctx.fillRect(W*.06,H*(top+.05),W*.22,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.06,H*(top+.02),W*.88,H*.23);}
+  else if(templateStyle==='featurestory'||templateStyle==='quote'){ctx.fillRect(W*.08,H*(top+.05),W*.012,H*.20);ctx.fillRect(W*.12,H*(top+.05),W*.20,Math.max(3,H*.005));}
  }
  ctx.restore();
  if($('showHeadline').checked&&$('headline').value.trim()){
@@ -962,9 +995,24 @@ function showTool(name){
   {id:'world',name:'World News',cat:'World',terms:'international global world'},
   {id:'globaldesk',name:'Global Desk',cat:'World',terms:'global international newsroom'},
   {id:'editorial',name:'Editorial Header',cat:'Editorial',terms:'editorial newspaper clean'},
-  {id:'midnightdesk',name:'Midnight Desk',cat:'Editorial',terms:'midnight dark minimal'}
+  {id:'midnightdesk',name:'Midnight Desk',cat:'Editorial',terms:'midnight dark minimal'},
+  {id:'election',name:'Election Watch',cat:'Politics',terms:'election vote ballot candidate campaign'},
+  {id:'parliament',name:'Parliament Live',cat:'Politics',terms:'parliament assembly lawmakers government'},
+  {id:'economy',name:'Economy Report',cat:'Economy',terms:'economy business market finance budget'},
+  {id:'business',name:'Business Brief',cat:'Economy',terms:'business industry company trade'},
+  {id:'sports',name:'Sports Arena',cat:'Sports',terms:'sports football cricket match tournament'},
+  {id:'scoreboard',name:'Match Scoreboard',cat:'Sports',terms:'score result live match'},
+  {id:'crime',name:'Crime Watch',cat:'Crime',terms:'crime police investigation security'},
+  {id:'justice',name:'Justice File',cat:'Crime',terms:'court justice law verdict'},
+  {id:'technology',name:'Tech Focus',cat:'Technology',terms:'technology ai science digital innovation'},
+  {id:'science',name:'Science Update',cat:'Technology',terms:'science research discovery space'},
+  {id:'livebulletin',name:'Live Bulletin',cat:'Live',terms:'live update latest bulletin now'},
+  {id:'exclusive',name:'Exclusive Report',cat:'Special',terms:'exclusive special investigation report'},
+  {id:'factcheck',name:'Fact Check',cat:'Special',terms:'fact check verify truth explainer'},
+  {id:'featurestory',name:'Feature Story',cat:'Special',terms:'feature human story special report'},
+  {id:'quote',name:'Quote Card',cat:'Special',terms:'quote statement speech reaction'}
  ];
- const categories=['All','Breaking','Politics','Interview','Documentary','World','Editorial'];
+ const categories=['All','Breaking','Politics','Interview','Documentary','World','Editorial','Economy','Sports','Crime','Technology','Live','Special'];
  let activeCategory='All';
  const grid=$('templateBrowserGrid'),chips=$('templateCategories'),search=$('templateSearch');
  const renderCatalog=()=>{
