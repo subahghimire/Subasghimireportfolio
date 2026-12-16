@@ -55,6 +55,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 .mini-urgentstrip{background:linear-gradient(180deg,#263a4c,#080b11)}.mini-urgentstrip i{top:auto;bottom:5px;width:85%;height:10px}
 .mini-midnightdesk{background:linear-gradient(135deg,#0a0c18,#29304b 58%,#030407)}.mini-midnightdesk i{background:#a2b8ff}
 .template-select{margin-bottom:4px}
+.snap-main-folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;margin:2px 0 10px}
+.snap-folder{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:84px;padding:13px;border:1px solid #30475e;border-radius:13px;background:linear-gradient(145deg,#17283a,#0b1420);color:#eaf4fc;text-align:left;cursor:pointer}
+.snap-folder-icon{font-size:20px;line-height:1.2}.snap-folder strong{font-size:13px}.snap-folder small{font-size:10px;color:#9db2c8}
+.snap-folder.active{border-color:#80c9ef;background:linear-gradient(145deg,#23435a,#11263a);box-shadow:0 0 0 1px #80c9ef33}
+.snap-more-folder{display:flex;align-items:center;gap:10px;width:100%;padding:10px 13px;border:1px solid #30475e;border-radius:12px;background:#0d1825;color:#dceaf6}
+.snap-more-folder select{margin-left:auto;max-width:65%;min-width:160px;padding:9px 12px;border:1px solid #405a73;border-radius:8px;background:#08111b;color:#fff}
+@media(max-width:560px){.snap-main-folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snap-folder{min-height:75px;padding:10px}.snap-folder strong{font-size:12px}.snap-more-folder{flex-wrap:wrap}.snap-more-folder select{max-width:100%;width:100%;margin-left:0}}
 .snap-category-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}.snap-category-row .snap-category{white-space:nowrap;flex:0 0 auto}
 .snap-category,.template-chip{white-space:nowrap}
 #snapTemplateGrid{align-content:start}
@@ -1313,16 +1320,18 @@ if(snapHome&&snapTop&&snapWorkspace){
  ['exclusivefile','Exclusive File','Special','special'],
  ['factchecknepal','Fact Check Nepal','Special','special']
  ];
- const cats=['All','Nepal','Breaking','Politics','Interview','Documentary','World','Editorial','Economy','Business','Sports','Crime','Technology','Weather','Health','Education','Travel','Live','Special'];
+ const mainCats=['All','Nepal','Politics','Breaking','Sports'];
+ const folderCats=['Interview','Documentary','World','Editorial','Economy','Business','Crime','Technology','Weather','Health','Education','Travel','Live','Special'];
  let activeSnapCat='All';
  const snapGrid=$('snapTemplateGrid'),snapCats=$('snapTemplateCategories'),snapSearch=$('snapTemplateSearch');
  const paintSnap=()=>{
   const q=(snapSearch.value||'').trim().toLowerCase();
   const list=snapItems.filter(t=>(activeSnapCat==='All'||t[2]===activeSnapCat)&&(!q||t.slice(1).join(' ').toLowerCase().includes(q)));
-  snapCats.innerHTML=cats.map(c=>'<button type="button" class="snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'">'+c+'</button>').join('');
+  snapCats.innerHTML='<div class="snap-main-folders">'+mainCats.map((c,i)=>'<button type="button" class="snap-folder snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'"><span class="snap-folder-icon">'+(['▦','🇳🇵','🏛','⚡','🏆'][i])+'</span><strong>'+c+'</strong><small>'+(c==='All'?'सबै डिजाइन':c+' डिजाइन')+'</small></button>').join('')+'</div><label class="snap-more-folder"><span>▤</span><strong>अन्य Category</strong><select id="snapMoreCategory" aria-label="अन्य Category छान्नुहोस्"><option value="">Folder छान्नुहोस्</option>'+folderCats.map(c=>'<option value="'+c+'"'+(activeSnapCat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></label>';
   snapGrid.innerHTML=list.map(t=>'<button type="button" class="snap-template-card" data-snap-pick="'+t[0]+'"><span class="snap-template-art snap-art-'+t[3]+'"><i></i><b></b></span><span class="snap-template-name">'+t[1]+'</span><span class="snap-template-cat">'+t[2]+' · Editable</span></button>').join('')||'<div class="snap-empty">यो खोजसँग मिल्ने डिजाइन भेटिएन। अर्को शब्द खोज्नुहोस्।</div>';
   $('snapTemplateCount').textContent=list.length+' templates';
   snapCats.querySelectorAll('[data-snap-cat]').forEach(b=>b.onclick=()=>{activeSnapCat=b.dataset.snapCat;paintSnap()});
+  const more=$('snapMoreCategory');if(more)more.onchange=()=>{activeSnapCat=more.value||'All';paintSnap()};
   snapGrid.querySelectorAll('[data-snap-pick]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.snapPick;
    snapHome.hidden=true;snapTop.hidden=false;snapWorkspace.hidden=false;
