@@ -551,6 +551,94 @@ footer{display:none!important}
  .preview-download .btn{min-height:48px!important}
 }
 @media(prefers-reduced-motion:reduce){.canva-toolrail{scroll-behavior:auto!important}}
+
+/* 24 HOUR SNAP STUDIO — template-first workspace inspired by Nepali creator workflows.
+   Original layout and styling; no third-party source assets or interface copied. */
+:root{--snap-bg:#edf1f5;--snap-panel:#fff;--snap-ink:#172536;--snap-muted:#718096;--snap-line:#d9e1e9;--snap-accent:#d93645}
+body{background:var(--snap-bg)!important;color:var(--snap-ink)!important}
+header{background:#fff!important;border-bottom:1px solid var(--snap-line)!important}
+header .brand{color:#152437!important}
+header .brand small{color:#738296!important}
+header .navlinks a{color:#516176!important}
+.studio{width:100%!important;max-width:1600px!important;padding:12px 18px 36px!important;margin:0 auto!important}
+.intro{display:none!important}
+.canva-topbar{position:relative!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:62px!important;height:auto!important;padding:10px 14px!important;margin:0 0 12px!important;border:1px solid var(--snap-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 10px #182b3d08!important}
+.canva-topbar .doc-title{color:#172536!important;font-size:14px!important;font-weight:800!important}
+.canva-topbar .doc-sub{color:#728196!important}
+.canva-topbar .top-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;max-width:none!important;overflow:visible!important}
+.canva-topbar .top-actions button{min-height:38px!important;padding:8px 12px!important;border:1px solid #d7e0e9!important;border-radius:8px!important;background:#f7f9fb!important;color:#34465a!important;font-size:11px!important}
+.canva-topbar .top-actions button.primary{background:#d93645!important;border-color:#d93645!important;color:#fff!important}
+.workspace{display:grid!important;grid-template-columns:minmax(300px,365px) minmax(0,1fr)!important;grid-template-rows:auto minmax(600px,auto)!important;gap:0!important;align-items:stretch!important;min-height:0!important;height:auto!important;overflow:visible!important;border:1px solid var(--snap-line)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 8px 28px #1d334608!important}
+.canva-toolrail{grid-column:1/-1!important;grid-row:1!important;position:relative!important;top:auto!important;width:100%!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:9px 12px!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;background:#f8fafc!important;border:0!important;border-bottom:1px solid var(--snap-line)!important}
+.canva-toolrail button{flex:0 0 auto!important;width:auto!important;min-width:72px!important;min-height:42px!important;padding:7px 12px!important;display:flex!important;flex-direction:row!important;gap:7px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#56677b!important;font:700 11px "Noto Sans Devanagari",Arial,sans-serif!important}
+.canva-toolrail button:hover,.canva-toolrail button.active{background:#fff!important;border-color:#d7e0e9!important;color:#c62d3b!important;box-shadow:0 2px 5px #1c33420c!important}
+.canva-toolrail .tool-icon{font-size:15px!important}
+#canvaToolPanel{grid-column:1!important;grid-row:2!important;position:relative!important;top:auto!important;width:100%!important;min-width:0!important;height:auto!important;min-height:600px!important;max-height:calc(100vh - 170px)!important;overflow-y:auto!important;overflow-x:hidden!important;background:#fff!important;border:0!important;border-right:1px solid var(--snap-line)!important}
+#canvaToolPanel .panel-head{position:sticky!important;top:0!important;z-index:4!important;min-height:55px!important;padding:13px 17px!important;background:#fff!important;border-bottom:1px solid #e8edf2!important;color:#24364a!important}
+#canvaToolPanel .panel-head strong{font:800 13px "Noto Sans Devanagari",Arial,sans-serif!important}
+#canvaToolPanel .panel-head small{color:#8a97a7!important}
+#canvaToolPanel .tool-content{padding:15px!important;gap:16px!important}
+#canvaToolPanel .tool-section{padding:0 0 14px!important;margin:0!important;border-bottom:1px solid #edf0f4!important}
+#canvaToolPanel .tool-section h4{margin:0 0 10px!important;color:#4a5b70!important;font:800 11px "Noto Sans Devanagari",Arial,sans-serif!important;letter-spacing:.035em!important;text-transform:none!important}
+#canvaToolPanel .tool-note{color:#7c8999!important}
+#canvaToolPanel input:not([type=range]):not([type=color]),#canvaToolPanel select,#canvaToolPanel textarea{min-height:42px!important;border:1px solid #d8e0e8!important;border-radius:8px!important;background:#fff!important;color:#1d2e40!important;font:13px "Noto Sans Devanagari",Arial,sans-serif!important}
+#canvaToolPanel textarea{min-height:92px!important}
+#canvaToolPanel .tool-action{min-height:42px!important;border:1px solid #d7e0e9!important;border-radius:8px!important;background:#f7f9fb!important;color:#35475c!important;font-weight:700!important}
+#canvaToolPanel .tool-action.primary{background:#d93645!important;border-color:#d93645!important;color:#fff!important}
+#canvaToolPanel .template-search-wrap{border:1px solid #d7e0e9!important;border-radius:9px!important;background:#fff!important}
+#canvaToolPanel .template-categories{padding:4px 0 8px!important}
+#canvaToolPanel .template-chip{border:1px solid #dbe2e9!important;background:#f7f9fb!important;color:#596a7e!important}
+#canvaToolPanel .template-chip.active{background:#fff0f1!important;border-color:#e69aa2!important;color:#b52836!important}
+#canvaToolPanel .template-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#canvaToolPanel .template-card{padding:8px!important;border:1px solid #e1e7ed!important;border-radius:10px!important;background:#fff!important}
+#canvaToolPanel .template-card[aria-pressed=true]{border-color:#d93645!important;box-shadow:0 0 0 2px #d936451c!important;background:#fff9f9!important}
+#canvaToolPanel .template-card-art{height:108px!important;border-radius:7px!important}
+#canvaToolPanel .template-card-meta strong{color:#25364a!important;font:750 11px "Noto Sans Devanagari",Arial,sans-serif!important}
+#canvaToolPanel .template-card-meta small{color:#8491a0!important}
+.preview-panel{grid-column:2!important;grid-row:2!important;position:relative!important;top:auto!important;width:100%!important;min-width:0!important;height:auto!important;min-height:600px!important;overflow:visible!important;display:flex!important;flex-direction:column!important;background:#edf1f5!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.preview-panel .panel-head{position:relative!important;top:auto!important;min-height:55px!important;padding:13px 20px!important;background:#fff!important;border:0!important;border-bottom:1px solid var(--snap-line)!important;color:#27394d!important}
+.preview-panel .panel-head strong{font:800 12px "Noto Sans Devanagari",Arial,sans-serif!important}
+.preview-panel .panel-head small{color:#78879a!important}
+.preview{width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:24px clamp(12px,3vw,38px)!important;overflow:visible!important}
+.canvas-shell{width:min(100%,680px)!important;max-width:680px!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;flex:0 0 auto!important;overflow:hidden!important;border:1px solid #c9d2dc!important;border-radius:5px!important;background:#fff!important;box-shadow:0 8px 28px #25394c20!important}
+#postCanvas,.canvas-shell canvas{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;touch-action:none!important}
+.preview .meta,.meta{width:min(100%,680px)!important;display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:8px!important;color:#637388!important}
+.preview .meta span{padding:6px 9px!important;border:1px solid #d8e0e8!important;border-radius:7px!important;background:#fff!important}
+.preview-download{width:min(100%,680px)!important;position:static!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.preview-download .btn{min-height:46px!important;border-radius:9px!important;background:#d93645!important;color:#fff!important}
+.preview-download p,.help{color:#748297!important}
+#legacyCanvaTools{display:none!important}
+@media(max-width:900px){
+ .studio{padding:8px 10px 28px!important}
+ .workspace{display:flex!important;flex-direction:column!important;gap:0!important;min-height:0!important}
+ .canva-toolrail{order:0!important;position:sticky!important;top:0!important;z-index:8!important;width:100%!important}
+ #canvaToolPanel{order:1!important;width:100%!important;min-height:0!important;max-height:none!important;overflow:visible!important;border-right:0!important;border-bottom:1px solid var(--snap-line)!important}
+ .preview-panel{order:2!important;width:100%!important;min-height:0!important}
+ .preview{padding:15px 10px 20px!important}
+ .canvas-shell{width:min(100%,560px)!important;max-height:none!important}
+ #postCanvas,.canvas-shell canvas{width:100%!important;height:auto!important;max-height:none!important}
+ .canva-topbar{position:relative!important;top:auto!important}
+}
+@media(max-width:560px){
+ header .navlinks{display:none!important}
+ .studio{padding:7px 7px 24px!important}
+ .canva-topbar{align-items:flex-start!important;flex-direction:column!important;gap:8px!important;padding:10px!important}
+ .canva-topbar .top-actions{width:100%!important;max-width:100%!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible!important}
+ .canva-topbar .top-actions button{width:100%!important;min-width:0!important;min-height:40px!important;padding:7px 5px!important;font-size:10px!important}
+ .canva-toolrail{padding:7px 6px!important;gap:4px!important}
+ .canva-toolrail button{min-width:67px!important;min-height:44px!important;padding:6px 8px!important;font-size:10px!important}
+ #canvaToolPanel .tool-content{padding:12px!important}
+ #canvaToolPanel .template-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #canvaToolPanel .template-card-art{height:clamp(88px,28vw,122px)!important}
+ .preview-panel .panel-head{padding:11px 12px!important}
+ .preview{padding:12px 7px 18px!important}
+ .canvas-shell{width:100%!important;max-width:100%!important;border-radius:3px!important}
+ #postCanvas,.canvas-shell canvas{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+ .preview-download{flex-direction:column!important;align-items:stretch!important}
+ .preview-download .btn{width:100%!important;min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){.canva-toolrail,.template-card,.tool-action{transition:none!important}}
+
 </style>
 
 </head>
