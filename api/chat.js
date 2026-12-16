@@ -2,7 +2,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const RETRYABLE_STATUS = new Set([500, 502, 503, 504]);
 const KEY_RETRY_STATUS = new Set([401, 403, 429]);
-const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
+const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 
 async function geminiRequest(url, options, timeoutMs = 10000) {
   let lastError;
