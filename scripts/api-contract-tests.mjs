@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+async function loadHandler(path) {
+  const source = await readFile(new URL("../" + path, import.meta.url), "utf8");
+  const encoded = Buffer.from(source).toString("base64");
+  return (await import("data:text/javascript;base64," + encoded)).default;
+}
+
+function mockResponse() {
+  return {
+    code: 200, headers: {}, body: null, jsonBody: null,
+    setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+    status(code) { this.code = code; return this; },
+    json(value) { this.jsonBody = value; return this; },
+    send(value) { this.body = Buffer.isBuffer(value) ? value : Buffer.from(value); return this; },
+    end() { return this; }
+  };
+}
+
+const originalFetch = globalThis.fetch;
+const originalKey = process.env.GEMINI_API_KEY;
+process.env.GEMINI_API_KEY = "test-only-key";
+
+try {
+  // TTS: verify current Interactions API request shape and WAV wrapping.
+  const tts = await loadHandler("api/tts.js");
+  let ttsRequest;
+  const pcm = Buffer.alloc(4800);
+  globalThis.fetch = async (url, options) => {
+    ttsRequest = { url: String(url), options };
+    return {
+      ok: true, status: 200,
+      json: async () => ({
+        output_audio: { data: pcm.toString("base64"), mime_type: "audio/pcm;rate=24000" }
+      })
+    };
+  };
+  const ttsRes = mockResponse();
+  await tts({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
+    body: { text: "नेपालको समाचार", language: "ne", voiceName: "Kore", emotion: "neutral" } }, ttsRes);
+  assert.equal(ttsRes.code, 200, "TTS handler should return 200");
+  assert.equal(ttsRes.headers["content-type"], "audio/wav");
+  assert.equal(ttsRes.body.toString("ascii", 0, 4), "RIFF", "TTS output must be a WAV file");
+  assert.equal(ttsRes.body.toString("ascii", 8, 12), "WAVE");
+  assert.equal(ttsRequest.url, "https://generativelanguage.googleapis.com/v1beta/interactions");
+  const ttsPayload = JSON.parse(ttsRequest.options.body);
+  assert.equal(ttsPayload.model, "gemini-3.8-flash-lite-tts");
+  assert.deepEqual(ttsPayload.generation_config.speech_config, [{ voice: "Kore" }]);
+  assert.match(ttsPayload.input, /नेपालको समाचार/);
+
+  // Video: verify retired Veo models are not called and status/download work.
+  const video = await loadHandler("api/video.js");
+  let videoRequest;
+  globalThis.fetch = async (url, options) => {
+    videoRequest = { url: String(url), options };
+    if (options.method === "POST") {
+      return { ok: true, status: 200, json: async () => ({ id: "v1_test-video-123", status: "in_progress" }) };
+    }
+    return {
+      ok: true, status: 200,
+      json: async () => ({
+        status: "completed",
+        steps: [{ type: "model_output", content: [{ type: "video", mime_type: "video/mp4", data: Buffer.alloc(2048, 7).toString("base64") }] }]
+      })
+    };
+  };
+  const startRes = mockResponse();
+  await video({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
+    body: { prompt: "Cinematic Nepal landscape", aspectRatio: "9:16", resolution: "720p" } }, startRes);
+  assert.equal(startRes.code, 200);
+  assert.equal(startRes.jsonBody.operation, "v1_test-video-123");
+  assert.equal(videoRequest.url, "https://generativelanguage.googleapis.com/v1beta/interactions");
+  const videoPayload = JSON.parse(videoRequest.options.body);
+  assert.equal(videoPayload.model, "gemini-omni-1.2-flash");
+  assert.equal(videoPayload.generation_config.video_config.task, "text_to_video");
+  assert.equal(videoPayload.response_format.duration, "8s");
+  assert.equal(videoPayload.response_format.aspect_ratio, "9:16");
+
+  const statusRes = mockResponse();
+  await video({ method: "GET", headers: { origin: "https://subas-ghimire.vercel.app" },
+    query: { operation: "v1_test-video-123" } }, statusRes);
+  assert.deepEqual(statusRes.jsonBody, { done: true, ready: true });
+
+  const downloadRes = mockResponse();
+  await video({ method: "GET", headers: { origin: "https://subas-ghimire.vercel.app" },
+    query: { operation: "v1_test-video-123", download: "1" } }, downloadRes);
+  assert.equal(downloadRes.code, 200);
+  assert.equal(downloadRes.headers["content-type"], "video/mp4");
+  assert.equal(downloadRes.body.length, 2048);
+
+  console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download.");
+} finally {
+  globalThis.fetch = originalFetch;
+  if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
+  else process.env.GEMINI_API_KEY = originalKey;
+}
