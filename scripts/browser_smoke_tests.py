@@ -5,7 +5,7 @@ AI endpoints are stubbed with a short WAV fixture so browser playback and local
 MediaRecorder/export can be tested without spending Gemini/Veo quota.
 """
 from __future__ import annotations
-import io, math, struct, threading, wave, zlib
+import io, math, re, struct, threading, wave, zlib
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -117,13 +117,18 @@ def main():
             page.locator("#downloadPreview").click()
         page.close()
 
-        # Background Remover: upload/preview gate. The external ML model is not
-        # invoked here; that would require a live model download and hardware.
+        # Background Remover: upload, model adapter, transparent PNG result and download gate.
         page = desktop.new_page()
+        page.route(re.compile(r"^https://esm\\.sh/@imgly/background-removal@1\\.7\\.0\\?bundle$"),
+                   lambda route: route.fulfill(status=200, content_type="text/javascript",
+                     body="export default async function removeBackground(file){return new Blob([file],{type:'image/png'});}"))
         page.goto(base + "/background-remover.html", wait_until="domcontentloaded")
         page.locator("#photoInput").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         expect(page.locator("#removeBtn")).to_be_enabled(timeout=5000)
         expect(page.locator("#previewImage")).to_be_visible(timeout=5000)
+        page.locator("#removeBtn").click()
+        expect(page.locator("#status")).to_contain_text("Background removed", timeout=5000)
+        expect(page.locator("#downloadBtn")).to_be_enabled()
         page.close()
 
         # AI Voice: stub TTS, validate WAV playback, then browser MediaRecorder
@@ -185,7 +190,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback, mocked Gemini Omni video start/status/MP4 download, and local video export.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload, mocked model and PNG result, AI voice WAV playback, mocked Gemini Omni video start/status/MP4 download, and local video export.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
