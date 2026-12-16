@@ -34,3 +34,10 @@ jobs:
           git add index.html
           git commit -m "Remove free plugin from website"
           git push
+
+  skip-non-main:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip legacy cleanup outside production
+        run: echo "Legacy plugin cleanup is restricted to the main branch."
