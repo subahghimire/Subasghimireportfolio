@@ -53,7 +53,7 @@ module.exports = (req, res) => {
     const integrations = authenticated ? {
       github: Boolean(process.env.GITHUB_TOKEN),
       analytics: Boolean(process.env.GA4_MEASUREMENT_ID),
-      voice: Boolean(process.env.ELEVENLABS_API_KEY),
+      voice: Boolean(process.env.GEMINI_API_KEY || process.env.SUBAS_ASSISTANCE || process.env.GEMINI_API_KEY_BACKUP),
       database: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)
     } : undefined;
     return res.status(200).json({ authenticated, configured: Boolean(secret && code), ...(integrations ? { integrations } : {}) });
