@@ -12,8 +12,11 @@ export default async function handler(req, res) {
   res.setHeader("Vary", "Origin");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const apiKey = process.env.GEMINI_API_KEY || process.env.SUBAS_ASSISTANCE;
-  if (!apiKey) return res.status(503).json({ error: "News photo search API key is not configured." });
+  if (origin && !allowedOrigin) return res.status(403).json({ error: "यो वेबसाइटबाट अनुरोध गर्न अनुमति छैन।" });
+  res.setHeader("Cache-Control", "no-store");
+  const apiKeys = [...new Set([process.env.GEMINI_API_KEY, process.env.SUBAS_ASSISTANCE, process.env.GEMINI_API_KEY_BACKUP]
+    .map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
+  if (!apiKeys.length) return res.status(503).json({ error: "News photo search API key is not configured." });
   try {
     let body = req.body;
     if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
@@ -22,14 +25,26 @@ export default async function handler(req, res) {
     if (text.length > 8000) return res.status(413).json({ error: "८,००० characters सम्मको script मात्र पठाउनुहोस्।" });
 
     const prompt = `Analyze this news narration and divide it into 5 to 7 chronological visual scenes. Return ONLY valid JSON with this exact shape: {"scenes":[{"caption":"short scene meaning in the narration language","searchQuery":"specific English Wikimedia Commons photo search phrase"}]}. Search phrases must name concrete people, places, events, objects or locations from the narration, not generic concepts. Keep scenes in narration order. Do not invent facts or people. If the narration mentions a named person or place, use the exact name. Make the searches suitable for editorial documentary photographs. Narration:\\n${text.slice(0, 7800)}`;
-    const ai = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }),
-      signal: AbortSignal.timeout(35000)
-    });
-    const aiData = await ai.json().catch(() => ({}));
-    if (!ai.ok) return res.status(ai.status).json({ error: aiData?.error?.message || "समाचारको दृश्य छुट्याउन सकिएन।" });
+    let ai = null, aiData = {};
+    for (let index = 0; index < apiKeys.length; index++) {
+      try {
+        ai = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }),
+          signal: AbortSignal.timeout(35000)
+        });
+        aiData = await ai.json().catch(() => ({}));
+      } catch (error) {
+        if (index === apiKeys.length - 1) throw error;
+        continue;
+      }
+      if (ai.ok) break;
+      if (![401, 403, 429, 500, 502, 503, 504].includes(ai.status) || index === apiKeys.length - 1) {
+        return res.status(ai.status).json({ error: aiData?.error?.message || "समाचारको दृश्य छुट्याउन सकिएन।" });
+      }
+    }
+    if (!ai?.ok) return res.status(502).json({ error: aiData?.error?.message || "समाचारको दृश्य छुट्याउन सकिएन।" });
     let raw = aiData?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
     raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "").trim();
     let parsed;
