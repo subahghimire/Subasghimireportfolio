@@ -103,7 +103,7 @@ try {
   assert.equal(newsRes.jsonBody.excerpt, "Verified article summary", "news metadata description should be parsed");
 
   const chatSource = await readFile(new URL("../api/chat.js", import.meta.url), "utf8");
-  assert.match(chatSource, /MODELS = \\["gemini-3\\.8-flash", "gemini-3\\.5-flash-lite"\\]/,
+  assert.ok(chatSource.includes('const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];'),
     "chat fallback list should use current supported Gemini models");
 
   console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download; news article metadata parsing; current chat model fallback.");
