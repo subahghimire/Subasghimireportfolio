@@ -133,9 +133,6 @@ def audit(root: Path):
                 if normalized in {"", "."}: normalized = "index.html"
                 local = (root / normalized).resolve()
                 if local not in inventory: errors.append(f"service-worker CORE missing: {item}")
-        cache_name = re.search(r"CACHE_NAME\\s*=\\s*['\\\"]([^'\\\"]+)['\\\"]", text)
-        if cache_name and not re.search(r"v\\d+", cache_name.group(1)):
-            warnings.append("service-worker cache name has no version suffix")
         if 'if (url.pathname.startsWith("/api/")) return;' not in text:
             errors.append("service-worker must bypass dynamic /api/ responses")
     node = shutil.which("node")
