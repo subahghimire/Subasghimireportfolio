@@ -231,27 +231,123 @@ body{font-family:"Noto Sans Devanagari","Mukta","Hind","DM Sans",Arial,sans-seri
 @media(max-width:560px){.intro h1{font-size:32px}.intro p{font-size:12px}.template-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.template-preview{min-height:86px;padding:7px}.template-mini{height:52px}}
 @media(prefers-reduced-motion:reduce){.template-preview,.btn{transition:none!important;transform:none!important}}
 
+
+/* CANVA-INSPIRED 24 HOUR STUDIO — complete app-shell redesign */
+:root{color-scheme:light;--app:#e9edf2;--panel:#fff;--panel2:#f7f8fa;--line:#dce2e9;--muted:#687586;--white:#182230;--red:#e52d42}
+html,body{min-height:100%;background:#e9edf2!important;color:#182230!important;font-family:Inter,"Noto Sans Devanagari","Mukta",Arial,sans-serif}
+body{background:#e9edf2!important}
+body:before{display:none!important}
+header{height:58px;background:#fff!important;border-bottom:1px solid #dce2e9!important;box-shadow:0 2px 10px #1c2c3c0c!important;backdrop-filter:none!important}
+header .wrap,header nav{height:100%}
+header .brand{color:#172333!important;font-size:14px;letter-spacing:.02em}
+header .brand small{color:#64758a!important;letter-spacing:.09em}
+header .navlinks a{color:#526173!important}
+.studio{width:100%;max-width:none;padding:0 0 0}
+.intro{display:none!important}
+.workspace{display:grid;grid-template-columns:62px 340px minmax(0,1fr);gap:0;align-items:stretch;min-height:calc(100vh - 58px);background:#e9edf2}
+.canva-toolrail{grid-column:1;grid-row:1;background:#fff;border-right:1px solid #dce2e9;padding:14px 7px;display:flex;flex-direction:column;align-items:center;gap:9px;position:sticky;top:58px;height:calc(100vh - 58px);z-index:4}
+.canva-toolrail button{width:48px;min-height:54px;border:0;border-radius:10px;background:transparent;color:#566579;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:600 9px Inter,"Noto Sans Devanagari",Arial,sans-serif;cursor:pointer}
+.canva-toolrail button:hover,.canva-toolrail button.active{background:#edf4ff;color:#2867bd}
+.canva-toolrail .tool-icon{font-size:19px;line-height:1}
+.editor-panel{grid-column:2;grid-row:1;width:100%;height:calc(100vh - 58px);position:sticky;top:58px;overflow:hidden;border:0;border-right:1px solid #dce2e9;border-radius:0;background:#fff;box-shadow:2px 0 12px #22334408}
+.editor-panel .panel-head{min-height:58px;padding:13px 16px;background:#fff;border-bottom:1px solid #e7ebf0;color:#172333}
+.editor-panel .panel-head strong{font:750 13px Inter,"Noto Sans Devanagari",Arial,sans-serif;letter-spacing:-.01em}
+.editor-panel .panel-head small{color:#738297;font:600 9px Inter,Arial,sans-serif}
+.controls{height:calc(100% - 58px);overflow-y:auto;padding:14px;gap:12px;background:#fff;scrollbar-width:thin;scrollbar-color:#c4ced9 transparent}
+.group{padding:13px;border:1px solid #e2e7ed;border-radius:12px;background:#fff;box-shadow:0 2px 8px #17233308;gap:11px}
+.group-title{font:750 10px Inter,"Noto Sans Devanagari",Arial,sans-serif;letter-spacing:.09em;color:#53667d}
+.field label,.label{font:650 11px Inter,"Noto Sans Devanagari",Arial,sans-serif;letter-spacing:0;color:#334155}
+.field input:not([type=range]):not([type=color]):not([type=checkbox]),.field select,.field textarea{border:1px solid #d6dee7;border-radius:8px;background:#fff;color:#172333;padding:10px 11px;font:14px "Noto Sans Devanagari","Mukta",Inter,Arial,sans-serif;min-height:42px}
+.field textarea{line-height:1.65}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#4285e9;box-shadow:0 0 0 3px #4285e91c}
+.field input[type=range]{accent-color:#3478d4}
+.field input[type=color]{border:1px solid #d6dee7;border-radius:8px;background:#fff}
+.check{color:#425166;font:600 11px Inter,"Noto Sans Devanagari",Arial,sans-serif}
+.upload{border:1px dashed #aebdce;border-radius:10px;background:#f7faff;padding:12px}
+.upload input{color:#526173}
+.upload p,.note{color:#788597;font:11px/1.55 Inter,"Noto Sans Devanagari",Arial,sans-serif}
+.actions{gap:8px}
+.btn{border:1px solid #2868c7;border-radius:9px;background:#2868c7;color:#fff;box-shadow:none;font:700 11px Inter,"Noto Sans Devanagari",Arial,sans-serif;letter-spacing:0;min-height:40px}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 4px 12px #2868c72a}
+.btn.secondary{background:#fff;border-color:#d4dde7;color:#34445a}
+.status{color:#b42335}
+.template-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.template-preview{border:1px solid #dce3eb;border-radius:9px;background:#f7f9fc;color:#243448;padding:7px}
+.template-preview strong{font:650 10px/1.35 Inter,"Noto Sans Devanagari",Arial,sans-serif;color:#334155}
+.template-preview[aria-pressed=true]{border-color:#4285e9;background:#edf5ff;box-shadow:0 0 0 2px #4285e91a}
+.template-mini{height:60px}
+.preview-panel{grid-column:3;grid-row:1;min-width:0;width:100%;height:calc(100vh - 58px);border:0;border-radius:0;background:#e9edf2;box-shadow:none;display:flex;flex-direction:column;overflow:auto}
+.preview-panel .panel-head{position:sticky;top:0;z-index:3;min-height:58px;padding:12px 22px;background:#f8f9fb;border:0;border-bottom:1px solid #dce2e9;color:#364458}
+.preview-panel .panel-head strong{font:700 12px Inter,"Noto Sans Devanagari",Arial,sans-serif;letter-spacing:0}
+.preview-panel .panel-head small{color:#60758c;font:650 10px Inter,Arial,sans-serif}
+.preview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:28px 34px 22px;min-height:0}
+.canvas-shell{width:min(100%,680px);max-height:calc(100vh - 220px);border:1px solid #c6ced8;border-radius:3px;background:#fff;box-shadow:0 8px 28px #1c2d401c,0 1px 3px #1c2d4012;overflow:hidden}
+.canvas-shell canvas{max-height:calc(100vh - 220px);object-fit:contain}
+.meta{width:min(100%,680px);font:600 10px Inter,"Noto Sans Devanagari",Arial,sans-serif;color:#627186}
+.help{width:min(100%,680px);color:#748196;font:11px Inter,"Noto Sans Devanagari",Arial,sans-serif}
+.preview-download{width:min(100%,680px);display:flex;flex-direction:row;align-items:center;gap:12px;margin-top:0}
+.preview-download .btn{width:auto;min-width:190px;min-height:42px}
+.preview-download p{color:#738095;text-align:left;font:10px/1.45 Inter,"Noto Sans Devanagari",Arial,sans-serif}
+footer{display:none!important}
+.canva-topbar{height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:#f8f9fb;border-bottom:1px solid #dce2e9}
+.canva-topbar .doc-title{font:700 13px Inter,"Noto Sans Devanagari",Arial,sans-serif;color:#25364a}
+.canva-topbar .doc-sub{font:10px Inter,"Noto Sans Devanagari",Arial,sans-serif;color:#7b8797;margin-top:2px}
+.canva-topbar .top-actions{display:flex;gap:8px;align-items:center}
+.canva-topbar button{border:1px solid #d4dce6;background:#fff;color:#334155;border-radius:8px;padding:8px 12px;min-height:34px;font:650 10px Inter,"Noto Sans Devanagari",Arial,sans-serif;cursor:pointer}
+.canva-topbar button.primary{background:#2868c7;border-color:#2868c7;color:#fff}
+@media(max-width:900px){
+ .workspace{grid-template-columns:54px minmax(0,1fr);grid-template-rows:minmax(340px,auto) auto;min-height:calc(100vh - 58px)}
+ .canva-toolrail{grid-column:1;grid-row:1 / span 2;position:sticky;top:58px;height:calc(100vh - 58px)}
+ .editor-panel{grid-column:2;grid-row:2;position:relative;top:auto;height:auto;max-height:none;border-right:0;border-top:1px solid #dce2e9}
+ .editor-panel .controls{height:auto;max-height:620px}
+ .preview-panel{grid-column:2;grid-row:1;height:auto;min-height:420px}
+ .preview{padding:18px 14px}
+ .canvas-shell{width:min(100%,560px);max-height:none}
+ .canvas-shell canvas{max-height:none}
+ .preview-download{position:static;background:transparent;border:0;box-shadow:none;padding:0}
+ .canva-topbar{grid-column:1 / -1}
+}
+@media(max-width:560px){
+ header .navlinks{display:none}
+ .canva-topbar{padding:0 10px;height:48px}
+ .canva-topbar .doc-title{font-size:11px}
+ .canva-topbar .top-actions button{padding:7px 8px;font-size:9px}
+ .workspace{grid-template-columns:48px minmax(0,1fr)}
+ .canva-toolrail{padding:10px 3px;gap:5px}
+ .canva-toolrail button{width:42px;min-height:48px;font-size:8px}
+ .preview-panel .panel-head{padding:10px 12px}
+ .preview{padding:12px 8px}
+ .canvas-shell{width:100%}
+ .meta{font-size:9px}
+ .preview-download{flex-direction:column;align-items:stretch}
+ .preview-download .btn{width:100%}
+ .editor-panel .controls{padding:10px;max-height:680px}
+ .group{padding:10px}
+ .actions{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){.btn,.template-preview{transition:none!important;transform:none!important}}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
-<main class="wrap studio">
-<section class="intro"><div><div class="kicker">24 HOUR / EDITORIAL DESIGN DESK</div><h1>Facebook Photo <span>Studio.</span></h1><p>आफ्नो फोटो राख्नुहोस्, headline मिलाउनुहोस् र social media मा प्रयोग गर्न मिल्ने cinematic photo design तयार पार्नुहोस्। फोटो, headline, black overlay र layout सबै manually मिलाएर HD PNG export गर्नुहोस्। सबै editing यहीँ हुन्छ र HD PNG डाउनलोड गर्न सकिन्छ।</p></div></section>
-<div class="workspace">
-<section class="panel preview-panel"><div class="panel-head"><strong>LIVE VIDEO / PHOTO PREVIEW</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><div class="preview-download"><button class="btn" id="downloadPreview" type="button" disabled>DOWNLOAD PHOTO / VIDEO ↓</button><p>फोटो भए PNG र भिडियो भए MP4 फाइल डाउनलोड हुन्छ (browser ले MP4 support गर्नुपर्छ)।</p></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
-<aside class="panel editor-panel"><div class="panel-head"><strong>VIDEO / PHOTO CONTROLS</strong><small>LIVE EDITOR · HD EXPORT</small></div><div class="controls">
-<div class="group" id="templateGroup"><div class="group-title">01 / POST DESIGN</div><div class="field template-select"><label for="template">Choose one of 8 editorial styles</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button></div><p class="note">८ फरक editorial design मध्ये छान्नुहोस्। Headline, फोटो र black overlay आफ्नो आवश्यकताअनुसार मिलाउनुहोस्।</p></div>
-<div class="group"><div class="group-title">02 / POST SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
-<div class="group"><div class="group-title">02 / VIDEO / PHOTO UPLOAD</div><div class="upload"><input id="mediaFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/x-m4v"><p>Photo: JPG, PNG, WEBP · Video: MP4, MOV · up to 200 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
+<main class="studio">
+<div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">Untitled design · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
+<div class="workspace"><nav class="canva-toolrail" aria-label="Studio tools"><button type="button" class="active" data-jump="templateGroup"><span class="tool-icon">▦</span>Design</button><button type="button" data-jump="uploadGroup"><span class="tool-icon">↑</span>Uploads</button><button type="button" data-jump="headlineGroup"><span class="tool-icon">T</span>Text</button><button type="button" data-jump="photoTreatmentGroup"><span class="tool-icon">◐</span>Adjust</button><button type="button" data-jump="textDesignGroup"><span class="tool-icon">◇</span>Layers</button></nav>
+<section class="panel preview-panel"><div class="panel-head"><strong>Canvas workspace</strong><small id="formatBadge">4:5 · PORTRAIT</small></div><div class="preview"><div class="canvas-shell"><canvas id="postCanvas" width="1080" height="1350" aria-label="Photo post preview"></canvas></div><div class="meta"><span id="photoStatus">फोटो upload वा paste गरेर सुरु गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><div class="preview-download"><button class="btn" id="downloadPreview" type="button" disabled>DOWNLOAD PHOTO / VIDEO ↓</button><p>फोटो भए PNG र भिडियो भए MP4 फाइल डाउनलोड हुन्छ (browser ले MP4 support गर्नुपर्छ)।</p></div><p class="help">फोटो मात्र तानेर यताउता सार्नुहोस्। Headline को size slider बाट मिलाउनुहोस्।</p></div></section>
+<aside class="panel editor-panel"><div class="panel-head"><strong>Design & edit</strong><small>PROPERTIES</small></div><div class="controls">
+<div class="group" id="templateGroup"><div class="group-title">DESIGN TEMPLATES</div><div class="field template-select"><label for="template">Choose one of 8 editorial styles</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button></div><p class="note">८ फरक editorial design मध्ये छान्नुहोस्। Headline, फोटो र black overlay आफ्नो आवश्यकताअनुसार मिलाउनुहोस्।</p></div>
+<div class="group" id="formatGroup"><div class="group-title">CANVAS SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
+<div class="group" id="uploadGroup"><div class="group-title">UPLOADS · PHOTO / VIDEO</div><div class="upload"><input id="mediaFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/x-m4v"><p>Photo: JPG, PNG, WEBP · Video: MP4, MOV · up to 200 MB</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
-<div class="group" id="photoTreatmentGroup"><div class="group-title">02 / PHOTO TREATMENT</div>
+<div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
 <div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
 <div class="field"><label><input id="show24Hour" type="checkbox" checked> 24 HOUR label देखाउने</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="24"></div>
 <div class="field"><label><input id="showBreakingText" type="checkbox" checked> BREAKING label देखाउने</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32"></div>
-</div><div class="group" id="headlineGroup"><div class="group-title">03 / HEADLINE</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
-<div class="group" id="textDesignGroup"><div class="group-title">04 / TEXT DESIGN TOOLS</div>
+</div><div class="group" id="headlineGroup"><div class="group-title">TEXT EDITOR</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
+<div class="group" id="textDesignGroup"><div class="group-title">TEXT STYLE & LAYERS</div>
 <label class="check"><input id="sideMarker" type="checkbox" checked> Add slim vertical side shape</label>
 <div class="two"><div class="field"><label for="markerWidth">Shape width</label><input id="markerWidth" type="range" min="3" max="18" value="7"></div><div class="field"><label for="markerGap">Text gap</label><input id="markerGap" type="range" min="5" max="32" value="13"></div></div>
 <div class="field"><label for="lineSpacing">Headline line spacing</label><input id="lineSpacing" type="range" min="105" max="150" value="124"></div>
@@ -560,6 +656,16 @@ $('download').addEventListener('click',downloadDesign);$('downloadPreview').addE
 $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();draw();
+
+document.getElementById('topUpload')?.addEventListener('click',()=>document.getElementById('mediaFile')?.click());
+document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
+document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
+document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.canva-toolrail button').forEach(x=>x.classList.toggle('active',x===btn));
+ const target=document.getElementById(btn.dataset.jump);
+ if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}
+}));
+
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
