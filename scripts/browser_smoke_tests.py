@@ -144,7 +144,7 @@ def main():
                 route.fulfill(status=200, content_type="video/mp4", body=b"mock-mp4-bytes-" + bytes(2048))
             else:
                 route.fulfill(status=200, content_type="application/json", body='{"done":true,"ready":true}')
-        page.route(re.compile(r".*/api/video(?:\\?.*)?$"), mock_video_api)
+        page.route(re.compile(r".*/api/video([?].*)?$"), mock_video_api)
         page.route("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js",
                    lambda route: route.fulfill(status=503, body="FFmpeg fixture intentionally unavailable"))
         page.goto(base + "/creator-tools.html#audio-generator", wait_until="domcontentloaded")
