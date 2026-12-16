@@ -432,6 +432,41 @@ footer{display:none!important}
  .preview{padding:12px 8px}
 }
 
+
+/* Mobile-first Canva-style template discovery: searchable, categorized, visual cards. */
+#canvaToolPanel .template-search-wrap{display:flex;align-items:center;gap:8px;border:1px solid #d7dfe8;border-radius:10px;padding:0 11px;background:#fff;color:#718096}
+#canvaToolPanel .template-search-wrap span{font-size:22px;line-height:1}
+#canvaToolPanel .template-search-wrap input#templateSearch{border:0!important;box-shadow:none!important;outline:none!important;padding:11px 0!important;min-height:44px!important}
+#canvaToolPanel .template-categories{display:flex;gap:7px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}
+#canvaToolPanel .template-chip{flex:0 0 auto;border:1px solid #dbe2ea;border-radius:20px;background:#f7f9fc;color:#536276;padding:8px 12px;font:650 10px Inter,Arial,sans-serif;cursor:pointer}
+#canvaToolPanel .template-chip.active{background:#eaf2ff;border-color:#8ab3e8;color:#205eb4}
+#canvaToolPanel .template-result-count{color:#8290a0;font:600 10px Inter,Arial,sans-serif}
+#canvaToolPanel .template-browser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#canvaToolPanel .template-card{min-width:0;padding:7px;border:1px solid #e0e6ed;border-radius:10px;background:#fff;text-align:left;cursor:pointer;display:grid;gap:7px}
+#canvaToolPanel .template-card[aria-pressed=true]{border-color:#397bd0;box-shadow:0 0 0 2px #397bd022;background:#f3f8ff}
+#canvaToolPanel .template-card-art{height:94px;border-radius:6px}
+#canvaToolPanel .template-card-meta{display:grid;gap:3px;min-width:0}
+#canvaToolPanel .template-card-meta strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#26374a;font:700 10px Inter,Arial,sans-serif}
+#canvaToolPanel .template-card-meta small{color:#8793a2;font:600 9px Inter,Arial,sans-serif}
+#canvaToolPanel .template-empty{grid-column:1/-1;margin:0;padding:18px 8px;text-align:center;color:#8290a0;font-size:12px}
+@media(max-width:900px){
+ .workspace{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;overflow:visible}
+ .canva-toolrail{grid-column:1!important;grid-row:1!important;position:sticky;top:0;height:auto;min-height:0;width:100%;flex-direction:row;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:7px;gap:5px;border-right:0;border-bottom:1px solid #dce3eb}
+ .canva-toolrail button{flex:0 0 58px;width:58px;min-height:52px}
+ #canvaToolPanel{grid-column:1!important;grid-row:2!important;width:100%;height:auto;min-height:0;max-height:58vh;overflow:auto;border-right:0;border-bottom:1px solid #dce3eb}
+ .preview-panel{grid-column:1!important;grid-row:3!important;height:auto!important;min-height:0!important}
+}
+@media(max-width:560px){
+ .canva-toolrail{top:0;padding:6px 5px;gap:4px}
+ .canva-toolrail button{flex:0 0 55px;width:55px;min-height:50px;font-size:8px}
+ #canvaToolPanel .tool-content{padding:12px}
+ #canvaToolPanel{max-height:62vh}
+ #canvaToolPanel .template-card-art{height:clamp(82px,25vw,118px)}
+ #canvaToolPanel .template-browser-grid{gap:8px}
+ #canvaToolPanel .template-card{padding:6px}
+ #canvaToolPanel .template-chip{padding:8px 11px}
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
@@ -822,7 +857,7 @@ function showTool(name){
  const btn=(id,label,primary=false)=>'<button class="tool-action'+(primary?' primary':'')+'" type="button" id="'+id+'">'+label+'</button>';
  const field=(id,label,value)=>'<label>'+label+'<input id="'+id+'" value="'+value+'"></label>';
  let html='';
- if(name==='design')html='<div class="tool-section"><h4>Templates</h4><select id="toolTemplate"><option value="classic">Classic 24 HOUR</option><option value="breaking">Breaking News</option><option value="cinematic">Cinematic</option><option value="redstorm">Red Storm</option><option value="political">Political Desk</option><option value="interview">Interview</option><option value="documentary">Documentary</option><option value="world">World News</option><option value="splitdesk">Split Desk</option><option value="nightalert">Night Alert</option><option value="editorial">Editorial</option><option value="globaldesk">Global Desk</option><option value="urgentstrip">Urgent Strip</option><option value="midnightdesk">Midnight Desk</option></select><div class="tool-grid">'+btn('resetDesign','Reset design')+'</div></div><div class="tool-section"><h4>Canvas size</h4><select id="toolFormat"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="landscape">Landscape · 1200 × 628</option></select></div>
+ if(name==='design')html='<div class="tool-section template-browser"><h4>Find a template</h4><label class="template-search-wrap"><span>⌕</span><input id="templateSearch" type="search" placeholder="Search templates — breaking, politics, world..."></label><div class="template-categories" id="templateCategories" aria-label="Template categories"></div><div class="template-result-count" id="templateResultCount">14 templates</div><div class="template-browser-grid" id="templateBrowserGrid"></div></div><div class="tool-section"><h4>Canvas size</h4><select id="toolFormat"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="landscape">Landscape · 1200 × 628</option></select><div class="tool-grid">'+btn('resetDesign','Reset design')+'</div></div>';
  if(name==='elements')html='<div class="tool-section"><h4>Shapes</h4><div class="tool-grid">'+btn('addRect','Rectangle')+btn('addCircle','Circle')+btn('addLine','Line')+btn('addStar','Star sticker')+'</div></div><div class="tool-section"><h4>Shape colour</h4>'+color('elementColor','Fill colour','#ed2638')+range('elementSize','Size',20,500,160)+'</div><p class="tool-note">Add an element, then select it in Layers to change its opacity or remove it.</p>';
  if(name==='text')html='<div class="tool-section"><h4>Main headline</h4><label>Headline<textarea id="toolHeadline"></textarea></label>'+color('toolHeadlineColor','Headline colour','#ffffff')+range('toolHeadlineSize','Headline size',28,120,76)+'<div class="tool-grid"><select id="toolHeadlineFont"><option value="\'Noto Sans Devanagari\',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select><select id="toolHeadlineAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><label>Highlight words<input id="toolHighlight" placeholder="सरकार, संसद"></label>'+color('toolAccent','Highlight colour','#ed2638')+'</div><div class="tool-section"><h4>Add separate text layer</h4>'+field('newTextValue','Your text','Add a headline')+btn('addText','Add text to canvas',true)+'</div><div class="tool-section"><h4>Text styling</h4>'+color('newTextColor','Text colour','#ffffff')+range('newTextSize','Font size',20,180,72)+'<select id="newTextFont"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Impact">Impact</option><option value="sans-serif">Sans Serif</option></select></div>');
  if(name==='uploads')html='<div class="tool-section"><h4>Upload media</h4>'+btn('openUpload','Upload photo or video',true)+btn('pasteMedia','Paste copied photo')+'</div><p class="tool-note">JPG, PNG, WEBP, MP4 and WebM are supported by the existing local renderer.</p>';
@@ -838,7 +873,39 @@ function showTool(name){
  const on=(id,fn)=>$(id)?.addEventListener('click',fn);
  const val=id=>$(id)?.value;
  const bindRange=(id,fn)=>$(id)?.addEventListener('input',()=>fn(Number(val(id))));
- if(name==='design'){on('resetDesign',()=>$('reset').click());$('toolFormat').value=$('format').value;$('toolFormat').onchange=()=>{$('format').value=val('toolFormat');draw()};$('toolTemplate').value=$('template').value;$('toolTemplate').onchange=()=>{$('template').value=val('toolTemplate');document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.template===val('toolTemplate'))));draw()};}
+ if(name==='design'){
+ const catalog=[
+  {id:'classic',name:'Classic 24 HOUR',cat:'Editorial',terms:'classic clean standard'},
+  {id:'breaking',name:'Breaking News',cat:'Breaking',terms:'urgent alert breaking'},
+  {id:'redstorm',name:'Red Storm',cat:'Breaking',terms:'red urgent dramatic'},
+  {id:'urgentstrip',name:'Urgent Strip',cat:'Breaking',terms:'urgent headline ticker'},
+  {id:'nightalert',name:'Night Alert',cat:'Breaking',terms:'night alert blue'},
+  {id:'political',name:'Political Desk',cat:'Politics',terms:'government election parliament political'},
+  {id:'splitdesk',name:'Split Desk',cat:'Politics',terms:'split panel debate politics'},
+  {id:'interview',name:'Interview',cat:'Interview',terms:'interview guest talk show'},
+  {id:'documentary',name:'Documentary',cat:'Documentary',terms:'documentary feature story'},
+  {id:'cinematic',name:'Cinematic',cat:'Documentary',terms:'cinematic film dramatic'},
+  {id:'world',name:'World News',cat:'World',terms:'international global world'},
+  {id:'globaldesk',name:'Global Desk',cat:'World',terms:'global international newsroom'},
+  {id:'editorial',name:'Editorial Header',cat:'Editorial',terms:'editorial newspaper clean'},
+  {id:'midnightdesk',name:'Midnight Desk',cat:'Editorial',terms:'midnight dark minimal'}
+ ];
+ const categories=['All','Breaking','Politics','Interview','Documentary','World','Editorial'];
+ let activeCategory='All';
+ const grid=$('templateBrowserGrid'),chips=$('templateCategories'),search=$('templateSearch');
+ const renderCatalog=()=>{
+  const q=(search.value||'').trim().toLowerCase();
+  const filtered=catalog.filter(t=>(activeCategory==='All'||t.cat===activeCategory)&&(!q||(t.name+' '+t.cat+' '+t.terms).toLowerCase().includes(q)));
+  chips.innerHTML=categories.map(c=>'<button type="button" class="template-chip'+(c===activeCategory?' active':'')+'" data-category="'+c+'">'+(c==='All'?'All':c)+'</button>').join('');
+  grid.innerHTML=filtered.map(t=>'<button type="button" class="template-card" data-pick-template="'+t.id+'" aria-pressed="'+(t.id===$('template').value)+'"><span class="template-card-art template-mini mini-'+t.id+'"><i></i><b></b><em></em></span><span class="template-card-meta"><strong>'+t.name+'</strong><small>'+t.cat+'</small></span></button>').join('')||'<p class="template-empty">No templates found. Try another keyword.</p>';
+  $('templateResultCount').textContent=filtered.length+' templates';
+  chips.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;renderCatalog()});
+  grid.querySelectorAll('[data-pick-template]').forEach(b=>b.onclick=()=>{$('template').value=b.dataset.pickTemplate;grid.querySelectorAll('.template-card').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.template===b.dataset.pickTemplate)));draw()});
+ };
+ search.addEventListener('input',renderCatalog);renderCatalog();
+ on('resetDesign',()=>$('reset').click());
+ $('toolFormat').value=$('format').value;$('toolFormat').onchange=()=>{$('format').value=val('toolFormat');draw()};
+}
  if(name==='elements'){on('addRect',()=>addObject({type:'rect',x:dims()[0]*.35,y:dims()[1]*.4,w:Number(val('elementSize')),h:Number(val('elementSize'))*.55,color:val('elementColor')}));on('addCircle',()=>addObject({type:'circle',x:dims()[0]*.5,y:dims()[1]*.5,r:Number(val('elementSize'))/2,color:val('elementColor')}));on('addLine',()=>addObject({type:'line',x:dims()[0]*.25,y:dims()[1]*.5,x2:dims()[0]*.75,y2:dims()[1]*.5,w:Math.max(4,Number(val('elementSize'))/25),color:val('elementColor')}));on('addStar',()=>addObject({type:'sticker',text:'★',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('elementSize')),color:val('elementColor')}));}
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){on('openUpload',()=>$('mediaFile').click());on('pasteMedia',()=>$('pastePhoto').click())}
