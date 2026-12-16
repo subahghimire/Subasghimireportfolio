@@ -16,8 +16,8 @@ def png_fixture(width=16, height=16):
     def chunk(kind, data):
         body = kind + data
         return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xffffffff)
-    raw = b"".join(b"\\x00" + bytes((220, 40, 55)) * width for _ in range(height))
-    return (b"\\x89PNG\\r\\n\\x1a\\n" +
+    raw = b"".join(b"\x00" + bytes((220, 40, 55)) * width for _ in range(height))
+    return (b"\x89PNG\r\n\x1a\n" +
             chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) +
             chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
