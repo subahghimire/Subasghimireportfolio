@@ -873,6 +873,21 @@ function draw(){
   else if(templateStyle==='featurestory'||templateStyle==='quote'){ctx.fillRect(W*.08,H*(top+.05),W*.012,H*.20);ctx.fillRect(W*.12,H*(top+.05),W*.20,Math.max(3,H*.005));}
  }
  ctx.restore();
+ // Apply the exact same adjustable black gradient over every template treatment.
+ // This keeps each template's layout accents while unifying the photo/text contrast.
+ ctx.save();
+ ctx.globalAlpha=1;
+ ctx.globalCompositeOperation='source-over';
+ const sharedShade=ctx.createLinearGradient(0,0,0,H);
+ sharedShade.addColorStop(0,'rgba(0,0,0,'+(strength*.12)+')');
+ sharedShade.addColorStop(.18,'rgba(0,0,0,'+(strength*.24)+')');
+ sharedShade.addColorStop(.38,'rgba(0,0,0,'+(strength*.48)+')');
+ sharedShade.addColorStop(.62,'rgba(0,0,0,'+(strength*.76)+')');
+ sharedShade.addColorStop(.82,'rgba(0,0,0,'+(strength*.94)+')');
+ sharedShade.addColorStop(1,'rgba(0,0,0,'+(strength*.995)+')');
+ ctx.fillStyle=sharedShade;
+ ctx.fillRect(0,0,W,H);
+ ctx.restore();
  if($('showHeadline').checked&&$('headline').value.trim()){
   let size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.84,lines=[];
   const cfg={
