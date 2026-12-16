@@ -518,6 +518,79 @@ footer{display:none!important}
 .mini-factcheck{background:linear-gradient(135deg,#285d4a,#0d1d19 65%,#75d6a6)}.mini-featurestory{background:linear-gradient(135deg,#6a5749,#1d1b1a 65%,#e4c5a2)}
 .mini-quote{background:linear-gradient(135deg,#496477,#101925 65%,#d9e8f2)}
 
+
+/* Responsive usability pass: compact mobile navigation + balanced desktop workspace. */
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{min-width:320px;overflow-x:hidden}
+.wrap{width:min(1500px,calc(100% - 40px))}
+.snap-main-folders{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.snap-folder{min-height:88px;padding:14px;justify-content:center}
+.snap-folder strong{font-size:14px}
+.snap-extra-folders{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#snapTemplateGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.snap-template-card{min-height:132px;padding:10px;border-radius:12px}
+.snap-template-art{min-height:82px}
+.snap-template-name{font-size:13px}
+.snap-template-cat{font-size:10px}
+#snapTemplateSearch{width:100%;min-height:46px;font-size:16px}
+.snap-folder-toggle{min-height:52px}
+@media(min-width:1100px){
+ .workspace{grid-template-columns:minmax(0,1fr) minmax(360px,420px);gap:24px}
+ .preview-panel{position:sticky;top:16px}
+ .snap-main-folders{max-width:1000px}
+ #snapTemplateGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(min-width:700px) and (max-width:1099px){
+ .snap-main-folders{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .snap-extra-folders{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #snapTemplateGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:699px){
+ .wrap{width:calc(100% - 20px)}
+ .studio{padding:12px 0 28px}
+ .intro{margin-bottom:12px;padding:16px 14px}
+ .intro h1{font-size:clamp(27px,8vw,34px);line-height:1.05}
+ .intro p{font-size:12px;line-height:1.5}
+ .snap-main-folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .snap-folder{min-height:76px;padding:10px 11px;border-radius:11px;gap:4px}
+ .snap-folder-icon{font-size:19px}
+ .snap-folder strong{font-size:13px}
+ .snap-folder small{font-size:10px}
+ .snap-folder-toggle{margin:9px 0 7px;padding:11px 12px;min-height:50px}
+ .snap-extra-folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px}
+ .snap-extra-folder{min-height:70px}
+ #snapTemplateGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .snap-template-card{min-height:112px;padding:8px;border-radius:10px}
+ .snap-template-art{min-height:66px}
+ .snap-template-name{font-size:12px;line-height:1.25}
+ .snap-template-cat{font-size:9px}
+ #snapTemplateSearch{min-height:48px;padding:11px 12px}
+ .workspace{display:flex;flex-direction:column;gap:12px}
+ .preview-panel,.editor-panel{width:100%;min-width:0}
+ .panel-head{padding:11px 12px}
+ .preview{padding:10px}
+ .canvas-shell{border-radius:9px}
+ .controls{padding:9px;gap:9px}
+ .group{padding:10px;gap:9px}
+ .field input:not([type=range]):not([type=color]):not([type=checkbox]),.field select,.field textarea{font-size:16px;min-height:46px}
+ .btn{min-height:46px}
+ .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preview-download{bottom:8px}
+ footer{flex-direction:column;gap:7px}
+}
+@media(max-width:380px){
+ .wrap{width:calc(100% - 14px)}
+ .snap-folder{min-height:70px;padding:8px}
+ .snap-folder strong{font-size:12px}
+ #snapTemplateGrid{gap:6px}
+ .snap-template-card{padding:6px}
+ .snap-template-art{min-height:58px}
+}
+@media(hover:none){
+ .snap-folder,.snap-template-card,.btn{touch-action:manipulation}
+ .template-preview:hover,.btn:hover{transform:none}
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 <style id="thumbnail-studio-mobile-refinement">
