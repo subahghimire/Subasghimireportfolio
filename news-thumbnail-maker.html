@@ -593,9 +593,56 @@ footer{display:none!important}
 }
 </style>
 
-</head>
+<style>
+/* aNepali Snap-inspired template-first home: browse first, edit only after selection. */
+.snap-home{width:min(1480px,calc(100% - 36px));margin:34px auto 70px}
+.snap-home-head{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:28px 30px;border:1px solid #344b60;border-radius:18px;background:linear-gradient(120deg,#172b3e,#0d1723 70%);box-shadow:0 20px 50px #0005}
+.snap-kicker{font:800 10px ui-monospace,monospace;letter-spacing:.18em;color:#91cde9}
+.snap-home-head h1{margin:10px 0 8px;font-size:clamp(30px,4vw,46px);letter-spacing:-.045em}
+.snap-home-head p{margin:0;color:#b7c7d6;font-size:14px;line-height:1.6}
+.snap-home-stat{min-width:125px;text-align:center;padding:16px;border:1px solid #48647a;border-radius:13px;background:#0a1521}
+.snap-home-stat strong{display:block;font-size:34px;color:#9dd7f2}.snap-home-stat span{font:800 9px ui-monospace,monospace;letter-spacing:.12em;color:#b4c5d4}
+.snap-browser-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0 14px;color:#aebdca;font:700 10px ui-monospace,monospace;letter-spacing:.08em}
+.snap-search{display:flex;align-items:center;gap:10px;width:min(560px,100%);padding:0 14px;border:1px solid #3b5268;border-radius:10px;background:#0d1824}
+.snap-search span{font-size:22px;color:#91cde9}.snap-search input{width:100%;height:46px;border:0;outline:0;background:transparent;color:#f4f7fa;font-size:14px}
+.snap-category-row{display:flex;gap:8px;overflow:auto;padding:2px 0 14px;scrollbar-width:thin}
+.snap-category{white-space:nowrap;border:1px solid #344b60;border-radius:999px;padding:9px 15px;background:#111d29;color:#c5d2de;font-size:11px;font-weight:800;cursor:pointer}
+.snap-category.active{background:#dcecf5;color:#102030;border-color:#dcecf5}
+.snap-template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.snap-template-card{min-width:0;padding:9px;border:1px solid #33495e;border-radius:13px;background:linear-gradient(145deg,#172638,#0c1520);color:#f1f5f8;text-align:left;cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
+.snap-template-card:hover{transform:translateY(-3px);border-color:#8ac9e8;box-shadow:0 14px 32px #0006}
+.snap-template-art{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#506c83 0 55%,#0a1119 56%);border:1px solid #ffffff20}
+.snap-template-art:before{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(180deg,transparent,#020509 85%)}
+.snap-template-art:after{content:"24 HOUR";position:absolute;left:7%;top:6%;padding:4px 7px;background:#d6293d;color:white;font:900 clamp(7px,1vw,10px) Arial;letter-spacing:.1em}
+.snap-template-art i{position:absolute;left:7%;right:7%;bottom:18%;height:11%;background:#f6f7f9;border-radius:2px;box-shadow:0 17px 0 -5px #e42e40}
+.snap-template-art b{position:absolute;left:7%;bottom:8%;width:42%;height:2%;background:#e42e40}
+.snap-template-name{display:block;margin:10px 2px 3px;font-size:13px;font-weight:850}
+.snap-template-cat{display:block;margin:0 2px 3px;color:#9eb3c4;font-size:10px}
+.snap-empty{grid-column:1/-1;padding:32px;text-align:center;color:#aebdca;border:1px dashed #40576b;border-radius:12px}
+.snap-art-breaking{background:linear-gradient(145deg,#3c566b 0 45%,#101721 46%)}.snap-art-breaking:after{background:#c82035}
+.snap-art-politics{background:linear-gradient(145deg,#233f55,#080e15 72%)}.snap-art-politics:after{background:#b99b5c;color:#101820}
+.snap-art-economy{background:linear-gradient(145deg,#5a746f,#162a2c 65%,#07100f)}.snap-art-economy:after{background:#d7b56d;color:#101820}
+.snap-art-sports{background:linear-gradient(145deg,#315b43,#09170f 72%)}.snap-art-sports:after{background:#e7a62b;color:#101820}
+.snap-art-world{background:linear-gradient(145deg,#2e5b80,#081624 70%)}.snap-art-world:after{background:#4fb8e6;color:#081624}
+.snap-art-crime{background:linear-gradient(145deg,#4a252b,#0d1118 70%)}.snap-art-crime:after{background:#d62b3c}
+.snap-art-tech{background:linear-gradient(145deg,#274b63,#111a2a 70%)}.snap-art-tech:after{background:#67d2e8;color:#081624}
+.snap-art-live{background:linear-gradient(145deg,#622b36,#10141d 70%)}.snap-art-live:after{background:#f04450}
+.snap-art-documentary{background:linear-gradient(145deg,#82908e,#283437 65%,#080d11)}.snap-art-documentary:after{background:#e9e7dc;color:#15202a}
+.snap-art-editorial{background:linear-gradient(145deg,#c7d2d8,#687c8c 48%,#111923 49%)}.snap-art-editorial:after{background:#152b3e}
+.snap-art-interview{background:linear-gradient(90deg,#69869a 0 42%,#101c29 43%)}.snap-art-interview:after{background:#5eb5d9;color:#091522}
+.snap-art-special{background:linear-gradient(145deg,#64513e,#151b23 70%)}.snap-art-special:after{background:#d8b77c;color:#17202a}
+.snap-home[hidden],.canva-topbar[hidden],.workspace[hidden]{display:none!important}
+@media(max-width:1050px){.snap-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.snap-home{width:calc(100% - 22px);margin:18px auto 42px}.snap-home-head{padding:19px 16px}.snap-home-stat{min-width:84px;padding:10px}.snap-home-stat strong{font-size:26px}.snap-home-stat span{font-size:7px}.snap-home-head p{font-size:12px}.snap-browser-bar{align-items:stretch;flex-direction:column}.snap-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.snap-template-card{padding:6px}.snap-template-name{font-size:12px}.snap-template-art{aspect-ratio:4/5}}
+</style></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
+<section id="snapTemplateHome" class="snap-home">
+  <div class="snap-home-head"><div><span class="snap-kicker">24 HOUR · CREATIVE DESK</span><h1>News Design Studio</h1><p>आफ्नो समाचारका लागि डिजाइन छान्नुहोस्, फोटो र शीर्षक राख्नुहोस् अनि PNG डाउनलोड गर्नुहोस्।</p></div><div class="snap-home-stat"><strong>29+</strong><span>EDITABLE DESIGNS</span></div></div>
+  <div class="snap-browser-bar"><label class="snap-search"><span>⌕</span><input id="snapTemplateSearch" type="search" placeholder="डिजाइन खोज्नुहोस् — Breaking, Politics, World..."></label><span id="snapTemplateCount">29 templates</span></div>
+  <div class="snap-category-row" id="snapTemplateCategories"></div>
+  <div class="snap-template-grid" id="snapTemplateGrid"></div>
+</section>
 <main class="studio">
 <div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">नयाँ डिजाइन · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
 <div class="workspace">
@@ -1107,6 +1154,45 @@ canvas.addEventListener('pointermove',e=>{
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag&&!objectDrag.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
 
 $('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}});
+// Template-first home: the landing gallery is the first screen, like a design marketplace.
+const snapHome=$('snapTemplateHome'),snapTop=document.querySelector('.canva-topbar'),snapWorkspace=document.querySelector('.workspace');
+if(snapHome&&snapTop&&snapWorkspace){
+ const snapItems=[
+ ['classic','Classic 24 HOUR','Editorial','editorial'],['breaking','Breaking News','Breaking','breaking'],['redstorm','Red Storm','Breaking','breaking'],['urgentstrip','Urgent Strip','Breaking','breaking'],['nightalert','Night Alert','Breaking','breaking'],
+ ['political','Political Desk','Politics','politics'],['election','Election Watch','Politics','politics'],['parliament','Parliament Live','Politics','politics'],['splitdesk','Split Desk','Politics','politics'],
+ ['interview','Interview','Interview','interview'],['documentary','Documentary','Documentary','documentary'],['cinematic','Cinematic','Documentary','documentary'],['featurestory','Feature Story','Documentary','documentary'],
+ ['world','World News','World','world'],['globaldesk','Global Desk','World','world'],
+ ['economy','Economy Report','Economy','economy'],['business','Business Brief','Economy','economy'],
+ ['sports','Sports Arena','Sports','sports'],['scoreboard','Match Scoreboard','Sports','sports'],
+ ['crime','Crime Watch','Crime','crime'],['justice','Justice File','Crime','crime'],
+ ['technology','Tech Focus','Technology','tech'],['science','Science Update','Technology','tech'],
+ ['livebulletin','Live Bulletin','Live','live'],['exclusive','Exclusive Report','Special','special'],['factcheck','Fact Check','Special','special'],['quote','Quote Card','Special','special']
+ ];
+ const cats=['All','Breaking','Politics','Interview','Documentary','World','Economy','Sports','Crime','Technology','Live','Editorial','Special'];
+ let activeSnapCat='All';
+ const snapGrid=$('snapTemplateGrid'),snapCats=$('snapTemplateCategories'),snapSearch=$('snapTemplateSearch');
+ const paintSnap=()=>{
+  const q=(snapSearch.value||'').trim().toLowerCase();
+  const list=snapItems.filter(t=>(activeSnapCat==='All'||t[2]===activeSnapCat)&&(!q||t.slice(1).join(' ').toLowerCase().includes(q)));
+  snapCats.innerHTML=cats.map(c=>'<button type="button" class="snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'">'+c+'</button>').join('');
+  snapGrid.innerHTML=list.map(t=>'<button type="button" class="snap-template-card" data-snap-pick="'+t[0]+'"><span class="snap-template-art snap-art-'+t[3]+'"><i></i><b></b></span><span class="snap-template-name">'+t[1]+'</span><span class="snap-template-cat">'+t[2]+' · Editable</span></button>').join('')||'<div class="snap-empty">यो खोजसँग मिल्ने डिजाइन भेटिएन। अर्को शब्द खोज्नुहोस्।</div>';
+  $('snapTemplateCount').textContent=list.length+' templates';
+  snapCats.querySelectorAll('[data-snap-cat]').forEach(b=>b.onclick=()=>{activeSnapCat=b.dataset.snapCat;paintSnap()});
+  snapGrid.querySelectorAll('[data-snap-pick]').forEach(b=>b.onclick=()=>{
+   const id=b.dataset.snapPick;
+   snapHome.hidden=true;snapTop.hidden=false;snapWorkspace.hidden=false;
+   showTool('design');
+   const pick=document.querySelector('#templateBrowserGrid [data-pick-template="'+id+'"]');
+   if(pick)pick.click();else{$('template').value=id;draw()}
+   window.scrollTo({top:0,behavior:'smooth'});
+  });
+ };
+ snapSearch.addEventListener('input',paintSnap);paintSnap();
+ snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;
+ const back=document.createElement('button');back.type='button';back.className='snap-back-button';back.textContent='← सबै डिजाइन';
+ back.addEventListener('click',()=>{snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
+ snapTop.querySelector('.doc-title')?.parentElement?.append(back);
+}
 showTool('design');saveHistory();
 
 })();
