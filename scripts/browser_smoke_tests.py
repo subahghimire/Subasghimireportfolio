@@ -93,7 +93,7 @@ def main():
         page.mouse.up()
         assert not canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not finish cleanly"
         with page.expect_download(timeout=10000):
-            page.locator("#download").click()
+            page.locator("#downloadPreview").click()
         page.close()
 
         # Background Remover: upload/preview gate. The external ML model is not
