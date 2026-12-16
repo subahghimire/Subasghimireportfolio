@@ -634,7 +634,41 @@ footer{display:none!important}
 .snap-home[hidden],.canva-topbar[hidden],.workspace[hidden]{display:none!important}
 @media(max-width:1050px){.snap-template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.snap-home{width:calc(100% - 22px);margin:18px auto 42px}.snap-home-head{padding:19px 16px}.snap-home-stat{min-width:84px;padding:10px}.snap-home-stat strong{font-size:26px}.snap-home-stat span{font-size:7px}.snap-home-head p{font-size:12px}.snap-browser-bar{align-items:stretch;flex-direction:column}.snap-template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.snap-template-card{padding:6px}.snap-template-name{font-size:12px}.snap-template-art{aspect-ratio:4/5}}
-</style></head>
+</style>
+<style id="24hour-fit-frame-fix">
+/* Fit the complete canvas in every viewport; never crop the design preview itself. */
+.canvas-shell{
+  width:min(100%,680px)!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  aspect-ratio:var(--canvas-ratio,4/5)!important;
+  overflow:hidden!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  background:#101722!important;
+}
+.canvas-shell canvas,#postCanvas{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:none!important;
+  object-fit:initial!important;
+  aspect-ratio:unset!important;
+}
+@media(max-width:900px){
+ .preview-panel{overflow:visible!important}
+ .preview{overflow:visible!important;min-height:0!important}
+ .canvas-shell{width:min(100%,560px)!important;max-height:none!important}
+}
+@media(max-width:560px){
+ .canvas-shell{width:100%!important;max-height:none!important}
+ .canvas-shell canvas,#postCanvas{max-height:none!important}
+}
+</style>
+
+</head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <section id="snapTemplateHome" class="snap-home">
@@ -661,7 +695,7 @@ footer{display:none!important}
 <aside class="panel editor-panel" id="legacyCanvaTools"><div class="panel-head"><strong>Design & edit</strong><small>PROPERTIES</small></div><div class="controls">
 <div class="group" id="templateGroup"><div class="group-title">DESIGN TEMPLATES</div><div class="field template-select"><label for="template">Choose one of 8 editorial styles</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button></div><p class="note">८ फरक editorial design मध्ये छान्नुहोस्। Headline, फोटो र black overlay आफ्नो आवश्यकताअनुसार मिलाउनुहोस्।</p></div>
 <div class="group" id="formatGroup"><div class="group-title">CANVAS SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
-<div class="group" id="uploadGroup"><div class="group-title">UPLOAD PHOTO</div><div class="upload"><input id="mediaFile" type="file" accept="image/*"><p>JPG, PNG वा WEBP · २० MB सम्म</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
+<div class="group" id="uploadGroup"><div class="group-title">UPLOAD PHOTO</div><div class="upload"><input id="mediaFile" type="file" accept="image/*"><p>JPG, PNG वा WEBP · २० MB सम्म</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="contain" selected>Fit full photo · No crop</option><option value="cover">Fill frame · Crop edges</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
@@ -693,7 +727,7 @@ function wrapText(text,max,font){ctx.font=font;const words=String(text||'').spli
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 let textBox=null;
 function draw(){
- const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
+ const [W,H]=dims();const frame=canvas.closest('.canvas-shell');if(frame)frame.style.aspectRatio=W+' / '+H;if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
  ctx.clearRect(0,0,W,H);ctx.fillStyle=backgroundColor;ctx.fillRect(0,0,W,H);
  if(photo||video){const media=video||photo,iw=video?(video.videoWidth||W):(photo.naturalWidth||photo.width),ih=video?(video.videoHeight||H):(photo.naturalHeight||photo.height),fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%) '+(extraFilter==='none'?'':extraFilter);if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(media,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
  // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
@@ -1051,7 +1085,7 @@ function showTool(name){
  if(name==='draw')html='<div class="tool-section"><h4>Freehand drawing</h4><p class="tool-note">Choose a colour and brush size, then draw directly on the canvas.</p>'+color('drawColor','Brush colour',drawColor)+range('drawWidth','Brush size',1,50,drawWidth)+btn('toggleDraw','Enable drawing',true)+btn('clearDraw','Clear drawings')+'</div>';
  if(name==='layers')html='<div class="tool-section"><h4>Design layers</h4><div id="layerList"></div><div class="tool-grid">'+btn('layerUp','Move up')+btn('layerDown','Move down')+btn('deleteLayer','Delete layer')+'</div></div><p class="tool-note">Select a layer to edit its position and transparency. Top layers render above lower layers.</p>';
  if(name==='position')html='<div class="tool-section"><h4>Position selected layer</h4><div class="tool-grid">'+btn('alignLeft','Left')+btn('alignCenter','Center')+btn('alignRight','Right')+btn('alignTop','Top')+btn('alignMiddle','Middle')+btn('alignBottom','Bottom')+'</div></div><div class="tool-section"><h4>Layer order</h4>'+btn('layerUp','Bring forward')+btn('layerDown','Send backward')+'</div>';
- if(name==='crop')html='<div class="tool-section"><h4>Photo crop & zoom</h4><select id="cropFit"><option value="cover">Fill frame</option><option value="contain">Fit entire photo</option></select>'+range('cropZoom','Zoom',50,300,Number($('zoom').value))+'</div><div class="tool-grid">'+btn('centerPhoto','Center photo')+btn('flipPhotoTool','Flip horizontally')+'</div><p class="tool-note">Drag the photo on the canvas to reposition it.</p>';
+ if(name==='crop')html='<div class="tool-section"><h4>Photo crop & zoom</h4><select id="cropFit"><option value="contain" selected>Fit full photo · No crop</option><option value="cover">Fill frame · Crop edges</option></select>'+range('cropZoom','Zoom',50,300,Number($('zoom').value))+'</div><div class="tool-grid">'+btn('centerPhoto','Center photo')+btn('flipPhotoTool','Flip horizontally')+'</div><p class="tool-note">Drag the photo on the canvas to reposition it.</p>';
  if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Black gradient',0,100,Number($('overlay').value))+'</div>';
  if(name==='effects')html='<div class="tool-section"><h4>Photo filters</h4><select id="photoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(.75)">Warm vintage</option><option value="saturate(1.7)">Vibrant</option><option value="contrast(1.35) saturate(1.2)">High contrast</option><option value="hue-rotate(25deg) saturate(1.25)">Cool tone</option></select>'+btn('applyFilter','Apply filter',true)+btn('clearFilter','Remove filter')+'</div>';
  if(name==='transparency')html='<div class="tool-section"><h4>Selected layer opacity</h4>'+range('layerOpacity','Transparency',0,100,selectedObject>=0?(studioObjects[selectedObject]?.opacity??100):100)+'</div><p class="tool-note">0% is transparent; 100% is fully visible.</p>';
