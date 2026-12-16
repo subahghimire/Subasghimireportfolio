@@ -473,6 +473,8 @@ footer{display:none!important}
 #canvaToolPanel{grid-column:2;grid-row:1;min-width:0;height:calc(100vh - 110px);min-height:0;max-height:none;overflow-y:auto;background:#fff}
 #canvaToolPanel .tool-content{min-width:0}
 .canva-topbar{position:relative;z-index:6}
+.top-upload-label{display:inline-flex;align-items:center;justify-content:center;position:relative;min-height:34px;padding:7px 10px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#172033;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+#mediaFile{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 @media(max-width:900px){
  .workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;gap:0!important;min-height:0!important;overflow:visible!important}
  .canva-toolrail{grid-column:1!important;grid-row:1!important;position:sticky!important;top:0!important;width:100%!important;height:auto!important;min-height:0!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap;padding:7px 8px!important;border-right:0!important;border-bottom:1px solid #dce3eb!important;z-index:8}
@@ -498,9 +500,10 @@ footer{display:none!important}
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
 <body>
+<input id="mediaFile" type="file" accept="image/*" aria-label="Choose photo">
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="studio">
-<div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">Untitled design · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
+<div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">Untitled design · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><label id="topUpload" class="top-upload-label" for="mediaFile">↑ Upload photo</label><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
 <div class="workspace">
 <nav class="canva-toolrail" id="newCanvaRail" aria-label="Canva editor tools">
 <button type="button" class="active" data-tool="design"><span class="tool-icon">▦</span>Design</button>
@@ -525,7 +528,7 @@ footer{display:none!important}
 <aside class="panel editor-panel" id="legacyCanvaTools"><div class="panel-head"><strong>Design & edit</strong><small>PROPERTIES</small></div><div class="controls">
 <div class="group" id="templateGroup"><div class="group-title">DESIGN TEMPLATES</div><div class="field template-select"><label for="template">Choose one of 8 editorial styles</label><select id="template"><option value="classic">Classic 24 HOUR</option><option value="redstorm">01 · Breaking News</option><option value="political">02 · Political Desk</option><option value="interview">03 · Interview</option><option value="documentary">04 · Documentary</option><option value="world">05 · World News</option><option value="editorial">08 · Editorial Header</option><option value="globaldesk">09 · Global Desk</option></select></div><div class="template-gallery" id="templateGallery" aria-label="Visual template previews"><button type="button" class="template-preview" data-template="classic" aria-pressed="true"><span class="template-mini mini-classic"><i></i><b></b><em></em></span><strong>Classic 24 HOUR</strong></button><button type="button" class="template-preview" data-template="redstorm" aria-pressed="false"><span class="template-mini mini-redstorm"><i></i><b></b><em></em></span><strong>Breaking News</strong></button><button type="button" class="template-preview" data-template="political" aria-pressed="false"><span class="template-mini mini-political"><i></i><b></b><em></em></span><strong>Political Desk</strong></button><button type="button" class="template-preview" data-template="interview" aria-pressed="false"><span class="template-mini mini-interview"><i></i><b></b><em></em></span><strong>Interview</strong></button><button type="button" class="template-preview" data-template="documentary" aria-pressed="false"><span class="template-mini mini-documentary"><i></i><b></b><em></em></span><strong>Documentary</strong></button><button type="button" class="template-preview" data-template="world" aria-pressed="false"><span class="template-mini mini-world"><i></i><b></b><em></em></span><strong>World News</strong></button><button type="button" class="template-preview" data-template="editorial" aria-pressed="false"><span class="template-mini mini-editorial"><i></i><b></b><em></em></span><strong>Editorial Header</strong></button><button type="button" class="template-preview" data-template="globaldesk" aria-pressed="false"><span class="template-mini mini-globaldesk"><i></i><b></b><em></em></span><strong>Global Desk</strong></button></div><p class="note">८ फरक editorial design मध्ये छान्नुहोस्। Headline, फोटो र black overlay आफ्नो आवश्यकताअनुसार मिलाउनुहोस्।</p></div>
 <div class="group" id="formatGroup"><div class="group-title">CANVAS SIZE</div><div class="field"><label for="format">Post format</label><select id="format"><option value="portrait" selected>Portrait · 1080 × 1350 (4:5)</option><option value="square">Square · 1080 × 1080 (1:1)</option><option value="landscape">Landscape · 1200 × 628 (1.91:1)</option></select></div></div>
-<div class="group" id="uploadGroup"><div class="group-title">UPLOADS · PHOTO / VIDEO</div><div class="upload"><input id="mediaFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/x-m4v"><p>Photo: JPG, PNG, WEBP (up to 20 MB) · Video: MP4, MOV</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
+<div class="group" id="uploadGroup"><div class="group-title">UPLOADS · PHOTO / VIDEO</div><div class="upload"><p>Photo: JPG, PNG, WEBP (up to 20 MB) · Video: MP4, MOV</p></div><div class="actions"><button class="btn secondary" id="pastePhoto" type="button">PASTE PHOTO</button><button class="btn secondary" id="removePhoto" type="button">REMOVE MEDIA</button></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="zoom">Photo zoom</label><input id="zoom" type="range" min="50" max="300" value="100"></div></div>
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
@@ -549,7 +552,7 @@ footer{display:none!important}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('postCanvas'),ctx=canvas.getContext('2d');
 let backgroundColor='#101722',extraFilter='none';
-let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
+let photo=null,photoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
 function status(s){$('status').textContent=s;const visible=$('photoStatus');if(visible)visible.textContent=s}
@@ -559,7 +562,7 @@ let textBox=null;
 function draw(){
  const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
  ctx.clearRect(0,0,W,H);ctx.fillStyle=backgroundColor;ctx.fillRect(0,0,W,H);
- if(photo||video){const media=video||photo,iw=video?(video.videoWidth||W):(photo.naturalWidth||photo.width),ih=video?(video.videoHeight||H):(photo.naturalHeight||photo.height),fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%) '+(extraFilter==='none'?'':extraFilter);if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(media,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
+ if(photo){const iw=photo.naturalWidth||photo.width,ih=photo.naturalHeight||photo.height,fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%) '+(extraFilter==='none'?'':extraFilter);if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(photo,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
  // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
@@ -572,7 +575,7 @@ function draw(){
  shade.addColorStop(.82,'rgba(0,0,0,'+(strength*.94)+')');
  shade.addColorStop(1,'rgba(0,0,0,'+(strength*.995)+')');
  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
- if(!photo&&!video){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
+ if(!photo){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
  // Clean top masthead: BREAKING left, 24 HOUR right, aligned on one baseline.
  ctx.save();ctx.textBaseline='middle';
  const template=$('template').value,labelY=H*.085;
@@ -621,7 +624,7 @@ function draw(){
   ctx.fillStyle='#ed2638';ctx.fillRect(inset,H*.145,W*.045,Math.max(5,H*.006));
   ctx.restore();
  }
- $('download').disabled=!photo&&!video;$('downloadPreview').disabled=!photo&&!video;const downloadLabel=video?'DOWNLOAD VIDEO · MP4 ↓':'DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
+ $('download').disabled=!photo;$('downloadPreview').disabled=!photo;const downloadLabel='DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
  $('overlayValue').textContent=Math.round(strength*100)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
@@ -725,15 +728,11 @@ function draw(){
   const markerY=Math.max(H*.025,Math.min(H-actualHeight-H*.025,cfg.y-size*.88));
   if($('sideMarker').checked){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
  }
- $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=video?'Video ready · '+(video.videoWidth||0)+' × '+(video.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'Video वा photo upload गर्नुहोस्';
+ $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'फोटो Upload गर्नुहोस्';
 }
-function clearMedia(){if(photoUrl)URL.revokeObjectURL(photoUrl);if(videoUrl)URL.revokeObjectURL(videoUrl);if(video){video.pause();video.removeAttribute('src');video.load()}photo=null;video=null;photoUrl='';videoUrl='';offsetX=offsetY=0;draw()}
-function loadImage(file){if(!file||!file.type.startsWith('image/')){status('Photo file छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{photoUrl=url;photo=img;$('zoom').value=100;draw();status('फोटो तयार भयो। चयन गरेको Template मा राखियो।')};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।')};img.src=url}
-let previewFrameAt=0,exportingVideo=false;
-function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
-function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Video file छान्नुहोस्।');return}if(file.size>200*1024*1024){status('२०० MB भन्दा सानो भिडियो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url;v.addEventListener('loadedmetadata',()=>{videoUrl=url;video=v;$('zoom').value=100;draw();status('भिडियो Template मा राखियो। Preview कम frame-rate मा चल्छ ताकि मोबाइलमा lag कम होस्।');v.play().then(()=>requestAnimationFrame(renderVideoFrame)).catch(()=>status('Preview चलाउन Play थिच्नुहोस्; download का लागि फेरि प्रयास गर्नुहोस्।'))},{once:true});v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('ended',draw);v.addEventListener('error',()=>{URL.revokeObjectURL(url);status('भिडियो खुल्न सकेन। MP4 वा WebM प्रयास गर्नुहोस्।')},{once:true})}
-const mediaPicker=$('mediaFile');if(mediaPicker){mediaPicker.style.cssText='position:fixed!important;left:0!important;bottom:0!important;width:1px!important;height:1px!important;opacity:0!important;z-index:-1!important;pointer-events:none!important';document.body.appendChild(mediaPicker);}
- $('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.type.startsWith('video/'))loadVideo(f);else loadImage(f)});
+function clearMedia(){if(photoUrl)URL.revokeObjectURL(photoUrl);photo=null;photoUrl='';offsetX=offsetY=0;draw()}
+function loadImage(file){if(!file){status('फोटो छानिएन।');return}if((file.type&&file.type.startsWith('video/'))||/\.(mp4|webm|mov|m4v)$/i.test(file.name||'')){status('यहाँ फोटो मात्र Upload गर्न मिल्छ।');return}if(file.size>25*1024*1024){status('२५ MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();status('फोटो लोड हुँदैछ…');const objectUrl=URL.createObjectURL(file);const show=(src,isObjectUrl)=>{const img=new Image();img.onload=()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=isObjectUrl?src:'';photo=img;$('zoom').value=100;try{draw();$('download').disabled=false;$('downloadPreview').disabled=false;status('फोटो Preview मा देखियो · '+img.naturalWidth+' × '+img.naturalHeight+' px')}catch(err){photo=null;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl='';draw();status('Preview बनाउँदा त्रुटि: '+err.message)}};img.onerror=()=>{if(isObjectUrl){URL.revokeObjectURL(src);const reader=new FileReader();reader.onload=()=>show(reader.result,false);reader.onerror=()=>status('यो फोटो पढ्न सकिएन। JPG वा PNG मा save गरेर फेरि छान्नुहोस्।');reader.readAsDataURL(file)}else status('यो फोटो format browser ले खोल्न सकेन। JPG वा PNG मा save गरेर प्रयास गर्नुहोस्।')};img.src=src};show(objectUrl,true)}
+$('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f){status('Gallery बाट फोटो चयन भएन।');return}loadImage(f);e.target.value=''});
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{clearMedia();$('mediaFile').value='';draw();status('Media हटाइयो।')});
@@ -745,7 +744,7 @@ function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.l
 const activePointers=new Map();let pinchStart=null;
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.addEventListener('pointerdown',e=>{
- if(!photo&&!video)return;const p=point(e);activePointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
+ if(!photo)return;const p=point(e);activePointers.set(e.pointerId,p);canvas.setPointerCapture(e.pointerId);
  if(activePointers.size===2){const pts=[...activePointers.values()];pinchStart={distance:distance(pts[0],pts[1]),zoom:Number($('zoom').value)};drag=null}
  else{drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY};canvas.classList.add('dragging')}
  e.preventDefault()
@@ -758,94 +757,14 @@ canvas.addEventListener('pointermove',e=>{
 });
 function stop(e){activePointers.delete(e.pointerId);if(activePointers.size<2)pinchStart=null;if(activePointers.size===1){const [id,p]=[...activePointers.entries()][0];drag={kind:'photo',x:p.x,y:p.y,ox:offsetX,oy:offsetY}}else if(!activePointers.size){drag=null;canvas.classList.remove('dragging')}}
 canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
-canvas.addEventListener('wheel',e=>{if(!photo&&!video)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
-function downloadDesign(){if(video){exportVideo();return}try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-photo-design-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG डाउनलोड भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}}
-async function ensureWebmDurationFix(){
- if(window.ysFixWebmDuration)return;
- await new Promise((resolve,reject)=>{
-  const script=document.createElement('script');
-  script.src='https://cdn.jsdelivr.net/npm/fix-webm-duration@1.0.6/fix-webm-duration.js';
-  script.onload=resolve;script.onerror=()=>reject(new Error('Video duration repair library load भएन।'));
-  document.head.appendChild(script);
- });
- if(typeof window.ysFixWebmDuration!=='function')throw new Error('Video duration repair उपलब्ध भएन।');
-}
-async function exportVideo(){
- if(!video){status('पहिले भिडियो upload गर्नुहोस्।');return}
- if(!window.MediaRecorder||!canvas.captureStream){status('यो browser मा video export support छैन। Chrome update गरेर प्रयास गर्नुहोस्।');return}
- const android=/Android/i.test(navigator.userAgent);
- let mime='';
- try{
-  const supported=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4'].filter(t=>MediaRecorder.isTypeSupported(t));
-  mime=android?(supported.find(t=>t.includes('webm'))||''):(supported.find(t=>t.includes('mp4'))||supported.find(t=>t.includes('webm'))||'');
- }catch(e){}
- if(!mime){status('यो browser मा supported video format भेटिएन। Chrome update गरेर प्रयास गर्नुहोस्।');return}
- const isWebm=mime.includes('webm');
- const buttons=[$('download'),$('downloadPreview')];buttons.forEach(b=>b.disabled=true);
- let stream=null,recorder=null,finished=false,timeoutId=null,startedAt=0;
- const [W,H]=dims();
- const cleanup=()=>{if(timeoutId)clearTimeout(timeoutId);if(stream)stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});exportingVideo=false;buttons.forEach(b=>b.disabled=false);draw()};
- const finish=()=>{
-  if(finished)return;finished=true;
-  try{draw()}catch(e){}
-  if(recorder&&recorder.state!=='inactive'){
-   try{recorder.requestData()}catch(e){}
-   setTimeout(()=>{if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(e){cleanup();status('Video recording बन्द गर्न सकिएन।')}}},250);
-  }
- };
- try{
-  video.pause();
-  if(video.readyState<2)await new Promise((resolve,reject)=>{video.addEventListener('loadeddata',resolve,{once:true});video.addEventListener('error',()=>reject(new Error('भिडियो पढ्न सकिएन।')),{once:true});setTimeout(resolve,5000)});
-  video.currentTime=0;
-  if(video.currentTime!==0)await new Promise(resolve=>{video.addEventListener('seeked',resolve,{once:true});setTimeout(resolve,2000)});
-  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
-  draw();exportingVideo=true;
-  stream=canvas.captureStream(30);
-  const capture=video.captureStream||video.webkitCaptureStream;
-  if(capture){try{const source=capture.call(video);source.getAudioTracks().forEach(t=>{try{stream.addTrack(t)}catch(e){}})}catch(e){}}
-  const chunks=[];
-  const bitrate=android?Math.min(8000000,Math.max(5000000,Math.round(W*H*4))):Math.min(16000000,Math.max(8000000,Math.round(W*H*6)));
-  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate,audioBitsPerSecond:128000});
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  recorder.onerror=()=>{cleanup();status('Video export मा समस्या आयो। फेरि प्रयास गर्नुहोस्।')};
-  recorder.onstop=async()=>{
-   const elapsed=Math.max(1,Math.round(performance.now()-startedAt));
-   const rawBlob=new Blob(chunks,{type:recorder.mimeType||mime});
-   try{
-    if(!rawBlob.size)throw new Error('Video file खाली आयो। फेरि प्रयास गर्नुहोस्।');
-    let finalBlob=rawBlob,extension=isWebm?'webm':'mp4';
-    if(isWebm){
-     status('Video duration मिलाउँदैछ…');
-     await ensureWebmDurationFix();
-     finalBlob=await window.ysFixWebmDuration(rawBlob,elapsed,{logger:false});
-    }
-    if(!finalBlob||!finalBlob.size)throw new Error('Final video file तयार भएन।');
-    const url=URL.createObjectURL(finalBlob),link=document.createElement('a');
-    link.href=url;link.download='24-hour-video-design-'+W+'x'+H+'.'+extension;link.style.display='none';
-    document.body.appendChild(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),180000);
-    status((isWebm?'Duration मिलाइएको WebM':'MP4')+' डाउनलोड सुरु भयो · '+W+' × '+H+' px · '+Math.round(elapsed/1000)+' sec');
-   }catch(e){status('Video तयार गर्न सकिएन: '+(e&&e.message?e.message:'अज्ञात त्रुटि'))}
-   finally{cleanup()}
-  };
-  video.addEventListener('ended',()=>{draw();requestAnimationFrame(()=>finish())},{once:true});
-  video.addEventListener('error',()=>{finish();status('Source video मा playback समस्या आयो।')},{once:true});
-  recorder.start(1000);startedAt=performance.now();
-  status((isWebm?'Mobile-compatible WebM':'MP4')+' तयार हुँदैछ… भिडियो पूरा नहुँदासम्म पेज खुलै राख्नुहोस्।');
-  await video.play();requestAnimationFrame(renderVideoFrame);
-  const duration=Number.isFinite(video.duration)&&video.duration>0?video.duration:60;
-  timeoutId=setTimeout(finish,Math.min(600000,Math.max(20000,duration*1000+15000)));
- }catch(e){
-  if(recorder&&recorder.state!=='inactive'){try{recorder.stop()}catch(err){}}
-  cleanup();status('Video download सुरु हुन सकेन: '+(e&&e.message?e.message:'अज्ञात त्रुटि'));
- }
-}
+canvas.addEventListener('wheel',e=>{if(!photo)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
+function downloadDesign(){try{draw();canvas.toBlob(blob=>{if(!blob){status('PNG export भएन। फेरि प्रयास गर्नुहोस्।');return}if(exportUrl)URL.revokeObjectURL(exportUrl);exportUrl=URL.createObjectURL(blob);const a=document.createElement('a');a.href=exportUrl;a.download='24-hour-photo-design-'+dims().join('x')+'.png';document.body.appendChild(a);a.click();a.remove();status('HD PNG डाउनलोड भयो · '+dims().join(' × ')+' px')},'image/png')}catch(e){status('Export error: '+e.message)}}
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
 $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=100;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();draw();
 
-document.getElementById('topUpload')?.addEventListener('click',()=>document.getElementById('mediaFile')?.click());
+
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
 document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
 document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -859,14 +778,14 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
 let studioObjects=[],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'Design',elements:'Elements',text:'Text',uploads:'Uploads',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',adjust:'Adjust',effects:'Effects',transparency:'Transparency'};
-function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
+function snapshot(){const ids=['format','fit','zoom','headline','highlight','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','textShadow','brightness','contrast','flipPhoto','hourLabel','breakingText','show24Hour','showBreakingText'];const controls={};ids.forEach(id=>{const el=$(id);if(el)controls[id]=el.type==='checkbox'?el.checked:el.value});return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity,controls,offsetX,offsetY});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
-function applySnapshot(s){try{const x=JSON.parse(s);studioObjects=x.studioObjects||[];backgroundColor=x.backgroundColor||'#101722';extraFilter=x.extraFilter||'none';objectOpacity=x.objectOpacity??100;selectedObject=-1;draw()}catch(e){}}
+function applySnapshot(s){try{const x=JSON.parse(s);studioObjects=x.studioObjects||[];backgroundColor=x.backgroundColor||'#101722';extraFilter=x.extraFilter||'none';objectOpacity=x.objectOpacity??100;offsetX=x.offsetX||0;offsetY=x.offsetY||0;Object.entries(x.controls||{}).forEach(([id,v])=>{const el=$(id);if(el){if(el.type==='checkbox')el.checked=!!v;else el.value=v}});selectedObject=-1;draw();}catch(e){}}
 function addObject(o){studioObjects.push({...o,opacity:100});selectedObject=studioObjects.length-1;saveHistory();draw();showTool('layers');}
 function renderStudioObjects(){
  const [W,H]=dims();
  studioObjects.forEach((o,i)=>{ctx.save();ctx.globalAlpha=(o.opacity??100)/100;
- if(o.type==='text'){ctx.font=(o.weight||'700')+' '+(o.size||70)+'px '+(o.font||'Arial');ctx.fillStyle=o.color||'#fff';ctx.textAlign=o.align||'left';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;ctx.fillText(o.text||'Text',o.x??W*.5,o.y??H*.5);}
+ if(o.type==='text'){const size=o.size||70,font=(o.weight||'700')+' '+size+'px '+(o.font||'Arial'),lines=wrapText(o.text||'Text',W*.82,font);ctx.font=font;ctx.fillStyle=o.color||'#fff';ctx.textAlign=o.align||'left';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;lines.forEach((line,j)=>ctx.fillText(line,o.x??W*.5,(o.y??H*.5)+(j-(lines.length-1)/2)*size*1.16));}
  else if(o.type==='rect'){ctx.fillStyle=o.color||'#ed2638';ctx.fillRect(o.x,o.y,o.w,o.h);}
  else if(o.type==='circle'){ctx.fillStyle=o.color||'#ed2638';ctx.beginPath();ctx.arc(o.x,o.y,o.r||65,0,Math.PI*2);ctx.fill();}
  else if(o.type==='line'){ctx.strokeStyle=o.color||'#ed2638';ctx.lineWidth=o.w||10;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x2,o.y2);ctx.stroke();}
@@ -888,7 +807,7 @@ function showTool(name){
  if(name==='design')html='<div class="tool-section template-browser"><h4>Find a template</h4><label class="template-search-wrap"><span>⌕</span><input id="templateSearch" type="search" placeholder="Search templates — breaking, politics, world..."></label><div class="template-categories" id="templateCategories" aria-label="Template categories"></div><div class="template-result-count" id="templateResultCount">14 templates</div><div class="template-browser-grid" id="templateBrowserGrid"></div></div><div class="tool-section"><h4>Canvas size</h4><select id="toolFormat"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="landscape">Landscape · 1200 × 628</option></select><div class="tool-grid">'+btn('resetDesign','Reset design')+'</div></div>';
  if(name==='elements')html='<div class="tool-section"><h4>Shapes</h4><div class="tool-grid">'+btn('addRect','Rectangle')+btn('addCircle','Circle')+btn('addLine','Line')+btn('addStar','Star sticker')+'</div></div><div class="tool-section"><h4>Shape colour</h4>'+color('elementColor','Fill colour','#ed2638')+range('elementSize','Size',20,500,160)+'</div><p class="tool-note">Add an element, then select it in Layers to change its opacity or remove it.</p>';
  if(name==='text')html='<div class="tool-section"><h4>Main headline</h4><label>Headline<textarea id="toolHeadline"></textarea></label>'+color('toolHeadlineColor','Headline colour','#ffffff')+range('toolHeadlineSize','Headline size',28,120,76)+'<div class="tool-grid"><select id="toolHeadlineFont"><option value="\'Noto Sans Devanagari\',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select><select id="toolHeadlineAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><label>Highlight words<input id="toolHighlight" placeholder="सरकार, संसद"></label>'+color('toolAccent','Highlight colour','#ed2638')+'</div><div class="tool-section"><h4>Add separate text layer</h4>'+field('newTextValue','Your text','Add a headline')+btn('addText','Add text to canvas',true)+'</div><div class="tool-section"><h4>Text styling</h4>'+color('newTextColor','Text colour','#ffffff')+range('newTextSize','Font size',20,180,72)+'<select id="newTextFont"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Impact">Impact</option><option value="sans-serif">Sans Serif</option></select></div>');
- if(name==='uploads')html='<div class="tool-section"><h4>Upload media</h4>'+btn('openUpload','Upload photo or video',true)+btn('pasteMedia','Paste copied photo')+'</div><p class="tool-note">JPG, PNG, WEBP, MP4 and WebM are supported by the existing local renderer.</p>';
+ if(name==='uploads')html='<div class="tool-section"><h4>Upload media</h4><label class="tool-action primary" for="mediaFile" style="display:flex;align-items:center;justify-content:center;min-height:44px;cursor:pointer">Choose photo</label>'+btn('pasteMedia','Paste copied photo')+btn('removeMediaTool','Remove media')+'</div><p class="tool-note">फोनको Gallery वा Files बाट फोटो छान्नुहोस्। JPG, PNG वा WEBP राम्रोसँग Support हुन्छ।</p>';
  if(name==='background')html='<div class="tool-section"><h4>Canvas background</h4>'+color('backgroundColor','Background colour',backgroundColor)+btn('applyBackground','Apply background',true)+'</div><p class="tool-note">This colour appears behind your photo and design elements.</p>';
  if(name==='draw')html='<div class="tool-section"><h4>Freehand drawing</h4><p class="tool-note">Choose a colour and brush size, then draw directly on the canvas.</p>'+color('drawColor','Brush colour',drawColor)+range('drawWidth','Brush size',1,50,drawWidth)+btn('toggleDraw','Enable drawing',true)+btn('clearDraw','Clear drawings')+'</div>';
  if(name==='layers')html='<div class="tool-section"><h4>Design layers</h4><div id="layerList"></div><div class="tool-grid">'+btn('layerUp','Move up')+btn('layerDown','Move down')+btn('deleteLayer','Delete layer')+'</div></div><p class="tool-note">Select a layer to edit its position and transparency. Top layers render above lower layers.</p>';
@@ -936,10 +855,10 @@ function showTool(name){
 }
  if(name==='elements'){on('addRect',()=>addObject({type:'rect',x:dims()[0]*.35,y:dims()[1]*.4,w:Number(val('elementSize')),h:Number(val('elementSize'))*.55,color:val('elementColor')}));on('addCircle',()=>addObject({type:'circle',x:dims()[0]*.5,y:dims()[1]*.5,r:Number(val('elementSize'))/2,color:val('elementColor')}));on('addLine',()=>addObject({type:'line',x:dims()[0]*.25,y:dims()[1]*.5,x2:dims()[0]*.75,y2:dims()[1]*.5,w:Math.max(4,Number(val('elementSize'))/25),color:val('elementColor')}));on('addStar',()=>addObject({type:'sticker',text:'★',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('elementSize')),color:val('elementColor')}));}
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
- if(name==='uploads'){on('openUpload',()=>$('mediaFile').click());on('pasteMedia',()=>$('pastePhoto').click())}
+ if(name==='uploads'){on('pasteMedia',()=>$('pastePhoto').click());on('removeMediaTool',()=>$('removePhoto').click())}
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
- if(name==='layers'){const list=$('layerList');list.innerHTML=studioObjects.map((o,i)=>'<div class="layer-row"><span>'+((o.type==='text'?o.text:o.type.toUpperCase())||'Layer '+(i+1))+'</span><button type="button" data-select="'+i+'">Select</button><button type="button" data-delete="'+i+'" aria-label="Delete layer">✕</button></div>').join('')||'<p class="tool-note">No added layers yet. Add text or elements to start.</p>';list.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{selectedObject=Number(b.dataset.select);showTool('transparency')});list.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.delete);studioObjects.splice(i,1);selectedObject=-1;saveHistory();draw();showTool('layers')});on('layerUp',()=>moveLayer(1));on('layerDown',()=>moveLayer(-1));on('deleteLayer',()=>{if(selectedObject<0)return;studioObjects.splice(selectedObject,1);selectedObject=-1;saveHistory();draw();showTool('layers')});}
+ if(name==='layers'){const list=$('layerList');list.innerHTML=studioObjects.map((o,i)=>'<div class="layer-row"><span>'+((o.type==='text'?o.text:o.type.toUpperCase())||'Layer '+(i+1))+'</span><button type="button" data-select="'+i+'">'+(selectedObject===i?'Selected':'Select')+'</button><button type="button" data-delete="'+i+'" aria-label="Delete layer">✕</button></div>').join('')||'<p class="tool-note">No added layers yet. Add text or elements to start.</p>';list.querySelectorAll('[data-select]').forEach(b=>b.onclick=()=>{selectedObject=Number(b.dataset.select);showTool('layers')});list.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.delete);studioObjects.splice(i,1);selectedObject=-1;saveHistory();draw();showTool('layers')});on('layerUp',()=>moveLayer(1));on('layerDown',()=>moveLayer(-1));on('deleteLayer',()=>{if(selectedObject<0){status('पहिले Layers बाट एउटा layer छान्नुहोस्।');return}studioObjects.splice(selectedObject,1);selectedObject=-1;saveHistory();draw();showTool('layers')});if(selectedObject>=0){const o=studioObjects[selectedObject];if(o?.type==='text'){list.insertAdjacentHTML('beforeend','<div class="tool-section"><h4>Edit selected text</h4><label>Text<input id="editLayerText"></label><label>Text size<input id="editLayerSize" type="range" min="20" max="180"></label><label>Text colour<input id="editLayerColor" type="color"></label></div>');$('editLayerText').value=o.text||'';$('editLayerSize').value=o.size||70;$('editLayerColor').value=o.color||'#ffffff';$('editLayerText').oninput=()=>{o.text=$('editLayerText').value;draw()};$('editLayerSize').oninput=()=>{o.size=Number($('editLayerSize').value);draw()};$('editLayerColor').oninput=()=>{o.color=$('editLayerColor').value;draw()};$('editLayerText').addEventListener('change',saveHistory);$('editLayerSize').addEventListener('change',saveHistory);$('editLayerColor').addEventListener('change',saveHistory)}}
  if(name==='position'){['alignLeft','alignCenter','alignRight','alignTop','alignMiddle','alignBottom'].forEach(id=>on(id,()=>{const o=studioObjects[selectedObject];if(!o)return;const [W,H]=dims();if(id==='alignLeft')o.x=40;if(id==='alignCenter')o.x=W/2;if(id==='alignRight')o.x=W-40;if(id==='alignTop')o.y=60;if(id==='alignMiddle')o.y=H/2;if(id==='alignBottom')o.y=H-60;saveHistory();draw()}));on('layerUp',()=>moveLayer(1));on('layerDown',()=>moveLayer(-1))}
  if(name==='crop'){$('cropFit').value=$('fit').value;$('cropFit').onchange=()=>{$('fit').value=val('cropFit');draw()};bindRange('cropZoom',v=>{$('zoom').value=v;draw()});on('centerPhoto',()=>{offsetX=offsetY=0;draw()});on('flipPhotoTool',()=>{$('flipPhoto').checked=!$('flipPhoto').checked;draw()})}
  if(name==='adjust'){bindRange('toolBrightness',v=>{$('brightness').value=v;draw()});bindRange('toolContrast',v=>{$('contrast').value=v;draw()});bindRange('toolOverlay',v=>{$('overlay').value=v;draw()})}
@@ -947,7 +866,7 @@ function showTool(name){
  if(name==='transparency'){bindRange('layerOpacity',v=>{if(selectedObject<0)return;studioObjects[selectedObject].opacity=v;objectOpacity=v;draw()})}
 }
 function moveLayer(delta){if(selectedObject<0)return;const next=selectedObject+delta;if(next<0||next>=studioObjects.length)return;[studioObjects[selectedObject],studioObjects[next]]=[studioObjects[next],studioObjects[selectedObject]];selectedObject=next;saveHistory();draw();showTool('layers')}
-document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.tool)));
+document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener('click',()=>{showTool(b.dataset.tool);if(window.matchMedia('(max-width:900px)').matches){const panel=document.getElementById('canvaToolPanel');panel?.scrollIntoView({behavior:'smooth',block:'nearest'});}}));
 /* Background and filter values are applied by the original raster renderer. */
 canvas.addEventListener('pointerdown',e=>{
  if(!drawMode)return;
@@ -964,6 +883,7 @@ canvas.addEventListener('pointerdown',e=>{
   if(o.type==='text')hit=p.x>=(o.x||W/2)-W*.32&&p.x<=(o.x||W/2)+W*.32&&p.y>=(o.y||H/2)-Math.max(55,(o.size||70))&&p.y<=(o.y||H/2)+Math.max(55,(o.size||70));
   else if(o.type==='rect')hit=p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h;
   else if(o.type==='circle')hit=Math.hypot(p.x-o.x,p.y-o.y)<=(o.r||65);
+  else if(o.type==='line'){const ax=o.x,ay=o.y,bx=o.x2,by=o.y2,dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((p.x-ax)*dx+(p.y-ay)*dy)/(dx*dx+dy*dy||1)));hit=Math.hypot(p.x-(ax+t*dx),p.y-(ay+t*dy))<Math.max(18,(o.w||10)*2)}
   else if(o.type==='sticker')hit=Math.hypot(p.x-o.x,p.y-o.y)<=(o.size||100)*.7;
   else if(o.type==='draw'&&o.points?.length){const xs=o.points.map(q=>q.x),ys=o.points.map(q=>q.y);hit=p.x>=Math.min(...xs)-24&&p.x<=Math.max(...xs)+24&&p.y>=Math.min(...ys)-24&&p.y<=Math.max(...ys)+24;}
   if(hit){e.preventDefault();e.stopImmediatePropagation();selectedObject=i;objectDrag={index:i,x:p.x,y:p.y,origin:JSON.parse(JSON.stringify(o))};canvas.setPointerCapture(e.pointerId);showTool('layers');return;}
@@ -980,7 +900,10 @@ canvas.addEventListener('pointermove',e=>{
 },true);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag&&!objectDrag.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
 
-$('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}});\nshowTool('design');saveHistory();
+$('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}else status('Undo गर्न बाँकी परिवर्तन छैन।')});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}else status('Redo गर्न बाँकी परिवर्तन छैन।')});
+['format','fit','zoom','headline','highlight','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','textShadow','brightness','contrast','flipPhoto','hourLabel','breakingText','show24Hour','showBreakingText'].forEach(id=>{const el=$(id);if(el)el.addEventListener('change',saveHistory)});
+window.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&selectedObject>=0&&!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)){studioObjects.splice(selectedObject,1);selectedObject=-1;saveHistory();draw();showTool('layers');e.preventDefault()}});
+showTool('design');saveHistory();
 
 })();
 </script>
