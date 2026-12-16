@@ -78,14 +78,21 @@ def main():
         browser = p.chromium.launch()
         desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True)
         mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
+        all_routes = sorted(
+            "/" + item.relative_to(ROOT).as_posix()
+            for item in ROOT.rglob("*.html")
+            if not (item.name.startswith("google") and "google-site-verification:" in item.read_text(encoding="utf-8", errors="replace"))
+        )
+        layout_routes = {"/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"}
         for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
             page = context.new_page()
             page.on("pageerror", lambda err, current=page: errors.append(current.url + " :: " + str(err)))
-            for path in ["/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"]:
+            for path in all_routes:
                 response = page.goto(base + path, wait_until="domcontentloaded")
                 assert response and response.status == 200, f"{label} {path}: HTTP {response.status if response else 'none'}"
-                page.wait_for_timeout(150)
-                assert_no_horizontal_overflow(page, f"{label} {path}")
+                page.wait_for_timeout(75)
+                if path in layout_routes:
+                    assert_no_horizontal_overflow(page, f"{label} {path}")
             page.close()
 
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
@@ -165,7 +172,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, 7 page routes, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback and local video export.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback and local video export.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
