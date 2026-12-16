@@ -43,6 +43,8 @@ self.addEventListener("fetch", event => {
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
 
   const url = new URL(req.url);
+  // API responses are dynamic (including long-running video status polls); never cache them.
+  if (url.pathname.startsWith("/api/")) return;
   const isPage = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");
 
   if (isPage) {
