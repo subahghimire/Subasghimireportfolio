@@ -120,7 +120,7 @@ def main():
         # Background Remover: upload, model adapter, transparent PNG result and download gate.
         page = desktop.new_page()
         page.route(re.compile(r"^https://esm[.]sh/@imgly/background-removal@1[.]7[.]0[?]bundle$"),
-                   lambda route: route.fulfill(status=200, content_type="text/javascript",
+                   lambda route: route.fulfill(status=200, content_type="text/javascript", headers={"Access-Control-Allow-Origin":"*"},
                      body="export default async function removeBackground(file){return new Blob([file],{type:'image/png'});}"))
         page.goto(base + "/background-remover.html", wait_until="domcontentloaded")
         page.locator("#photoInput").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
