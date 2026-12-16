@@ -1026,7 +1026,8 @@ canvas.addEventListener('pointermove',e=>{
 },true);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag&&!objectDrag.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
 
-$('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}});\nshowTool('design');saveHistory();
+$('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}});
+showTool('design');saveHistory();
 
 })();
 </script>
