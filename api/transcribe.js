@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     for (let index = 0; index < apiKeys.length; index++) {
       let response;
       try {
-        response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+        response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent", {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
           body: JSON.stringify({
@@ -72,7 +72,7 @@ export default async function handler(req, res) {
         .join("\n")
         .trim();
       if (!transcript) return res.status(502).json({ error: "AI did not return transcript text. Try a different source file." });
-      return res.status(200).json({ transcript, model: "gemini-2.5-flash" });
+      return res.status(200).json({ transcript, model: "gemini-3.8-flash" });
     }
     return res.status(lastStatus).json({ error: lastMessage });
   } catch (error) {

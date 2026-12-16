@@ -85,8 +85,12 @@ def audit(root: Path):
         page_ids[page.resolve()] = parser.ids
         rel = page.relative_to(root)
         if parser.duplicates: errors.append(f"{rel}: duplicate IDs: {', '.join(sorted(parser.duplicates))}")
-        if not parser.title_seen: warnings.append(f"{rel}: missing <title>")
-        if not parser.viewport_seen: warnings.append(f"{rel}: missing viewport meta")
+        # Google Search Console verification files are plain-token documents;
+        # adding normal page metadata can invalidate the verification payload.
+        verification_document = page.name.startswith("google") and "google-site-verification:" in page.read_text(encoding="utf-8", errors="replace")
+        if not verification_document:
+            if not parser.title_seen: warnings.append(f"{rel}: missing <title>")
+            if not parser.viewport_seen: warnings.append(f"{rel}: missing viewport meta")
         for img in parser.images: warnings.append(f"{rel}: image missing alt: {img}")
         for attr, ref in parser.refs:
             target, fragment = resolve_ref(root, page, ref)
@@ -129,9 +133,8 @@ def audit(root: Path):
                 if normalized in {"", "."}: normalized = "index.html"
                 local = (root / normalized).resolve()
                 if local not in inventory: errors.append(f"service-worker CORE missing: {item}")
-        cache_name = re.search(r"CACHE_NAME\s*=\s*['\"]([^'\"]+)['\"]", text)
-        if cache_name and not re.search(r"v\d+", cache_name.group(1)):
-            warnings.append("service-worker cache name has no version suffix")
+        if 'if (url.pathname.startsWith("/api/")) return;' not in text:
+            errors.append("service-worker must bypass dynamic /api/ responses")
     node = shutil.which("node")
     if node:
         for page, parser in parsers.items():

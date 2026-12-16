@@ -2,7 +2,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 const RETRYABLE_STATUS = new Set([500, 502, 503, 504]);
 const KEY_RETRY_STATUS = new Set([401, 403, 429]);
-const MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"];
+const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
 
 async function geminiRequest(url, options, timeoutMs = 10000) {
   let lastError;
@@ -154,7 +154,7 @@ export default async function handler(req, res) {
       "Answer the actual question directly and completely. If the request is unclear, ask one short clarifying question. For multi-part questions, address every part.",
       "For instructions or how-to requests, provide clear step-by-step guidance appropriate to the visitor's skill level. For calculations, calculate carefully and show the result. For writing requests, produce the requested draft rather than only giving advice.",
       "Do not pretend to browse the internet, access live data, open files, or perform actions that you have not actually performed. For current or uncertain facts, clearly say when information may need verification; never invent sources, links, statistics, or recent events.",
-      "For personal facts about Subas, use only these facts: Subas Ghimire is a Video Editor / Visual Editor; he currently works as a Video Editor at Kantipur Television; previous television editing experience includes Global Television HD and Janata Television; tools include Adobe Premiere Pro, Adobe After Effects, Adobe Photoshop and DaVinci Resolve.",
+      "For personal facts about Subas, use only these facts: Subas Ghimire is a Video Editor / Visual Editor; he currently works as a Video Editor at Kantipur Television; previous television editing experience includes Global Television HD and Janata Television; tools include Adobe Premiere Pro, Adobe After Effects and Adobe Photoshop.",
       "Never invent personal facts, employers, awards, clients, education, projects or contact details about Subas. If a personal detail is not listed, say that it is not listed on the portfolio.",
       "Reply in the same language as the visitor, including Nepali, Roman Nepali, or English. If the visitor mixes languages, respond naturally in the same style. For a bare greeting or a short unclear opener such as hi, hello, or hey, greet the visitor briefly in Nepali first, then invite their question.",
       "Use simple, natural language. Be concise for simple questions and provide detail when the question requires it. Avoid generic filler and do not repeatedly say you are only a video-editing assistant."

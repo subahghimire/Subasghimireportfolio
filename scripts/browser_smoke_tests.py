@@ -5,7 +5,7 @@ AI endpoints are stubbed with a short WAV fixture so browser playback and local
 MediaRecorder/export can be tested without spending Gemini/Veo quota.
 """
 from __future__ import annotations
-import io, math, struct, threading, wave, zlib
+import io, math, re, struct, threading, wave, zlib
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -56,6 +56,19 @@ def assert_no_horizontal_overflow(page, label):
           .sort((a,b) => b.right-a.right).slice(0,20)""")
         raise AssertionError(f"{label}: horizontal overflow {metrics}; offending elements: {offenders}")
 
+
+def open_studio_editor(page):
+    """The Studio intentionally opens in its template gallery, not the editor."""
+    home = page.locator("#snapTemplateHome")
+    if home.is_visible():
+        category = page.locator("#snapTemplateCategories [data-snap-cat]").first
+        expect(category).to_be_visible(timeout=5000)
+        category.click()
+        template = page.locator("#snapTemplateGrid [data-snap-pick]").first
+        expect(template).to_be_visible(timeout=5000)
+        template.click()
+    expect(page.locator("#topUpload")).to_be_visible(timeout=5000)
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
@@ -63,21 +76,29 @@ def main():
     errors = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True)
-        mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True)
+        desktop = browser.new_context(viewport={"width":1440,"height":900}, accept_downloads=True, service_workers="block")
+        mobile = browser.new_context(viewport={"width":390,"height":844}, device_scale_factor=2, is_mobile=True, has_touch=True, accept_downloads=True, service_workers="block")
+        all_routes = sorted(
+            "/" + item.relative_to(ROOT).as_posix()
+            for item in ROOT.rglob("*.html")
+            if not (item.name.startswith("google") and "google-site-verification:" in item.read_text(encoding="utf-8", errors="replace"))
+        )
+        layout_routes = {"/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"}
         for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
             page = context.new_page()
             page.on("pageerror", lambda err, current=page: errors.append(current.url + " :: " + str(err)))
-            for path in ["/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"]:
+            for path in all_routes:
                 response = page.goto(base + path, wait_until="domcontentloaded")
                 assert response and response.status == 200, f"{label} {path}: HTTP {response.status if response else 'none'}"
-                page.wait_for_timeout(150)
-                assert_no_horizontal_overflow(page, f"{label} {path}")
+                page.wait_for_timeout(75)
+                if path in layout_routes:
+                    assert_no_horizontal_overflow(page, f"{label} {path}")
             page.close()
 
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        open_studio_editor(page)
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
@@ -96,19 +117,36 @@ def main():
             page.locator("#downloadPreview").click()
         page.close()
 
-        # Background Remover: upload/preview gate. The external ML model is not
-        # invoked here; that would require a live model download and hardware.
+        # Background Remover: upload, model adapter, transparent PNG result and download gate.
         page = desktop.new_page()
+        page.route(re.compile(r"^https://esm[.]sh/@imgly/background-removal@1[.]7[.]0[?]bundle$"),
+                   lambda route: route.fulfill(status=200, content_type="text/javascript", headers={"Access-Control-Allow-Origin":"*"},
+                     body="export default async function removeBackground(file){return new Blob([file],{type:'image/png'});}"))
         page.goto(base + "/background-remover.html", wait_until="domcontentloaded")
         page.locator("#photoInput").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         expect(page.locator("#removeBtn")).to_be_enabled(timeout=5000)
         expect(page.locator("#previewImage")).to_be_visible(timeout=5000)
+        page.locator("#removeBtn").click()
+        expect(page.locator("#status")).to_contain_text("Background removed", timeout=5000)
+        expect(page.locator("#downloadBtn")).to_be_enabled()
         page.close()
 
         # AI Voice: stub TTS, validate WAV playback, then browser MediaRecorder
         # video creation and a downloadable WebM/MP4 artifact.
         page = desktop.new_page()
         page.route("**/api/tts", lambda route: route.fulfill(status=200, content_type="audio/wav", body=wav_fixture()))
+        video_requests = []
+        def mock_video_api(route):
+            video_requests.append((route.request.method, route.request.url))
+            if route.request.method == "POST":
+                route.fulfill(status=200, content_type="application/json", body='{"operation":"v1_mock-video-123"}')
+            elif "download=1" in route.request.url:
+                route.fulfill(status=200, content_type="video/mp4", body=b"mock-mp4-bytes-" + bytes(2048))
+            else:
+                route.fulfill(status=200, content_type="application/json", body='{"done":true,"ready":true}')
+        page.route(re.compile(r".*/api/video([?].*)?$"), mock_video_api)
+        page.route("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js",
+                   lambda route: route.fulfill(status=503, body="FFmpeg fixture intentionally unavailable"))
         page.goto(base + "/creator-tools.html#audio-generator", wait_until="domcontentloaded")
         page.locator("#voiceText").fill("यो स्वचालित परीक्षणका लागि छोटो आवाज हो।")
         page.locator("#generateVoice").click()
@@ -116,6 +154,11 @@ def main():
         expect(page.locator("#playVoice")).to_be_enabled()
         page.locator("#playVoice").click()
         page.wait_for_function("() => { const a=document.querySelector('#generatedAudio'); return a && !a.paused && a.currentTime > 0 }", timeout=5000)
+        page.locator("#generateAiVideo").click()
+        page.wait_for_timeout(1500)
+        print("AI video UI status:", page.locator("#voiceStatus").inner_text(), "requests:", video_requests)
+        expect(page.locator("#downloadVideo")).to_be_visible(timeout=15000)
+        assert page.locator("#downloadVideo").get_attribute("href").startswith("blob:"), "AI video client flow did not create a download URL"
         page.locator("#makeVideo").click()
         expect(page.locator("#downloadVideo")).to_be_visible(timeout=20000)
         href = page.locator("#downloadVideo").get_attribute("href")
@@ -125,6 +168,7 @@ def main():
         # Mobile Photo Studio: image upload and touch-capable canvas presence.
         page = mobile.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        open_studio_editor(page)
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
@@ -150,7 +194,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, 7 page routes, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback and local video export.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload, mocked model and PNG result, AI voice WAV playback, mocked Gemini Omni video start/status/MP4 download, and local video export.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
