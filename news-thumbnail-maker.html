@@ -494,6 +494,33 @@ footer{display:none!important}
  .preview-download{position:sticky!important;bottom:8px!important;z-index:5!important;padding:8px!important;background:rgba(248,249,251,.96)!important;border:1px solid #dce3eb!important;border-radius:10px!important}
 }
 
+
+/* Mobile-first studio workspace */
+@media(max-width:900px){
+ .studio{padding:8px!important}
+ .canva-topbar{height:auto!important;min-height:48px;padding:8px!important;gap:6px;flex-wrap:wrap}
+ .canva-topbar .doc-sub{display:none}
+ .canva-topbar .top-actions{width:100%;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .canva-topbar .top-actions button{min-height:40px;padding:7px 5px;font-size:11px!important}
+ .workspace{display:flex!important;flex-direction:column!important;gap:10px!important;min-height:0!important}
+ #newCanvaRail{order:0;position:sticky!important;top:0!important;z-index:30;width:100%;height:auto!important;display:flex!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px!important;padding:7px!important;background:#101b2a;border-radius:12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ #newCanvaRail button{flex:0 0 72px!important;min-width:72px;min-height:54px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px!important;white-space:nowrap;scroll-snap-align:start}
+ #newCanvaRail .tool-icon{font-size:17px!important;line-height:1}
+ #canvaToolPanel{order:1!important;width:100%!important;max-height:none!important;min-height:0!important;position:static!important}
+ #canvaToolPanel .tool-content{max-height:none!important;overflow:visible!important;padding:10px!important}
+ .preview-panel{order:2!important;width:100%!important;min-width:0!important}
+ .preview{padding:8px!important}
+ .canvas-shell{width:100%!important;max-width:min(100%,520px)!important;margin:0 auto!important}
+ #postCanvas{display:block;width:100%!important;height:auto!important;max-height:72vh;object-fit:contain}
+ .editor-panel{display:none!important}
+ .tool-content input,.tool-content select,.tool-content textarea{max-width:100%;min-height:42px;font-size:16px!important}
+ .tool-content button{min-height:42px}
+ .template-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .template-categories{display:flex;overflow-x:auto;gap:6px;padding-bottom:5px}
+ .template-chip{flex:0 0 auto}
+ .preview-download button{width:100%;min-height:46px}
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
@@ -981,6 +1008,56 @@ canvas.addEventListener('pointermove',e=>{
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag&&!objectDrag.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
 
 $('topUndo')?.addEventListener('click',()=>{if(historyAt>0){historyAt--;applySnapshot(history[historyAt]);}});$('topRedo')?.addEventListener('click',()=>{if(historyAt<history.length-1){historyAt++;applySnapshot(history[historyAt]);}});\nshowTool('design');saveHistory();
+
+/* Reliability patch: keep the real file input outside the hidden legacy editor
+   and make the mobile tool controls reachable without relying on legacy panels. */
+(function(){
+ const byId=id=>document.getElementById(id);
+ const picker=byId('mediaFile');
+ if(picker){
+   document.body.appendChild(picker);
+   Object.assign(picker.style,{position:'fixed',left:'-10000px',top:'0',width:'1px',height:'1px',opacity:'0',display:'block',pointerEvents:'none'});
+   picker.setAttribute('aria-label','Choose photo or video');
+   picker.addEventListener('change',function(){
+     const f=this.files&&this.files[0];
+     if(!f)return;
+     const statusNode=byId('photoStatus');
+     if(statusNode)statusNode.textContent='Loading '+f.name+'…';
+     if(typeof status==='function')status('फाइल खोलिँदैछ: '+f.name);
+   },{capture:true});
+ }
+ function chooseMedia(){
+   if(!picker)return;
+   picker.value='';
+   try{picker.click()}catch(e){const st=byId('photoStatus');if(st)st.textContent='यो browser बाट file picker खोल्न सकिएन।'}
+ }
+ ['topUpload','openUpload'].forEach(id=>byId(id)?.addEventListener('click',function(e){e.preventDefault();chooseMedia()}));
+ byId('mediaFile')?.addEventListener('cancel',()=>{});
+ // Tool rail buttons always open their own panel, including taps on the icon/text.
+ byId('newCanvaRail')?.addEventListener('click',function(e){
+   const button=e.target.closest('button[data-tool]');
+   if(!button)return;
+   if(typeof showTool==='function')showTool(button.dataset.tool);
+ });
+ // Keep the visible preview status in sync with media operations.
+ const statusNode=byId('photoStatus');
+ if(statusNode && !statusNode.textContent.trim())statusNode.textContent='फोटो upload वा paste गरेर सुरु गर्नुहोस्';
+ // Improve touch behavior for canvas manipulation and avoid browser page gestures.
+ const c=byId('postCanvas');
+ if(c){c.style.touchAction='none';c.style.maxWidth='100%';c.style.height='auto';}
+ // Keyboard shortcuts for undo/redo and upload on desktop/tablet keyboards.
+ document.addEventListener('keydown',function(e){
+   const tag=(e.target&&e.target.tagName||'').toLowerCase();
+   const editing=tag==='input'||tag==='textarea'||tag==='select'||e.target?.isContentEditable;
+   if((e.ctrlKey||e.metaKey)&&!editing){
+     const k=e.key.toLowerCase();
+     if(k==='z'){e.preventDefault();byId(e.shiftKey?'topRedo':'topUndo')?.click()}
+     else if(k==='y'){e.preventDefault();byId('topRedo')?.click()}
+     else if(k==='o'){e.preventDefault();chooseMedia()}
+   }
+ });
+})();
+
 
 })();
 </script>
