@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
 <meta name="description" content="Create polished news photo designs with editable headlines and HD PNG export.">
-<title>24 HOUR Photo Studio | Subas Ghimire</title>
+<title>News Photo Studio | Editable Templates</title>
 <link rel="stylesheet" href="assets/studio.css?v=4">
 <style>
 :root{color-scheme:dark;--bg:#090d14;--panel:#121a26;--panel2:#0d141e;--line:#29384a;--muted:#a5b1c0;--red:#ed2638;--white:#f6f8fb}
@@ -705,8 +705,9 @@ footer{display:none!important}
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
 <div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
-<div class="field"><label><input id="show24Hour" type="checkbox" checked> 24 HOUR label देखाउने</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="24"></div>
-<div class="field"><label><input id="showBreakingText" type="checkbox" checked> BREAKING label देखाउने</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32"></div>
+<div class="field"><label><input id="show24Hour" type="checkbox" checked> Logo / Brand name देखाउने (ON/OFF)</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="32" placeholder="आफ्नो Logo / Page name लेख्नुहोस्"></div>
+<div class="field"><label><input id="showBreakingText" type="checkbox"> BREAKING text देखाउने (ON/OFF)</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32" placeholder="BREAKING NEWS वा आफ्नो label"></div>
+<p class="note">आफ्नो page वा channel को नाम राख्न, लुकाउन वा फेरि देखाउन सकिन्छ। अरू प्रयोगकर्ताले पनि आफ्नै नाम राखेर डिजाइन बनाउन सक्छन्।</p>
 </div><div class="group" id="headlineGroup"><div class="group-title">TEXT EDITOR</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
 <div class="group" id="textDesignGroup"><div class="group-title">TEXT STYLE & LAYERS</div>
 <label class="check"><input id="sideMarker" type="checkbox" checked> Add slim vertical side shape</label>
