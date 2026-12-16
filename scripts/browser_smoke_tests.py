@@ -139,6 +139,7 @@ def main():
         # Mobile Photo Studio: image upload and touch-capable canvas presence.
         page = mobile.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        open_studio_editor(page)
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
