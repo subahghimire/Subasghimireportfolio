@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1119">
 <meta name="description" content="Create polished news photo designs with editable headlines and HD PNG export.">
-<title>24 HOUR Photo Studio | Subas Ghimire</title>
+<title>News Photo Studio | Editable Templates</title>
 <link rel="stylesheet" href="assets/studio.css?v=4">
 <style>
 :root{color-scheme:dark;--bg:#090d14;--panel:#121a26;--panel2:#0d141e;--line:#29384a;--muted:#a5b1c0;--red:#ed2638;--white:#f6f8fb}
@@ -55,6 +55,18 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 .mini-urgentstrip{background:linear-gradient(180deg,#263a4c,#080b11)}.mini-urgentstrip i{top:auto;bottom:5px;width:85%;height:10px}
 .mini-midnightdesk{background:linear-gradient(135deg,#0a0c18,#29304b 58%,#030407)}.mini-midnightdesk i{background:#a2b8ff}
 .template-select{margin-bottom:4px}
+.snap-main-folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:100%;margin:2px 0 10px}
+.snap-folder{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:84px;padding:13px;border:1px solid #30475e;border-radius:13px;background:linear-gradient(145deg,#17283a,#0b1420);color:#eaf4fc;text-align:left;cursor:pointer}
+.snap-folder-icon{font-size:20px;line-height:1.2}.snap-folder strong{font-size:13px}.snap-folder small{font-size:10px;color:#9db2c8}
+.snap-folder.active{border-color:#80c9ef;background:linear-gradient(145deg,#23435a,#11263a);box-shadow:0 0 0 1px #80c9ef33}
+.snap-more-folder{display:flex;align-items:center;gap:10px;width:100%;padding:10px 13px;border:1px solid #30475e;border-radius:12px;background:#0d1825;color:#dceaf6}
+.snap-more-folder select{margin-left:auto;max-width:65%;min-width:160px;padding:9px 12px;border:1px solid #405a73;border-radius:8px;background:#08111b;color:#fff}
+@media(max-width:560px){.snap-main-folders{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snap-folder{min-height:75px;padding:10px}.snap-folder strong{font-size:12px}.snap-more-folder{flex-wrap:wrap}.snap-more-folder select{max-width:100%;width:100%;margin-left:0}}
+.snap-category-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 18px}.snap-category-row .snap-category{white-space:nowrap;flex:0 0 auto}
+.snap-category,.template-chip{white-space:nowrap}
+#snapTemplateGrid{align-content:start}
+.snap-template-card{min-width:0}
+@media(max-width:480px){#snapTemplateGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.template-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.template-preview{padding:6px}}
 
 /* Premium Photo Studio refinement — UI only; canvas artwork and its single black gradient stay untouched. */
@@ -672,8 +684,8 @@ footer{display:none!important}
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <section id="snapTemplateHome" class="snap-home">
-  <div class="snap-home-head"><div><span class="snap-kicker">24 HOUR · CREATIVE DESK</span><h1>News Design Studio</h1><p>आफ्नो समाचारका लागि डिजाइन छान्नुहोस्, फोटो र शीर्षक राख्नुहोस् अनि PNG डाउनलोड गर्नुहोस्।</p></div><div class="snap-home-stat"><strong>29+</strong><span>EDITABLE DESIGNS</span></div></div>
-  <div class="snap-browser-bar"><label class="snap-search"><span>⌕</span><input id="snapTemplateSearch" type="search" placeholder="डिजाइन खोज्नुहोस् — Breaking, Politics, World..."></label><span id="snapTemplateCount">29 templates</span></div>
+  <div class="snap-home-head"><div><span class="snap-kicker">24 HOUR · CREATIVE DESK</span><h1>News Design Studio</h1><p>आफ्नो समाचारका लागि डिजाइन छान्नुहोस्, फोटो र शीर्षक राख्नुहोस् अनि PNG डाउनलोड गर्नुहोस्।</p></div><div class="snap-home-stat"><strong>59+</strong><span>EDITABLE DESIGNS</span></div></div>
+  <div class="snap-browser-bar"><label class="snap-search"><span>⌕</span><input id="snapTemplateSearch" type="search" placeholder="डिजाइन खोज्नुहोस् — Breaking, Politics, World..."></label><span id="snapTemplateCount">59 templates</span></div>
   <div class="snap-category-row" id="snapTemplateCategories"></div>
   <div class="snap-template-grid" id="snapTemplateGrid"></div>
 </section>
@@ -700,8 +712,9 @@ footer{display:none!important}
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
 <div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
-<div class="field"><label><input id="show24Hour" type="checkbox" checked> 24 HOUR label देखाउने</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="24"></div>
-<div class="field"><label><input id="showBreakingText" type="checkbox" checked> BREAKING label देखाउने</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32"></div>
+<div class="field"><label><input id="show24Hour" type="checkbox" checked> Logo / Brand name देखाउने (ON/OFF)</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="32" placeholder="आफ्नो Logo / Page name लेख्नुहोस्"></div>
+<div class="field"><label><input id="showBreakingText" type="checkbox"> BREAKING text देखाउने (ON/OFF)</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32" placeholder="BREAKING NEWS वा आफ्नो label"></div>
+<p class="note">आफ्नो page वा channel को नाम राख्न, लुकाउन वा फेरि देखाउन सकिन्छ। अरू प्रयोगकर्ताले पनि आफ्नै नाम राखेर डिजाइन बनाउन सक्छन्।</p>
 </div><div class="group" id="headlineGroup"><div class="group-title">TEXT EDITOR</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
 <div class="group" id="textDesignGroup"><div class="group-title">TEXT STYLE & LAYERS</div>
 <label class="check"><input id="sideMarker" type="checkbox" checked> Add slim vertical side shape</label>
@@ -849,7 +862,7 @@ function draw(){
   ctx.strokeRect(W*.045,H*.045,W*.91,H*.91);
   ctx.fillStyle='#ed2638';ctx.fillRect(W*.075,H*.72,W*.055,Math.max(5,H*.008));
   ctx.fillStyle='rgba(3,7,16,.60)';ctx.fillRect(W*.06,H*.75,W*.88,H*.18);
- }else if(['election','parliament','economy','business','sports','scoreboard','crime','justice','technology','science','livebulletin','exclusive','factcheck','featurestory','quote'].includes(templateStyle)){
+ }else if(['election','parliament','economy','business','sports','scoreboard','crime','justice','technology','science','livebulletin','exclusive','factcheck','featurestory','quote','nepalbulletin','kathmandudesk','provincialreport','breakingnepal','nepalpolitics','governmentwatch','leaderstatement','electionresult','parliamentupdate','publicdebate','nepalbusiness','marketwatch','budgetreport','tourismnepal','heritagefeature','weatheralert','disasterupdate','crimebulletin','courtdecision','sportsnepal','cricketlive','footballreport','technepal','aiupdate','sciencefeature','healthbulletin','educationdesk','youthvoice','exclusivefile','factchecknepal'].includes(templateStyle)){
   const designs={
    election:['#d9b66d','rgba(5,16,28,.90)',.66],parliament:['#77b8d8','rgba(4,15,27,.92)',.70],
    economy:['#65c9a7','rgba(4,24,22,.91)',.68],business:['#d2b66c','rgba(15,22,28,.92)',.72],
@@ -858,7 +871,37 @@ function draw(){
    technology:['#70c8f2','rgba(4,14,30,.92)',.67],science:['#9f9bff','rgba(12,8,31,.92)',.70],
    livebulletin:['#ff4d5d','rgba(8,13,22,.94)',.73],exclusive:['#f1d38a','rgba(10,15,22,.94)',.68],
    factcheck:['#75d6a6','rgba(5,20,16,.93)',.70],featurestory:['#e4c5a2','rgba(16,17,18,.88)',.72],
-   quote:['#d9e8f2','rgba(7,15,25,.91)',.65]
+   quote:['#d9e8f2','rgba(7,15,25,.91)',.65],
+   nepalbulletin:['#e34b55','rgba(8,20,32,.93)',0.68],
+   kathmandudesk:['#75b9dc','rgba(7,20,31,.93)',0.7],
+   provincialreport:['#d8b878','rgba(18,20,24,.92)',0.71],
+   breakingnepal:['#f04b58','rgba(12,12,18,.94)',0.67],
+   nepalpolitics:['#d6b56e','rgba(8,17,28,.94)',0.68],
+   governmentwatch:['#70c1dc','rgba(6,20,30,.94)',0.7],
+   leaderstatement:['#e3c48e','rgba(18,15,14,.93)',0.7],
+   electionresult:['#e6c65a','rgba(8,18,29,.94)',0.68],
+   parliamentupdate:['#80b9d3','rgba(5,17,28,.94)',0.71],
+   publicdebate:['#78c5e5','rgba(5,17,27,.94)',0.69],
+   nepalbusiness:['#65c9a7','rgba(4,23,23,.94)',0.69],
+   marketwatch:['#70d2b1','rgba(4,21,22,.94)',0.7],
+   budgetreport:['#d8bb76','rgba(16,20,25,.94)',0.7],
+   tourismnepal:['#8ac7d8','rgba(6,23,33,.91)',0.72],
+   heritagefeature:['#d6b88c','rgba(18,15,12,.91)',0.72],
+   weatheralert:['#70c9ee','rgba(4,19,35,.94)',0.68],
+   disasterupdate:['#f06b61','rgba(22,8,12,.94)',0.69],
+   crimebulletin:['#f05c68','rgba(22,6,12,.94)',0.68],
+   courtdecision:['#d9c3a0','rgba(18,15,12,.94)',0.71],
+   sportsnepal:['#90dc70','rgba(5,19,12,.94)',0.68],
+   cricketlive:['#f1d34d','rgba(5,14,22,.95)',0.7],
+   footballreport:['#a5df65','rgba(5,18,14,.94)',0.68],
+   technepal:['#70c8f2','rgba(4,14,30,.94)',0.68],
+   aiupdate:['#a29cff','rgba(12,8,31,.94)',0.69],
+   sciencefeature:['#a8a0f5','rgba(12,9,30,.94)',0.7],
+   healthbulletin:['#68c8a2','rgba(4,22,18,.94)',0.7],
+   educationdesk:['#a9c5dc','rgba(8,19,30,.94)',0.71],
+   youthvoice:['#e5bd86','rgba(18,14,12,.93)',0.7],
+   exclusivefile:['#f0d28a','rgba(10,15,22,.94)',0.68],
+   factchecknepal:['#75d6a6','rgba(5,20,16,.94)',0.7]
   };
   const [tone,shade,top]=designs[templateStyle];
   ctx.fillStyle=shade;ctx.fillRect(0,H*top,W,H*(1-top));
@@ -871,6 +914,46 @@ function draw(){
   else if(templateStyle==='livebulletin'){ctx.fillRect(0,H*.94,W,H*.06);ctx.fillStyle='#fff';ctx.fillRect(W*.06,H*(top+.05),W*.14,Math.max(5,H*.009));}
   else if(templateStyle==='exclusive'||templateStyle==='factcheck'){ctx.fillRect(W*.06,H*(top+.05),W*.22,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.06,H*(top+.02),W*.88,H*.23);}
   else if(templateStyle==='featurestory'||templateStyle==='quote'){ctx.fillRect(W*.08,H*(top+.05),W*.012,H*.20);ctx.fillRect(W*.12,H*(top+.05),W*.20,Math.max(3,H*.005));}
+  // Each added Nepal-inspired preset gets its own composition, not only a colour swap.
+  const bespokeOrder=['nepalbulletin','kathmandudesk','provincialreport','breakingnepal','nepalpolitics','governmentwatch','leaderstatement','electionresult','parliamentupdate','publicdebate','nepalbusiness','marketwatch','budgetreport','tourismnepal','heritagefeature','weatheralert','disasterupdate','crimebulletin','courtdecision','sportsnepal','cricketlive','footballreport','technepal','aiupdate','sciencefeature','healthbulletin','educationdesk','youthvoice','exclusivefile','factchecknepal'];
+  const layoutIndex=bespokeOrder.indexOf(templateStyle);
+  if(layoutIndex>=0){
+   const x=W*.055,y=H*top,w=W*.89,h=H*(1-top),u=Math.max(3,W*.009);
+   ctx.save();ctx.lineWidth=u;ctx.strokeStyle=tone;ctx.fillStyle=tone;
+   switch(layoutIndex){
+    case 0: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y,w*.24,u*1.4);ctx.fillRect(x+w*.78,y+h*.82,w*.22,h*.18);break;
+    case 1: ctx.fillRect(0,y+h*.18,W*.31,h*.82);ctx.strokeRect(W*.36,y+h*.08,W*.58,h*.76);ctx.fillRect(W*.36,y+h*.08,W*.13,u);break;
+    case 2: ctx.beginPath();ctx.moveTo(0,y+h*.25);ctx.lineTo(W*.28,y);ctx.lineTo(W*.28,y+h);ctx.lineTo(0,y+h);ctx.fill();ctx.fillRect(W*.34,y+h*.12,W*.58,u);ctx.fillRect(W*.34,y+h*.88,W*.58,u);break;
+    case 3: ctx.fillRect(0,y+h*.66,W,h*.34);ctx.fillRect(W*.06,y+h*.12,W*.025,h*.42);ctx.fillRect(W*.11,y+h*.12,W*.56,u*1.2);break;
+    case 4: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x,y+h*.28);ctx.lineTo(x+w,y+h*.28);ctx.moveTo(x+w*.67,y+h*.28);ctx.lineTo(x+w*.67,y+h);ctx.stroke();ctx.fillRect(x,y+h*.28,w*.035,h*.72);break;
+    case 5: ctx.fillRect(x,y,w*.29,h);ctx.fillRect(x+w*.34,y+h*.12,w*.60,u);ctx.fillRect(x+w*.34,y+h*.82,w*.60,u);ctx.strokeRect(x+w*.34,y+h*.22,w*.60,h*.48);break;
+    case 6: ctx.beginPath();ctx.arc(W*.5,y+h*.43,Math.min(W,H)*.18,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.12,y+h*.83,W*.76,u);ctx.fillRect(W*.12,y+h*.91,W*.38,u*.7);break;
+    case 7: for(let n=0;n<3;n++){ctx.fillRect(x+n*w/3,y,w/3-u,h*.16);ctx.strokeRect(x+n*w/3,y+h*.2,w/3-u,h*.68)}ctx.fillRect(x,y+h*.91,w,u);break;
+    case 8: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y+h*.12,w,u);ctx.fillRect(x+w*.06,y+h*.28,w*.38,h*.48);ctx.fillRect(x+w*.49,y+h*.28,w*.45,u);ctx.fillRect(x+w*.49,y+h*.43,w*.34,u*.65);break;
+    case 9: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.78,y+h*.1);ctx.lineTo(x+w,y+h*.5);ctx.lineTo(x+w*.78,y+h*.9);ctx.lineTo(x,y+h*.9);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.07,y+h*.18,u,h*.64);break;
+    case 10: ctx.fillRect(x,y+h*.12,w*.18,h*.7);ctx.fillRect(x+w*.24,y+h*.12,w*.76,u);ctx.fillRect(x+w*.24,y+h*.30,w*.58,u*.7);ctx.strokeRect(x+w*.24,y+h*.43,w*.7,h*.42);break;
+    case 11: for(let n=0;n<5;n++){ctx.fillRect(x+n*w*.19,y+h*(.78-n*.11),w*.11,h*(.22+n*.11))}ctx.fillRect(x,y+h*.96,w,u);break;
+    case 12: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.04,y+h*.08,w*.92,h*.16);ctx.fillRect(x+w*.04,y+h*.32,w*.42,h*.52);ctx.fillRect(x+w*.51,y+h*.32,w*.45,u);break;
+    case 13: ctx.beginPath();ctx.moveTo(0,y+h*.72);ctx.lineTo(W*.22,y+h*.38);ctx.lineTo(W*.39,y+h*.58);ctx.lineTo(W*.62,y+h*.16);ctx.lineTo(W*.84,y+h*.53);ctx.lineTo(W,y+h*.34);ctx.lineTo(W,y+h);ctx.lineTo(0,y+h);ctx.closePath();ctx.stroke();ctx.fillRect(W*.07,y+h*.82,W*.86,u);break;
+    case 14: ctx.strokeRect(x,y,w,h);ctx.strokeRect(x+w*.08,y+h*.12,w*.84,h*.72);ctx.fillRect(x+w*.08,y+h*.12,w*.84,u);ctx.fillRect(x+w*.08,y+h*.80,w*.2,u);break;
+    case 15: for(let n=0;n<4;n++){ctx.beginPath();ctx.arc(W*.82,y+h*.18,Math.max(4,W*.012)*(n+1),0,Math.PI*2);ctx.stroke()}ctx.fillRect(x,y+h*.76,w,u);ctx.fillRect(x,y+h*.88,w*.54,u*.7);break;
+    case 16: ctx.fillRect(0,y+h*.72,W,h*.28);ctx.beginPath();ctx.moveTo(W*.06,y+h*.65);ctx.lineTo(W*.22,y+h*.32);ctx.lineTo(W*.36,y+h*.65);ctx.lineTo(W*.51,y+h*.25);ctx.lineTo(W*.68,y+h*.65);ctx.stroke();break;
+    case 17: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.08,y+h*.12);ctx.lineTo(x+w*.92,y+h*.88);ctx.moveTo(x+w*.92,y+h*.12);ctx.lineTo(x+w*.08,y+h*.88);ctx.stroke();ctx.fillRect(x,y+h*.46,w,u);break;
+    case 18: ctx.fillRect(x,y,w*.22,h);ctx.strokeRect(x+w*.29,y+h*.08,w*.66,h*.78);ctx.fillRect(x+w*.36,y+h*.17,w*.52,u);ctx.fillRect(x+w*.36,y+h*.29,w*.36,u*.65);break;
+    case 19: ctx.beginPath();ctx.moveTo(0,y+h*.2);ctx.lineTo(W*.5,y+h*.02);ctx.lineTo(W,y+h*.2);ctx.lineTo(W,y+h*.82);ctx.lineTo(W*.5,y+h);ctx.lineTo(0,y+h*.82);ctx.closePath();ctx.stroke();ctx.fillRect(W*.08,y+h*.85,W*.84,u);break;
+    case 20: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.arc(W*.28,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.arc(W*.72,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.44,y+h*.46,W*.12,u*2);break;
+    case 21: ctx.fillRect(0,y+h*.14,W*.36,h*.86);ctx.fillRect(W*.42,y+h*.16,W*.52,u);ctx.fillRect(W*.42,y+h*.31,W*.42,u*.7);ctx.strokeRect(W*.42,y+h*.43,W*.52,h*.38);break;
+    case 22: for(let n=0;n<6;n++){ctx.strokeRect(x+n*w*.16,y+h*.12,w*.12,h*.52)}ctx.fillRect(x,y+h*.77,w,u);ctx.fillRect(x,y+h*.89,w*.66,u*.7);break;
+    case 23: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.19,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.12);ctx.lineTo(W*.5,y+h*.72);ctx.moveTo(W*.2,y+h*.42);ctx.lineTo(W*.8,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.88,w,u);break;
+    case 24: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.5,y);ctx.lineTo(x+w*.5,y+h);ctx.moveTo(x,y+h*.5);ctx.lineTo(x+w,y+h*.5);ctx.stroke();ctx.fillRect(x+w*.06,y+h*.08,w*.18,u);break;
+    case 25: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.16,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.22);ctx.lineTo(W*.5,y+h*.62);ctx.moveTo(W*.3,y+h*.42);ctx.lineTo(W*.7,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.82,w,u);break;
+    case 26: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.08,y+h*.12,w*.34,h*.55);ctx.fillRect(x+w*.48,y+h*.12,w*.44,u);ctx.fillRect(x+w*.48,y+h*.27,w*.32,u*.7);ctx.fillRect(x+w*.08,y+h*.78,w*.84,u);break;
+    case 27: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.5,y+h*.02);ctx.lineTo(x+w,y+h*.1);ctx.lineTo(x+w*.9,y+h*.76);ctx.lineTo(x+w*.5,y+h*.96);ctx.lineTo(x+w*.1,y+h*.76);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.18,y+h*.82,w*.64,u);break;
+    case 28: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.06,y+h*.08,w*.88,h*.12);ctx.fillRect(x+w*.06,y+h*.78,w*.88,u);ctx.fillRect(x+w*.06,y+h*.89,w*.42,u*.7);break;
+    case 29: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.12,y+h*.18);ctx.lineTo(x+w*.88,y+h*.18);ctx.moveTo(x+w*.12,y+h*.3);ctx.lineTo(x+w*.72,y+h*.3);ctx.moveTo(x+w*.12,y+h*.42);ctx.lineTo(x+w*.82,y+h*.42);ctx.stroke();ctx.fillRect(x+w*.12,y+h*.72,w*.76,u*1.2);break;
+   }
+   ctx.restore();
+  }
  }
  ctx.restore();
  // Apply the exact same adjustable black gradient over every template treatment.
@@ -904,7 +987,37 @@ function draw(){
    editorial:{x:W*.09,y:H*.80,align:'left',color:'#101923',face:"Georgia,serif"},
    globaldesk:{x:W*.075,y:H*.86,align:'left',color:'#fff',face:font},
    urgentstrip:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
-   midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"}
+   midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"},
+   nepalbulletin:{x:W*.09,y:H*.84,align:'left',color:'#fff',face:font},
+   kathmandudesk:{x:W*.40,y:H*.82,align:'left',color:'#eaf7ff',face:"Georgia,serif"},
+   provincialreport:{x:W*.09,y:H*.88,align:'left',color:'#fff2d4',face:font},
+   breakingnepal:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
+   nepalpolitics:{x:W*.12,y:H*.82,align:'left',color:'#f5e7c6',face:"Georgia,serif"},
+   governmentwatch:{x:W*.39,y:H*.83,align:'left',color:'#fff',face:font},
+   leaderstatement:{x:W*.5,y:H*.84,align:'center',color:'#f6e6c5',face:"Georgia,serif"},
+   electionresult:{x:W*.08,y:H*.86,align:'left',color:'#fff',face:font},
+   parliamentupdate:{x:W*.09,y:H*.82,align:'left',color:'#eaf5fb',face:font},
+   publicdebate:{x:W*.5,y:H*.86,align:'center',color:'#fff',face:"Georgia,serif"},
+   nepalbusiness:{x:W*.31,y:H*.84,align:'left',color:'#e8fff4',face:font},
+   marketwatch:{x:W*.08,y:H*.89,align:'left',color:'#e6fff4',face:font},
+   budgetreport:{x:W*.09,y:H*.84,align:'left',color:'#fff2d4',face:"Georgia,serif"},
+   tourismnepal:{x:W*.08,y:H*.91,align:'left',color:'#fff',face:"Georgia,serif"},
+   heritagefeature:{x:W*.5,y:H*.85,align:'center',color:'#fff4e4',face:"Georgia,serif"},
+   weatheralert:{x:W*.08,y:H*.86,align:'left',color:'#e8f7ff',face:font},
+   disasterupdate:{x:W*.08,y:H*.91,align:'left',color:'#fff',face:font},
+   crimebulletin:{x:W*.09,y:H*.85,align:'left',color:'#fff',face:font},
+   courtdecision:{x:W*.36,y:H*.84,align:'left',color:'#fff2df',face:"Georgia,serif"},
+   sportsnepal:{x:W*.09,y:H*.88,align:'left',color:'#efffe5',face:font},
+   cricketlive:{x:W*.5,y:H*.90,align:'center',color:'#fff',face:font},
+   footballreport:{x:W*.4,y:H*.84,align:'left',color:'#f3ffe8',face:font},
+   technepal:{x:W*.08,y:H*.84,align:'left',color:'#e9f8ff',face:font},
+   aiupdate:{x:W*.5,y:H*.84,align:'center',color:'#f0edff',face:"Georgia,serif"},
+   sciencefeature:{x:W*.08,y:H*.88,align:'left',color:'#f1efff',face:"Georgia,serif"},
+   healthbulletin:{x:W*.09,y:H*.86,align:'left',color:'#eafff4',face:font},
+   educationdesk:{x:W*.38,y:H*.84,align:'left',color:'#f1f8ff',face:font},
+   youthvoice:{x:W*.5,y:H*.86,align:'center',color:'#fff0dc',face:"Georgia,serif"},
+   exclusivefile:{x:W*.08,y:H*.87,align:'left',color:'#fff3d7',face:"Georgia,serif"},
+   factchecknepal:{x:W*.09,y:H*.85,align:'left',color:'#eafff2',face:font}
   }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
   font=cfg.face;
   // Keep the alignment control authoritative across every template.
@@ -1138,9 +1251,39 @@ function showTool(name){
   {id:'exclusive',name:'Exclusive Report',cat:'Special',terms:'exclusive special investigation report'},
   {id:'factcheck',name:'Fact Check',cat:'Special',terms:'fact check verify truth explainer'},
   {id:'featurestory',name:'Feature Story',cat:'Special',terms:'feature human story special report'},
-  {id:'quote',name:'Quote Card',cat:'Special',terms:'quote statement speech reaction'}
+  {id:'quote',name:'Quote Card',cat:'Special',terms:'quote statement speech reaction'},
+  {id:'nepalbulletin',name:'Nepal Bulletin',cat:'Nepal',terms:'Nepal update national bulletin'},
+  {id:'kathmandudesk',name:'Kathmandu Desk',cat:'Nepal',terms:'Kathmandu city valley local'},
+  {id:'provincialreport',name:'Provincial Report',cat:'Nepal',terms:'province district regional'},
+  {id:'breakingnepal',name:'Breaking Nepal',cat:'Nepal',terms:'Nepal urgent national breaking'},
+  {id:'nepalpolitics',name:'Nepal Politics',cat:'Politics',terms:'party leader political'},
+  {id:'governmentwatch',name:'Government Watch',cat:'Politics',terms:'cabinet ministry government'},
+  {id:'leaderstatement',name:'Leader Statement',cat:'Politics',terms:'leader speech quote statement'},
+  {id:'electionresult',name:'Election Result',cat:'Politics',terms:'vote result election'},
+  {id:'parliamentupdate',name:'Parliament Update',cat:'Politics',terms:'house session parliament'},
+  {id:'publicdebate',name:'Public Debate',cat:'Politics',terms:'debate discussion panel'},
+  {id:'nepalbusiness',name:'Nepal Business',cat:'Business',terms:'Nepal market business'},
+  {id:'marketwatch',name:'Market Watch',cat:'Business',terms:'stock market share bazaar'},
+  {id:'budgetreport',name:'Budget Report',cat:'Business',terms:'budget tax revenue economy'},
+  {id:'tourismnepal',name:'Tourism Nepal',cat:'Travel',terms:'tourism travel mountains'},
+  {id:'heritagefeature',name:'Heritage Feature',cat:'Travel',terms:'heritage culture temple'},
+  {id:'weatheralert',name:'Weather Alert',cat:'Weather',terms:'weather rainfall flood alert'},
+  {id:'disasterupdate',name:'Disaster Update',cat:'Weather',terms:'earthquake landslide disaster'},
+  {id:'crimebulletin',name:'Crime Bulletin',cat:'Crime',terms:'police crime investigation'},
+  {id:'courtdecision',name:'Court Decision',cat:'Crime',terms:'court verdict justice'},
+  {id:'sportsnepal',name:'Sports Nepal',cat:'Sports',terms:'Nepal sports national team'},
+  {id:'cricketlive',name:'Cricket Live',cat:'Sports',terms:'cricket match score'},
+  {id:'footballreport',name:'Football Report',cat:'Sports',terms:'football league match'},
+  {id:'technepal',name:'Tech Nepal',cat:'Technology',terms:'Nepal technology digital'},
+  {id:'aiupdate',name:'AI Update',cat:'Technology',terms:'artificial intelligence innovation'},
+  {id:'sciencefeature',name:'Science Feature',cat:'Technology',terms:'science discovery research'},
+  {id:'healthbulletin',name:'Health Bulletin',cat:'Health',terms:'health public service'},
+  {id:'educationdesk',name:'Education Desk',cat:'Education',terms:'school university education'},
+  {id:'youthvoice',name:'Youth Voice',cat:'Education',terms:'youth student interview'},
+  {id:'exclusivefile',name:'Exclusive File',cat:'Special',terms:'exclusive investigation'},
+  {id:'factchecknepal',name:'Fact Check Nepal',cat:'Special',terms:'fact check verify Nepal'}
  ];
- const categories=['All','Breaking','Politics','Interview','Documentary','World','Editorial','Economy','Sports','Crime','Technology','Live','Special'];
+ const categories=['All','Nepal','Breaking','Politics','Interview','Documentary','World','Editorial','Economy','Business','Sports','Crime','Technology','Weather','Health','Education','Travel','Live','Special'];
  let activeCategory='All';
  const grid=$('templateBrowserGrid'),chips=$('templateCategories'),search=$('templateSearch');
  const renderCatalog=()=>{
@@ -1215,18 +1358,50 @@ if(snapHome&&snapTop&&snapWorkspace){
  ['sports','Sports Arena','Sports','sports'],['scoreboard','Match Scoreboard','Sports','sports'],
  ['crime','Crime Watch','Crime','crime'],['justice','Justice File','Crime','crime'],
  ['technology','Tech Focus','Technology','tech'],['science','Science Update','Technology','tech'],
- ['livebulletin','Live Bulletin','Live','live'],['exclusive','Exclusive Report','Special','special'],['factcheck','Fact Check','Special','special'],['quote','Quote Card','Special','special']
+ ['livebulletin','Live Bulletin','Live','live'],['exclusive','Exclusive Report','Special','special'],['factcheck','Fact Check','Special','special'],['quote','Quote Card','Special','special'],
+ ['nepalbulletin','Nepal Bulletin','Nepal','world'],
+ ['kathmandudesk','Kathmandu Desk','Nepal','world'],
+ ['provincialreport','Provincial Report','Nepal','world'],
+ ['breakingnepal','Breaking Nepal','Nepal','breaking'],
+ ['nepalpolitics','Nepal Politics','Politics','politics'],
+ ['governmentwatch','Government Watch','Politics','politics'],
+ ['leaderstatement','Leader Statement','Politics','politics'],
+ ['electionresult','Election Result','Politics','politics'],
+ ['parliamentupdate','Parliament Update','Politics','politics'],
+ ['publicdebate','Public Debate','Politics','interview'],
+ ['nepalbusiness','Nepal Business','Business','economy'],
+ ['marketwatch','Market Watch','Business','economy'],
+ ['budgetreport','Budget Report','Business','economy'],
+ ['tourismnepal','Tourism Nepal','Travel','documentary'],
+ ['heritagefeature','Heritage Feature','Travel','documentary'],
+ ['weatheralert','Weather Alert','Weather','breaking'],
+ ['disasterupdate','Disaster Update','Weather','breaking'],
+ ['crimebulletin','Crime Bulletin','Crime','breaking'],
+ ['courtdecision','Court Decision','Crime','politics'],
+ ['sportsnepal','Sports Nepal','Sports','sports'],
+ ['cricketlive','Cricket Live','Sports','sports'],
+ ['footballreport','Football Report','Sports','sports'],
+ ['technepal','Tech Nepal','Technology','tech'],
+ ['aiupdate','AI Update','Technology','tech'],
+ ['sciencefeature','Science Feature','Technology','tech'],
+ ['healthbulletin','Health Bulletin','Health','documentary'],
+ ['educationdesk','Education Desk','Education','editorial'],
+ ['youthvoice','Youth Voice','Education','interview'],
+ ['exclusivefile','Exclusive File','Special','special'],
+ ['factchecknepal','Fact Check Nepal','Special','special']
  ];
- const cats=['All','Breaking','Politics','Interview','Documentary','World','Economy','Sports','Crime','Technology','Live','Editorial','Special'];
+ const mainCats=['All','Nepal','Politics','Breaking','Sports'];
+ const folderCats=['Interview','Documentary','World','Editorial','Economy','Business','Crime','Technology','Weather','Health','Education','Travel','Live','Special'];
  let activeSnapCat='All';
  const snapGrid=$('snapTemplateGrid'),snapCats=$('snapTemplateCategories'),snapSearch=$('snapTemplateSearch');
  const paintSnap=()=>{
   const q=(snapSearch.value||'').trim().toLowerCase();
   const list=snapItems.filter(t=>(activeSnapCat==='All'||t[2]===activeSnapCat)&&(!q||t.slice(1).join(' ').toLowerCase().includes(q)));
-  snapCats.innerHTML=cats.map(c=>'<button type="button" class="snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'">'+c+'</button>').join('');
+  snapCats.innerHTML='<div class="snap-main-folders">'+mainCats.map((c,i)=>'<button type="button" class="snap-folder snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'"><span class="snap-folder-icon">'+(['▦','🇳🇵','🏛','⚡','🏆'][i])+'</span><strong>'+c+'</strong><small>'+(c==='All'?'सबै डिजाइन':c+' डिजाइन')+'</small></button>').join('')+'</div><label class="snap-more-folder"><span>▤</span><strong>अन्य Category</strong><select id="snapMoreCategory" aria-label="अन्य Category छान्नुहोस्"><option value="">Folder छान्नुहोस्</option>'+folderCats.map(c=>'<option value="'+c+'"'+(activeSnapCat===c?' selected':'')+'>'+c+'</option>').join('')+'</select></label>';
   snapGrid.innerHTML=list.map(t=>'<button type="button" class="snap-template-card" data-snap-pick="'+t[0]+'"><span class="snap-template-art snap-art-'+t[3]+'"><i></i><b></b></span><span class="snap-template-name">'+t[1]+'</span><span class="snap-template-cat">'+t[2]+' · Editable</span></button>').join('')||'<div class="snap-empty">यो खोजसँग मिल्ने डिजाइन भेटिएन। अर्को शब्द खोज्नुहोस्।</div>';
   $('snapTemplateCount').textContent=list.length+' templates';
   snapCats.querySelectorAll('[data-snap-cat]').forEach(b=>b.onclick=()=>{activeSnapCat=b.dataset.snapCat;paintSnap()});
+  const more=$('snapMoreCategory');if(more)more.onchange=()=>{activeSnapCat=more.value||'All';paintSnap()};
   snapGrid.querySelectorAll('[data-snap-pick]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.snapPick;
    snapHome.hidden=true;snapTop.hidden=false;snapWorkspace.hidden=false;
