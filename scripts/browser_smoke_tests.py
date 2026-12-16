@@ -130,6 +130,16 @@ def main():
         # video creation and a downloadable WebM/MP4 artifact.
         page = desktop.new_page()
         page.route("**/api/tts", lambda route: route.fulfill(status=200, content_type="audio/wav", body=wav_fixture()))
+        def mock_video_api(route):
+            if route.request.method == "POST":
+                route.fulfill(status=200, content_type="application/json", body='{"operation":"v1_mock-video-123"}')
+            elif "download=1" in route.request.url:
+                route.fulfill(status=200, content_type="video/mp4", body=b"mock-mp4-bytes-" + bytes(2048))
+            else:
+                route.fulfill(status=200, content_type="application/json", body='{"done":true,"ready":true}')
+        page.route("**/api/video*", mock_video_api)
+        page.route("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js",
+                   lambda route: route.fulfill(status=503, body="FFmpeg fixture intentionally unavailable"))
         page.goto(base + "/creator-tools.html#audio-generator", wait_until="domcontentloaded")
         page.locator("#voiceText").fill("यो स्वचालित परीक्षणका लागि छोटो आवाज हो।")
         page.locator("#generateVoice").click()
@@ -137,6 +147,9 @@ def main():
         expect(page.locator("#playVoice")).to_be_enabled()
         page.locator("#playVoice").click()
         page.wait_for_function("() => { const a=document.querySelector('#generatedAudio'); return a && !a.paused && a.currentTime > 0 }", timeout=5000)
+        page.locator("#generateAiVideo").click()
+        expect(page.locator("#downloadVideo")).to_be_visible(timeout=15000)
+        assert page.locator("#downloadVideo").get_attribute("href").startswith("blob:"), "AI video client flow did not create a download URL"
         page.locator("#makeVideo").click()
         expect(page.locator("#downloadVideo")).to_be_visible(timeout=20000)
         href = page.locator("#downloadVideo").get_attribute("href")
@@ -172,7 +185,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback and local video export.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload preview, AI voice WAV playback, mocked Gemini Omni video start/status/MP4 download, and local video export.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
