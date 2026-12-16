@@ -135,7 +135,9 @@ def main():
         # video creation and a downloadable WebM/MP4 artifact.
         page = desktop.new_page()
         page.route("**/api/tts", lambda route: route.fulfill(status=200, content_type="audio/wav", body=wav_fixture()))
+        video_requests = []
         def mock_video_api(route):
+            video_requests.append((route.request.method, route.request.url))
             if route.request.method == "POST":
                 route.fulfill(status=200, content_type="application/json", body='{"operation":"v1_mock-video-123"}')
             elif "download=1" in route.request.url:
@@ -153,6 +155,8 @@ def main():
         page.locator("#playVoice").click()
         page.wait_for_function("() => { const a=document.querySelector('#generatedAudio'); return a && !a.paused && a.currentTime > 0 }", timeout=5000)
         page.locator("#generateAiVideo").click()
+        page.wait_for_timeout(1500)
+        print("AI video UI status:", page.locator("#voiceStatus").inner_text(), "requests:", video_requests)
         expect(page.locator("#downloadVideo")).to_be_visible(timeout=15000)
         assert page.locator("#downloadVideo").get_attribute("href").startswith("blob:"), "AI video client flow did not create a download URL"
         page.locator("#makeVideo").click()
