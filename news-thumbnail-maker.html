@@ -495,8 +495,8 @@ function rounded(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+
 let textBox=null;
 function draw(){
  const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){const sx=W/canvas.width,sy=H/canvas.height;if(headlinePos){headlinePos.x*=sx;headlinePos.y*=sy;headlinePos.size*=sy}offsetX*=sx;offsetY*=sy;canvas.width=W;canvas.height=H}
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#101722';ctx.fillRect(0,0,W,H);
- if(photo||video){const media=video||photo,iw=video?(video.videoWidth||W):(photo.naturalWidth||photo.width),ih=video?(video.videoHeight||H):(photo.naturalHeight||photo.height),fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%)';if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(media,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=backgroundColor;ctx.fillRect(0,0,W,H);
+ if(photo||video){const media=video||photo,iw=video?(video.videoWidth||W):(photo.naturalWidth||photo.width),ih=video?(video.videoHeight||H):(photo.naturalHeight||photo.height),fit=$('fit').value;let scale=fit==='contain'?Math.min(W/iw,H/ih):Math.max(W/iw,H/ih);scale*=Number($('zoom').value)/100;const pw=iw*scale,ph=ih*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.filter='brightness('+Number($('brightness').value)+'%) contrast('+Number($('contrast').value)+'%) '+(extraFilter==='none'?'':extraFilter);if($('flipPhoto').checked){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(media,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
  // Seamless full-canvas black gradient: no rectangular edge or visible end-point seam.
  ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
  const strength=Number($('overlay').value)/100;
@@ -852,15 +852,7 @@ function showTool(name){
 }
 function moveLayer(delta){if(selectedObject<0)return;const next=selectedObject+delta;if(next<0||next>=studioObjects.length)return;[studioObjects[selectedObject],studioObjects[next]]=[studioObjects[next],studioObjects[selectedObject]];selectedObject=next;saveHistory();draw();showTool('layers')}
 document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.tool)));
-const oldBgFill=draw;
-backgroundColor='#101722';
-/* The renderer keeps the selected background and filter in the actual export. */
-const originalClearRect=ctx.clearRect.bind(ctx);
-draw=function(){oldBgFill();};
-const originalDrawImage=ctx.drawImage.bind(ctx);
-const nativeFilterSetter=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'filter')?.set;
-const originalDrawCore=baseDraw;
-baseDraw=function(){const fill=ctx.fillStyle;oldBgFill();};
+/* Background and filter values are applied by the original raster renderer. */
 canvas.addEventListener('pointerdown',e=>{
  if(!drawMode)return;
  e.preventDefault();e.stopImmediatePropagation();
@@ -868,6 +860,30 @@ canvas.addEventListener('pointerdown',e=>{
 },true);
 canvas.addEventListener('pointermove',e=>{if(!objectDrag?.drawing)return;e.preventDefault();e.stopImmediatePropagation();const p=point(e);studioObjects[objectDrag.index].points.push(p);draw()},true);
 ['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag?.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
+
+canvas.addEventListener('pointerdown',e=>{
+ if(drawMode)return;
+ const p=point(e),[W,H]=dims();
+ for(let i=studioObjects.length-1;i>=0;i--){const o=studioObjects[i];let hit=false;
+  if(o.type==='text')hit=p.x>=(o.x||W/2)-W*.32&&p.x<=(o.x||W/2)+W*.32&&p.y>=(o.y||H/2)-Math.max(55,(o.size||70))&&p.y<=(o.y||H/2)+Math.max(55,(o.size||70));
+  else if(o.type==='rect')hit=p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h;
+  else if(o.type==='circle')hit=Math.hypot(p.x-o.x,p.y-o.y)<=(o.r||65);
+  else if(o.type==='sticker')hit=Math.hypot(p.x-o.x,p.y-o.y)<=(o.size||100)*.7;
+  else if(o.type==='draw'&&o.points?.length){const xs=o.points.map(q=>q.x),ys=o.points.map(q=>q.y);hit=p.x>=Math.min(...xs)-24&&p.x<=Math.max(...xs)+24&&p.y>=Math.min(...ys)-24&&p.y<=Math.max(...ys)+24;}
+  if(hit){e.preventDefault();e.stopImmediatePropagation();selectedObject=i;objectDrag={index:i,x:p.x,y:p.y,origin:JSON.parse(JSON.stringify(o))};canvas.setPointerCapture(e.pointerId);showTool('layers');return;}
+ }
+},true);
+canvas.addEventListener('pointermove',e=>{
+ if(!objectDrag||objectDrag.drawing)return;
+ e.preventDefault();e.stopImmediatePropagation();const p=point(e),o=studioObjects[objectDrag.index],src=objectDrag.origin,dx=p.x-objectDrag.x,dy=p.y-objectDrag.y;
+ if(o.type==='rect'){o.x=src.x+dx;o.y=src.y+dy}
+ else if(o.type==='line'){o.x=src.x+dx;o.y=src.y+dy;o.x2=src.x2+dx;o.y2=src.y2+dy}
+ else if(o.type==='draw'){o.points=src.points.map(q=>({x:q.x+dx,y:q.y+dy}))}
+ else{o.x=(src.x??dims()[0]/2)+dx;o.y=(src.y??dims()[1]/2)+dy}
+ draw();
+},true);
+['pointerup','pointercancel'].forEach(ev=>canvas.addEventListener(ev,e=>{if(objectDrag&&!objectDrag.drawing){e.stopImmediatePropagation();objectDrag=null;saveHistory()}},true));
+
 showTool('design');saveHistory();
 
 })();
