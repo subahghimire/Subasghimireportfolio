@@ -486,6 +486,7 @@ footer{display:none!important}
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('postCanvas'),ctx=canvas.getContext('2d');
+let backgroundColor='#101722',extraFilter='none';
 let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
@@ -793,7 +794,7 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
-let studioObjects=[],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,backgroundColor='#101722',extraFilter='none',history=[],historyAt=-1,objectDrag=null;
+let studioObjects=[],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'Design',elements:'Elements',text:'Text',uploads:'Uploads',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',adjust:'Adjust',effects:'Effects',transparency:'Transparency'};
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
