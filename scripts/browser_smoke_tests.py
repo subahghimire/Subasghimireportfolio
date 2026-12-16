@@ -133,12 +133,17 @@ def main():
         assert_no_horizontal_overflow(page, "mobile thumbnail editor")
         mobile_box = page.locator("#postCanvas").bounding_box()
         assert mobile_box, "mobile thumbnail canvas has no visible bounds"
-        page.mouse.move(mobile_box["x"] + mobile_box["width"] * .4, mobile_box["y"] + mobile_box["height"] * .4)
-        page.mouse.down()
-        assert page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo drag did not activate"
-        page.mouse.move(mobile_box["x"] + mobile_box["width"] * .6, mobile_box["y"] + mobile_box["height"] * .55, steps=4)
-        page.mouse.up()
-        assert not page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo drag did not finish"
+        touch = mobile.new_cdp_session(page)
+        start_x = mobile_box["x"] + mobile_box["width"] * .4
+        start_y = mobile_box["y"] + mobile_box["height"] * .4
+        end_x = mobile_box["x"] + mobile_box["width"] * .6
+        end_y = mobile_box["y"] + mobile_box["height"] * .55
+        touch.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":start_x,"y":start_y,"id":1}]})
+        assert page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo touch-drag did not activate"
+        touch.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":end_x,"y":end_y,"id":1}]})
+        touch.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+        assert not page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo touch-drag did not finish"
+        touch.detach()
         page.close()
 
         browser.close()
