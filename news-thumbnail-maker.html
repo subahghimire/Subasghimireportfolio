@@ -494,6 +494,100 @@ footer{display:none!important}
  .preview-download{position:sticky!important;bottom:8px!important;z-index:5!important;padding:8px!important;background:rgba(248,249,251,.96)!important;border:1px solid #dce3eb!important;border-radius:10px!important}
 }
 
+
+/* Mobile-first workspace: preview first, swipeable tools, compact settings. */
+@media(max-width:700px){
+  .studio{padding:10px 0 28px!important}
+  .canva-topbar{
+    position:sticky!important;top:0!important;z-index:30!important;
+    display:flex!important;align-items:center!important;gap:8px!important;
+    min-height:52px!important;padding:7px 10px!important;
+    background:rgba(9,15,24,.97)!important;border:1px solid #344b60!important;
+    border-radius:0 0 12px 12px!important;box-shadow:0 8px 22px #0007!important;
+  }
+  .canva-topbar>div:first-child{min-width:0;flex:1}
+  .canva-topbar .doc-title{font-size:11px!important;white-space:nowrap}
+  .canva-topbar .doc-sub{display:none!important}
+  .canva-topbar .top-actions{
+    display:flex!important;flex:0 1 auto!important;max-width:72%!important;
+    gap:5px!important;overflow-x:auto!important;scrollbar-width:none!important;
+    padding:1px 0!important
+  }
+  .canva-topbar .top-actions::-webkit-scrollbar{display:none}
+  .canva-topbar .top-actions button{
+    flex:0 0 auto!important;min-height:38px!important;padding:7px 9px!important;
+    font-size:10px!important;white-space:nowrap!important;border-radius:8px!important
+  }
+  .workspace{
+    display:flex!important;flex-direction:column!important;gap:10px!important;
+    min-height:0!important;height:auto!important;overflow:visible!important;
+    border:0!important;border-radius:0!important;background:transparent!important
+  }
+  .preview-panel{
+    order:1!important;width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;border:1px solid #344b60!important;border-radius:13px!important;
+    overflow:visible!important
+  }
+  .preview-panel .panel-head{min-height:44px!important;padding:10px 12px!important}
+  .preview{padding:10px!important}
+  .canvas-shell{width:100%!important;max-width:560px!important;margin:0 auto!important}
+  .canvas-shell canvas{width:100%!important;height:auto!important;max-height:none!important;touch-action:pan-y!important}
+  .meta{display:flex!important;gap:6px!important;flex-wrap:wrap!important;font-size:9px!important}
+  .preview-download{
+    position:sticky!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    z-index:12!important;display:grid!important;grid-template-columns:1fr!important;
+    gap:5px!important;margin-top:10px!important;padding:8px!important;
+    background:rgba(9,16,25,.96)!important;border:1px solid #526b84!important;
+    border-radius:11px!important;box-shadow:0 8px 24px #0008!important
+  }
+  .preview-download .btn{min-height:48px!important;font-size:12px!important}
+  .preview-download p{font-size:9px!important}
+  .help{font-size:10px!important;margin-top:8px!important}
+  .canva-toolrail{
+    order:2!important;position:sticky!important;top:54px!important;z-index:22!important;
+    display:flex!important;flex-direction:row!important;align-items:stretch!important;
+    justify-content:flex-start!important;gap:5px!important;width:100%!important;
+    height:auto!important;min-height:0!important;padding:7px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;
+    background:#101c2a!important;border:1px solid #3a5269!important;
+    border-radius:12px!important;box-shadow:0 8px 22px #0007!important
+  }
+  .canva-toolrail button{
+    flex:0 0 62px!important;width:62px!important;min-width:62px!important;
+    min-height:55px!important;padding:6px 3px!important;gap:4px!important;
+    border:1px solid transparent!important;border-radius:9px!important;
+    color:#cbd8e5!important;font-size:9px!important
+  }
+  .canva-toolrail button.active{background:#1d3a54!important;border-color:#6ba9d2!important;color:#fff!important}
+  .canva-toolrail button.active:before{display:none!important}
+  .canva-toolrail .tool-icon{width:25px!important;height:25px!important;background:#263b50!important;color:#eaf5fc!important}
+  #canvaToolPanel{
+    order:3!important;position:relative!important;top:auto!important;grid-column:auto!important;grid-row:auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:48vh!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    border:1px solid #dce3eb!important;border-radius:13px!important;
+    border-bottom:1px solid #dce3eb!important;background:#fff!important
+  }
+  #canvaToolPanel .panel-head{position:sticky!important;top:0!important;z-index:5!important;min-height:48px!important}
+  #canvaToolPanel .tool-content{padding:12px!important;gap:12px!important}
+  #canvaToolPanel .tool-section{gap:10px!important}
+  #canvaToolPanel input:not([type=range]):not([type=color]),#canvaToolPanel select,#canvaToolPanel textarea{
+    min-height:44px!important;font-size:16px!important
+  }
+  #canvaToolPanel textarea{min-height:84px!important}
+  #canvaToolPanel button.tool-action{min-height:44px!important;font-size:12px!important}
+  #canvaToolPanel .template-browser-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #canvaToolPanel .template-card{min-height:88px!important}
+  #canvaToolPanel .template-card-art{height:60px!important}
+  .editor-panel{display:none!important}
+}
+@media(max-width:380px){
+  .canva-topbar .doc-title{font-size:10px!important}
+  .canva-topbar .top-actions{max-width:68%!important}
+  .canva-topbar .top-actions button{padding:6px 7px!important;font-size:9px!important}
+  .canva-toolrail button{flex-basis:56px!important;width:56px!important;min-width:56px!important}
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
