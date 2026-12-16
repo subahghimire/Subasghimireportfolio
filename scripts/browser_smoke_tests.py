@@ -56,6 +56,19 @@ def assert_no_horizontal_overflow(page, label):
           .sort((a,b) => b.right-a.right).slice(0,20)""")
         raise AssertionError(f"{label}: horizontal overflow {metrics}; offending elements: {offenders}")
 
+
+def open_studio_editor(page):
+    """The Studio intentionally opens in its template gallery, not the editor."""
+    home = page.locator("#snapTemplateHome")
+    if home.is_visible():
+        category = page.locator("#snapTemplateCategories [data-snap-cat]").first
+        expect(category).to_be_visible(timeout=5000)
+        category.click()
+        template = page.locator("#snapTemplateGrid [data-snap-pick]").first
+        expect(template).to_be_visible(timeout=5000)
+        template.click()
+    expect(page.locator("#topUpload")).to_be_visible(timeout=5000)
+
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
@@ -78,6 +91,7 @@ def main():
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        open_studio_editor(page)
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
