@@ -102,11 +102,60 @@ try {
   assert.equal(newsRes.jsonBody.title, "Verified headline", "news metadata title should be parsed");
   assert.equal(newsRes.jsonBody.excerpt, "Verified article summary", "news metadata description should be parsed");
 
+  // Transcription: current Flash model accepts inline audio and returns the transcript.
+  const transcribe = await loadHandler("api/transcribe.js");
+  let transcriptionUrl = "";
+  globalThis.fetch = async (url) => {
+    transcriptionUrl = String(url);
+    return { ok: true, status: 200, json: async () => ({
+      candidates: [{ content: { parts: [{ text: "यो परीक्षणको transcript हो।" }] } }]
+    }) };
+  };
+  const transcribeRes = mockResponse();
+  await transcribe({ method: "POST", headers: {}, body: { audioBase64: "AAECAw==", mimeType: "audio/webm" } }, transcribeRes);
+  assert.equal(transcribeRes.code, 200);
+  assert.equal(transcribeRes.jsonBody.transcript, "यो परीक्षणको transcript हो।");
+  assert.match(transcriptionUrl, /gemini-3\\.8-flash:generateContent/);
+
+  // News scene search: retry a throttled primary key using the configured backup.
+  const newsImages = await loadHandler("api/news-images.js");
+  const scenePayload = JSON.stringify({ scenes: [
+    { caption: "काठमाडौँ", searchQuery: "Kathmandu Nepal city" },
+    { caption: "सिंहदरबार", searchQuery: "Singha Durbar Kathmandu" }
+  ] });
+  const seenKeys = [];
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("generativelanguage.googleapis.com")) {
+      seenKeys.push(options.headers?.["x-goog-api-key"]);
+      if (options.headers?.["x-goog-api-key"] === "test-only-key") {
+        return { ok: false, status: 429, json: async () => ({ error: { message: "quota exceeded" } }) };
+      }
+      return { ok: true, status: 200, json: async () => ({
+        candidates: [{ content: { parts: [{ text: scenePayload }] } }]
+      }) };
+    }
+    return { ok: true, status: 200, json: async () => ({
+      query: { pages: [{ title: "File:Kathmandu.jpg", imageinfo: [{
+        thumburl: "https://upload.wikimedia.org/example.jpg",
+        url: "https://upload.wikimedia.org/example.jpg",
+        extmetadata: { Artist: { value: "Photographer" }, LicenseShortName: { value: "CC BY-SA" } }
+      }] }] }
+    }) };
+  };
+  process.env.GEMINI_API_KEY_BACKUP = "test-backup-key";
+  const imagesRes = mockResponse();
+  await newsImages({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
+    body: { text: "काठमाडौँ र सिंहदरबारबारे समाचार।" } }, imagesRes);
+  assert.equal(imagesRes.code, 200);
+  assert.equal(imagesRes.jsonBody.scenes.length, 2);
+  assert.deepEqual(seenKeys, ["test-only-key", "test-backup-key"]);
+
   const chatSource = await readFile(new URL("../api/chat.js", import.meta.url), "utf8");
   assert.ok(chatSource.includes('const MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];'),
     "chat fallback list should use current supported Gemini models");
 
-  console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download; news article metadata parsing; current chat model fallback.");
+  console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download; news article metadata parsing, transcription, news image key fallback and current chat model fallback.");
 } finally {
   globalThis.fetch = originalFetch;
   if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
