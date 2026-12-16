@@ -36,7 +36,7 @@
   </script>
 
   <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@1.91.0/dist/umd/lucide.min.js"></script>
 
   <style>
     /* Custom scrollbar and range input refinements for professional NLE feel */
@@ -1197,6 +1197,11 @@
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
+    function renderLucideIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
     (function () {
       'use strict';
 
@@ -1934,12 +1939,12 @@
 
       function updatePlayIcon() {
         el.iconPlayPause.setAttribute('data-lucide', state.isPlaying ? 'pause' : 'play');
-        lucide.createIcons();
+        renderLucideIcons();
       }
 
       function updateMuteIcon() {
         el.iconMute.setAttribute('data-lucide', state.isMuted ? 'volume-x' : 'volume-2');
-        lucide.createIcons();
+        renderLucideIcons();
       }
 
       /* =====================================================================
@@ -2089,7 +2094,7 @@
             </div>
           `;
         }).join('');
-        lucide.createIcons();
+        renderLucideIcons();
       }
 
       /* =====================================================================
@@ -2165,7 +2170,7 @@
             </div>
           </div>
         `).join('');
-        lucide.createIcons();
+        renderLucideIcons();
       }
 
       function renderSubtitleMarkers() {
@@ -2357,7 +2362,7 @@
         `;
 
         el.seoResults.classList.remove('hidden');
-        lucide.createIcons();
+        renderLucideIcons();
         showToast('Viral Titles & Hashtags generated!', 'success');
       }
 
@@ -2637,7 +2642,7 @@
         `;
         el.statusTabContent.innerHTML = html;
         el.statusModalContent.innerHTML = html;
-        lucide.createIcons();
+        renderLucideIcons();
       }
 
       /* =====================================================================
@@ -3263,7 +3268,7 @@
         renderMvpStatusContent();
         bindEvents();
         setMobileTab('subtitles');
-        lucide.createIcons();
+        renderLucideIcons();
         requestAnimationFrame(animationLoop);
       }
 
