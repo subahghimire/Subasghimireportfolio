@@ -5,13 +5,23 @@ AI endpoints are stubbed with a short WAV fixture so browser playback and local
 MediaRecorder/export can be tested without spending Gemini/Veo quota.
 """
 from __future__ import annotations
-import base64, io, math, struct, threading, wave
+import io, math, struct, threading, wave, zlib
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-PIXEL = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j3ioAAAAASUVORK5CYII=")
+def png_fixture(width=16, height=16):
+    """Build a valid RGB PNG without Pillow or external assets."""
+    def chunk(kind, data):
+        body = kind + data
+        return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xffffffff)
+    raw = b"".join(b"\x00" + bytes((220, 40, 55)) * width for _ in range(height))
+    return (b"\x89PNG\r\n\x1a\n" +
+            chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) +
+            chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+PIXEL = png_fixture()
 
 def wav_fixture(seconds=0.65, rate=24000):
     out = io.BytesIO()
@@ -68,8 +78,10 @@ def main():
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
-        page.locator("#mediaFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
-        page.wait_for_timeout(250)
+        with page.expect_file_chooser() as chooser_info:
+            page.locator("#topUpload").click()
+        chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
         box = canvas.bounding_box()
@@ -81,7 +93,7 @@ def main():
         page.mouse.up()
         assert not canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not finish cleanly"
         with page.expect_download(timeout=10000):
-            page.locator("#download").click()
+            page.locator("#downloadPreview").click()
         page.close()
 
         # Background Remover: upload/preview gate. The external ML model is not
@@ -113,10 +125,26 @@ def main():
         # Mobile Photo Studio: image upload and touch-capable canvas presence.
         page = mobile.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
-        page.locator("#mediaFile").set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
-        page.wait_for_timeout(250)
+        with page.expect_file_chooser() as chooser_info:
+            page.locator("#topUpload").click()
+        chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").is_visible()
         assert_no_horizontal_overflow(page, "mobile thumbnail editor")
+        page.locator("#postCanvas").scroll_into_view_if_needed()
+        mobile_box = page.locator("#postCanvas").bounding_box()
+        assert mobile_box, "mobile thumbnail canvas has no visible bounds"
+        touch = mobile.new_cdp_session(page)
+        start_x = mobile_box["x"] + mobile_box["width"] * .4
+        start_y = mobile_box["y"] + mobile_box["height"] * .4
+        end_x = mobile_box["x"] + mobile_box["width"] * .6
+        end_y = mobile_box["y"] + mobile_box["height"] * .55
+        touch.send("Input.dispatchTouchEvent", {"type":"touchStart","touchPoints":[{"x":start_x,"y":start_y,"id":1}]})
+        assert page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo touch-drag did not activate"
+        touch.send("Input.dispatchTouchEvent", {"type":"touchMove","touchPoints":[{"x":end_x,"y":end_y,"id":1}]})
+        touch.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+        assert not page.locator("#postCanvas").evaluate("c => c.classList.contains('dragging')"), "mobile photo touch-drag did not finish"
+        touch.detach()
         page.close()
 
         browser.close()
