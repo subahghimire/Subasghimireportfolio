@@ -914,6 +914,46 @@ function draw(){
   else if(templateStyle==='livebulletin'){ctx.fillRect(0,H*.94,W,H*.06);ctx.fillStyle='#fff';ctx.fillRect(W*.06,H*(top+.05),W*.14,Math.max(5,H*.009));}
   else if(templateStyle==='exclusive'||templateStyle==='factcheck'){ctx.fillRect(W*.06,H*(top+.05),W*.22,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.06,H*(top+.02),W*.88,H*.23);}
   else if(templateStyle==='featurestory'||templateStyle==='quote'){ctx.fillRect(W*.08,H*(top+.05),W*.012,H*.20);ctx.fillRect(W*.12,H*(top+.05),W*.20,Math.max(3,H*.005));}
+  // Each added Nepal-inspired preset gets its own composition, not only a colour swap.
+  const bespokeOrder=['nepalbulletin','kathmandudesk','provincialreport','breakingnepal','nepalpolitics','governmentwatch','leaderstatement','electionresult','parliamentupdate','publicdebate','nepalbusiness','marketwatch','budgetreport','tourismnepal','heritagefeature','weatheralert','disasterupdate','crimebulletin','courtdecision','sportsnepal','cricketlive','footballreport','technepal','aiupdate','sciencefeature','healthbulletin','educationdesk','youthvoice','exclusivefile','factchecknepal'];
+  const layoutIndex=bespokeOrder.indexOf(templateStyle);
+  if(layoutIndex>=0){
+   const x=W*.055,y=H*top,w=W*.89,h=H*(1-top),u=Math.max(3,W*.009);
+   ctx.save();ctx.lineWidth=u;ctx.strokeStyle=tone;ctx.fillStyle=tone;
+   switch(layoutIndex){
+    case 0: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y,w*.24,u*1.4);ctx.fillRect(x+w*.78,y+h*.82,w*.22,h*.18);break;
+    case 1: ctx.fillRect(0,y+h*.18,W*.31,h*.82);ctx.strokeRect(W*.36,y+h*.08,W*.58,h*.76);ctx.fillRect(W*.36,y+h*.08,W*.13,u);break;
+    case 2: ctx.beginPath();ctx.moveTo(0,y+h*.25);ctx.lineTo(W*.28,y);ctx.lineTo(W*.28,y+h);ctx.lineTo(0,y+h);ctx.fill();ctx.fillRect(W*.34,y+h*.12,W*.58,u);ctx.fillRect(W*.34,y+h*.88,W*.58,u);break;
+    case 3: ctx.fillRect(0,y+h*.66,W,h*.34);ctx.fillRect(W*.06,y+h*.12,W*.025,h*.42);ctx.fillRect(W*.11,y+h*.12,W*.56,u*1.2);break;
+    case 4: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x,y+h*.28);ctx.lineTo(x+w,y+h*.28);ctx.moveTo(x+w*.67,y+h*.28);ctx.lineTo(x+w*.67,y+h);ctx.stroke();ctx.fillRect(x,y+h*.28,w*.035,h*.72);break;
+    case 5: ctx.fillRect(x,y,w*.29,h);ctx.fillRect(x+w*.34,y+h*.12,w*.60,u);ctx.fillRect(x+w*.34,y+h*.82,w*.60,u);ctx.strokeRect(x+w*.34,y+h*.22,w*.60,h*.48);break;
+    case 6: ctx.beginPath();ctx.arc(W*.5,y+h*.43,Math.min(W,H)*.18,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.12,y+h*.83,W*.76,u);ctx.fillRect(W*.12,y+h*.91,W*.38,u*.7);break;
+    case 7: for(let n=0;n<3;n++){ctx.fillRect(x+n*w/3,y,w/3-u,h*.16);ctx.strokeRect(x+n*w/3,y+h*.2,w/3-u,h*.68)}ctx.fillRect(x,y+h*.91,w,u);break;
+    case 8: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y+h*.12,w,u);ctx.fillRect(x+w*.06,y+h*.28,w*.38,h*.48);ctx.fillRect(x+w*.49,y+h*.28,w*.45,u);ctx.fillRect(x+w*.49,y+h*.43,w*.34,u*.65);break;
+    case 9: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.78,y+h*.1);ctx.lineTo(x+w,y+h*.5);ctx.lineTo(x+w*.78,y+h*.9);ctx.lineTo(x,y+h*.9);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.07,y+h*.18,u,h*.64);break;
+    case 10: ctx.fillRect(x,y+h*.12,w*.18,h*.7);ctx.fillRect(x+w*.24,y+h*.12,w*.76,u);ctx.fillRect(x+w*.24,y+h*.30,w*.58,u*.7);ctx.strokeRect(x+w*.24,y+h*.43,w*.7,h*.42);break;
+    case 11: for(let n=0;n<5;n++){ctx.fillRect(x+n*w*.19,y+h*(.78-n*.11),w*.11,h*(.22+n*.11))}ctx.fillRect(x,y+h*.96,w,u);break;
+    case 12: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.04,y+h*.08,w*.92,h*.16);ctx.fillRect(x+w*.04,y+h*.32,w*.42,h*.52);ctx.fillRect(x+w*.51,y+h*.32,w*.45,u);break;
+    case 13: ctx.beginPath();ctx.moveTo(0,y+h*.72);ctx.lineTo(W*.22,y+h*.38);ctx.lineTo(W*.39,y+h*.58);ctx.lineTo(W*.62,y+h*.16);ctx.lineTo(W*.84,y+h*.53);ctx.lineTo(W,y+h*.34);ctx.lineTo(W,y+h);ctx.lineTo(0,y+h);ctx.closePath();ctx.stroke();ctx.fillRect(W*.07,y+h*.82,W*.86,u);break;
+    case 14: ctx.strokeRect(x,y,w,h);ctx.strokeRect(x+w*.08,y+h*.12,w*.84,h*.72);ctx.fillRect(x+w*.08,y+h*.12,w*.84,u);ctx.fillRect(x+w*.08,y+h*.80,w*.2,u);break;
+    case 15: for(let n=0;n<4;n++){ctx.beginPath();ctx.arc(W*.82,y+h*.18,Math.max(4,W*.012)*(n+1),0,Math.PI*2);ctx.stroke()}ctx.fillRect(x,y+h*.76,w,u);ctx.fillRect(x,y+h*.88,w*.54,u*.7);break;
+    case 16: ctx.fillRect(0,y+h*.72,W,h*.28);ctx.beginPath();ctx.moveTo(W*.06,y+h*.65);ctx.lineTo(W*.22,y+h*.32);ctx.lineTo(W*.36,y+h*.65);ctx.lineTo(W*.51,y+h*.25);ctx.lineTo(W*.68,y+h*.65);ctx.stroke();break;
+    case 17: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.08,y+h*.12);ctx.lineTo(x+w*.92,y+h*.88);ctx.moveTo(x+w*.92,y+h*.12);ctx.lineTo(x+w*.08,y+h*.88);ctx.stroke();ctx.fillRect(x,y+h*.46,w,u);break;
+    case 18: ctx.fillRect(x,y,w*.22,h);ctx.strokeRect(x+w*.29,y+h*.08,w*.66,h*.78);ctx.fillRect(x+w*.36,y+h*.17,w*.52,u);ctx.fillRect(x+w*.36,y+h*.29,w*.36,u*.65);break;
+    case 19: ctx.beginPath();ctx.moveTo(0,y+h*.2);ctx.lineTo(W*.5,y+h*.02);ctx.lineTo(W,y+h*.2);ctx.lineTo(W,y+h*.82);ctx.lineTo(W*.5,y+h);ctx.lineTo(0,y+h*.82);ctx.closePath();ctx.stroke();ctx.fillRect(W*.08,y+h*.85,W*.84,u);break;
+    case 20: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.arc(W*.28,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.arc(W*.72,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.44,y+h*.46,W*.12,u*2);break;
+    case 21: ctx.fillRect(0,y+h*.14,W*.36,h*.86);ctx.fillRect(W*.42,y+h*.16,W*.52,u);ctx.fillRect(W*.42,y+h*.31,W*.42,u*.7);ctx.strokeRect(W*.42,y+h*.43,W*.52,h*.38);break;
+    case 22: for(let n=0;n<6;n++){ctx.strokeRect(x+n*w*.16,y+h*.12,w*.12,h*.52)}ctx.fillRect(x,y+h*.77,w,u);ctx.fillRect(x,y+h*.89,w*.66,u*.7);break;
+    case 23: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.19,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.12);ctx.lineTo(W*.5,y+h*.72);ctx.moveTo(W*.2,y+h*.42);ctx.lineTo(W*.8,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.88,w,u);break;
+    case 24: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.5,y);ctx.lineTo(x+w*.5,y+h);ctx.moveTo(x,y+h*.5);ctx.lineTo(x+w,y+h*.5);ctx.stroke();ctx.fillRect(x+w*.06,y+h*.08,w*.18,u);break;
+    case 25: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.16,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.22);ctx.lineTo(W*.5,y+h*.62);ctx.moveTo(W*.3,y+h*.42);ctx.lineTo(W*.7,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.82,w,u);break;
+    case 26: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.08,y+h*.12,w*.34,h*.55);ctx.fillRect(x+w*.48,y+h*.12,w*.44,u);ctx.fillRect(x+w*.48,y+h*.27,w*.32,u*.7);ctx.fillRect(x+w*.08,y+h*.78,w*.84,u);break;
+    case 27: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.5,y+h*.02);ctx.lineTo(x+w,y+h*.1);ctx.lineTo(x+w*.9,y+h*.76);ctx.lineTo(x+w*.5,y+h*.96);ctx.lineTo(x+w*.1,y+h*.76);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.18,y+h*.82,w*.64,u);break;
+    case 28: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.06,y+h*.08,w*.88,h*.12);ctx.fillRect(x+w*.06,y+h*.78,w*.88,u);ctx.fillRect(x+w*.06,y+h*.89,w*.42,u*.7);break;
+    case 29: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.12,y+h*.18);ctx.lineTo(x+w*.88,y+h*.18);ctx.moveTo(x+w*.12,y+h*.3);ctx.lineTo(x+w*.72,y+h*.3);ctx.moveTo(x+w*.12,y+h*.42);ctx.lineTo(x+w*.82,y+h*.42);ctx.stroke();ctx.fillRect(x+w*.12,y+h*.72,w*.76,u*1.2);break;
+   }
+   ctx.restore();
+  }
  }
  ctx.restore();
  // Apply the exact same adjustable black gradient over every template treatment.
@@ -947,7 +987,37 @@ function draw(){
    editorial:{x:W*.09,y:H*.80,align:'left',color:'#101923',face:"Georgia,serif"},
    globaldesk:{x:W*.075,y:H*.86,align:'left',color:'#fff',face:font},
    urgentstrip:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
-   midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"}
+   midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"},
+   nepalbulletin:{x:W*.09,y:H*.84,align:'left',color:'#fff',face:font},
+   kathmandudesk:{x:W*.40,y:H*.82,align:'left',color:'#eaf7ff',face:"Georgia,serif"},
+   provincialreport:{x:W*.09,y:H*.88,align:'left',color:'#fff2d4',face:font},
+   breakingnepal:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
+   nepalpolitics:{x:W*.12,y:H*.82,align:'left',color:'#f5e7c6',face:"Georgia,serif"},
+   governmentwatch:{x:W*.39,y:H*.83,align:'left',color:'#fff',face:font},
+   leaderstatement:{x:W*.5,y:H*.84,align:'center',color:'#f6e6c5',face:"Georgia,serif"},
+   electionresult:{x:W*.08,y:H*.86,align:'left',color:'#fff',face:font},
+   parliamentupdate:{x:W*.09,y:H*.82,align:'left',color:'#eaf5fb',face:font},
+   publicdebate:{x:W*.5,y:H*.86,align:'center',color:'#fff',face:"Georgia,serif"},
+   nepalbusiness:{x:W*.31,y:H*.84,align:'left',color:'#e8fff4',face:font},
+   marketwatch:{x:W*.08,y:H*.89,align:'left',color:'#e6fff4',face:font},
+   budgetreport:{x:W*.09,y:H*.84,align:'left',color:'#fff2d4',face:"Georgia,serif"},
+   tourismnepal:{x:W*.08,y:H*.91,align:'left',color:'#fff',face:"Georgia,serif"},
+   heritagefeature:{x:W*.5,y:H*.85,align:'center',color:'#fff4e4',face:"Georgia,serif"},
+   weatheralert:{x:W*.08,y:H*.86,align:'left',color:'#e8f7ff',face:font},
+   disasterupdate:{x:W*.08,y:H*.91,align:'left',color:'#fff',face:font},
+   crimebulletin:{x:W*.09,y:H*.85,align:'left',color:'#fff',face:font},
+   courtdecision:{x:W*.36,y:H*.84,align:'left',color:'#fff2df',face:"Georgia,serif"},
+   sportsnepal:{x:W*.09,y:H*.88,align:'left',color:'#efffe5',face:font},
+   cricketlive:{x:W*.5,y:H*.90,align:'center',color:'#fff',face:font},
+   footballreport:{x:W*.4,y:H*.84,align:'left',color:'#f3ffe8',face:font},
+   technepal:{x:W*.08,y:H*.84,align:'left',color:'#e9f8ff',face:font},
+   aiupdate:{x:W*.5,y:H*.84,align:'center',color:'#f0edff',face:"Georgia,serif"},
+   sciencefeature:{x:W*.08,y:H*.88,align:'left',color:'#f1efff',face:"Georgia,serif"},
+   healthbulletin:{x:W*.09,y:H*.86,align:'left',color:'#eafff4',face:font},
+   educationdesk:{x:W*.38,y:H*.84,align:'left',color:'#f1f8ff',face:font},
+   youthvoice:{x:W*.5,y:H*.86,align:'center',color:'#fff0dc',face:"Georgia,serif"},
+   exclusivefile:{x:W*.08,y:H*.87,align:'left',color:'#fff3d7',face:"Georgia,serif"},
+   factchecknepal:{x:W*.09,y:H*.85,align:'left',color:'#eafff2',face:font}
   }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
   font=cfg.face;
   // Keep the alignment control authoritative across every template.
