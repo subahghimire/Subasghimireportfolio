@@ -327,6 +327,61 @@ footer{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){.btn,.template-preview{transition:none!important;transform:none!important}}
 
+
+/* Canva-style tool controls: consistent property cards, clear controls and touch-friendly actions. */
+.editor-panel .controls{background:#fff;padding:15px 13px 26px;gap:13px}
+.editor-panel .group{position:relative;border:1px solid #e4e9ef;border-radius:13px;background:#fff;padding:14px;box-shadow:0 1px 3px #15263a0a;gap:12px;scroll-margin-top:72px}
+.editor-panel .group:focus-within{border-color:#b7ccef;box-shadow:0 0 0 2px #4285e90d}
+.editor-panel .group-title{display:flex;align-items:center;gap:8px;color:#26374c;font-size:11px;font-weight:750;letter-spacing:.015em}
+.editor-panel .group-title:before{content:"";width:4px;height:16px;border-radius:5px;background:#3978d5;flex:0 0 4px}
+.editor-panel .group-title:after{content:"";height:1px;flex:1;background:#edf0f4}
+.editor-panel .field{gap:6px}
+.editor-panel .field label,.editor-panel .label{font-size:11px;font-weight:650;color:#46566b}
+.editor-panel .field input:not([type=range]):not([type=color]):not([type=checkbox]),.editor-panel .field select,.editor-panel .field textarea{border:1px solid #d9e0e8;border-radius:8px;background:#fff;color:#1d2b3c;box-shadow:0 1px 2px #1b2c3d08;min-height:42px}
+.editor-panel .field textarea{min-height:94px;padding:11px 12px}
+.editor-panel .field input[type=range],.editor-panel .overlay-control input[type=range]{height:5px;border-radius:20px;accent-color:#3478d4;cursor:pointer}
+.editor-panel .field input[type=color]{height:42px;padding:4px;border:1px solid #d9e0e8;border-radius:9px;background:#fff;cursor:pointer}
+.editor-panel .check{display:flex;align-items:center;gap:9px;padding:9px 10px;border:1px solid #e6ebf1;border-radius:8px;background:#fafbfd;color:#43536a;font-size:11px;line-height:1.4}
+.editor-panel .check input{width:16px;height:16px;accent-color:#3478d4;flex:0 0 16px}
+.editor-panel .two{gap:10px}
+.editor-panel .upload{display:grid;gap:10px;padding:14px;border:1.5px dashed #9eb5d0;border-radius:11px;background:#f5f9ff;transition:background .18s,border-color .18s}
+.editor-panel .upload:hover{border-color:#4384d8;background:#eff6ff}
+.editor-panel .upload input{width:100%;max-width:100%;font-size:11px;color:#46566b}
+.editor-panel .upload input::file-selector-button{border:1px solid #d4deea;border-radius:7px;background:#fff;color:#2d5f9f;padding:8px 10px;margin-right:9px;font:650 10px Inter,Arial,sans-serif;cursor:pointer}
+.editor-panel .upload p,.editor-panel .note{font-size:10px;line-height:1.55;color:#78879a}
+.editor-panel .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.editor-panel .actions .btn{min-width:0;min-height:40px;padding:9px 10px;font-size:10px}
+.editor-panel .btn{border-radius:8px;font-size:11px;font-weight:700;letter-spacing:0}
+.editor-panel .btn.secondary{background:#fff;border:1px solid #d7e0ea;color:#34465c}
+.editor-panel .btn.secondary:hover{background:#f4f7fb;border-color:#b8c9dc}
+.editor-panel .template-gallery{gap:8px}
+.editor-panel .template-preview{min-height:94px;border-radius:10px;background:#f8fafc;border-color:#e0e6ed;padding:8px;box-shadow:none}
+.editor-panel .template-preview:hover{border-color:#9cbbe0;background:#f3f8ff;transform:translateY(-1px)}
+.editor-panel .template-preview[aria-pressed=true]{border-color:#3478d4;background:#eef5ff;box-shadow:0 0 0 2px #3478d41a}
+.editor-panel .template-mini{height:58px;border-radius:6px}
+.editor-panel .template-preview strong{font-size:10px;font-weight:650;color:#33445a}
+.editor-panel .overlay-control{padding:12px;border:1px solid #e1e8f0;border-radius:10px;background:#f7faff}
+.editor-panel .overlay-heading label{font:700 10px Inter,"Noto Sans Devanagari",Arial,sans-serif;color:#40536b;letter-spacing:.02em}
+.editor-panel .overlay-heading output{border:1px solid #d6e2f0;border-radius:7px;background:#fff;color:#2868c7;font:750 12px Inter,Arial,sans-serif}
+.editor-panel .overlay-scale{color:#78879a}
+.editor-panel .status{padding:0 2px;color:#b42335;font-size:11px}
+.canva-toolrail button{position:relative;transition:background .16s,color .16s}
+.canva-toolrail button.active:before{content:"";position:absolute;left:-7px;top:10px;bottom:10px;width:3px;border-radius:0 4px 4px 0;background:#3478d4}
+.canva-toolrail .tool-icon{display:grid;place-items:center;width:29px;height:29px;border-radius:8px;background:#f1f4f8;font-size:17px}
+.canva-toolrail button.active .tool-icon{background:#e4efff}
+@media(max-width:900px){
+ .editor-panel .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;max-height:none;overflow:visible}
+ .editor-panel .controls>.group{min-width:0;grid-column:span 1}
+ .editor-panel .controls>#templateGroup,.editor-panel .controls>#uploadGroup,.editor-panel .controls>#headlineGroup,.editor-panel .controls>.actions,.editor-panel .controls>.status{grid-column:1/-1}
+}
+@media(max-width:560px){
+ .editor-panel .controls{display:flex;flex-direction:column;padding:10px;gap:10px}
+ .editor-panel .group{width:100%;padding:12px}
+ .editor-panel .field input:not([type=range]):not([type=color]):not([type=checkbox]),.editor-panel .field select,.editor-panel .field textarea{font-size:16px}
+ .editor-panel .upload{padding:12px}
+ .editor-panel .actions .btn{font-size:10px}
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 </head>
