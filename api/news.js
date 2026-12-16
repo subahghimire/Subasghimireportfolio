@@ -12,7 +12,7 @@ export default async function handler(req,res){
    const target=req.query.url;if(!allowed(target))return res.status(400).json({error:"Unsupported publisher URL"});
    const page=await fetchText(target,10000);if(!allowed(page.url))return res.status(400).json({error:"Redirect outside supported publishers"});
    const html=page.text;
-   const meta=(name)=>{const tags=html.match(/<meta\\b[^>]*>/gi)||[];for(const t of tags){const key=(t.match(/\\b(?:property|name)=["']([^"']+)["']/i)||[])[1];const value=(t.match(/\\bcontent=["']([^"']*)["']/i)||[])[1];if(key===name&&value)return strip(value)}return ""};
+   const meta=(name)=>{const tags=html.match(/<meta\b[^>]*>/gi)||[];for(const t of tags){const key=(t.match(/\\b(?:property|name)=["']([^"']+)["']/i)||[])[1];const value=(t.match(/\\bcontent=["']([^"']*)["']/i)||[])[1];if(key===name&&value)return strip(value)}return ""};
    const title=meta("og:title")||strip(tag(html,"title"));
    const description=meta("og:description")||meta("description");
    const paras=[...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>strip(m[1])).filter(t=>t.length>45);
