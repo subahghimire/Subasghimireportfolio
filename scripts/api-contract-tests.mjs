@@ -89,7 +89,24 @@ try {
   assert.equal(downloadRes.headers["content-type"], "video/mp4");
   assert.equal(downloadRes.body.length, 2048);
 
-  console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download.");
+  // News article reader: metadata and lead paragraphs must be extracted from HTML.
+  const news = await loadHandler("api/news.js");
+  globalThis.fetch = async () => ({
+    ok: true, status: 200, url: "https://www.ekantipur.com/news/123",
+    headers: { get: () => "text/html" },
+    text: async () => '<html><head><title>Fallback title</title><meta property="og:title" content="Verified headline"><meta property="og:description" content="Verified article summary"></head><body><p>This is a sufficiently long opening paragraph from the publisher article.</p></body></html>'
+  });
+  const newsRes = mockResponse();
+  await news({ method: "GET", query: { url: "https://www.ekantipur.com/news/123" }, headers: {} }, newsRes);
+  assert.equal(newsRes.code, 200);
+  assert.equal(newsRes.jsonBody.title, "Verified headline", "news metadata title should be parsed");
+  assert.equal(newsRes.jsonBody.excerpt, "Verified article summary", "news metadata description should be parsed");
+
+  const chatSource = await readFile(new URL("../api/chat.js", import.meta.url), "utf8");
+  assert.match(chatSource, /MODELS = \\["gemini-3\\.8-flash", "gemini-3\\.5-flash-lite"\\]/,
+    "chat fallback list should use current supported Gemini models");
+
+  console.log("API contract tests passed: Gemini 3.8 TTS request/WAV output; Gemini Omni 1.2 video start/status/MP4 download; news article metadata parsing; current chat model fallback.");
 } finally {
   globalThis.fetch = originalFetch;
   if (originalKey === undefined) delete process.env.GEMINI_API_KEY;
