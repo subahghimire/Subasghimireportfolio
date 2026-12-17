@@ -23,9 +23,12 @@ export default async function handler(req, res) {
     process.env.GEMINI_API_KEY,
     process.env.SUBAS_ASSISTANCE
   ].map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
-  if (!apiKeys.length) {
-    console.error("[tts] API key configuration missing", { requestId, model: "gemini-3.8-flash-lite-tts" });
-    return res.status(503).json({ error: "Vercel मा GEMINI_API_KEY वा SUBAS_ASSISTANCE configure गरिएको छैन।", code: "TTS_API_KEY_MISSING", requestId });
+  const azureKey = (process.env.AZURE_SPEECH_KEY || "").trim();
+  const azureRegion = (process.env.AZURE_SPEECH_REGION || "").trim();
+  const azureConfigured = Boolean(azureKey && azureRegion);
+  if (!apiKeys.length && !azureConfigured) {
+    console.error("[tts] TTS provider configuration missing", { requestId });
+    return res.status(503).json({ error: "Free Nepali TTS चलाउन Vercel मा AZURE_SPEECH_KEY र AZURE_SPEECH_REGION configure गर्नुहोस्।", code: "TTS_PROVIDER_CONFIG_MISSING", requestId });
   }
 
   try {
@@ -82,6 +85,74 @@ export default async function handler(req, res) {
     };
     const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
+
+    // Prefer Azure Speech F0 when configured. It has a monthly free neural-TTS
+    // allowance and native Nepali female/male voices. SSML contains only the
+    // user's exact script as spoken text; no helper narration is added.
+    if (azureConfigured) {
+      const femaleVoices = {
+        ne: "ne-NP-HemkalaNeural",
+        hi: "hi-IN-SwaraNeural",
+        en: "en-US-JennyNeural"
+      };
+      const maleVoices = {
+        ne: "ne-NP-SagarNeural",
+        hi: "hi-IN-MadhurNeural",
+        en: "en-US-GuyNeural"
+      };
+      const femaleSelection = ["Kore", "Aoede", "Zephyr", "Kanchi"].includes(selectedVoice);
+      const voice = (femaleSelection ? femaleVoices : maleVoices)[language];
+      const xmlEscape = value => value.replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+      })[ch]);
+      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${languageLabel}"><voice name="${voice}"><prosody rate="0%"><![CDATA[${text.replace(/]]>/g, "]]]]><![CDATA[>")}]]></prosody></voice></speak>`;
+      try {
+        const azureResponse = await fetch(`https://${azureRegion}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+          method: "POST",
+          headers: {
+            "Ocp-Apim-Subscription-Key": azureKey,
+            "Content-Type": "application/ssml+xml",
+            "X-Microsoft-OutputFormat": "riff-24khz-16bit-mono-pcm",
+            "User-Agent": "SubasGhimireNewsVoice"
+          },
+          body: ssml,
+          signal: AbortSignal.timeout(45000)
+        });
+        if (!azureResponse.ok) {
+          const detail = (await azureResponse.text().catch(() => "")).slice(0, 400);
+          console.error("[tts] Azure Speech rejected request", {
+            requestId, httpStatus: azureResponse.status, region: azureRegion,
+            voice, textLength: text.length, detail
+          });
+          return res.status(azureResponse.status === 429 ? 429 : 502).json({
+            error: azureResponse.status === 401 || azureResponse.status === 403
+              ? "Azure Speech key वा region मिलेन। Vercel Environment Variables जाँच गर्नुहोस्।"
+              : "Azure TTS बाट audio बनाउन सकिएन। कृपया केहीबेरपछि प्रयास गर्नुहोस्।",
+            code: "AZURE_TTS_REQUEST_FAILED", requestId
+          });
+        }
+        const wav = Buffer.from(await azureResponse.arrayBuffer());
+        if (wav.length < 44 || wav.toString("ascii", 0, 4) !== "RIFF" || wav.toString("ascii", 8, 12) !== "WAVE") {
+          return res.status(502).json({ error: "Azure TTS ले मान्य WAV audio फर्काएन।", code: "AZURE_TTS_INVALID_AUDIO", requestId });
+        }
+        console.info("[tts] Azure audio generated successfully", {
+          requestId, provider: "azure-speech", bytes: wav.length, voice, language
+        });
+        res.setHeader("Content-Type", "audio/wav");
+        res.setHeader("Content-Length", String(wav.length));
+        res.setHeader("Cache-Control", "no-store, no-transform");
+        res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.wav"');
+        return res.status(200).send(wav);
+      } catch (error) {
+        console.error("[tts] Azure Speech network failure", {
+          requestId, errorName: error?.name || "Error", region: azureRegion
+        });
+        return res.status(502).json({
+          error: "Azure TTS सँग जडान हुन सकेन। Network वा region जाँच गर्नुहोस्।",
+          code: "AZURE_TTS_NETWORK_FAILURE", requestId
+        });
+      }
+    }
 
     let data = null;
     let lastStatus = 502;
