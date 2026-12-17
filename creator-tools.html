@@ -53,16 +53,33 @@ const voiceStatus=document.getElementById("voiceStatus"),voiceText=document.getE
  try{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
   const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName:document.getElementById("aiVoice").value,emotion:document.getElementById("voiceEmotion").value}),signal:AbortSignal.timeout(55000)});
+  let blob;
   if(!response.ok){
    let data={};try{data=await response.json()}catch{}
-   const err=new Error(data.error||"AI audio बनाउन सकिएन।");
-   err.code=data.code||"";err.requestId=data.requestId||response.headers.get("X-Request-Id")||"";
-   throw err;
+   if(data.code==="GEMINI_QUOTA_OR_RATE_LIMIT"){
+    setVoiceStatus("Gemini को Free quota सकिएको छ। अब free backup voice बाट MP3 बनाउँदैछु…");
+    const freeUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts-free":new URL("/api/tts-free",location.origin).href;
+    const freeResponse=await fetch(freeUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language}),signal:AbortSignal.timeout(55000)});
+    if(!freeResponse.ok){
+      let freeError={};try{freeError=await freeResponse.json()}catch{}
+      throw new Error("Gemini quota सकियो र free backup सेवा अहिले उपलब्ध छैन: "+(freeError.error||"केहीबेरपछि फेरि प्रयास गर्नुहोस्।"));
+    }
+    blob=await freeResponse.blob();usingFreeFallback=true;
+  }else{
+    const err=new Error(data.error||"AI audio बनाउन सकिएन।");
+    err.code=data.code||"";err.requestId=data.requestId||response.headers.get("X-Request-Id")||"";
+    throw err;
+   }
+  }else{
+   blob=await response.blob();
   }
-  const blob=await response.blob();
   if(blob.size<46)throw new Error("AI ले अपूर्ण audio फर्कायो। फेरि प्रयास गर्नुहोस्।");
   const header=await blob.slice(0,12).arrayBuffer(),bytes=new Uint8Array(header);
-  if(String.fromCharCode(...bytes.slice(0,4))!=="RIFF"||String.fromCharCode(...bytes.slice(8,12))!=="WAVE"){
+  if(usingFreeFallback){
+    const hasId3=String.fromCharCode(...bytes.slice(0,3))==="ID3";
+    const hasFrameSync=bytes[0]===0xff&&(bytes[1]&0xe0)===0xe0;
+    if(!hasId3&&!hasFrameSync)throw new Error("Free backup ले मान्य MP3 audio फर्काएन। फेरि प्रयास गर्नुहोस्।");
+  }else if(String.fromCharCode(...bytes.slice(0,4))!=="RIFF"||String.fromCharCode(...bytes.slice(8,12))!=="WAVE"){
     throw new Error("Audio WAV format मा छैन। फेरि Generate गर्नुहोस्।");
   }
   audioUrl=URL.createObjectURL(blob);audio.src=audioUrl;audio.preload="metadata";audio.style.display="block";audio.load();
@@ -73,9 +90,9 @@ const voiceStatus=document.getElementById("voiceStatus"),voiceText=document.getE
     audio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("Browser ले audio file पढ्न सकेन।"))},{once:true});
   });
   if(!Number.isFinite(audio.duration)||audio.duration<=0)throw new Error("Audio duration गलत छ। फेरि Generate गर्नुहोस्।");
-  downloadVoice.href=audioUrl;downloadVoice.download="subas-ai-voice.wav";downloadVoice.hidden=false;
+  downloadVoice.href=audioUrl;downloadVoice.download=usingFreeFallback?"subas-free-voice.mp3":"subas-ai-voice.wav";downloadVoice.hidden=false;
   playVoice.disabled=false;makeVideo.disabled=false;generateAiVideo.disabled=false;
-  setVoiceStatus("✓ "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language])+" audio तयार भयो · "+Math.floor(audio.duration/60)+":"+String(Math.floor(audio.duration%60)).padStart(2,"0")+" · पूरा WAV जाँच सफल। Play वा Download गर्नुहोस्।");
+  setVoiceStatus(usingFreeFallback?"✓ Free backup voice बाट MP3 तयार भयो · "+Math.floor(audio.duration/60)+":"+String(Math.floor(audio.duration%60)).padStart(2,"0")+" · Play वा Download गर्नुहोस्।":"✓ "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language])+" AI WAV audio तयार भयो · "+Math.floor(audio.duration/60)+":"+String(Math.floor(audio.duration%60)).padStart(2,"0")+" · Play वा Download गर्नुहोस्।");
  }catch(err){
   if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}
   audio.removeAttribute("src");audio.load();
