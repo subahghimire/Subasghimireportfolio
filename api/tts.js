@@ -22,28 +22,6 @@ function sendError(res, status, error, code, requestId) {
   return res.status(status).json({ error, code, requestId });
 }
 
-function pcmToWav(pcm, sampleRate = 24000, channels = 1, bits = 16) {
-  if (bits !== 16 || ![16000, 22050, 24000, 44100, 48000].includes(sampleRate) ||
-      pcm.length < 2 || pcm.length % 2 !== 0) return null;
-  const bytesPerSample = bits / 8;
-  const wav = Buffer.alloc(44 + pcm.length);
-  wav.write("RIFF", 0);
-  wav.writeUInt32LE(36 + pcm.length, 4);
-  wav.write("WAVE", 8);
-  wav.write("fmt ", 12);
-  wav.writeUInt32LE(16, 16);
-  wav.writeUInt16LE(1, 20);
-  wav.writeUInt16LE(channels, 22);
-  wav.writeUInt32LE(sampleRate, 24);
-  wav.writeUInt32LE(sampleRate * channels * bytesPerSample, 28);
-  wav.writeUInt16LE(channels * bytesPerSample, 32);
-  wav.writeUInt16LE(bits, 34);
-  wav.write("data", 36);
-  wav.writeUInt32LE(pcm.length, 40);
-  pcm.copy(wav, 44);
-  return wav;
-}
-
 export default async function handler(req, res) {
   const origin = req.headers.origin || "";
   const allowedOrigins = [
@@ -70,6 +48,7 @@ export default async function handler(req, res) {
   if (typeof body === "string") {
     try { body = JSON.parse(body); } catch { body = {}; }
   }
+
   const text = typeof body?.text === "string" ? body.text.trim() : "";
   const language = typeof body?.language === "string" ? body.language : "ne";
   const style = typeof body?.style === "string" && STYLES[body.style] ? body.style : "bulletin";
@@ -86,13 +65,14 @@ export default async function handler(req, res) {
     process.env.SUBAS_ASSISTANCE,
     process.env.GEMINI_API_KEY_BACKUP
   ].map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
+
   if (!apiKeys.length) {
     console.error("[tts] Missing API key", { requestId, model: MODEL });
     return sendError(res, 503, "Vercel Environment Variables मा GEMINI_API_KEY वा SUBAS_ASSISTANCE राखिएको छैन।", "TTS_API_KEY_MISSING", requestId);
   }
 
   const speechPrompt = [
-    "Read the transcript below exactly as written.",
+    "Read the following transcript exactly as written.",
     "Do not translate, summarize, paraphrase, add, omit, or announce any instruction or heading.",
     "Language: " + LANGUAGES[language] + ".",
     "Delivery: " + STYLES[style] + ".",
@@ -110,19 +90,17 @@ export default async function handler(req, res) {
   for (let index = 0; index < apiKeys.length; index++) {
     let response;
     try {
-      // Gemini 3.8 TTS is called through the Interactions API. Its speech_config
-      // is an array of {voice} entries and audio is returned in output_audio.
-      response = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+      const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
+        MODEL + ":generateContent?key=" + encodeURIComponent(apiKeys[index]);
+      response = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKeys[index]
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          model: MODEL,
-          input: speechPrompt,
-          response_format: { type: "audio" },
-          generation_config: { speech_config: [{ voice }] }
+          contents: [{ role: "user", parts: [{ text: speechPrompt }] }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: { voiceConfig: { voice: voice } }
+          }
         }),
         signal: AbortSignal.timeout(50000)
       });
@@ -133,62 +111,62 @@ export default async function handler(req, res) {
         : "Gemini सेवासँग जडान हुन सकेन।";
       lastCode = error?.name === "TimeoutError" ? "GEMINI_TIMEOUT" : "GEMINI_NETWORK_FAILURE";
       console.error("[tts] Network failure", { requestId, keySlot: index, errorName: error?.name, model: MODEL });
-      continue;
+      if (index < apiKeys.length - 1) continue;
+      return sendError(res, lastStatus, lastMessage, lastCode, requestId);
     }
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+      const upstreamMessage = data?.error?.message || "Gemini TTS request असफल भयो।";
       lastStatus = response.status;
-      lastMessage = data?.error?.message || data?.message || "Gemini TTS request असफल भयो।";
+      lastMessage = response.status === 429
+        ? "Gemini Free Tier को quota वा rate limit पुगेको छ। केही समयपछि फेरि प्रयास गर्नुहोस्।"
+        : response.status === 403
+        ? "Gemini API ले यो key/account लाई TTS access दिएन। AI Studio मा Free Tier access र account verification जाँच्नुहोस्।"
+        : response.status === 404
+        ? "Gemini TTS model वा API endpoint भेटिएन।"
+        : upstreamMessage;
       lastCode = response.status === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT"
-        : [401, 403].includes(response.status) ? "GEMINI_AUTH_OR_PERMISSION"
+        : response.status === 403 ? "GEMINI_TTS_ACCESS_DENIED"
+        : [401].includes(response.status) ? "GEMINI_AUTH_OR_PERMISSION"
         : response.status === 404 ? "GEMINI_MODEL_OR_ENDPOINT_NOT_FOUND"
         : response.status >= 500 ? "GEMINI_UPSTREAM_ERROR" : "GEMINI_REQUEST_FAILED";
       console.error("[tts] API rejected request", {
         requestId, keySlot: index, httpStatus: response.status,
-        message: String(lastMessage).slice(0, 350), model: MODEL, language, voice
+        message: String(upstreamMessage).slice(0, 350), model: MODEL, language, voice
       });
       const retryable = [401, 403, 429, 500, 502, 503, 504].includes(response.status);
       if (index < apiKeys.length - 1 && retryable) continue;
       return sendError(res, lastStatus, lastMessage, lastCode, requestId);
     }
 
-    const encoded = data?.output_audio?.data ||
-      data?.outputAudio?.data ||
-      data?.output?.find?.(item => item?.type === "audio")?.data;
-    if (typeof encoded !== "string" || !encoded) {
+    const audioPart = data?.candidates?.[0]?.content?.parts?.find(part =>
+      typeof part?.inlineData?.data === "string" && part.inlineData.data.length > 0
+    );
+    if (!audioPart) {
       console.error("[tts] No audio payload", {
-        requestId, model: MODEL, status: data?.status || null,
-        outputKeys: Object.keys(data || {})
+        requestId, model: MODEL, finishReason: data?.candidates?.[0]?.finishReason || null
       });
       return sendError(res, 502, "Gemini ले audio फर्काएन। छोटो script राखेर फेरि प्रयास गर्नुहोस्।", "GEMINI_NO_AUDIO", requestId);
     }
 
-    const audioBytes = Buffer.from(encoded, "base64");
-    if (audioBytes.length < 46) {
-      return sendError(res, 502, "AI ले खाली वा अपूर्ण audio फर्कायो। फेरि Generate गर्नुहोस्।", "GEMINI_AUDIO_INCOMPLETE", requestId);
-    }
-
-    const mimeType = String(data?.output_audio?.mime_type || data?.outputAudio?.mimeType || "").toLowerCase();
-    const isWav = audioBytes.toString("ascii", 0, 4) === "RIFF" &&
+    const audioBytes = Buffer.from(audioPart.inlineData.data, "base64");
+    const isWav = audioBytes.length >= 46 &&
+      audioBytes.toString("ascii", 0, 4) === "RIFF" &&
       audioBytes.toString("ascii", 8, 12) === "WAVE";
-    let wav;
-    if (isWav) {
-      const declaredSize = audioBytes.readUInt32LE(4) + 8;
-      if (declaredSize < 44 || declaredSize > audioBytes.length) {
-        return sendError(res, 502, "Gemini बाट आएको WAV audio अपूर्ण छ। फेरि Generate गर्नुहोस्।", "GEMINI_AUDIO_INCOMPLETE", requestId);
-      }
-      wav = audioBytes.subarray(0, declaredSize);
-    } else {
-      const rateMatch = /(?:rate|sample-rate)\s*=\s*(\d+)/i.exec(mimeType);
-      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
-      wav = pcmToWav(audioBytes, sampleRate);
-      if (!wav) {
-        console.error("[tts] Unsupported audio payload", { requestId, mimeType, bytes: audioBytes.length });
-        return sendError(res, 502, "Gemini बाट आएको audio format समर्थित छैन।", "GEMINI_AUDIO_FORMAT_UNSUPPORTED", requestId);
-      }
+    if (!isWav) {
+      console.error("[tts] Unexpected audio format", {
+        requestId, model: MODEL, mimeType: audioPart.inlineData.mimeType || null,
+        bytes: audioBytes.length
+      });
+      return sendError(res, 502, "Gemini बाट WAV audio आएन। फेरि प्रयास गर्नुहोस्।", "GEMINI_AUDIO_FORMAT_UNSUPPORTED", requestId);
     }
 
+    const declaredSize = audioBytes.readUInt32LE(4) + 8;
+    if (declaredSize < 46 || declaredSize > audioBytes.length) {
+      return sendError(res, 502, "Gemini बाट आएको WAV audio अपूर्ण छ। फेरि Generate गर्नुहोस्।", "GEMINI_AUDIO_INCOMPLETE", requestId);
+    }
+    const wav = audioBytes.subarray(0, declaredSize);
     res.setHeader("Content-Type", "audio/wav");
     res.setHeader("Content-Length", String(wav.length));
     res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.wav"');
