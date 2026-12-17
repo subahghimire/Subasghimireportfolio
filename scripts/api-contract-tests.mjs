@@ -23,7 +23,7 @@ const originalKey = process.env.GEMINI_API_KEY;
 process.env.GEMINI_API_KEY = "test-only-key";
 
 try {
-  // TTS: verify current Interactions API request shape and WAV wrapping.
+  // TTS: verify the current Gemini generateContent request shape and WAV output.
   const tts = await loadHandler("api/tts.js");
   let ttsRequest;
   const pcm = Buffer.alloc(4800);
@@ -32,7 +32,9 @@ try {
     return {
       ok: true, status: 200,
       json: async () => ({
-        output_audio: { data: pcm.toString("base64"), mime_type: "audio/pcm;rate=24000" }
+        candidates: [{ content: { parts: [{
+          inlineData: { mimeType: "audio/pcm;rate=24000", data: pcm.toString("base64") }
+        }] } }]
       })
     };
   };
@@ -43,12 +45,15 @@ try {
   assert.equal(ttsRes.headers["content-type"], "audio/wav");
   assert.equal(ttsRes.body.toString("ascii", 0, 4), "RIFF", "TTS output must be a WAV file");
   assert.equal(ttsRes.body.toString("ascii", 8, 12), "WAVE");
-  assert.equal(ttsRequest.url, "https://generativelanguage.googleapis.com/v1beta/interactions");
+  assert.equal(ttsRequest.url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent");
   const ttsPayload = JSON.parse(ttsRequest.options.body);
-  assert.equal(ttsPayload.model, "gemini-3.8-flash-lite-tts");
-  assert.deepEqual(ttsPayload.generation_config.speech_config, [{ voice: "Kore" }]);
-  assert.match(ttsPayload.input, /नेपालको समाचार/);
-
+  assert.deepEqual(ttsPayload.generationConfig.responseModalities, ["AUDIO"]);
+  assert.equal(ttsPayload.generationConfig.speechConfig.voiceConfig.voice, "Kore");
+  assert.equal(ttsPayload.contents[0].parts[0].text, "नेपालको समाचार",
+    "TTS must send only the exact user-provided script as spoken text");
+  assert.ok(ttsPayload.contents[0].parts[0].speechMetadata.style.includes("Nepali (Nepal)"));
+  assert.ok(!ttsPayload.contents[0].parts[0].text.includes("Read the following"));
+  
   // Video: verify retired Veo models are not called and status/download work.
   const video = await loadHandler("api/video.js");
   let videoRequest;
