@@ -1216,13 +1216,8 @@ function updateTemplatePhotoPreviews(){
   }
  });
 }
-document.addEventListener('change',e=>{
- const input=e.target;
- if(!input||input.id!=='toolMediaFile')return;
- const file=input.files&&input.files[0];
- if(file)loadImage(file);
- input.value='';
-},true);
+ // Upload input is bound once inside showTool('uploads'). A second delegated
+ // listener would load the same file twice and revoke the first Blob URL.
 function loadImage(file){const ext=String(file&&file.name||'').toLowerCase().split('.').pop();const supported=['jpg','jpeg','png','webp','gif','avif','heic','heif'];if(!file||(!(String(file.type||'').startsWith('image/'))&&!supported.includes(ext))){status('Gallery बाट JPG, PNG वा WEBP फोटो छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image(),uploadStatus=$('toolUploadStatus');if(uploadStatus)uploadStatus.textContent='फोटो खोलिँदैछ…';img.decoding='async';img.onload=()=>{if(!img.naturalWidth||!img.naturalHeight){URL.revokeObjectURL(url);status('फोटोको आकार पढ्न सकिएन। अर्को फोटो प्रयास गर्नुहोस्।');return}photoUrl=url;photo=img;video=null;videoUrl='';$('zoom').value=100;offsetX=0;offsetY=0;updateTemplatePhotoPreviews();draw();requestAnimationFrame(()=>draw());status('फोटो तयार भयो। क्यानभासमा देखिनुपर्छ।');if(uploadStatus)uploadStatus.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px'};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो decode हुन सकेन। JPG वा PNG प्रयोग गर्नुहोस्।');if(uploadStatus)uploadStatus.textContent='फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।'};img.src=url}
 let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
