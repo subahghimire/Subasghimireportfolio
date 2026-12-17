@@ -905,7 +905,7 @@ function draw(){
   ctx.restore();
  }
  $('download').disabled=!photo&&!video;$('downloadPreview').disabled=!photo&&!video;const downloadLabel=video?'DOWNLOAD VIDEO · MP4 ↓':'DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
- $('overlayValue').textContent=Math.round(strength*100)+'%';
+ $('overlayValue').textContent=Number($('overlay').value)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
  const templateStyle=$('template').value;
