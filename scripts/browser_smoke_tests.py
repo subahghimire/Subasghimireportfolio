@@ -108,14 +108,12 @@ def main():
         expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
+        canvas.scroll_into_view_if_needed()
         box = canvas.bounding_box()
         assert box, "thumbnail canvas has no visible bounds"
         start_x, start_y = box["x"] + box["width"] * .35, box["y"] + box["height"] * .35
-        hit = page.evaluate("p => { const e=document.elementFromPoint(p.x,p.y); return {tag:e?.tagName,id:e?.id,cls:String(e?.className||''),isCanvas:e===document.querySelector('#postCanvas')}; }", {"x":start_x,"y":start_y})
-        canvas.evaluate("(c) => { c.dataset.pointerDownSeen='false'; c.addEventListener('pointerdown',()=>c.dataset.pointerDownSeen='true',{once:true}); }")
         page.mouse.move(start_x, start_y)
         page.mouse.down()
-        print("THUMBNAIL_DRAG_DEBUG", hit, canvas.evaluate("(c) => ({pointerDownSeen:c.dataset.pointerDownSeen,classes:c.className})"))
         assert canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not activate"
         page.mouse.move(box["x"] + box["width"] * .55, box["y"] + box["height"] * .50, steps=4)
         page.mouse.up()
