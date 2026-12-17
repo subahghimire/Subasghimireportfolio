@@ -102,10 +102,8 @@ export default async function handler(req, res) {
       };
       const femaleSelection = ["Kore", "Aoede", "Zephyr", "Kanchi"].includes(selectedVoice);
       const voice = (femaleSelection ? femaleVoices : maleVoices)[language];
-      const xmlEscape = value => value.replace(/[&<>"']/g, ch => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
-      })[ch]);
-      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${languageLabel}"><voice name="${voice}"><prosody rate="0%"><![CDATA[${text.replace(/]]>/g, "]]]]><![CDATA[>")}]]></prosody></voice></speak>`;
+      const locale = { ne: "ne-NP", hi: "hi-IN", en: "en-US" }[language];
+      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${locale}"><voice name="${voice}"><prosody rate="0%"><![CDATA[${text.replace(/]]>/g, "]]]]><![CDATA[>")}]]></prosody></voice></speak>`;
       try {
         const azureResponse = await fetch(`https://${azureRegion}.tts.speech.microsoft.com/cognitiveservices/v1`, {
           method: "POST",
