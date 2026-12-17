@@ -806,6 +806,53 @@ body{min-width:320px;overflow-x:hidden}
 }
 </style>
 
+
+<style id="snap-editor-layout-refresh">
+/* aNepali Snap-inspired workspace: compact tool rail, contextual inspector, central canvas. */
+:root{--snap-accent:#79d5f4;--snap-panel:#101b29;--snap-line:#293c51}
+.canva-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border:1px solid var(--snap-line);border-radius:14px;background:rgba(8,14,23,.96);backdrop-filter:blur(18px);box-shadow:0 12px 36px #0005}
+.canva-topbar .doc-title{font-size:13px;letter-spacing:.06em}.canva-topbar .doc-sub{font-size:10px;color:#93a8bd}
+.canva-topbar .top-actions button{min-height:38px;border:1px solid #344a60;border-radius:8px;background:#142235;color:#eaf5ff;padding:8px 12px;font-size:11px}
+.canva-topbar .top-actions button.primary{background:#147ca5;border-color:#36b8e5;color:white}
+.workspace{display:grid!important;grid-template-columns:76px minmax(230px,285px) minmax(360px,1fr) minmax(260px,310px)!important;gap:10px!important;align-items:stretch!important;max-width:100%;margin-top:12px}
+.snap-toolrail{position:sticky!important;top:78px;align-self:start;display:flex!important;flex-direction:column!important;gap:6px!important;width:76px!important;height:max-content;padding:8px!important;border:1px solid var(--snap-line)!important;border-radius:13px;background:#0d1724!important}
+.snap-toolrail button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-height:64px!important;padding:7px 3px!important;border:1px solid transparent!important;border-radius:9px!important;background:transparent!important;color:#aebed0!important}
+.snap-toolrail button .snap-tool-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#1a2a3d;color:#a9e6fb;font-size:19px;font-weight:800}
+.snap-toolrail button b{font-size:9px!important;letter-spacing:.02em}
+.snap-toolrail button.active{border-color:#347a9c!important;background:#142b3d!important;color:#fff!important}
+.snap-toolrail button.active .snap-tool-icon{background:#126b91;color:white}
+#canvaToolPanel,#legacyCanvaTools,.preview-panel{min-width:0;max-width:100%;border:1px solid var(--snap-line);border-radius:13px;background:linear-gradient(160deg,#142235,#0b1420);box-shadow:0 12px 32px #0003}
+#canvaToolPanel{position:sticky;top:78px;align-self:start;max-height:calc(100vh - 94px);overflow:auto}
+#canvaToolPanel .panel-head,#legacyCanvaTools .panel-head,.preview-panel .panel-head{position:sticky;top:0;z-index:3;background:#15263a;border-bottom:1px solid var(--snap-line)}
+#canvaToolPanel .tool-content{padding:12px;overflow-x:hidden}
+.preview-panel{align-self:start;min-width:0}
+.preview-panel .preview{display:flex;flex-direction:column;align-items:center;min-width:0;padding:clamp(10px,1.5vw,22px)}
+.preview-panel .canvas-shell{width:min(100%,720px);margin:0 auto;border:1px solid #435b73;border-radius:8px;background:#060a10;box-shadow:0 18px 55px #0008}
+#postCanvas{width:100%;height:auto;display:block;max-width:100%;touch-action:none}
+#legacyCanvaTools{align-self:start;max-height:calc(100vh - 94px);overflow:auto}
+#legacyCanvaTools .controls{padding:12px}
+.snap-toolrail button:focus-visible,.canva-topbar button:focus-visible{outline:2px solid var(--snap-accent);outline-offset:2px}
+@media(max-width:1100px){
+ .workspace{grid-template-columns:64px minmax(210px,260px) minmax(300px,1fr)!important}
+ #legacyCanvaTools{grid-column:2/4;max-height:none;position:static}
+}
+@media(max-width:760px){
+ .studio{width:100%;padding:8px 8px 30px}
+ .canva-topbar{position:sticky;top:0;z-index:40;padding:9px;gap:7px;flex-wrap:wrap;border-radius:0 0 12px 12px}
+ .canva-topbar>div:first-child{flex:1 1 100%}
+ .canva-topbar .top-actions{display:flex;gap:6px;width:100%;overflow-x:auto;padding-bottom:2px}
+ .canva-topbar .top-actions button{flex:0 0 auto;min-height:40px}
+ .workspace{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .snap-toolrail{position:sticky!important;top:104px;z-index:25;grid-column:1;grid-row:1;display:flex!important;flex-direction:row!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;padding:5px!important;background:#0d1724!important}
+ .snap-toolrail button{flex:0 0 66px!important;width:66px!important;min-height:56px!important}
+ .snap-toolrail button .snap-tool-icon{width:26px;height:26px;font-size:16px}
+ #canvaToolPanel{grid-column:1;grid-row:2;position:static;max-height:none;overflow:visible}
+ .preview-panel{grid-column:1;grid-row:3;min-width:0}
+ #legacyCanvaTools{grid-column:1;grid-row:4;max-height:none;overflow:visible}
+ .preview-panel .canvas-shell{width:100%;max-width:560px}
+ .preview-download{position:sticky;bottom:8px;z-index:12;width:100%;padding:7px;border:1px solid #38536b;border-radius:12px;background:rgba(8,15,24,.96);backdrop-filter:blur(12px)}
+}
+</style>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
@@ -818,11 +865,14 @@ body{min-width:320px;overflow-x:hidden}
 <main class="studio">
 <div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">नयाँ डिजाइन · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
 <div class="workspace">
-<nav class="studio-steps" id="newCanvaRail" aria-label="24 hour studio steps">
-<button type="button" class="active" data-tool="uploads"><span class="step-number">01</span><span><b>PHOTO</b><small>फोटो राख्नुहोस्</small></span></button>
-<button type="button" data-tool="text"><span class="step-number">02</span><span><b>HEADLINE</b><small>शीर्षक लेख्नुहोस्</small></span></button>
-<button type="button" data-tool="design"><span class="step-number">03</span><span><b>STYLE</b><small>डिजाइन छान्नुहोस्</small></span></button>
-<button type="button" data-tool="adjust"><span class="step-number">04</span><span><b>FINISH</b><small>अन्तिम मिलान</small></span></button>
+<nav class="studio-steps snap-toolrail" id="newCanvaRail" aria-label="24 hour studio tools">
+<button type="button" class="active" data-tool="uploads" title="Photos"><span class="snap-tool-icon">▧</span><b>Photos</b></button>
+<button type="button" data-tool="layers" title="Layers"><span class="snap-tool-icon">▤</span><b>Layers</b></button>
+<button type="button" data-tool="design" title="Templates"><span class="snap-tool-icon">▦</span><b>Templates</b></button>
+<button type="button" data-tool="text" title="Text"><span class="snap-tool-icon">T</span><b>Text</b></button>
+<button type="button" data-tool="elements" title="Elements"><span class="snap-tool-icon">◇</span><b>Elements</b></button>
+<button type="button" data-tool="background" title="Background"><span class="snap-tool-icon">◐</span><b>Background</b></button>
+<button type="button" data-tool="adjust" title="Adjust"><span class="snap-tool-icon">◒</span><b>Adjust</b></button>
 </nav>
 <aside id="canvaToolPanel" aria-label="Selected editor tool">
 <div class="panel-head"><strong id="toolPanelTitle">Design</strong><small>EDITOR TOOLS</small></div>
