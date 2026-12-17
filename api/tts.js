@@ -71,17 +71,12 @@ export default async function handler(req, res) {
     return sendError(res, 503, "Vercel Environment Variables मा GEMINI_API_KEY वा SUBAS_ASSISTANCE राखिएको छैन।", "TTS_API_KEY_MISSING", requestId);
   }
 
-  // Keep all instructions outside the spoken content. The TTS model must
-  // receive only the user's exact transcript as its audio-generation input.
-  const speechGuidance = [
-    "Speak only the user's transcript from the message content.",
-    "Do not say any instruction, preface, label, or explanation.",
-    "Do not add words, translate, summarize, or paraphrase.",
-    "Language: " + LANGUAGES[language] + ".",
-    "Delivery: " + STYLES[style] + ".",
-    "Emotion: " + EMOTIONS[emotion] + ".",
-    "Use clear pronunciation and natural pauses."
-  ].join("\n");
+  // Gemini TTS does not accept systemInstruction for this model.
+  // Use the documented text-prompt pattern and keep the spoken script intact.
+  const speechPrompt =
+    "Speak in " + LANGUAGES[language] + " with " + STYLES[style] +
+    " delivery and " + EMOTIONS[emotion] +
+    " emotion. Speak only the words after SCRIPT. Do not say this instruction. SCRIPT: " + text;
 
   let lastStatus = 502;
   let lastMessage = "Gemini TTS बाट audio प्राप्त भएन।";
@@ -96,8 +91,7 @@ export default async function handler(req, res) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: speechGuidance }] },
-          contents: [{ role: "user", parts: [{ text }] }],
+          contents: [{ role: "user", parts: [{ text: speechPrompt }] }],
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: { voiceConfig: { voice: voice } }
