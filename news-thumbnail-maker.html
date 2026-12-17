@@ -905,7 +905,7 @@ function draw(){
   ctx.restore();
  }
  $('download').disabled=!photo&&!video;$('downloadPreview').disabled=!photo&&!video;const downloadLabel=video?'DOWNLOAD VIDEO · MP4 ↓':'DOWNLOAD PHOTO · HD PNG ↓';$('download').textContent=downloadLabel;$('downloadPreview').textContent=downloadLabel;
- $('overlayValue').textContent=Math.round(strength*100)+'%';
+ $('overlayValue').textContent=Number($('overlay').value)+'%';
  const accent=$('accent').value||'#ed2638';
  textBox=null;
  const templateStyle=$('template').value;
@@ -1250,7 +1250,7 @@ async function exportVideo(){
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
 $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
-$('year').textContent=new Date().getFullYear();draw();saveHistory();
+$('year').textContent=new Date().getFullYear();
 
 document.getElementById('topUpload')?.addEventListener('click',()=>document.getElementById('mediaFile')?.click());
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
@@ -1519,7 +1519,7 @@ if(snapHome&&snapTop&&snapWorkspace){
  back.addEventListener('click',()=>{snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
  snapTop.querySelector('.doc-title')?.parentElement?.append(back);
 }
-showTool('design');saveHistory();
+showTool('design');draw();saveHistory();
 
 })();
 </script>
