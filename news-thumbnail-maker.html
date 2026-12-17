@@ -1518,6 +1518,17 @@ function showTool(name){
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){
  const picker=$('toolMediaFile');
+ // The visible mobile Gallery input is recreated whenever the Uploads tool opens.
+ // Bind its change event here so the selected file reaches the canvas renderer.
+ if(picker){
+  picker.addEventListener('change',()=>{
+   const file=picker.files&&picker.files[0];
+   if(!file)return;
+   loadImage(file);
+   // Clear after reading so selecting the same image again fires change next time.
+   picker.value='';
+  });
+ }
  on('pasteMedia',()=>$('pastePhoto').click());
  on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
