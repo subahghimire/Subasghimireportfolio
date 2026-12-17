@@ -77,9 +77,10 @@ const voiceStatus=document.getElementById("voiceStatus"),voiceText=document.getE
   const blob=await response.blob();
   if(blob.size<46)throw new Error("AI ले अपूर्ण audio फर्कायो। फेरि प्रयास गर्नुहोस्।");
   const header=await blob.slice(0,12).arrayBuffer(),bytes=new Uint8Array(header);
-  if(String.fromCharCode(...bytes.slice(0,4))!=="RIFF"||String.fromCharCode(...bytes.slice(8,12))!=="WAVE"){
-    throw new Error("Audio WAV format मा छैन। फेरि Generate गर्नुहोस्।");
-  }
+  const isWav=String.fromCharCode(...bytes.slice(0,4))==="RIFF"&&String.fromCharCode(...bytes.slice(8,12))==="WAVE";
+  const isMp3=String.fromCharCode(...bytes.slice(0,3))==="ID3"||(bytes[0]===255&&(bytes[1]&224)===224);
+  if(!isWav&&!isMp3)throw new Error("Audio format समर्थित छैन। फेरि Generate गर्नुहोस्।");
+  const audioExtension=isMp3?"mp3":"wav";
   audioUrl=URL.createObjectURL(blob);audio.src=audioUrl;audio.preload="metadata";audio.style.display="block";audio.load();
   await new Promise((resolve,reject)=>{
     if(audio.readyState>=1&&Number.isFinite(audio.duration)&&audio.duration>0){resolve();return}
@@ -88,9 +89,9 @@ const voiceStatus=document.getElementById("voiceStatus"),voiceText=document.getE
     audio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("Browser ले audio file पढ्न सकेन।"))},{once:true});
   });
   if(!Number.isFinite(audio.duration)||audio.duration<=0)throw new Error("Audio duration गलत छ। फेरि Generate गर्नुहोस्।");
-  downloadVoice.href=audioUrl;downloadVoice.download="subas-ai-voice.wav";downloadVoice.hidden=false;
+  downloadVoice.href=audioUrl;downloadVoice.download="subas-ai-voice."+audioExtension;downloadVoice.hidden=false;
   playVoice.disabled=false;makeVideo.disabled=false;generateAiVideo.disabled=false;
-  setVoiceStatus("✓ "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language])+" audio तयार भयो · "+Math.floor(audio.duration/60)+":"+String(Math.floor(audio.duration%60)).padStart(2,"0")+" · पूरा WAV जाँच सफल। Play वा Download गर्नुहोस्।");
+  setVoiceStatus("✓ "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language])+" audio तयार भयो · "+Math.floor(audio.duration/60)+":"+String(Math.floor(audio.duration%60)).padStart(2,"0")+" · Audio जाँच सफल। Play वा Download गर्नुहोस्।");
  }catch(err){
   if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl="";}
   audio.removeAttribute("src");audio.load();
