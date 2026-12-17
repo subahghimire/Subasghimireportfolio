@@ -71,16 +71,16 @@ export default async function handler(req, res) {
     return sendError(res, 503, "Vercel Environment Variables मा GEMINI_API_KEY वा SUBAS_ASSISTANCE राखिएको छैन।", "TTS_API_KEY_MISSING", requestId);
   }
 
-  const speechPrompt = [
-    "Read the following transcript exactly as written.",
-    "Do not translate, summarize, paraphrase, add, omit, or announce any instruction or heading.",
+  // Keep all instructions outside the spoken content. The TTS model must
+  // receive only the user's exact transcript as its audio-generation input.
+  const speechGuidance = [
+    "Speak only the user's transcript from the message content.",
+    "Do not say any instruction, preface, label, or explanation.",
+    "Do not add words, translate, summarize, or paraphrase.",
     "Language: " + LANGUAGES[language] + ".",
     "Delivery: " + STYLES[style] + ".",
     "Emotion: " + EMOTIONS[emotion] + ".",
-    "Use clear pronunciation and natural pauses.",
-    "Only speak the transcript after the label TRANSCRIPT. Do not speak the label.",
-    "TRANSCRIPT:",
-    text
+    "Use clear pronunciation and natural pauses."
   ].join("\n");
 
   let lastStatus = 502;
@@ -96,7 +96,8 @@ export default async function handler(req, res) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          contents: [{ role: "user", parts: [{ text: speechPrompt }] }],
+          systemInstruction: { parts: [{ text: speechGuidance }] },
+          contents: [{ role: "user", parts: [{ text }] }],
           generationConfig: {
             responseModalities: ["AUDIO"],
             speechConfig: { voiceConfig: { voice: voice } }
