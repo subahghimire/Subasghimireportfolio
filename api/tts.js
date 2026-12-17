@@ -1,34 +1,32 @@
 async function sendFreeGoogleTranslateAudio(res, text, language, requestId) {
-  // Google Translate's public web TTS endpoint (used by the open-source gTTS
-  // project). This is an undocumented fallback, not a guaranteed SLA service.
-  // It requires no API key and speaks only the supplied script.
+  // Uses the same no-key Google Translate web TTS RPC as the open-source
+  // gTTS project. This endpoint is unofficial and may be throttled/changed.
   const chunks = [];
   const chars = Array.from(text);
-  for (let i = 0; i < chars.length; i += 180) chunks.push(chars.slice(i, i + 180).join(""));
+  for (let i = 0; i < chars.length; i += 100) chunks.push(chars.slice(i, i + 100).join(""));
   const audioParts = [];
   try {
-    for (let i = 0; i < chunks.length; i += 4) {
-      const batch = chunks.slice(i, i + 4);
-      const results = await Promise.all(batch.map(async chunk => {
-        const params = new URLSearchParams({
-          ie: "UTF-8", q: chunk, tl: language, client: "tw-ob", ttsspeed: "1"
-        });
-        const response = await fetch("https://translate.google.com/translate_tts?" + params.toString(), {
-          headers: {
-            "User-Agent": "Mozilla/5.0 (compatible; SubasNewsVoice/1.0)",
-            "Referer": "https://translate.google.com/"
-          },
-          signal: AbortSignal.timeout(18000)
-        });
-        if (!response.ok) throw new Error("Google Translate TTS HTTP " + response.status);
-        const bytes = Buffer.from(await response.arrayBuffer());
-        if (bytes.length < 100) throw new Error("Google Translate TTS returned empty audio");
-        const header = bytes.subarray(0, 3).toString("ascii");
-        const hasMpegFrame = bytes.length > 2 && bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0;
-        if (header !== "ID3" && !hasMpegFrame) throw new Error("Google Translate TTS returned a non-MP3 response");
-        return bytes;
-      }));
-      audioParts.push(...results);
+    // Keep requests sequential, as gTTS does, to reduce upstream throttling.
+    for (const chunk of chunks) {
+      const rpc = [[["jQ1olc", JSON.stringify([chunk, language, null, "null"]), null, "generic"]]];
+      const form = new URLSearchParams({ "f.req": JSON.stringify(rpc) });
+      const response = await fetch("https://translate.google.com/_/TranslateWebserverUi/data/batchexecute", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=utf-8",
+          "Referer": "https://translate.google.com/",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
+        },
+        body: form.toString(),
+        signal: AbortSignal.timeout(18000)
+      });
+      if (!response.ok) throw new Error("Google Translate TTS HTTP " + response.status);
+      const raw = await response.text();
+      const match = raw.match(/jQ1olc","\[\\"([A-Za-z0-9+/=]+)\\"\]/);
+      if (!match?.[1]) throw new Error("Google Translate TTS returned no audio payload");
+      const bytes = Buffer.from(match[1], "base64");
+      if (bytes.length < 40) throw new Error("Google Translate TTS returned empty audio");
+      audioParts.push(bytes);
     }
     const mp3 = Buffer.concat(audioParts);
     if (mp3.length < 100) throw new Error("Fallback audio is empty");
@@ -47,7 +45,7 @@ async function sendFreeGoogleTranslateAudio(res, text, language, requestId) {
       errorName: error?.name || "Error", message: String(error?.message || "").slice(0, 180)
     });
     return res.status(503).json({
-      error: "निःशुल्क वैकल्पिक TTS सेवा अहिले उपलब्ध भएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।",
+      error: "निःशुल्क TTS सेवा अहिले उपलब्ध भएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।",
       code: "FREE_TTS_TEMPORARILY_UNAVAILABLE", requestId
     });
   }
