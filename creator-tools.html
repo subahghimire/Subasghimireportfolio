@@ -50,6 +50,7 @@ const voiceStatus=document.getElementById("voiceStatus"),voiceText=document.getE
  downloadVoice.hidden=true;audio.pause();audio.removeAttribute("src");audio.load();
  if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=""}
  setVoiceStatus("Gemini AI "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language]||"नेपाली")+" voice तयार गर्दैछ…");
+ let usingFreeFallback=false;
  try{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
   const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName:document.getElementById("aiVoice").value,emotion:document.getElementById("voiceEmotion").value}),signal:AbortSignal.timeout(55000)});
