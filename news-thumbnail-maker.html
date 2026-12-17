@@ -94,6 +94,22 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:20px 0 28px;c
 #canvaToolPanel .template-card-art.layout-9:before{inset:0 8% 25%;clip-path:polygon(0 0,100% 0,72% 100%,0 78%);transform:none}
 #canvaToolPanel .template-card-art.layout-10:before{inset:14% 58% 30% 8%;border-radius:50%;transform:none}
 #canvaToolPanel .template-card-art.layout-11:before{inset:10% 8% 10% 8%;border-width:1px 0 3px;transform:none}
+/* Final responsive workflow fixes: one obvious Gallery action and usable mobile editor. */
+#canvaToolPanel .tool-upload-picker{user-select:none;-webkit-user-select:none}
+#canvaToolPanel .tool-media-input{display:block!important;visibility:visible!important;pointer-events:auto!important}
+@media(max-width:900px){
+ .workspace{display:grid!important;grid-template-columns:1fr!important;min-height:0!important}
+ #newCanvaRail{grid-column:1!important;grid-row:1!important;position:sticky;top:0;z-index:8;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;height:auto;min-height:0;overflow:visible;padding:5px;background:#fff;border-bottom:1px solid #dce3eb}
+ #newCanvaRail button{min-width:0;width:auto;min-height:54px;padding:5px 2px;flex-direction:column;justify-content:center;gap:2px}
+ #newCanvaRail button b{font-size:9px}
+ #newCanvaRail button small{font-size:8px}
+ #canvaToolPanel{grid-column:1!important;grid-row:2!important;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;border-right:0;border-bottom:1px solid #dce3eb}
+ .preview-panel{grid-column:1!important;grid-row:3!important;min-width:0}
+ .canvas-shell{width:100%;max-width:min(100%,620px);margin-inline:auto}
+ .canva-topbar{flex-wrap:wrap;gap:8px}
+ .top-actions{display:flex;flex-wrap:wrap;gap:6px}
+ .top-actions button{min-height:42px}
+}
 /* Premium Photo Studio refinement — UI only; canvas artwork and its single black gradient stay untouched. */
 .studio{padding-top:34px}
 .intro{position:relative;isolation:isolate;padding:24px 26px 25px;border:1px solid #354a63;border-radius:18px;background:radial-gradient(ellipse at 92% 0%,rgba(70,151,214,.18),transparent 48%),linear-gradient(125deg,rgba(20,34,51,.96),rgba(9,15,24,.96));box-shadow:0 22px 55px rgba(0,0,0,.24)}
@@ -1300,7 +1316,7 @@ $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headline
 
 $('year').textContent=new Date().getFullYear();
 
-document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');const picker=document.getElementById('toolMediaFile');if(picker){picker.click()}else{document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})}});
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
 document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
 document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1344,7 +1360,7 @@ function showTool(name){
  if(name==='design')html='<div class="tool-section template-browser"><h4>आफ्नो डिजाइन छान्नुहोस्</h4><label class="template-search-wrap"><span>⌕</span><input id="templateSearch" type="search" placeholder="Search templates — breaking, politics, world..."></label><div class="template-categories" id="templateCategories" aria-label="Template categories"></div><div class="template-result-count" id="templateResultCount">14 templates</div><div class="template-browser-grid" id="templateBrowserGrid"></div></div><div class="tool-section"><h4>Canvas size</h4><select id="toolFormat"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="landscape">Landscape · 1200 × 628</option></select><div class="tool-grid">'+btn('resetDesign','Reset design')+'</div></div>';
  if(name==='elements')html='<div class="tool-section"><h4>Shapes</h4><div class="tool-grid">'+btn('addRect','Rectangle')+btn('addCircle','Circle')+btn('addLine','Line')+btn('addStar','Star sticker')+'</div></div><div class="tool-section"><h4>Shape colour</h4>'+color('elementColor','Fill colour','#ed2638')+range('elementSize','Size',20,500,160)+'</div><p class="tool-note">Add an element, then select it in Layers to change its opacity or remove it.</p>';
  if(name==='text')html='<div class="tool-section"><h4>मुख्य समाचार शीर्षक</h4><label>Headline<textarea id="toolHeadline"></textarea></label>'+color('toolHeadlineColor','Headline colour','#ffffff')+range('toolHeadlineSize','Headline size',28,120,76)+'<div class="tool-grid"><select id="toolHeadlineFont"><option value="\'Noto Sans Devanagari\',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select><select id="toolHeadlineAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><label>Highlight words<input id="toolHighlight" placeholder="सरकार, संसद"></label>'+color('toolAccent','Highlight colour','#ed2638')+'</div><div class="tool-section"><h4>Add separate text layer</h4>'+field('newTextValue','Your text','Add a headline')+btn('addText','Add text to canvas',true)+'</div><div class="tool-section"><h4>Text styling</h4>'+color('newTextColor','Text colour','#ffffff')+range('newTextSize','Font size',20,180,72)+'<select id="newTextFont"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Impact">Impact</option><option value="sans-serif">Sans Serif</option></select></div>';
- if(name==='uploads')html='<div class="tool-section photo-step"><h4>फोटो राख्नुहोस्</h4><p class="tool-note">मोबाइल ग्यालरीबाट JPG, PNG वा WEBP फोटो छान्नुहोस्। फोटो छानेपछि preview तुरुन्तै क्यानभासमा देखिन्छ।</p><label class="tool-upload-picker" for="toolMediaFile"><span>＋ फोटो छान्नुहोस्</span><small>JPG · PNG · WEBP · २० MB सम्म</small></label><input id="toolMediaFile" class="tool-media-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.avif">'+btn('pasteMedia','Paste फोटो')+btn('removePhotoStep','फोटो हटाउनुहोस्')+'<p class="tool-upload-status" id="toolUploadStatus" aria-live="polite">अहिलेसम्म फोटो छानिएको छैन।</p></div>';
+ if(name==='uploads')html='<div class="tool-section photo-step"><h4>फोटो राख्नुहोस्</h4><p class="tool-note">मोबाइल ग्यालरीबाट JPG, PNG वा WEBP फोटो छान्नुहोस्। फोटो छानेपछि preview तुरुन्तै क्यानभासमा देखिन्छ।</p><label class="tool-upload-picker" for="toolMediaFile"><span>＋ फोटो छान्नुहोस्</span><small>JPG · PNG · WEBP · २० MB सम्म</small></label><input id="toolMediaFile" class="tool-media-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif">'+btn('pasteMedia','Paste फोटो')+btn('removePhotoStep','फोटो हटाउनुहोस्')+'<p class="tool-upload-status" id="toolUploadStatus" aria-live="polite">अहिलेसम्म फोटो छानिएको छैन।</p></div>';
  if(name==='background')html='<div class="tool-section"><h4>Canvas background</h4>'+color('backgroundColor','Background colour',backgroundColor)+btn('applyBackground','Apply background',true)+'</div><p class="tool-note">This colour appears behind your photo and design elements.</p>';
  if(name==='draw')html='<div class="tool-section"><h4>Freehand drawing</h4><p class="tool-note">Choose a colour and brush size, then draw directly on the canvas.</p>'+color('drawColor','Brush colour',drawColor)+range('drawWidth','Brush size',1,50,drawWidth)+btn('toggleDraw','Enable drawing',true)+btn('clearDraw','Clear drawings')+'</div>';
  if(name==='layers')html='<div class="tool-section"><h4>Design layers</h4><div id="layerList"></div><div class="tool-grid">'+btn('addGradientLayer','Add black gradient')+btn('layerUp','Move up')+btn('layerDown','Move down')+btn('deleteLayer','Delete layer')+'</div></div><p class="tool-note">Select a layer to edit its position and transparency. Top layers render above lower layers.</p>';
@@ -1574,7 +1590,13 @@ if(snapHome&&snapTop&&snapWorkspace){
  back.addEventListener('click',()=>{snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
  snapTop.querySelector('.doc-title')?.parentElement?.append(back);
 }
-showTool('design');draw();saveHistory();
+// Bind the visible editor navigation; the old rail was rendered but had no click handler.
+document.getElementById('newCanvaRail')?.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-tool]');
+ if(!button)return;
+ showTool(button.dataset.tool);
+});
+showTool('uploads');draw();saveHistory();
 
 })();
 </script>
