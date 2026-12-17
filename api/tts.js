@@ -1,55 +1,3 @@
-async function sendFreeEdgeTtsAudio(res, text, language, selectedVoice, requestId) {
-  // Microsoft Edge's online neural TTS is a no-key fallback. It is an
-  // unofficial consumer endpoint and may be rate-limited or changed upstream.
-  const femaleVoices = new Set(["Kore", "Aoede", "Zephyr", "Kanchi"]);
-  const gender = femaleVoices.has(selectedVoice) ? "female" : "male";
-  const profiles = {
-    ne: { lang: "ne-NP", female: "ne-NP-HemkalaNeural", male: "ne-NP-SagarNeural" },
-    hi: { lang: "hi-IN", female: "hi-IN-SwaraNeural", male: "hi-IN-MadhurNeural" },
-    en: { lang: "en-US", female: "en-US-AriaNeural", male: "en-US-GuyNeural" }
-  };
-  const profile = profiles[language];
-  if (!profile) return res.status(400).json({ error: "यो भाषा backup TTS मा उपलब्ध छैन।", code: "EDGE_TTS_LANGUAGE_UNSUPPORTED", requestId });
-  try {
-    const { EdgeTTS } = await import("node-edge-tts");
-    const tts = new EdgeTTS({
-      voice: profile[gender],
-      lang: profile.lang,
-      outputFormat: "audio-24khz-96kbitrate-mono-mp3",
-      timeout: 45000
-    });
-    const parts = [];
-    for await (const chunk of tts.streamAudio(text)) {
-      if (Buffer.isBuffer(chunk) && chunk.length) parts.push(chunk);
-    }
-    const mp3 = Buffer.concat(parts);
-    const hasId3 = mp3.length >= 3 && mp3.toString("ascii", 0, 3) === "ID3";
-    const hasMpegFrame = mp3.length >= 2 && mp3[0] === 0xff && (mp3[1] & 0xe0) === 0xe0;
-    if (mp3.length < 100 || (!hasId3 && !hasMpegFrame)) throw new Error("Edge TTS returned an invalid MP3 payload");
-    console.info("[tts] Free Edge TTS fallback generated", {
-      requestId, provider: "microsoft-edge-tts", bytes: mp3.length,
-      language, voice: profile[gender], gender
-    });
-    res.setHeader("Content-Type", "audio/mpeg");
-    res.setHeader("Content-Length", String(mp3.length));
-    res.setHeader("Cache-Control", "no-store, no-transform");
-    res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.mp3"');
-    res.setHeader("X-TTS-Provider", "free-fallback");
-    return res.status(200).send(mp3);
-  } catch (error) {
-    console.error("[tts] Free Edge TTS fallback failed", {
-      requestId, provider: "microsoft-edge-tts",
-      errorName: error?.name || "Error",
-      message: String(error?.message || "unknown").slice(0, 220),
-      language, gender
-    });
-    return res.status(503).json({
-      error: "Gemini quota सकियो र निःशुल्क backup TTS पनि अहिले उपलब्ध भएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।",
-      code: "FREE_TTS_TEMPORARILY_UNAVAILABLE", requestId
-    });
-  }
-}
-
 export default async function handler(req, res) {
   const origin = req.headers.origin || "";
   const allowedOrigins = [
@@ -85,11 +33,9 @@ export default async function handler(req, res) {
     const style = typeof body?.style === "string" ? body.style : "bulletin";
     const languages = ["ne", "hi", "en"];
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
-    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr", "Kanchi"];
+    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
     const selectedVoice = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
-    // Kanchi is a named youthful Nepali female preset built on Gemini Zephyr.
-    // Gemini currently exposes only its prebuilt voice IDs, not a separate Kanchi ID.
-    const voiceName = selectedVoice === "Kanchi" ? "Zephyr" : selectedVoice;
+    const voiceName = selectedVoice;
     const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
@@ -127,12 +73,12 @@ export default async function handler(req, res) {
       calm: "calm and soothing",
       serious: "serious and authoritative"
     };
-    const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
+    const voiceCharacter = "Use the exact selected Gemini prebuilt voice; do not substitute another voice. Speak with clear pronunciation";
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
-    // Free no-key fallback keeps basic script-to-audio working when Gemini
-    // keys are absent or the Free Tier quota is exhausted.
-    if (!apiKeys.length) return await sendFreeEdgeTtsAudio(res, spokenScript, language, selectedVoice, requestId);
+    // Never substitute a different provider or voice. The selected Gemini voice
+    // is the only permitted source for generated audio.
+    if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। छानेको voice बाट audio बनाउन सकिएन।", code: "GEMINI_API_KEY_MISSING", requestId });
 
     let data = null;
     let lastStatus = 502;
@@ -189,10 +135,7 @@ export default async function handler(req, res) {
       const shouldTryBackup = index < apiKeys.length - 1 &&
         (response.status !== 400 || keyFailure) &&
         response.status !== 413;
-      if (response.status === 429) {
-        if (index < apiKeys.length - 1) continue;
-        return await sendFreeEdgeTtsAudio(res, spokenScript, language, selectedVoice, requestId);
-      }
+      if (response.status === 429 && index < apiKeys.length - 1) continue;
       if (shouldTryBackup) continue;
       const lowerMessage = String(lastMessage).toLowerCase();
       const code = lastStatus === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT"
