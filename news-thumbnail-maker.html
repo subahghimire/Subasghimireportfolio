@@ -1183,7 +1183,7 @@ function draw(){
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=video?'Video ready · '+(video.videoWidth||0)+' × '+(video.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'Video वा photo upload गर्नुहोस्';
 }
 function clearMedia(){if(photoUrl)URL.revokeObjectURL(photoUrl);if(videoUrl)URL.revokeObjectURL(videoUrl);if(video){video.pause();video.removeAttribute('src');video.load()}photo=null;video=null;photoUrl='';videoUrl='';offsetX=offsetY=0;draw()}
-function loadImage(file){if(!file||!file.type.startsWith('image/')){status('Photo file छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{photoUrl=url;photo=img;$('zoom').value=100;draw();status('फोटो तयार भयो। चयन गरेको Template मा राखियो।')};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।')};img.src=url}
+function loadImage(file){if(!file||!file.type.startsWith('image/')){status('Photo file छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image();const uploadStatus=$('toolUploadStatus');if(uploadStatus)uploadStatus.textContent='फोटो खोलिँदैछ…';img.onload=()=>{photoUrl=url;photo=img;$('zoom').value=100;draw();status('फोटो तयार भयो। चयन गरेको Template मा राखियो।');if(uploadStatus)uploadStatus.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px'};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।');if(uploadStatus)uploadStatus.textContent='फोटो खुल्न सकेन। JPG वा PNG प्रयास गर्नुहोस्।'};img.src=url}
 let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
 function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Video file छान्नुहोस्।');return}if(file.size>200*1024*1024){status('२०० MB भन्दा सानो भिडियो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url;v.addEventListener('loadedmetadata',()=>{videoUrl=url;video=v;$('zoom').value=100;draw();status('भिडियो Template मा राखियो। Preview कम frame-rate मा चल्छ ताकि मोबाइलमा lag कम होस्।');v.play().then(()=>requestAnimationFrame(renderVideoFrame)).catch(()=>status('Preview चलाउन Play थिच्नुहोस्; download का लागि फेरि प्रयास गर्नुहोस्।'))},{once:true});v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('ended',draw);v.addEventListener('error',()=>{URL.revokeObjectURL(url);status('भिडियो खुल्न सकेन। MP4 वा WebM प्रयास गर्नुहोस्।')},{once:true})}
@@ -1439,16 +1439,7 @@ function showTool(name){
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){
  const picker=$('toolMediaFile');
- picker?.addEventListener('change',e=>{
-  const file=e.target.files&&e.target.files[0];if(!file)return;
-  const info=$('toolUploadStatus');if(info)info.textContent='फोटो खोलिँदैछ…';
-  loadImage(file);
-  // loadImage reports its result in the main status line; mirror it in the visible upload panel.
-  const img=new Image(),url=URL.createObjectURL(file);
-  img.onload=()=>{URL.revokeObjectURL(url);if(info)info.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px';};
-  img.onerror=()=>{URL.revokeObjectURL(url);if(info)info.textContent='फोटो खुल्न सकेन। JPG वा PNG प्रयास गर्नुहोस्।';};
-  img.src=url;
- });
+ picker?.addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(file)loadImage(file)});
  on('pasteMedia',()=>$('pastePhoto').click());
  on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
