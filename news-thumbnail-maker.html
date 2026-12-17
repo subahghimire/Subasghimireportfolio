@@ -1281,8 +1281,8 @@ function updateTemplatePhotoPreviews(){
   }
  });
 }
- // Upload input is bound once inside showTool('uploads'). A second delegated
- // listener would load the same file twice and revoke the first Blob URL.
+ // The upload input is recreated by showTool(), so its change event is
+ // handled once by the permanent delegated listener on the tool panel.
 function loadImage(file){const ext=String(file&&file.name||'').toLowerCase().split('.').pop();const supported=['jpg','jpeg','png','webp','gif','avif','heic','heif'];if(!file||(!(String(file.type||'').startsWith('image/'))&&!supported.includes(ext))){status('Gallery बाट JPG, PNG वा WEBP फोटो छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image(),uploadStatus=$('toolUploadStatus');if(uploadStatus)uploadStatus.textContent='फोटो खोलिँदैछ…';img.decoding='async';img.onload=()=>{if(!img.naturalWidth||!img.naturalHeight){URL.revokeObjectURL(url);status('फोटोको आकार पढ्न सकिएन। अर्को फोटो प्रयास गर्नुहोस्।');return}photoUrl=url;photo=img;video=null;videoUrl='';$('zoom').value=100;offsetX=0;offsetY=0;updateTemplatePhotoPreviews();draw();requestAnimationFrame(()=>draw());status('फोटो तयार भयो। क्यानभासमा देखिनुपर्छ।');if(uploadStatus)uploadStatus.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px'};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो decode हुन सकेन। JPG वा PNG प्रयोग गर्नुहोस्।');if(uploadStatus)uploadStatus.textContent='फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।'};img.src=url}
 let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
@@ -1582,18 +1582,6 @@ function showTool(name){
  if(name==='elements'){on('addRect',()=>addObject({type:'rect',x:dims()[0]*.35,y:dims()[1]*.4,w:Number(val('elementSize')),h:Number(val('elementSize'))*.55,color:val('elementColor')}));on('addCircle',()=>addObject({type:'circle',x:dims()[0]*.5,y:dims()[1]*.5,r:Number(val('elementSize'))/2,color:val('elementColor')}));on('addLine',()=>addObject({type:'line',x:dims()[0]*.25,y:dims()[1]*.5,x2:dims()[0]*.75,y2:dims()[1]*.5,w:Math.max(4,Number(val('elementSize'))/25),color:val('elementColor')}));on('addStar',()=>addObject({type:'sticker',text:'★',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('elementSize')),color:val('elementColor')}));}
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){
- const picker=$('toolMediaFile');
- // The visible mobile Gallery input is recreated whenever the Uploads tool opens.
- // Bind its change event here so the selected file reaches the canvas renderer.
- if(picker){
-  picker.addEventListener('change',()=>{
-   const file=picker.files&&picker.files[0];
-   if(!file)return;
-   loadImage(file);
-   // Clear after reading so selecting the same image again fires change next time.
-   picker.value='';
-  });
- }
  on('pasteMedia',()=>$('pastePhoto').click());
  on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
@@ -1628,11 +1616,13 @@ document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener(
  // delegated change listener survives every panel re-render.
 toolPanel.addEventListener('change',e=>{
  const picker=e.target;
- if(!picker||picker.id!=='toolMediaFile')return;
+ if(!(picker instanceof HTMLInputElement)||picker.id!=='toolMediaFile')return;
  const chosen=picker.files&&picker.files[0];
- if(chosen)loadImage(chosen);
+ if(!chosen)return;
+ // Capture phase runs before the input's target handlers and survives panel re-renders.
  picker.value='';
-});
+ loadImage(chosen);
+},true);
 
 /* Background and filter values are applied by the original raster renderer. */
 canvas.addEventListener('pointerdown',e=>{
