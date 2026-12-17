@@ -815,6 +815,71 @@ body{min-width:320px;overflow-x:hidden}
   <div class="snap-category-row" id="snapTemplateCategories"></div>
   <div class="snap-template-grid" id="snapTemplateGrid"></div>
 </section>
+
+<section class="ytg-wrap" id="youtubeGenerator">
+ <div class="ytg-head"><div><span class="ytg-kicker">NEW · CINEMATIC 16:9</span><h2>YouTube Thumbnail Generator</h2><p>Upload your photo, add a short headline and create a cinematic 1280 × 720 thumbnail.</p></div><span class="ytg-tag">LOCAL · FREE</span></div>
+ <div class="ytg-layout">
+  <div class="ytg-preview"><canvas id="ytgCanvas" width="1280" height="720" aria-label="YouTube thumbnail preview"></canvas><div class="ytg-preview-foot"><span>1280 × 720 · 16:9</span><span id="ytgStatus" role="status">Upload a photo to begin.</span></div></div>
+  <div class="ytg-controls">
+   <label class="ytg-label">YOUR PHOTO<input id="ytgPhoto" type="file" accept="image/*"></label>
+   <label class="ytg-label">VIDEO TOPIC<input id="ytgTopic" type="text" maxlength="100" placeholder="e.g. Nepal breaking news"></label>
+   <label class="ytg-label">HEADLINE · 3–4 WORDS<input id="ytgHeadline" type="text" maxlength="60" placeholder="यहाँ मुख्य शीर्षक लेख्नुहोस्"></label>
+   <label class="ytg-label">PHOTO EXPRESSION<select id="ytgExpression"><option value="serious">Serious</option><option value="shocked">Shocked</option><option value="excited">Excited</option></select></label>
+   <p class="ytg-note">Face preservation: the uploaded photo is composited without AI face alteration. Choose a photo that already has your desired expression. Topic is used to select a subtle supporting visual; it is not printed on the thumbnail.</p>
+   <button class="ytg-generate" id="ytgGenerate" type="button">GENERATE THUMBNAIL</button>
+   <button class="ytg-download" id="ytgDownload" type="button" disabled>DOWNLOAD 1280 × 720 PNG</button>
+  </div>
+ </div>
+</section>
+<style>
+.ytg-wrap{width:min(1480px,calc(100% - 36px));margin:0 auto 26px;padding:22px;border:1px solid #354a63;border-radius:18px;background:linear-gradient(145deg,#142235,#09111c);box-shadow:0 20px 55px #0008}
+.ytg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.ytg-kicker{font:800 10px ui-monospace,monospace;letter-spacing:.16em;color:#86d2f7}.ytg-head h2{margin:7px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}.ytg-head p{margin:0;color:#aebed0;font-size:13px}.ytg-tag{padding:8px 11px;border:1px solid #46647f;border-radius:30px;color:#b9e5fb;font:800 10px ui-monospace,monospace;white-space:nowrap}
+.ytg-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:18px;align-items:start}.ytg-preview{min-width:0;padding:10px;border:1px solid #40566f;border-radius:13px;background:#050a10}.ytg-preview canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#101b2b}.ytg-preview-foot{display:flex;justify-content:space-between;gap:10px;padding:9px 2px 0;color:#a7b9cc;font:10px ui-monospace,monospace}.ytg-controls{display:grid;gap:11px}.ytg-label{display:grid;gap:6px;color:#dbe8f4;font:800 10px ui-monospace,monospace;letter-spacing:.06em}.ytg-label input,.ytg-label select{width:100%;min-width:0;min-height:43px;padding:10px;border:1px solid #40566f;border-radius:8px;background:#08111c;color:#fff;font:14px Arial,sans-serif}.ytg-label input[type=file]{font-size:11px}.ytg-note{margin:0;color:#9fb2c7;font-size:11px;line-height:1.55}.ytg-generate,.ytg-download{min-height:46px;border:1px solid #f16a43;border-radius:9px;background:linear-gradient(110deg,#e84a32,#f39b3d);color:#fff;font-weight:900;letter-spacing:.04em;cursor:pointer}.ytg-download{border-color:#4b6a84;background:#172b40}.ytg-download:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:800px){.ytg-wrap{width:calc(100% - 24px);padding:14px}.ytg-layout{grid-template-columns:1fr}.ytg-controls{grid-template-columns:1fr 1fr}.ytg-note,.ytg-generate,.ytg-download{grid-column:1/-1}.ytg-head{align-items:flex-start}.ytg-preview-foot{font-size:9px}}
+@media(max-width:480px){.ytg-controls{grid-template-columns:1fr}.ytg-label,.ytg-note,.ytg-generate,.ytg-download{grid-column:1}.ytg-head{flex-direction:column}.ytg-preview-foot{flex-direction:column}}
+</style>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), canvas=$('ytgCanvas'),ctx=canvas.getContext('2d');
+let uploaded=null,ready=false;
+const setStatus=s=>{$('ytgStatus').textContent=s};
+function cover(img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
+function draw(){
+ const W=1280,H=720,topic=$('ytgTopic').value.toLowerCase(),headline=$('ytgHeadline').value.trim();
+ ctx.clearRect(0,0,W,H);
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#07182a');bg.addColorStop(.52,'#183b56');bg.addColorStop(1,'#080d16');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ if(uploaded){ctx.save();ctx.filter='blur(24px) brightness(.38) saturate(1.2)';cover(uploaded,0,0,W,H);ctx.restore()}
+ const shade=ctx.createLinearGradient(0,0,W,0);shade.addColorStop(0,'rgba(3,9,17,.96)');shade.addColorStop(.47,'rgba(5,14,24,.72)');shade.addColorStop(.7,'rgba(5,12,20,.12)');shade.addColorStop(1,'rgba(3,8,14,.18)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ // Topic-linked supporting visual, kept behind the portrait.
+ ctx.save();ctx.globalAlpha=.22;ctx.translate(790,340);ctx.strokeStyle=topic.match(/war|army|military|soldier|सैनिक|युद्ध/)?'#ff9b55':topic.match(/earthquake|भूकम्प|disaster|बाढी/)?'#ffb15d':topic.match(/election|राजनीति|government|parliament/)?'#77c9ff':'#8fcdf2';ctx.lineWidth=10;
+ if(topic.match(/war|army|military|soldier|सैनिक|युद्ध/)){ctx.beginPath();ctx.arc(0,0,115,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(-150,0);ctx.lineTo(150,0);ctx.moveTo(0,-150);ctx.lineTo(0,150);ctx.stroke()}
+ else if(topic.match(/earthquake|भूकम्प|disaster|बाढी/)){ctx.beginPath();ctx.moveTo(-130,90);ctx.lineTo(-55,-75);ctx.lineTo(5,20);ctx.lineTo(75,-110);ctx.lineTo(145,90);ctx.stroke()}
+ else if(topic.match(/election|राजनीति|government|parliament/)){ctx.beginPath();ctx.moveTo(-130,65);ctx.lineTo(0,-90);ctx.lineTo(130,65);ctx.moveTo(-100,65);ctx.lineTo(-100,125);ctx.moveTo(-35,65);ctx.lineTo(-35,125);ctx.moveTo(35,65);ctx.lineTo(35,125);ctx.moveTo(100,65);ctx.lineTo(100,125);ctx.moveTo(-145,130);ctx.lineTo(145,130);ctx.stroke()}
+ else{ctx.beginPath();ctx.arc(0,0,115,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(0,0,80,0,Math.PI*2);ctx.stroke();ctx.moveTo(-150,0);ctx.lineTo(150,0);ctx.moveTo(0,-150);ctx.lineTo(0,150);ctx.stroke()}
+ ctx.restore();
+ // Portrait on the right, retaining the source pixels and aspect-cropped chest-up framing.
+ if(uploaded){ctx.save();ctx.shadowColor='#ff9a50';ctx.shadowBlur=36;cover(uploaded,790,42,490,678);ctx.restore();const edge=ctx.createLinearGradient(740,0,900,0);edge.addColorStop(0,'rgba(5,12,20,1)');edge.addColorStop(1,'rgba(5,12,20,0)');ctx.fillStyle=edge;ctx.fillRect(730,0,190,H)}
+ // Cinematic rim accents.
+ ctx.fillStyle='#269bd4';ctx.fillRect(0,0,12,H);ctx.fillStyle='#ff8c45';ctx.fillRect(1268,0,12,H);
+ // Headline: exactly the user's supplied text, no extra labels.
+ const words=headline.split(/\s+/).filter(Boolean).slice(0,4),lines=[];
+ if(words.length){let line='';for(const word of words){const next=line?line+' '+word:word;ctx.font='900 94px Impact,Arial Narrow,sans-serif';if(ctx.measureText(next).width>690&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line)}
+ const maxLines=lines.slice(0,2),fontSize=maxLines.length>1?94:112;
+ ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+ const total=maxLines.length*fontSize*1.04,startY=360-total/2;
+ maxLines.forEach((line,i)=>{const y=startY+i*fontSize*1.04;const parts=line.split(' ');let x=54;ctx.font='900 '+fontSize+'px Impact,Arial Narrow,sans-serif';for(let j=0;j<parts.length;j++){const word=parts[j],highlight=j===parts.length-1;ctx.font='900 '+fontSize+'px Impact,Arial Narrow,sans-serif';ctx.lineWidth=17;ctx.strokeStyle='#03070d';ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.shadowOffsetY=7;ctx.strokeText(word,x,y);ctx.fillStyle=highlight?'#ffd447':'#ffffff';ctx.fillText(word,x,y);x+=ctx.measureText(word+' ').width+3}});
+ // Empty safe zone at lower right for video duration overlay.
+ ctx.clearRect(1110,650,155,48);
+ ready=!!uploaded&&!!headline;$('ytgDownload').disabled=!ready;
+}
+$('ytgPhoto').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){setStatus('Please choose an image file.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{uploaded=img;URL.revokeObjectURL(url);setStatus('Photo loaded. Add a headline and generate.');draw()};img.onerror=()=>{URL.revokeObjectURL(url);setStatus('Could not read this photo. Try another image.')} ;img.src=url});
+['ytgTopic','ytgHeadline','ytgExpression'].forEach(id=>$(id).addEventListener('input',draw));
+$('ytgGenerate').addEventListener('click',()=>{const count=$('ytgHeadline').value.trim().split(/\s+/).filter(Boolean).length;if(!uploaded){setStatus('Upload your photo first.');return}if(count<3||count>4){setStatus('Headline must contain 3–4 words.');return}draw();setStatus('Thumbnail generated. Review the preview and download.');});
+$('ytgDownload').addEventListener('click',()=>{if(!ready)return;canvas.toBlob(blob=>{if(!blob){setStatus('PNG export failed.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='youtube-thumbnail-1280x720.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus('PNG download started.')},'image/png')});
+draw();
+})();
+</script>
+
 <main class="studio">
 <div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">नयाँ डिजाइन · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
 <div class="workspace">
