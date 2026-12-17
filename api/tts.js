@@ -34,7 +34,10 @@ export default async function handler(req, res) {
     const languages = ["ne", "hi", "en"];
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
     const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
-    const selectedVoice = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
+    if (typeof body?.voiceName !== "string" || !voices.includes(body.voiceName)) {
+      return res.status(400).json({ error: "कृपया उपलब्ध Gemini voice मध्येबाट एउटा छान्नुहोस्।", code: "GEMINI_VOICE_INVALID", requestId });
+    }
+    const selectedVoice = body.voiceName;
     const voiceName = selectedVoice;
     const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
