@@ -97,12 +97,20 @@ def main():
 
         # Thumbnail Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
+        page.on("pageerror", lambda err: print("Thumbnail Studio page error:", err))
+        page.on("console", lambda msg: print("Thumbnail Studio console error:", msg.text) if msg.type == "error" else None)
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
         open_studio_editor(page)
         page.locator('#newCanvaRail [data-tool="uploads"]').click()
         upload = page.locator("#toolMediaFile")
         expect(upload).to_be_visible(timeout=5000)
+        page.evaluate("""() => window.addEventListener('change', e => {
+            if (e.target && e.target.id === 'toolMediaFile') {
+                console.log('UPLOAD_CHANGE_DEBUG', e.target.files.length, e.target instanceof HTMLInputElement);
+            }
+        }, true)""")
         upload.set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        print("UPLOAD_STATE_DEBUG:", upload.evaluate("(el) => ({files:el.files.length,id:el.id,type:el.type})"), page.locator("#toolUploadStatus").inner_text())
         expect(page.locator("#toolUploadStatus")).to_contain_text("✓ फोटो तयार भयो", timeout=5000)
         expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
