@@ -1611,7 +1611,9 @@ if(snapHome&&snapTop&&snapWorkspace){
   });
  };
  snapSearch.addEventListener('input',paintSnap);paintSnap();
- snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;
+ // Open the editor directly: users should see the photo upload control and live canvas immediately.
+ snapHome.hidden=true;snapTop.hidden=false;snapWorkspace.hidden=false;
+ requestAnimationFrame(()=>{draw();const preview=document.querySelector('.preview-panel');if(preview)preview.setAttribute('aria-label','Live photo preview and PNG download');});
  const back=document.createElement('button');back.type='button';back.className='snap-back-button';back.textContent='← सबै डिजाइन';
  back.addEventListener('click',()=>{snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
  snapTop.querySelector('.doc-title')?.parentElement?.append(back);
