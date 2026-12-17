@@ -908,7 +908,7 @@ body{min-width:320px;overflow-x:hidden}
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('postCanvas'),ctx=canvas.getContext('2d');
 let backgroundColor='#101722',extraFilter='none';
-let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='';
+let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePos=null,drag=null,exportUrl='',imageLoadToken=0;
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
 function status(s){$('status').textContent=s;const visible=$('photoStatus');if(visible)visible.textContent=s}
@@ -1248,27 +1248,66 @@ function draw(){
  }
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=video?'Video ready · '+(video.videoWidth||0)+' × '+(video.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'Video वा photo upload गर्नुहोस्';
 }
-function clearMedia(){if(photoUrl)URL.revokeObjectURL(photoUrl);if(videoUrl)URL.revokeObjectURL(videoUrl);if(video){video.pause();video.removeAttribute('src');video.load()}photo=null;video=null;photoUrl='';videoUrl='';offsetX=offsetY=0;updateTemplatePhotoPreviews();draw()}
+function clearMedia(){imageLoadToken++;if(photoUrl)URL.revokeObjectURL(photoUrl);if(videoUrl)URL.revokeObjectURL(videoUrl);if(video){video.pause();video.removeAttribute('src');video.load()}photo=null;video=null;photoUrl='';videoUrl='';offsetX=offsetY=0;updateTemplatePhotoPreviews();draw()}
+const templateDemoPhotos={
+ Nepal:'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=560&q=75',
+ Politics:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=560&q=75',
+ Breaking:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=560&q=75',
+ Interview:'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=560&q=75',
+ Documentary:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=560&q=75',
+ World:'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=560&q=75',
+ Editorial:'https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=560&q=75',
+ Economy:'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=560&q=75',
+ Business:'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=560&q=75',
+ Sports:'https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=560&q=75',
+ Crime:'https://images.unsplash.com/photo-1453873531674-2151bcd01707?auto=format&fit=crop&w=560&q=75',
+ Technology:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=560&q=75',
+ Weather:'https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=560&q=75',
+ Health:'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=560&q=75',
+ Education:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=560&q=75',
+ Travel:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=560&q=75',
+ Live:'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=560&q=75',
+ Special:'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=560&q=75'
+};
 function updateTemplatePhotoPreviews(){
- const source=photoUrl||'';
+ const uploaded=photoUrl||'';
  const cards=document.querySelectorAll('.snap-template-art,.template-mini,.template-card-art');
  cards.forEach(card=>{
-  if(source){
-   card.style.backgroundImage='linear-gradient(180deg,rgba(5,10,16,.08) 25%,rgba(5,10,16,.88) 100%),url("'+source+'")';
-   card.style.backgroundSize='cover';
-   card.style.backgroundPosition='center 32%';
-   card.classList.add('has-uploaded-photo');
-  }else{
-   card.style.backgroundImage='';
-   card.style.backgroundSize='';
-   card.style.backgroundPosition='';
-   card.classList.remove('has-uploaded-photo');
-  }
+  const category=card.dataset.photoCategory||'Editorial';
+  const source=uploaded||templateDemoPhotos[category]||templateDemoPhotos.Editorial;
+  card.style.backgroundImage='linear-gradient(180deg,rgba(5,10,16,.06) 18%,rgba(5,10,16,.86) 100%),url("'+source+'")';
+  card.style.backgroundSize='cover';
+  card.style.backgroundPosition='center 32%';
+  card.classList.toggle('has-uploaded-photo',!!uploaded);
  });
 }
  // Upload input is bound once inside showTool('uploads'). A second delegated
  // listener would load the same file twice and revoke the first Blob URL.
-function loadImage(file){const ext=String(file&&file.name||'').toLowerCase().split('.').pop();const supported=['jpg','jpeg','png','webp','gif','avif','heic','heif'];if(!file||(!(String(file.type||'').startsWith('image/'))&&!supported.includes(ext))){status('Gallery बाट JPG, PNG वा WEBP फोटो छान्नुहोस्।');return}if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),img=new Image(),uploadStatus=$('toolUploadStatus');if(uploadStatus)uploadStatus.textContent='फोटो खोलिँदैछ…';img.decoding='async';img.onload=()=>{if(!img.naturalWidth||!img.naturalHeight){URL.revokeObjectURL(url);status('फोटोको आकार पढ्न सकिएन। अर्को फोटो प्रयास गर्नुहोस्।');return}photoUrl=url;photo=img;video=null;videoUrl='';$('zoom').value=100;offsetX=0;offsetY=0;updateTemplatePhotoPreviews();draw();requestAnimationFrame(()=>draw());status('फोटो तयार भयो। क्यानभासमा देखिनुपर्छ।');if(uploadStatus)uploadStatus.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px'};img.onerror=()=>{URL.revokeObjectURL(url);status('फोटो decode हुन सकेन। JPG वा PNG प्रयोग गर्नुहोस्।');if(uploadStatus)uploadStatus.textContent='फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।'};img.src=url}
+function loadImage(file){
+ const ext=String(file&&file.name||'').toLowerCase().split('.').pop();
+ const supported=['jpg','jpeg','png','webp','gif','avif','heic','heif'];
+ if(!file||(!(String(file.type||'').startsWith('image/'))&&!supported.includes(ext))){status('Gallery बाट JPG, PNG वा WEBP फोटो छान्नुहोस्।');return}
+ if(file.size>20*1024*1024){status('२० MB भन्दा सानो फोटो छान्नुहोस्।');return}
+ clearMedia();
+ const token=++imageLoadToken,url=URL.createObjectURL(file),img=new Image(),uploadStatus=$('toolUploadStatus');
+ if(uploadStatus)uploadStatus.textContent='फोटो खोलिँदैछ…';
+ img.decoding='async';
+ img.onload=()=>{
+  if(token!==imageLoadToken){URL.revokeObjectURL(url);return}
+  if(!img.naturalWidth||!img.naturalHeight){URL.revokeObjectURL(url);status('फोटोको आकार पढ्न सकिएन। अर्को फोटो प्रयास गर्नुहोस्।');return}
+  photoUrl=url;photo=img;video=null;videoUrl='';$('zoom').value=100;offsetX=0;offsetY=0;
+  updateTemplatePhotoPreviews();draw();
+  requestAnimationFrame(()=>{if(token===imageLoadToken)draw()});
+  status('फोटो तयार भयो। क्यानभासमा देखिनुपर्छ।');
+  if(uploadStatus)uploadStatus.textContent='✓ फोटो तयार भयो · '+img.naturalWidth+' × '+img.naturalHeight+' px';
+ };
+ img.onerror=()=>{
+  if(token!==imageLoadToken)return;
+  URL.revokeObjectURL(url);status('फोटो decode हुन सकेन। JPG वा PNG प्रयोग गर्नुहोस्।');
+  if(uploadStatus)uploadStatus.textContent='फोटो खुल्न सकेन। अर्को फोटो प्रयास गर्नुहोस्।';
+ };
+ img.src=url;
+}
 let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
 function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Video file छान्नुहोस्।');return}if(file.size>200*1024*1024){status('२०० MB भन्दा सानो भिडियो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url;v.addEventListener('loadedmetadata',()=>{videoUrl=url;video=v;$('zoom').value=100;draw();status('भिडियो Template मा राखियो। Preview कम frame-rate मा चल्छ ताकि मोबाइलमा lag कम होस्।');v.play().then(()=>requestAnimationFrame(renderVideoFrame)).catch(()=>status('Preview चलाउन Play थिच्नुहोस्; download का लागि फेरि प्रयास गर्नुहोस्।'))},{once:true});v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('ended',draw);v.addEventListener('error',()=>{URL.revokeObjectURL(url);status('भिडियो खुल्न सकेन। MP4 वा WebM प्रयास गर्नुहोस्।')},{once:true})}
@@ -1570,15 +1609,8 @@ function showTool(name){
  const picker=$('toolMediaFile');
  // The visible mobile Gallery input is recreated whenever the Uploads tool opens.
  // Bind its change event here so the selected file reaches the canvas renderer.
- if(picker){
-  picker.addEventListener('change',()=>{
-   const file=picker.files&&picker.files[0];
-   if(!file)return;
-   loadImage(file);
-   // Clear after reading so selecting the same image again fires change next time.
-   picker.value='';
-  });
- }
+ // The single delegated change listener below handles this recreated picker.
+ // Avoid attaching a second listener here: duplicate loads can race and clear the preview.
  on('pasteMedia',()=>$('pastePhoto').click());
  on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
