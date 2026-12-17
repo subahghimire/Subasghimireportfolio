@@ -67,7 +67,7 @@ export default async function handler(req, res) {
       const responseText = await response.text();
       const line = responseText.split("\n").find(item => item.includes("jQ1olc"));
       const match = line && line.match(/"jQ1olc","((?:\\.|[^"])*)"/);
-      const encodedAudio = match ? JSON.parse(match[1])?.[0] : "";
+      const encodedAudio = match ? JSON.parse(JSON.parse("\\"" + match[1] + "\\""))?.[0] : "";
       if (!encodedAudio) {
         console.error("[free-tts] no audio in upstream response", { requestId, chunk: index + 1 });
         return res.status(502).json({ error: "Free TTS ले audio फर्काएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।", code: "FREE_TTS_NO_AUDIO", requestId });
