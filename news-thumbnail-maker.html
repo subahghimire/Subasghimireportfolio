@@ -822,7 +822,7 @@ let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePo
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
 function status(s){$('status').textContent=s;const visible=$('photoStatus');if(visible)visible.textContent=s}
-function wrapText(text,max,font){ctx.font=font;const words=String(text||'').split(/\s+/),lines=[];let line='';for(const word of words){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>max){lines.push(line);line=word}else line=next}if(line)lines.push(line);return lines}
+function wrapText(text,max,font){ctx.font=font;const words=String(text||'').trim().split(/\s+/).filter(Boolean),lines=[];let line='';for(const raw of words){let word=raw;const pieces=[];if(ctx.measureText(word).width>max){let part='';for(const ch of Array.from(word)){if(part&&ctx.measureText(part+ch).width>max){pieces.push(part);part=ch}else part+=ch}if(part)pieces.push(part)}else pieces.push(word);for(const piece of pieces){const next=line?line+' '+piece:piece;if(line&&ctx.measureText(next).width>max){lines.push(line);line=piece}else line=next}}if(line)lines.push(line);return lines}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 let textBox=null;
 function draw(){
@@ -1096,13 +1096,22 @@ function draw(){
    exclusivefile:{x:W*.08,y:H*.87,align:'left',color:'#fff3d7',face:"Georgia,serif"},
    factchecknepal:{x:W*.09,y:H*.85,align:'left',color:'#eafff2',face:font}
   }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
-  font=cfg.face;
-  // Keep the alignment control authoritative across every template.
-  cfg.align=$('align').value;
+  font=cfg.face;cfg.align=$('align').value;
   const maxWidth=(templateStyle==='interview'||templateStyle==='splitdesk')?W*.49:W*.84;
-  while(size>=22){lines=wrapText($('headline').value,maxWidth,weight+' '+size+'px '+font);ctx.font=weight+' '+size+'px '+font;if(lines.every(line=>ctx.measureText(line).width<=maxWidth))break;size-=2}
-  let lh=size*(Number($('lineSpacing').value)/100);
-  if(['urgentstrip','redstorm'].includes(templateStyle))lh=Math.min(lh,size*1.12);
+  const safeTop=H*.655,safeBottom=H*.955,availableHeight=safeBottom-safeTop;
+  const requestedSize=size,spacing=Math.max(1.04,Math.min(1.18,Number($('lineSpacing').value)/100));
+  let lineHeight=0;
+  for(;size>=12;size-=2){
+   lines=wrapText($('headline').value,maxWidth,weight+' '+size+'px '+font);
+   ctx.font=weight+' '+size+'px '+font;
+   lineHeight=size*spacing;
+   if(lines.every(line=>ctx.measureText(line).width<=maxWidth+0.5)&&size+(lines.length-1)*lineHeight<=availableHeight)break;
+  }
+  if(size<12){size=12;lines=wrapText($('headline').value,maxWidth,weight+' '+size+'px '+font);lineHeight=size*1.04}
+  lh=lineHeight;
+  // Bottom-anchor the complete headline inside the reserved dark panel.
+  cfg.y=Math.min(safeBottom-size*.12,safeTop+size+(lines.length-1)*lh);
+  if(cfg.y+(lines.length-1)*lh>safeBottom)cfg.y=safeBottom-(lines.length-1)*lh;
   ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';
   ctx.shadowColor=templateStyle==='editorial'?'rgba(255,255,255,.10)':'rgba(0,0,0,.88)';ctx.shadowBlur=$('textShadow').checked&&templateStyle!=='editorial'?15:0;ctx.shadowOffsetY=$('textShadow').checked?3:0;
   let widest=0,minX=W,maxX=0;
@@ -1110,6 +1119,7 @@ function draw(){
   lines.forEach((line,i)=>{
    const lineW=ctx.measureText(line).width;
    let tx=cfg.align==='center'?(W-lineW)/2:cfg.align==='right'?W*.93-lineW:cfg.x;
+   tx=Math.max(W*.035,Math.min(W*.965-lineW,tx));
    minX=Math.min(minX,tx);maxX=Math.max(maxX,tx+lineW);
    const parts=line.match(/\\S+|\\s+/g)||[line];let px=tx;
    parts.forEach(part=>{const key=part.replace(/[^\\p{L}\\p{N}]+/gu,'').toLocaleLowerCase();ctx.fillStyle=highlightWords.includes(key)?accent:cfg.color;ctx.fillText(part,px,cfg.y+i*lh);px+=ctx.measureText(part).width;});
@@ -1119,7 +1129,7 @@ function draw(){
   // Anchor the accent shape to the actual rendered text bounds, including center/right alignment.
   const markerGap=Number($('markerGap').value);
   const markerX=Math.max(W*.025,Math.min(W*.92,minX-markerGap-markerW));
-  const markerY=Math.max(H*.025,Math.min(H-actualHeight-H*.025,cfg.y-size*.88));
+  const markerY=Math.max(H*.655,Math.min(H-actualHeight-H*.045,cfg.y-size*.88));
   if($('sideMarker').checked){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
  }
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=video?'Video ready · '+(video.videoWidth||0)+' × '+(video.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'Video वा photo upload गर्नुहोस्';
