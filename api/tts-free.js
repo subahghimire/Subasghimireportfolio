@@ -71,7 +71,7 @@ export default async function handler(req, res) {
         console.error("[free-tts] no audio in upstream response", { requestId, chunk: index + 1 });
         return res.status(502).json({ error: "Free TTS ले audio फर्काएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।", code: "FREE_TTS_NO_AUDIO", requestId });
       }
-      audioParts.push(Buffer.from(match[1], "base64"));
+      audioParts.push(Buffer.from(encodedAudio, "base64"));
     }
 
     const mp3 = Buffer.concat(audioParts);
