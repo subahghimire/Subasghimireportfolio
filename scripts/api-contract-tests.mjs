@@ -54,6 +54,26 @@ try {
   assert.ok(ttsPayload.contents[0].parts[0].speechMetadata.style.includes("Nepali (Nepal)"));
   assert.ok(!ttsPayload.contents[0].parts[0].text.includes("Read the following"));
   
+  // Free TTS fallback: verify no-key Google Translate RPC and MP3 response.
+  const freeTts = await loadHandler("api/tts-free.js");
+  const freeMp3 = Buffer.alloc(512, 0x55);
+  let freeTtsRequest;
+  globalThis.fetch = async (url, options) => {
+    freeTtsRequest = { url: String(url), options };
+    const responsePayload = JSON.stringify([["wrb.fr", "jQ1olc", JSON.stringify([freeMp3.toString("base64")]), null, null, null, "generic"]]);
+    return { ok: true, status: 200, text: async () => ")]}'\\n\\n" + responsePayload };
+  };
+  const freeTtsRes = mockResponse();
+  await freeTts({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
+    body: { text: "नेपालको समाचार", language: "ne" } }, freeTtsRes);
+  assert.equal(freeTtsRes.code, 200, "free TTS should return 200");
+  assert.equal(freeTtsRes.headers["content-type"], "audio/mpeg");
+  assert.deepEqual(freeTtsRes.body, freeMp3, "free TTS should return concatenated MP3 bytes");
+  assert.equal(freeTtsRequest.url, "https://translate.google.com/_/TranslateWebserverUi/data/batchexecute");
+  const freeRpc = JSON.parse(decodeURIComponent(freeTtsRequest.options.body.slice(6, -1)));
+  assert.equal(freeRpc[0][0][0][0], "jQ1olc");
+  assert.equal(JSON.parse(freeRpc[0][0][0][1])[1], "ne");
+
   // Video: verify retired Veo models are not called and status/download work.
   const video = await loadHandler("api/video.js");
   let videoRequest;
