@@ -88,7 +88,7 @@ export default async function handler(req, res) {
                 }]
               }],
               response_format: { type: "audio" },
-              generation_config: { speech_config: [{ voice: voiceName }] }
+              generation_config: { speech_config: [{ voice: voiceName, language: ({ ne: "ne", hi: "hi", en: "en" })[language] }] }
             }),
             signal: AbortSignal.timeout(50000)
           });
