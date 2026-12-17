@@ -1,7 +1,4 @@
 {
   "name": "subas-ghimire-portfolio",
-  "private": true,
-  "dependencies": {
-    "node-edge-tts": "1.2.12"
-  }
+  "private": true
 }
