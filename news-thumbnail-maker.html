@@ -1614,12 +1614,12 @@ document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener(
 // Keep photo selection handling on the permanent tool-panel container.
  // The upload input is recreated whenever the user switches tools, so a
  // delegated change listener survives every panel re-render.
-toolPanel.addEventListener('change',e=>{
+document.addEventListener('change',e=>{
  const picker=e.target;
  if(!(picker instanceof HTMLInputElement)||picker.id!=='toolMediaFile')return;
  const chosen=picker.files&&picker.files[0];
  if(!chosen)return;
- // Capture phase runs before the input's target handlers and survives panel re-renders.
+ // Document capture survives dynamic panel replacement and runs before target handlers.
  picker.value='';
  loadImage(chosen);
 },true);
