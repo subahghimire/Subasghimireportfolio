@@ -99,15 +99,20 @@ def main():
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
         open_studio_editor(page)
-        with page.expect_file_chooser() as chooser_info:
-            page.locator("#topUpload").click()
-        chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
-        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
+        page.locator('#newCanvaRail [data-tool="uploads"]').click()
+        upload_input = page.locator("#toolMediaFile")
+        expect(upload_input).to_be_attached(timeout=5000)
+        upload_input.set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
+        page.wait_for_timeout(750)
+        expect(page.locator("#toolUploadStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
+        expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
+        canvas.scroll_into_view_if_needed()
         box = canvas.bounding_box()
         assert box, "thumbnail canvas has no visible bounds"
-        page.mouse.move(box["x"] + box["width"] * .35, box["y"] + box["height"] * .35)
+        start_x, start_y = box["x"] + box["width"] * .35, box["y"] + box["height"] * .35
+        page.mouse.move(start_x, start_y)
         page.mouse.down()
         assert canvas.evaluate("(c) => c.classList.contains('dragging')"), "photo drag did not activate"
         page.mouse.move(box["x"] + box["width"] * .55, box["y"] + box["height"] * .50, steps=4)
@@ -172,7 +177,7 @@ def main():
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
-        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
+        expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
         assert page.locator("#postCanvas").is_visible()
         assert_no_horizontal_overflow(page, "mobile thumbnail editor")
         page.locator("#postCanvas").scroll_into_view_if_needed()

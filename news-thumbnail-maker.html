@@ -1229,7 +1229,7 @@ function draw(){
   const maxWidth=(templateStyle==='interview'||templateStyle==='splitdesk')?W*.49:W*.84;
   const safeTop=H*.655,safeBottom=H*.955,availableHeight=safeBottom-safeTop;
   const requestedSize=size,spacing=Math.max(1.04,Math.min(1.18,Number($('lineSpacing').value)/100));
-  let lineHeight=0;
+  let lineHeight=0,lh=0;
   for(;size>=12;size-=2){
    lines=wrapText($('headline').value,maxWidth,weight+' '+size+'px '+font);
    ctx.font=weight+' '+size+'px '+font;
