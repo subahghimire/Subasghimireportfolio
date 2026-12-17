@@ -1518,7 +1518,6 @@ function showTool(name){
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){
  const picker=$('toolMediaFile');
- if(picker){picker.addEventListener('change',()=>{const chosen=picker.files&&picker.files[0];if(chosen)loadImage(chosen);picker.value='';});}
  on('pasteMedia',()=>$('pastePhoto').click());
  on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
@@ -1548,6 +1547,17 @@ function showTool(name){
 }
 function moveLayer(delta){if(selectedObject<0)return;const next=selectedObject+delta;if(next<0||next>=studioObjects.length)return;[studioObjects[selectedObject],studioObjects[next]]=[studioObjects[next],studioObjects[selectedObject]];selectedObject=next;saveHistory();draw();showTool('layers')}
 document.querySelectorAll('#newCanvaRail button').forEach(b=>b.addEventListener('click',()=>showTool(b.dataset.tool)));
+// Keep photo selection handling on the permanent tool-panel container.
+ // The upload input is recreated whenever the user switches tools, so a
+ // delegated change listener survives every panel re-render.
+toolPanel.addEventListener('change',e=>{
+ const picker=e.target;
+ if(!picker||picker.id!=='toolMediaFile')return;
+ const chosen=picker.files&&picker.files[0];
+ if(chosen)loadImage(chosen);
+ picker.value='';
+});
+
 /* Background and filter values are applied by the original raster renderer. */
 canvas.addEventListener('pointerdown',e=>{
  if(!drawMode)return;
