@@ -797,7 +797,7 @@ body{min-width:320px;overflow-x:hidden}
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
-<div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
+<div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="88" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">aNepali-style Dark Fade: माथिल्लो फोटो स्पष्ट रहन्छ, तलतिर smooth black fade बढ्छ।</p></div>
 <div class="field"><label><input id="show24Hour" type="checkbox" checked> Logo / Brand name देखाउने (ON/OFF)</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="32" placeholder="आफ्नो Logo / Page name लेख्नुहोस्"></div>
 <div class="field"><label><input id="showBreakingText" type="checkbox"> BREAKING text देखाउने (ON/OFF)</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32" placeholder="BREAKING NEWS वा आफ्नो label"></div>
 <p class="note">आफ्नो page वा channel को नाम राख्न, लुकाउन वा फेरि देखाउन सकिन्छ। अरू प्रयोगकर्ताले पनि आफ्नै नाम राखेर डिजाइन बनाउन सक्छन्।</p>
@@ -835,10 +835,14 @@ function draw(){
   const strength=Math.max(0,Math.min(100,Number(gradientLayer.opacity??65)))/100;
   ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   const shade=ctx.createLinearGradient(0,0,0,H);
+  // aNepali-style Dark Fade: keep the upper photo clear, then build a
+  // smooth, editorial black fade through the lower half for readable headlines.
   shade.addColorStop(0,'rgba(0,0,0,0)');
-  shade.addColorStop(.42,'rgba(0,0,0,0)');
-  shade.addColorStop(.72,'rgba(0,0,0,'+(strength*.20)+')');
-  shade.addColorStop(1,'rgba(0,0,0,'+(strength*.62)+')');
+  shade.addColorStop(.34,'rgba(0,0,0,0)');
+  shade.addColorStop(.52,'rgba(0,0,0,'+(strength*.10)+')');
+  shade.addColorStop(.70,'rgba(0,0,0,'+(strength*.42)+')');
+  shade.addColorStop(.86,'rgba(0,0,0,'+(strength*.78)+')');
+  shade.addColorStop(1,'rgba(0,0,0,'+(strength*.96)+')');
   ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
  }
  if(!photo&&!video){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
@@ -1250,7 +1254,7 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
-let studioObjects=[{type:'gradient',opacity:78,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
+let studioObjects=[{type:'gradient',opacity:88,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'STYLE / डिजाइन',text:'HEADLINE / शीर्षक',uploads:'PHOTO / फोटो',adjust:'FINISH / अन्तिम मिलान',elements:'Elements',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',effects:'Effects',transparency:'Transparency'};
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
@@ -1288,7 +1292,7 @@ function showTool(name){
  if(name==='layers')html='<div class="tool-section"><h4>Design layers</h4><div id="layerList"></div><div class="tool-grid">'+btn('addGradientLayer','Add black gradient')+btn('layerUp','Move up')+btn('layerDown','Move down')+btn('deleteLayer','Delete layer')+'</div></div><p class="tool-note">Select a layer to edit its position and transparency. Top layers render above lower layers.</p>';
  if(name==='position')html='<div class="tool-section"><h4>Position selected layer</h4><div class="tool-grid">'+btn('alignLeft','Left')+btn('alignCenter','Center')+btn('alignRight','Right')+btn('alignTop','Top')+btn('alignMiddle','Middle')+btn('alignBottom','Bottom')+'</div></div><div class="tool-section"><h4>Layer order</h4>'+btn('layerUp','Bring forward')+btn('layerDown','Send backward')+'</div>';
  if(name==='crop')html='<div class="tool-section"><h4>Photo crop & zoom</h4><select id="cropFit"><option value="contain" selected>Fit full photo · No crop</option><option value="cover">Fill frame · Crop edges</option></select>'+range('cropZoom','Zoom',50,300,Number($('zoom').value))+'</div><div class="tool-grid">'+btn('centerPhoto','Center photo')+btn('flipPhotoTool','Flip horizontally')+'</div><p class="tool-note">Drag the photo on the canvas to reposition it.</p>';
- if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Gradient layer strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??65)+'</div>';
+ if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Gradient layer strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??88)+'</div>';
  if(name==='effects')html='<div class="tool-section"><h4>Photo filters</h4><select id="photoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(.75)">Warm vintage</option><option value="saturate(1.7)">Vibrant</option><option value="contrast(1.35) saturate(1.2)">High contrast</option><option value="hue-rotate(25deg) saturate(1.25)">Cool tone</option></select>'+btn('applyFilter','Apply filter',true)+btn('clearFilter','Remove filter')+'</div>';
  if(name==='transparency')html='<div class="tool-section"><h4>Selected layer opacity</h4>'+range('layerOpacity','Transparency',0,100,selectedObject>=0?(studioObjects[selectedObject]?.opacity??100):100)+'</div><p class="tool-note">0% is transparent; 100% is fully visible.</p>';
  toolPanel.innerHTML=html;
@@ -1379,7 +1383,7 @@ function showTool(name){
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
  if(name==='layers'){
- on('addGradientLayer',()=>{if(!studioObjects.some(o=>o.type==='gradient')){studioObjects.unshift({type:'gradient',opacity:78,hidden:false});selectedObject=0;saveHistory();draw();showTool('layers')}});
+ on('addGradientLayer',()=>{if(!studioObjects.some(o=>o.type==='gradient')){studioObjects.unshift({type:'gradient',opacity:88,hidden:false});selectedObject=0;saveHistory();draw();showTool('layers')}});
  const list=$('layerList');
  const base=[['Canvas background','BACKGROUND'],['Photo / image',photo||video?'PHOTO ADDED':'EMPTY PHOTO'],['Template graphics','TEMPLATE'],['Main headline','HEADLINE']];
  list.innerHTML='<div class="layer-base-list">'+base.map((x,i)=>'<div class="layer-row base-layer"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div>'+
