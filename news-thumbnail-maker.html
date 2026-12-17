@@ -1250,7 +1250,7 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
-let studioObjects=[{type:'gradient',opacity:65,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
+let studioObjects=[{type:'gradient',opacity:78,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'STYLE / डिजाइन',text:'HEADLINE / शीर्षक',uploads:'PHOTO / फोटो',adjust:'FINISH / अन्तिम मिलान',elements:'Elements',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',effects:'Effects',transparency:'Transparency'};
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
@@ -1379,7 +1379,7 @@ function showTool(name){
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
  if(name==='layers'){
- on('addGradientLayer',()=>{if(!studioObjects.some(o=>o.type==='gradient')){studioObjects.unshift({type:'gradient',opacity:65,hidden:false});selectedObject=0;saveHistory();draw();showTool('layers')}});
+ on('addGradientLayer',()=>{if(!studioObjects.some(o=>o.type==='gradient')){studioObjects.unshift({type:'gradient',opacity:78,hidden:false});selectedObject=0;saveHistory();draw();showTool('layers')}});
  const list=$('layerList');
  const base=[['Canvas background','BACKGROUND'],['Photo / image',photo||video?'PHOTO ADDED':'EMPTY PHOTO'],['Template graphics','TEMPLATE'],['Main headline','HEADLINE']];
  list.innerHTML='<div class="layer-base-list">'+base.map((x,i)=>'<div class="layer-row base-layer"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div>'+
@@ -1396,7 +1396,7 @@ function showTool(name){
 }
  if(name==='position'){['alignLeft','alignCenter','alignRight','alignTop','alignMiddle','alignBottom'].forEach(id=>on(id,()=>{const o=studioObjects[selectedObject];if(!o)return;const [W,H]=dims();if(id==='alignLeft')o.x=40;if(id==='alignCenter')o.x=W/2;if(id==='alignRight')o.x=W-40;if(id==='alignTop')o.y=60;if(id==='alignMiddle')o.y=H/2;if(id==='alignBottom')o.y=H-60;saveHistory();draw()}));on('layerUp',()=>moveLayer(1));on('layerDown',()=>moveLayer(-1))}
  if(name==='crop'){$('cropFit').value=$('fit').value;$('cropFit').onchange=()=>{$('fit').value=val('cropFit');draw()};bindRange('cropZoom',v=>{$('zoom').value=v;draw()});on('centerPhoto',()=>{offsetX=offsetY=0;draw()});on('flipPhotoTool',()=>{$('flipPhoto').checked=!$('flipPhoto').checked;draw()})}
- if(name==='adjust'){bindRange('toolBrightness',v=>{$('brightness').value=v;draw()});bindRange('toolContrast',v=>{$('contrast').value=v;draw()});bindRange('toolOverlay',v=>{let g=studioObjects.find(o=>o.type==='gradient');if(!g){g={type:'gradient',opacity:65,hidden:false};studioObjects.unshift(g)}g.opacity=v;saveHistory();draw()})}
+ if(name==='adjust'){bindRange('toolBrightness',v=>{$('brightness').value=v;draw()});bindRange('toolContrast',v=>{$('contrast').value=v;draw()});bindRange('toolOverlay',v=>{let g=studioObjects.find(o=>o.type==='gradient');if(!g){g={type:'gradient',opacity:78,hidden:false};studioObjects.unshift(g)}g.opacity=v;saveHistory();draw()})}
  if(name==='effects'){$('photoFilter').value=extraFilter;$('photoFilter').onchange=()=>{};on('applyFilter',()=>{extraFilter=val('photoFilter');saveHistory();draw()});on('clearFilter',()=>{extraFilter='none';saveHistory();draw()})}
  if(name==='transparency'){bindRange('layerOpacity',v=>{if(selectedObject<0)return;studioObjects[selectedObject].opacity=v;objectOpacity=v;draw()})}
 }
