@@ -1753,4 +1753,7 @@ showTool('uploads');draw();saveHistory();
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
+<script>
+(()=>{const add=()=>{const intro=document.querySelector('.intro');if(!intro||document.getElementById('aiYoutubeThumbEntry'))return;const link=document.createElement('a');link.id='aiYoutubeThumbEntry';link.href='/ai-youtube-thumbnail.html';link.textContent='✦ AI YouTube Thumbnail Generator';link.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:13px 18px;border:1px solid #78c9f3;border-radius:10px;background:linear-gradient(110deg,#183b55,#17283a);color:#f2f8ff;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0005';intro.appendChild(link)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
+</script>
 </body></html>
