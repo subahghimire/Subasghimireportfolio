@@ -1,56 +1,3 @@
-async function sendFreeGoogleTranslateAudio(res, text, language, requestId) {
-  // Uses the same no-key Google Translate web TTS RPC as the open-source
-  // gTTS project. This endpoint is unofficial and may be throttled/changed.
-  const chunks = [];
-  const chars = Array.from(text);
-  for (let i = 0; i < chars.length; i += 100) chunks.push(chars.slice(i, i + 100).join(""));
-  const audioParts = [];
-  try {
-    // Keep requests sequential, as gTTS does, to reduce upstream throttling.
-    for (const chunk of chunks) {
-      const rpc = [[["jQ1olc", JSON.stringify([chunk, language, null, "null"]), null, "generic"]]];
-      const form = new URLSearchParams({ "f.req": JSON.stringify(rpc) });
-      const response = await fetch("https://translate.google.com/_/TranslateWebserverUi/data/batchexecute", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded;charset=utf-8",
-          "Referer": "https://translate.google.com/",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
-        },
-        body: form.toString(),
-        signal: AbortSignal.timeout(18000)
-      });
-      if (!response.ok) throw new Error("Google Translate TTS HTTP " + response.status);
-      const raw = await response.text();
-      const match = raw.match(/jQ1olc","\[\\"([A-Za-z0-9+/=]+)\\"\]/);
-      if (!match?.[1]) throw new Error("Google Translate TTS returned no audio payload");
-      const bytes = Buffer.from(match[1], "base64");
-      if (bytes.length < 40) throw new Error("Google Translate TTS returned empty audio");
-      audioParts.push(bytes);
-    }
-    const mp3 = Buffer.concat(audioParts);
-    if (mp3.length < 100) throw new Error("Fallback audio is empty");
-    console.info("[tts] Free fallback audio generated", {
-      requestId, provider: "google-translate-web-tts", chunks: chunks.length, bytes: mp3.length, language
-    });
-    res.setHeader("Content-Type", "audio/mpeg");
-    res.setHeader("Content-Length", String(mp3.length));
-    res.setHeader("Cache-Control", "no-store, no-transform");
-    res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.mp3"');
-    res.setHeader("X-TTS-Provider", "free-fallback");
-    return res.status(200).send(mp3);
-  } catch (error) {
-    console.error("[tts] Free fallback failed", {
-      requestId, provider: "google-translate-web-tts",
-      errorName: error?.name || "Error", message: String(error?.message || "").slice(0, 180)
-    });
-    return res.status(503).json({
-      error: "निःशुल्क TTS सेवा अहिले उपलब्ध भएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।",
-      code: "FREE_TTS_TEMPORARILY_UNAVAILABLE", requestId
-    });
-  }
-}
-
 export default async function handler(req, res) {
   const origin = req.headers.origin || "";
   const allowedOrigins = [
@@ -76,6 +23,11 @@ export default async function handler(req, res) {
     process.env.GEMINI_API_KEY,
     process.env.SUBAS_ASSISTANCE
   ].map(value => typeof value === "string" ? value.trim() : "").filter(Boolean))];
+  if (!apiKeys.length) {
+    console.error("[tts] API key configuration missing", { requestId, model: "gemini-3.8-flash-lite-tts" });
+    return res.status(503).json({ error: "Vercel मा GEMINI_API_KEY वा SUBAS_ASSISTANCE configure गरिएको छैन।", code: "TTS_API_KEY_MISSING", requestId });
+  }
+
   try {
     let body = req.body;
     if (typeof body === "string") {
@@ -130,10 +82,6 @@ export default async function handler(req, res) {
     };
     const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
-
-    // Free no-key fallback keeps basic script-to-audio working when Gemini
-    // keys are absent or the Free Tier quota is exhausted.
-    if (!apiKeys.length) return await sendFreeGoogleTranslateAudio(res, spokenScript, language, requestId);
 
     let data = null;
     let lastStatus = 502;
@@ -190,9 +138,6 @@ export default async function handler(req, res) {
       const shouldTryBackup = index < apiKeys.length - 1 &&
         (response.status !== 400 || keyFailure) &&
         response.status !== 413;
-      if (response.status === 429) {
-        return await sendFreeGoogleTranslateAudio(res, spokenScript, language, requestId);
-      }
       if (shouldTryBackup) continue;
       const lowerMessage = String(lastMessage).toLowerCase();
       const code = lastStatus === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT"
