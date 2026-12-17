@@ -591,6 +591,18 @@ body{min-width:320px;overflow-x:hidden}
  .template-preview:hover,.btn:hover{transform:none}
 }
 
+/* Layer stack and selected-object inspector. */
+.layer-base-list{display:grid;gap:5px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #33465a}
+.layer-row{display:flex;align-items:center;gap:6px;min-width:0;padding:8px;border:1px solid #34475b;border-radius:8px;background:#101c29;color:#e8f1f8;font-size:11px}
+.layer-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layer-row small{font-size:8px;letter-spacing:.06em;color:#8fa9bd}
+.layer-row button{border:1px solid #4a6078;border-radius:6px;background:#1a2a3b;color:#eaf4fb;padding:6px 8px;font-size:10px}
+.layer-row.selected{border-color:#74c9f0;background:#173149}
+.layer-properties{display:grid;gap:9px;margin-top:12px;padding:12px;border:1px solid #3b566e;border-radius:9px;background:#0a1521}
+.layer-properties h4{margin:0;color:#9fd8f0;font-size:11px}
+.layer-properties label{display:grid;gap:6px;color:#cbd8e5;font-size:10px}
+.layer-properties input:not([type=range]){width:100%;min-width:0;padding:9px;border:1px solid #40566d;border-radius:7px;background:#08111b;color:#fff}
+.layer-properties input[type=range]{width:100%;accent-color:#ed3545}
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 <style id="thumbnail-studio-mobile-refinement">
@@ -1250,18 +1262,6 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 }));
 
 
-/* Layer stack and selected-object inspector. */
-.layer-base-list{display:grid;gap:5px;margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #33465a}
-.layer-row{display:flex;align-items:center;gap:6px;min-width:0;padding:8px;border:1px solid #34475b;border-radius:8px;background:#101c29;color:#e8f1f8;font-size:11px}
-.layer-row>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.layer-row small{font-size:8px;letter-spacing:.06em;color:#8fa9bd}
-.layer-row button{border:1px solid #4a6078;border-radius:6px;background:#1a2a3b;color:#eaf4fb;padding:6px 8px;font-size:10px}
-.layer-row.selected{border-color:#74c9f0;background:#173149}
-.layer-properties{display:grid;gap:9px;margin-top:12px;padding:12px;border:1px solid #3b566e;border-radius:9px;background:#0a1521}
-.layer-properties h4{margin:0;color:#9fd8f0;font-size:11px}
-.layer-properties label{display:grid;gap:6px;color:#cbd8e5;font-size:10px}
-.layer-properties input:not([type=range]){width:100%;min-width:0;padding:9px;border:1px solid #40566d;border-radius:7px;background:#08111b;color:#fff}
-.layer-properties input[type=range]{width:100%;accent-color:#ed3545}
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
 let studioObjects=[],selectedObject=-1,drawMode=false,drawColor='#ed2638',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
