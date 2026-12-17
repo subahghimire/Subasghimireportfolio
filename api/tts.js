@@ -1,3 +1,55 @@
+async function sendFreeEdgeTtsAudio(res, text, language, selectedVoice, requestId) {
+  // Microsoft Edge's online neural TTS is a no-key fallback. It is an
+  // unofficial consumer endpoint and may be rate-limited or changed upstream.
+  const femaleVoices = new Set(["Kore", "Aoede", "Zephyr", "Kanchi"]);
+  const gender = femaleVoices.has(selectedVoice) ? "female" : "male";
+  const profiles = {
+    ne: { lang: "ne-NP", female: "ne-NP-HemkalaNeural", male: "ne-NP-SagarNeural" },
+    hi: { lang: "hi-IN", female: "hi-IN-SwaraNeural", male: "hi-IN-MadhurNeural" },
+    en: { lang: "en-US", female: "en-US-AriaNeural", male: "en-US-GuyNeural" }
+  };
+  const profile = profiles[language];
+  if (!profile) return res.status(400).json({ error: "यो भाषा backup TTS मा उपलब्ध छैन।", code: "EDGE_TTS_LANGUAGE_UNSUPPORTED", requestId });
+  try {
+    const { EdgeTTS } = await import("node-edge-tts");
+    const tts = new EdgeTTS({
+      voice: profile[gender],
+      lang: profile.lang,
+      outputFormat: "audio-24khz-96kbitrate-mono-mp3",
+      timeout: 45000
+    });
+    const parts = [];
+    for await (const chunk of tts.streamAudio(text)) {
+      if (Buffer.isBuffer(chunk) && chunk.length) parts.push(chunk);
+    }
+    const mp3 = Buffer.concat(parts);
+    const hasId3 = mp3.length >= 3 && mp3.toString("ascii", 0, 3) === "ID3";
+    const hasMpegFrame = mp3.length >= 2 && mp3[0] === 0xff && (mp3[1] & 0xe0) === 0xe0;
+    if (mp3.length < 100 || (!hasId3 && !hasMpegFrame)) throw new Error("Edge TTS returned an invalid MP3 payload");
+    console.info("[tts] Free Edge TTS fallback generated", {
+      requestId, provider: "microsoft-edge-tts", bytes: mp3.length,
+      language, voice: profile[gender], gender
+    });
+    res.setHeader("Content-Type", "audio/mpeg");
+    res.setHeader("Content-Length", String(mp3.length));
+    res.setHeader("Cache-Control", "no-store, no-transform");
+    res.setHeader("Content-Disposition", 'attachment; filename="news-ai-voice.mp3"');
+    res.setHeader("X-TTS-Provider", "free-fallback");
+    return res.status(200).send(mp3);
+  } catch (error) {
+    console.error("[tts] Free Edge TTS fallback failed", {
+      requestId, provider: "microsoft-edge-tts",
+      errorName: error?.name || "Error",
+      message: String(error?.message || "unknown").slice(0, 220),
+      language, gender
+    });
+    return res.status(503).json({
+      error: "Gemini quota सकियो र निःशुल्क backup TTS पनि अहिले उपलब्ध भएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।",
+      code: "FREE_TTS_TEMPORARILY_UNAVAILABLE", requestId
+    });
+  }
+}
+
 export default async function handler(req, res) {
   const origin = req.headers.origin || "";
   const allowedOrigins = [
@@ -80,7 +132,7 @@ export default async function handler(req, res) {
 
     // Free no-key fallback keeps basic script-to-audio working when Gemini
     // keys are absent or the Free Tier quota is exhausted.
-    if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
+    if (!apiKeys.length) return await sendFreeEdgeTtsAudio(res, spokenScript, language, selectedVoice, requestId);
 
     let data = null;
     let lastStatus = 502;
@@ -138,7 +190,8 @@ export default async function handler(req, res) {
         (response.status !== 400 || keyFailure) &&
         response.status !== 413;
       if (response.status === 429) {
-        return res.status(429).json({ error: "Gemini Free TTS quota वा rate limit सकिएको छ। केही समयपछि फेरि प्रयास गर्नुहोस्।", code: "GEMINI_QUOTA_OR_RATE_LIMIT", requestId });
+        if (index < apiKeys.length - 1) continue;
+        return await sendFreeEdgeTtsAudio(res, spokenScript, language, selectedVoice, requestId);
       }
       if (shouldTryBackup) continue;
       const lowerMessage = String(lastMessage).toLowerCase();
