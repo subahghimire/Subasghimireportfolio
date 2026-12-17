@@ -33,11 +33,12 @@ export default async function handler(req, res) {
     const style = typeof body?.style === "string" ? body.style : "bulletin";
     const languages = ["ne", "hi", "en"];
     const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
-    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr", "Kanchi"];
-    const selectedVoice = typeof body?.voiceName === "string" && voices.includes(body.voiceName) ? body.voiceName : "Charon";
-    // Kanchi is a named youthful Nepali female preset built on Gemini Zephyr.
-    // Gemini currently exposes only its prebuilt voice IDs, not a separate Kanchi ID.
-    const voiceName = selectedVoice === "Kanchi" ? "Zephyr" : selectedVoice;
+    const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
+    if (typeof body?.voiceName !== "string" || !voices.includes(body.voiceName)) {
+      return res.status(400).json({ error: "कृपया उपलब्ध Gemini voice मध्येबाट एउटा छान्नुहोस्।", code: "GEMINI_VOICE_INVALID", requestId });
+    }
+    const selectedVoice = body.voiceName;
+    const voiceName = selectedVoice;
     const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
@@ -75,12 +76,12 @@ export default async function handler(req, res) {
       calm: "calm and soothing",
       serious: "serious and authoritative"
     };
-    const voiceCharacter = selectedVoice === "Kanchi" ? "Use a youthful, bright, natural young adult female voice with clear Nepali pronunciation" : "Use a natural voice with clear pronunciation";
+    const voiceCharacter = "Use the exact selected Gemini prebuilt voice; do not substitute another voice. Speak with clear pronunciation";
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
-    // Free no-key fallback keeps basic script-to-audio working when Gemini
-    // keys are absent or the Free Tier quota is exhausted.
-    if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
+    // Never substitute a different provider or voice. The selected Gemini voice
+    // is the only permitted source for generated audio.
+    if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। छानेको voice बाट audio बनाउन सकिएन।", code: "GEMINI_API_KEY_MISSING", requestId });
 
     let data = null;
     let lastStatus = 502;
@@ -137,9 +138,7 @@ export default async function handler(req, res) {
       const shouldTryBackup = index < apiKeys.length - 1 &&
         (response.status !== 400 || keyFailure) &&
         response.status !== 413;
-      if (response.status === 429) {
-        return res.status(429).json({ error: "Gemini Free TTS quota वा rate limit सकिएको छ। केही समयपछि फेरि प्रयास गर्नुहोस्।", code: "GEMINI_QUOTA_OR_RATE_LIMIT", requestId });
-      }
+      if (response.status === 429 && index < apiKeys.length - 1) continue;
       if (shouldTryBackup) continue;
       const lowerMessage = String(lastMessage).toLowerCase();
       const code = lastStatus === 429 ? "GEMINI_QUOTA_OR_RATE_LIMIT"
