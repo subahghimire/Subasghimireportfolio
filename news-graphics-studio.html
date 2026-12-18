@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b11">
 <title>24/7 Breaking News Studio</title>
-<meta name="description" content="Create professional Nepali news photo posts and thumbnails. Upload a photo, choose a newsroom template, edit Nepali headlines and export HD PNG." />
+<meta name="description" content="Create professional Nepali news photo posts. Upload a photo, choose a newsroom template, edit Nepali headlines and export HD PNG." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -25,13 +25,13 @@ nav{min-height:66px;display:flex;align-items:center;justify-content:space-betwee
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1"></head>
 <body>
-<header><nav class="wrap"><a class="brand" href="creative-workspace.html">SUBAS GHIMIRE<small>NEWSROOM CREATIVE TOOLS</small></a><div class="navlinks"><a href="creative-workspace.html">All Tools</a><a href="news-thumbnail-maker.html">Thumbnail Maker</a><a href="index.html">Portfolio ↗</a></div></nav></header>
+<header><nav class="wrap"><a class="brand" href="creative-workspace.html">SUBAS GHIMIRE<small>NEWSROOM CREATIVE TOOLS</small></a><div class="navlinks"><a href="creative-workspace.html">All Tools</a><a href="news-thumbnail-maker.html">Photo Studio</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <main class="wrap">
 <section class="hero"><div><div class="eyebrow">ALL NEWS · ONE CREATIVE DESK</div><h1>News Graphics <span>Studio.</span></h1><p>राजनीति, ब्रेकिङ, खेलकुद, अर्थतन्त्रदेखि अन्तर्राष्ट्रिय समाचारसम्म — फोटो राख्नुहोस्, डिजाइन छान्नुहोस्, नेपाली हेडलाइन लेख्नुहोस् र HD पोस्ट डाउनलोड गर्नुहोस्।</p></div><div class="pill">LOCAL EDITING · NO PHOTO UPLOAD TO SERVER</div></section>
 <section class="workspace">
 <div class="panel"><div class="panelhead"><strong>LIVE DESIGN PREVIEW</strong><small id="formatLabel">4:5 · 1080 × 1350</small></div><div class="preview"><div class="canvasbox"><canvas id="art" width="1080" height="1350"></canvas></div><div class="previewmeta"><span id="photoState">Demo layout · आफ्नो फोटो upload गर्नुहोस्</span><span id="sizeLabel">1080 × 1350 px</span></div><p class="hint">Preview मा फोटो तानेर position मिलाउन सकिन्छ। Export गर्दा यही डिजाइन PNG मा डाउनलोड हुन्छ।</p></div></div>
 <aside class="panel editor"><div class="panelhead"><strong>DESIGN CONTROLS</strong><small>EDIT IN REAL TIME</small></div><div class="controls">
-<div class="field"><label for="format">Output format</label><select id="format"><option value="portrait">News Photo Post · 4:5</option><option value="square">Facebook / Instagram · 1:1</option><option value="wide">YouTube Thumbnail · 16:9</option><option value="story">Story / Reel Cover · 9:16</option></select></div>
+<div class="field"><label for="format">Output format</label><select id="format"><option value="portrait">News Photo Post · 4:5</option><option value="square">Facebook / Instagram · 1:1</option><option value="story">Story / Reel Cover · 9:16</option></select></div>
 <div class="field"><span class="fieldtitle">Choose a newsroom design</span><div class="templates">
 <button class="tpl" data-t="breaking" aria-pressed="true"><i class="swatch"></i>BREAKING</button><button class="tpl" data-t="politics" aria-pressed="false"><i class="swatch"></i>POLITICS</button><button class="tpl" data-t="business" aria-pressed="false"><i class="swatch"></i>BUSINESS</button>
 <button class="tpl" data-t="sports" aria-pressed="false"><i class="swatch"></i>SPORTS</button><button class="tpl" data-t="world" aria-pressed="false"><i class="swatch"></i>WORLD</button><button class="tpl" data-t="weather" aria-pressed="false"><i class="swatch"></i>WEATHER</button>
@@ -55,7 +55,7 @@ nav{min-height:66px;display:flex;align-items:center;justify-content:space-betwee
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('art'),ctx=canvas.getContext('2d');
-const sizes={portrait:[1080,1350],square:[1080,1080],wide:[1280,720],story:[1080,1920]};
+const sizes={portrait:[1080,1350],square:[1080,1080],story:[1080,1920]};
 const palettes={
 breaking:['#17070d','#8c1023','#ed2638'],politics:['#061326','#162e50','#e43a4b'],business:['#061c2b','#174b62','#d6aa4f'],sports:['#06170f','#174a2c','#8bd44c'],world:['#06152c','#174c7d','#45a6e8'],weather:['#082437','#1c5a72','#f18a39'],culture:['#21102f','#61234f','#dc6ab0'],clean:['#101820','#35495d','#e9eef5'],exclusive:['#100e0a','#4a351c','#d7b56e']
 };
@@ -65,7 +65,7 @@ function setStatus(s){$('status').textContent=s}
 function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function fitLines(text,max,font){ctx.font=font;let out=[],line='';String(text||'').split(/\s+/).forEach(word=>{let next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>max){out.push(line);line=word}else line=next});if(line)out.push(line);return out}
 function draw(){
- const [W,H]=dims();canvas.width=W;canvas.height=H;$('formatLabel').textContent=({portrait:'4:5 · NEWS PHOTO POST',square:'1:1 · SOCIAL POST',wide:'16:9 · YOUTUBE THUMBNAIL',story:'9:16 · STORY COVER'})[$('format').value];$('sizeLabel').textContent=W+' × '+H+' px';
+ const [W,H]=dims();canvas.width=W;canvas.height=H;$('formatLabel').textContent=({portrait:'4:5 · NEWS PHOTO POST',square:'1:1 · SOCIAL POST',story:'9:16 · STORY COVER'})[$('format').value];$('sizeLabel').textContent=W+' × '+H+' px';
  const pal=palettes[mode],accent=$('accent').value||pal[2],bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,pal[0]);bg.addColorStop(.58,pal[1]);bg.addColorStop(1,pal[0]);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
  if(photo){let scale=Math.max(W/photo.width,H/photo.height)*Number($('zoom').value)/100,pw=photo.width*scale,ph=photo.height*scale;ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();ctx.drawImage(photo,(W-pw)/2+offsetX,(H-ph)/2+offsetY,pw,ph);ctx.restore()}
  const alpha=Number($('shade').value)/100,fade=ctx.createLinearGradient(0,H*.23,0,H);fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(.35,'rgba(0,0,0,'+(alpha*.4)+')');fade.addColorStop(1,'rgba(0,0,0,'+Math.min(.98,alpha+.48)+')');ctx.fillStyle=fade;ctx.fillRect(0,0,W,H);
