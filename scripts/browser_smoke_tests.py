@@ -109,7 +109,7 @@ def main():
         expect(upload_input).to_be_attached(timeout=5000)
         upload_input.set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         page.wait_for_timeout(750)
-        expect(page.locator("#toolUploadStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
+        expect(page.locator("#toolUploadStatus")).to_contain_text("Photo ready", timeout=5000)
         expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
