@@ -32,9 +32,17 @@
 </main>
 <footer class="wrap"><span>© <span id="year"></span> SUBAS GHIMIRE</span><span><a href="index.html">Home</a> · <a href="privacy.html">Policy</a></span></footer>
 <script>
-(()=>{'use strict';const $=id=>document.getElementById(id);const fmt=new Intl.DateTimeFormat('ne-NP',{timeZone:'Asia/Kathmandu',year:'numeric',month:'long',day:'numeric'});function tick(){const d=new Date();$('clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);$('date').textContent=fmt.format(d)}tick();setInterval(tick,1000);$('year').textContent=new Date().getFullYear();let generated='';
-function makePost(){const facts=$('facts').value.trim();if(!facts){$('status').textContent='पहिले समाचारको मुख्य तथ्य लेख्नुहोस्।';$('facts').focus();return}const category=$('category').value,tone=$('tone').value,tags=$('tags').value.trim();let title=facts.replace(/\s+/g,' ').trim();if(title.length>92)title=title.slice(0,89).replace(/\s+\S*$/,'')+'…';let caption;if(tone==='short')caption=title;else if(tone==='engaging')caption=title+'\n\nयस विषयमा थप जानकारीका लागि हामीसँग जोडिइरहनुहोस्।';else caption=title+'\n\n'+category+' सम्बन्धी पछिल्लो अपडेट। थप विवरण प्राप्त भएपछि जानकारी अद्यावधिक गरिनेछ।';generated='शीर्षक: '+title+'\n\n'+caption+(tags?'\n\n'+tags:'');$('output').textContent=generated;$('output').classList.add('show');$('copy').disabled=false;$('status').textContent='पोस्ट तयार भयो। तथ्य र नाम प्रकाशनअघि आफैँ जाँच गर्नुहोस्।'}
-$('generate').addEventListener('click',makePost);$('copy').addEventListener('click',async()=>{if(!generated)return;try{await navigator.clipboard.writeText(generated);$('status').textContent='पोस्ट copy भयो।'}catch(e){const r=document.createRange();r.selectNodeContents($('output'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='Text select भयो — Copy गर्नुहोस्।'}});$('clear').addEventListener('click',()=>{$('facts').value='';$('tags').value='';$('output').textContent='';$('output').classList.remove('show');$('copy').disabled=true;generated='';$('status').textContent='फाराम खाली गरियो।'});})();
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const fmt=new Intl.DateTimeFormat('ne-NP',{timeZone:'Asia/Kathmandu',year:'numeric',month:'long',day:'numeric'});
+function tick(){
+ const d=new Date(),clock=$('clock'),date=$('date');
+ if(clock) clock.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);
+ if(date) date.textContent=fmt.format(d);
+}
+tick();setInterval(tick,1000);
+const year=$('year');if(year) year.textContent=new Date().getFullYear();
+})();
 </script>
 <script>(()=>{const q=document.getElementById('toolSearch');if(!q)return;const cards=[...document.querySelectorAll('#toolGrid .card')];q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!v||(card.dataset.search+' '+card.textContent).toLowerCase().includes(v);card.hidden=!show;if(show)n++});document.getElementById('toolCount').textContent=n+' TOOLS FOUND'})})();</script>
 <script src="/assets/ui-feedback.js?v=1"></script>
