@@ -31,7 +31,7 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(32,113,104,.22),transpa
 #audio-generator .tool-content{padding:20px 22px!important}
 #audio-generator .tool-content>.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #audio-generator .tool-content>.two label:first-child{min-width:0}
-#cinematicEditor{min-width:0;max-width:100%;padding:16px!important;border-color:rgba(85,214,164,.25)!important;background:linear-gradient(145deg,rgba(20,49,48,.62),rgba(9,17,25,.98))!important}
+#cinematicEditor{display:none!important}
 #cinematicEditor .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 #cinematicPhotoList{min-height:50px;overflow-wrap:anywhere}
 #generatedAudio,#newsGeneratedAudio{accent-color:var(--creator-accent)}
@@ -55,8 +55,6 @@ body{background:radial-gradient(ellipse at 12% -10%,rgba(32,113,104,.22),transpa
  .tool-content .actions>*{width:100%;min-width:0}
  .tool-content .actions .btn{width:100%;min-height:46px}
  #voiceText{min-height:150px}
- #cinematicEditor{padding:12px!important}
- #female-anchor-studio canvas{width:min(100%,320px)!important}
  .tool-content audio{height:48px}
 }
 @media(max-width:360px){
