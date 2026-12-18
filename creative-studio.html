@@ -20,6 +20,36 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 @media(max-width:1000px){.app{grid-template-columns:205px 1fr}.hero{padding:30px;grid-template-columns:1fr .7fr}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.app{display:block}.sidebar{position:sticky;top:0;height:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 8px}.navlabel,.side-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 10px;font-size:10px}.nav button span{font-size:13px}.topbar{height:55px;padding:0 12px}.content{padding:14px 12px 45px}.search{width:42vw}.hero{display:block;padding:25px 20px}.orb-stage{height:220px;margin-top:10px}.orb{width:150px;height:150px}.orbit{width:250px;height:105px}.grid{grid-template-columns:1fr 1fr;gap:9px}.toolcard,.template{padding:13px}.toolcard h3,.template h3{font-size:13px}.motionbox{grid-template-columns:1fr}.motionpreview{min-height:260px}.footer{padding:18px 12px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr}.hero h1{font-size:42px}.topright .outline{display:none}}
+
+/* Smart Search — in-studio previews and downloads */
+.asset-search-panel{margin:22px 0 24px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.asset-searchbar{display:flex;gap:10px}.asset-searchbar input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:14px;color:var(--text);font:inherit;outline:none}.asset-searchbar input:focus{border-color:var(--cyan)}
+.asset-searchbar .primary{white-space:nowrap;padding:0 20px}
+.asset-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;flex-wrap:wrap}
+.asset-tabs{display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.asset-tabs button{border:0;background:transparent;color:var(--muted);padding:8px 15px;border-radius:7px;cursor:pointer;font:600 11px 'DM Sans'}
+.asset-tabs button.active{background:linear-gradient(120deg,var(--purple),var(--pink));color:white}
+.asset-source-note,.asset-results-head span,.asset-license-note{font-size:10px;color:var(--muted)}
+.asset-quicklinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.asset-quicklinks a{color:var(--cyan);font-size:10px;text-decoration:none}
+.asset-results-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px;gap:10px}.asset-results-head b{font:600 15px 'Space Grotesk'}
+.asset-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.asset-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.asset-thumb{height:165px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.asset-thumb img{width:100%;height:100%;object-fit:cover;display:block}.asset-thumb.icon-thumb img{width:62px;height:62px;object-fit:contain}
+.asset-card-info{padding:10px;display:flex;flex-direction:column;gap:8px;min-height:84px}
+.asset-card-title{font-size:10px;line-height:1.45;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.asset-card-meta{font-size:9px;color:var(--muted)}
+.asset-card-actions{display:flex;gap:7px;margin-top:auto}.asset-card-actions button,.asset-card-actions a{flex:1;text-align:center;border:1px solid var(--line);background:transparent;color:var(--text);padding:8px 5px;border-radius:7px;font:600 9px 'DM Sans';text-decoration:none;cursor:pointer}
+.asset-card-actions .asset-download{background:linear-gradient(120deg,var(--purple),var(--pink));border:0;color:white}
+.asset-empty{grid-column:1/-1;text-align:center;padding:42px 18px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:11px}
+.asset-license-note{margin:14px 2px 0;line-height:1.6}
+.asset-modal{position:fixed;inset:0;background:#05040add;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px}
+.asset-modal.open{display:flex}.asset-modal-box{width:min(900px,96vw);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.asset-modal-box img{display:block;max-width:100%;max-height:65vh;object-fit:contain;margin:0 auto;border-radius:8px}
+.asset-modal-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.asset-modal-top button{border:1px solid var(--line);background:transparent;color:var(--text);padding:7px 12px;border-radius:8px;cursor:pointer}
+@media(max-width:900px){.asset-results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.asset-search-panel{padding:13px}.asset-searchbar{flex-direction:column}.asset-searchbar .primary{padding:12px}.asset-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.asset-thumb{height:130px}.asset-card-info{padding:8px}.asset-controls{align-items:flex-start}.asset-results-head b{font-size:13px}}
+
 </style></head>
 <body>
 <div class="app">
@@ -108,7 +138,19 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <p id="studioStatus" class="wide" role="status">Choose a template or add your own photo and text.</p>
 </div></div></div></section>
 <section class="page" id="page-animation"><div class="eyebrow">MOTION DESIGN</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Animation Studio</h1><p style="color:var(--muted)">Create a simple motion preview and export it as a WebM clip from a supported browser.</p><div class="motionbox"><div class="motionpreview"><div class="motiontitle" id="motionTitle">YOUR STORY<br>IN MOTION</div></div><div class="panelbox"><label for="motionText">TITLE</label><input id="motionText" type="text" value="YOUR STORY IN MOTION"><label for="motionSpeed">MOTION SPEED</label><input id="motionSpeed" type="range" min="1" max="8" value="4"><div class="timeline"><span style="position:absolute;top:5px;left:9px;font-size:8px;color:var(--muted)">0s</span><span style="position:absolute;top:5px;right:9px;font-size:8px;color:var(--muted)">4s</span></div><button class="secondary" id="motionToggle">Pause preview</button><button class="primary" id="exportMotion">Export WebM preview</button><p id="motionStatus" style="color:var(--muted);font-size:10px;margin:0">This is a lightweight motion preview, not a full multi-track animation timeline.</p></div></div></section>
-<section class="page" id="page-assets"><div class="eyebrow">DISCOVER ASSETS</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Smart Search</h1><p style="color:var(--muted)">Search external photo and icon libraries. Results open directly in the selected library.</p><div class="panelbox"><label for="assetQuery">WHAT ARE YOU LOOKING FOR?</label><input id="assetQuery" type="text" placeholder="e.g. Nepal parliament, mountain landscape, microphone"><div class="assetrow"><a id="pexelsLink" target="_blank" rel="noopener">Search Pexels ↗</a><a id="unsplashLink" target="_blank" rel="noopener">Search Unsplash ↗</a><a id="iconifyLink" target="_blank" rel="noopener">Search Iconify ↗</a></div></div></section>
+<section class="page" id="page-assets">
+<div class="eyebrow">DISCOVER ASSETS</div>
+<h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Smart Search</h1>
+<p style="color:var(--muted)">Search free photos and icons, preview them here, and download the original asset without leaving Creative Studio.</p>
+<div class="asset-search-panel">
+  <div class="asset-searchbar"><input id="assetQuery" type="search" placeholder="Search photos or icons — e.g. Nepal parliament, Himalaya, microphone" autocomplete="off"><button class="primary" id="assetSearchBtn" type="button">Search assets</button></div>
+  <div class="asset-controls"><div class="asset-tabs" role="group" aria-label="Asset type"><button class="active" data-asset-type="photos" type="button">Photos</button><button data-asset-type="icons" type="button">Icons</button></div><span class="asset-source-note" id="assetSourceNote">Free photo results from Wikimedia Commons</span></div>
+  <div class="asset-quicklinks"><a id="pixabayLink" target="_blank" rel="noopener">Pixabay ↗</a><a id="pexelsLink" target="_blank" rel="noopener">Pexels ↗</a><a id="unsplashLink" target="_blank" rel="noopener">Unsplash ↗</a><a id="iconifyLink" target="_blank" rel="noopener">Iconify ↗</a></div>
+</div>
+<div class="asset-results-head"><b id="assetResultsTitle">Explore free photos</b><span id="assetCount">Search to see results</span></div>
+<div class="asset-results" id="assetResults" aria-live="polite"><div class="asset-empty">Enter a keyword and select Search assets to preview photos or icons here.</div></div>
+<div class="asset-license-note">Check each asset’s license and attribution requirements before commercial use. Downloads are provided by the original source.</div>
+</section>
 <section class="page" id="page-dashboard"><div class="eyebrow">YOUR WORKSPACE</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">My Workspace</h1><p style="color:var(--muted)">Recent sessions are stored locally in this browser. No account sync is connected yet.</p><div class="grid"><article class="toolcard"><div class="toolicon">✎</div><h3>Photo Studio</h3><p>Open your photo editor.</p><a class="textlink" href="news-thumbnail-maker.html">Continue →</a></article><article class="toolcard"><div class="toolicon">◉</div><h3>Motion preview</h3><p>Try the motion playground.</p><button class="textlink" data-go="animation">Continue →</button></article></div></section>
 <section class="page" id="page-settings"><div class="eyebrow">PREFERENCES</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Settings</h1><div class="panelbox" style="max-width:600px"><label>APPEARANCE</label><button class="secondary" id="settingsTheme">Toggle dark / light mode</button><label>WORKSPACE</label><p style="font-size:11px;color:var(--muted);margin:0">Your theme preference is kept in this browser session. Account sync and cloud projects are not connected.</p></div></section>
 </div><footer class="footer">SUBAS GHIMIRE · CREATIVE STUDIO <span style="float:right">Designed for desktop and mobile</span></footer>
@@ -169,4 +211,57 @@ const motionTitle=document.getElementById('motionTitle'),motionText=document.get
 motionText.addEventListener('input',()=>motionTitle.textContent=motionText.value||'YOUR STORY IN MOTION');motionSpeed.addEventListener('input',()=>motionTitle.style.animationDuration=(9-motionSpeed.value)+'s');
 let paused=false;document.getElementById('motionToggle').addEventListener('click',e=>{paused=!paused;motionTitle.classList.toggle('paused',paused);e.currentTarget.textContent=paused?'Play preview':'Pause preview'});
 document.getElementById('exportMotion').addEventListener('click',async()=>{const status=document.getElementById('motionStatus');if(!('MediaRecorder'in window)){status.textContent='WebM export is not supported in this browser. Try a recent Chrome or Edge browser.';return;}const c=document.createElement('canvas');c.width=1280;c.height=720;const ctx=c.getContext('2d');const stream=c.captureStream(30);let mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime){status.textContent='This browser does not provide a supported WebM encoder.';return;}const rec=new MediaRecorder(stream,{mimeType:mime});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='24-hour-motion-preview.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='WebM preview exported.'};rec.start();status.textContent='Rendering a 4-second motion preview…';const start=performance.now();function frame(now){const t=Math.min((now-start)/4000,1),w=c.width,h=c.height;ctx.fillStyle='#100d24';ctx.fillRect(0,0,w,h);const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#8b5cf6');g.addColorStop(.55,'#d946ef');g.addColorStop(1,'#06b6d4');ctx.globalAlpha=.14;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 74px Arial';ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=18;ctx.globalAlpha=.45+.55*Math.sin(t*Math.PI);ctx.fillText((motionText.value||'YOUR STORY IN MOTION').slice(0,34),w/2,h/2+Math.sin(t*Math.PI*2)*35);ctx.globalAlpha=1;ctx.shadowBlur=0;if(t<1)requestAnimationFrame(frame);else rec.stop();}requestAnimationFrame(frame);});
-</script></body></html>
+</script>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const input=$('assetQuery'), grid=$('assetResults'), count=$('assetCount'), note=$('assetSourceNote'), title=$('assetResultsTitle');
+ if(!input||!grid)return;
+ let type='photos',busy=false,lastItems=[];
+ const safe=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const setEmpty=t=>{grid.innerHTML='<div class="asset-empty">'+safe(t)+'</div>';count.textContent='';};
+ const updateLinks=q=>{
+  const term=encodeURIComponent(q);
+  $('pixabayLink').href='https://pixabay.com/images/search/'+term+'/';
+  $('pexelsLink').href='https://www.pexels.com/search/'+term+'/';
+  $('unsplashLink').href='https://unsplash.com/s/photos/'+term;
+  $('iconifyLink').href='https://icon-sets.iconify.design/?query='+term;
+ };
+ const showModal=(src,name,download)=>{
+  let modal=$('assetPreviewModal');
+  if(!modal){modal=document.createElement('div');modal.id='assetPreviewModal';modal.className='asset-modal';modal.innerHTML='<div class="asset-modal-box"><div class="asset-modal-top"><b id="assetModalTitle"></b><button type="button" id="assetModalClose">Close ✕</button></div><img id="assetModalImage" alt=""><div class="asset-card-actions" style="margin-top:12px"><a class="asset-download" id="assetModalDownload" target="_blank" rel="noopener">Download original</a><a id="assetModalSource" target="_blank" rel="noopener">Open source ↗</a></div></div>';document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});modal.querySelector('#assetModalClose').addEventListener('click',()=>modal.classList.remove('open'));}
+  modal.querySelector('#assetModalTitle').textContent=name||'Asset preview';modal.querySelector('#assetModalImage').src=src;modal.querySelector('#assetModalImage').alt=name||'Asset preview';modal.querySelector('#assetModalDownload').href=download||src;modal.querySelector('#assetModalSource').href=download||src;modal.classList.add('open');
+ };
+ const render=items=>{
+  lastItems=items;count.textContent=items.length+' results';
+  if(!items.length){setEmpty('No results found. Try a shorter or different keyword.');return;}
+  grid.innerHTML=items.map((x,i)=>'<article class="asset-card"><div class="asset-thumb '+(type==='icons'?'icon-thumb':'')+'" data-preview="'+i+'"><img loading="lazy" src="'+safe(x.preview)+'" alt="'+safe(x.title)+'"></div><div class="asset-card-info"><div class="asset-card-title">'+safe(x.title)+'</div><div class="asset-card-meta">'+safe(x.meta||'Free asset · Verify license')+'</div><div class="asset-card-actions"><button type="button" data-preview="'+i+'">Preview</button><a class="asset-download" href="'+safe(x.download||x.preview)+'" target="_blank" rel="noopener" download>Download</a></div></div></article>').join('');
+  grid.querySelectorAll('[data-preview]').forEach(el=>el.addEventListener('click',()=>{const x=items[Number(el.dataset.preview)];showModal(x.preview,x.title,x.download)}));
+ };
+ async function search(){
+  const q=input.value.trim();if(!q){setEmpty('Type a keyword first — for example Nepal, mountains, parliament or microphone.');input.focus();return;}
+  if(busy)return;busy=true;updateLinks(q);$('assetSearchBtn').disabled=true;$('assetSearchBtn').textContent='Searching…';setEmpty('Searching free '+type+'…');
+  try{
+   if(type==='photos'){
+    note.textContent='Searching Wikimedia Commons · free photo library';
+    const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=36&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=560&format=json&origin=*';
+    const res=await fetch(url);if(!res.ok)throw new Error('Photo library request failed');const data=await res.json();
+    const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+    render(pages.filter(p=>p.imageinfo?.[0]?.thumburl).map(p=>{const info=p.imageinfo[0],meta=info.extmetadata||{};return{title:p.title.replace(/^File:/,''),preview:info.thumburl,download:info.url,meta:(meta.LicenseShortName?.value||'Commons license')+' · Wikimedia Commons'};}));
+   }else{
+    note.textContent='Searching Iconify · open icon library';
+    const res=await fetch('https://api.iconify.design/search?query='+encodeURIComponent(q)+'&limit=40');if(!res.ok)throw new Error('Icon library request failed');const data=await res.json();
+    render((data.icons||[]).map(name=>{const src='https://api.iconify.design/'+name+'.svg?color=%23ffffff';return{title:name,preview:src,download:src,meta:'SVG icon · Iconify'};}));
+   }
+  }catch(err){setEmpty('Could not load results right now. Check your connection and try again.');note.textContent='Library temporarily unavailable';}
+  finally{busy=false;$('assetSearchBtn').disabled=false;$('assetSearchBtn').textContent='Search assets';}
+ }
+ grid.addEventListener('click',async e=>{const a=e.target.closest('a.asset-download');if(!a)return;e.preventDefault();const href=a.href;const old=a.textContent;a.textContent='Preparing…';try{const response=await fetch(href);if(!response.ok)throw new Error('download failed');const blob=await response.blob();const objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=(a.closest('.asset-card')?.querySelector('.asset-card-title')?.textContent||'creative-asset').replace(/[^a-z0-9_-]+/gi,'-')+(blob.type.includes('svg')?'.svg':blob.type.includes('png')?'.png':blob.type.includes('webp')?'.webp':blob.type.includes('jpeg')||blob.type.includes('jpg')?'.jpg':'.asset');document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);}catch(err){window.open(href,'_blank','noopener');}finally{a.textContent=old;}});
+ $('assetSearchBtn').addEventListener('click',search);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+ document.querySelectorAll('[data-asset-type]').forEach(btn=>btn.addEventListener('click',()=>{type=btn.dataset.assetType;document.querySelectorAll('[data-asset-type]').forEach(b=>b.classList.toggle('active',b===btn));title.textContent=type==='photos'?'Explore free photos':'Explore free icons';note.textContent=type==='photos'?'Free photo results from Wikimedia Commons':'Free SVG icons from Iconify';setEmpty('Enter a keyword and select Search assets to preview '+type+' here.');}));
+ updateLinks('');
+})();
+</script>
+
+</body></html>
