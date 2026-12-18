@@ -83,7 +83,7 @@ def main():
             for item in ROOT.rglob("*.html")
             if not (item.name.startswith("google") and "google-site-verification:" in item.read_text(encoding="utf-8", errors="replace"))
         )
-        layout_routes = {"/", "/creator-tools.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"}
+        layout_routes = {"/", "/creator-tools.html", "/24-hour-studio.html", "/news-thumbnail-maker.html", "/background-remover.html", "/media-library.html", "/studio.html", "/news-management.html"}
         for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
             page = context.new_page()
             page.on("pageerror", lambda err, current=page: errors.append(current.url + " :: " + str(err)))
@@ -136,38 +136,29 @@ def main():
         expect(page.locator("#downloadBtn")).to_be_enabled()
         page.close()
 
-        # AI Voice: stub TTS, validate WAV playback, then browser MediaRecorder
-        # video creation and a downloadable WebM/MP4 artifact.
+        # AI Voice Studio: verify generated WAV playback/download and confirm retired video/news voice tools are absent.
         page = desktop.new_page()
         page.route("**/api/tts", lambda route: route.fulfill(status=200, content_type="audio/wav", body=wav_fixture()))
-        video_requests = []
-        def mock_video_api(route):
-            video_requests.append((route.request.method, route.request.url))
-            if route.request.method == "POST":
-                route.fulfill(status=200, content_type="application/json", body='{"operation":"v1_mock-video-123"}')
-            elif "download=1" in route.request.url:
-                route.fulfill(status=200, content_type="video/mp4", body=b"mock-mp4-bytes-" + bytes(2048))
-            else:
-                route.fulfill(status=200, content_type="application/json", body='{"done":true,"ready":true}')
-        page.route(re.compile(r".*/api/video([?].*)?$"), mock_video_api)
-        page.route("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js",
-                   lambda route: route.fulfill(status=503, body="FFmpeg fixture intentionally unavailable"))
         page.goto(base + "/creator-tools.html#audio-generator", wait_until="domcontentloaded")
+        expect(page.get_by_role("heading", name="AI Voice Studio")).to_be_visible()
+        for retired in ["#makeVideo", "#generateAiVideo", "#cinematicEditor", "#newsVoiceText", "#newsGenerateAudio"]:
+            assert page.locator(retired).count() == 0, f"retired control still exists: {retired}"
         page.locator("#voiceText").fill("यो स्वचालित परीक्षणका लागि छोटो आवाज हो।")
         page.locator("#generateVoice").click()
         expect(page.locator("#downloadVoice")).to_be_visible(timeout=10000)
         expect(page.locator("#playVoice")).to_be_enabled()
         page.locator("#playVoice").click()
         page.wait_for_function("() => { const a=document.querySelector('#generatedAudio'); return a && !a.paused && a.currentTime > 0 }", timeout=5000)
-        page.locator("#generateAiVideo").click()
-        page.wait_for_timeout(1500)
-        print("AI video UI status:", page.locator("#voiceStatus").inner_text(), "requests:", video_requests)
-        expect(page.locator("#downloadVideo")).to_be_visible(timeout=15000)
-        assert page.locator("#downloadVideo").get_attribute("href").startswith("blob:"), "AI video client flow did not create a download URL"
-        page.locator("#makeVideo").click()
-        expect(page.locator("#downloadVideo")).to_be_visible(timeout=20000)
-        href = page.locator("#downloadVideo").get_attribute("href")
-        assert href and href.startswith("blob:"), "video export did not create a downloadable blob"
+        with page.expect_download(timeout=10000):
+            page.locator("#downloadVoice").click()
+        page.close()
+
+        # Newsroom Assistant: retired standalone newsroom utilities are fully absent.
+        page = desktop.new_page()
+        page.goto(base + "/24-hour-studio.html", wait_until="domcontentloaded")
+        expect(page.locator("#assistant")).to_be_visible()
+        for retired in ["#photo", "#voice-studio", "#video", "#subtitles", "#research", "#photoFile", "#researchQuery"]:
+            assert page.locator(retired).count() == 0, f"retired newsroom tool still exists: {retired}"
         page.close()
 
         # Mobile Photo Studio: image upload and touch-capable canvas presence.
@@ -199,7 +190,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload, mocked model and PNG result, AI voice WAV playback, mocked Gemini Omni video start/status/MP4 download, and local video export.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload, mocked model and PNG result, AI Voice Studio WAV playback/download, and retired tool removal.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
