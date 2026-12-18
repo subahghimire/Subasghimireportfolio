@@ -168,11 +168,19 @@ export default async function handler(req, res) {
 
     // The Interactions API returns generated audio in steps[].content[]
     // (not candidates[].content.parts as generateContent does).
-    const audioPart = (data?.steps || [])
-      .filter(step => step?.type === "model_output")
-      .flatMap(step => Array.isArray(step?.content) ? step.content : [])
-      .find(item => item?.type === "audio" && typeof item?.data === "string");
-    const encoded = audioPart?.data;
+    // Interactions responses may expose audio blocks through model_output
+    // steps or the top-level output_audio convenience field. Do not require a
+    // particular step label: accept only explicitly typed/audio-MIME payloads.
+    const stepContents = (data?.steps || [])
+      .flatMap(step => Array.isArray(step?.content) ? step.content : []);
+    const audioPart = stepContents.find(item =>
+      typeof item?.data === "string" &&
+      (item?.type === "audio" ||
+        String(item?.mime_type || item?.mimeType || "").toLowerCase().startsWith("audio/"))
+    );
+    const outputAudio = data?.output_audio || data?.outputAudio;
+    const encoded = audioPart?.data ||
+      (typeof outputAudio?.data === "string" ? outputAudio.data : "");
     if (!encoded) {
       const blockReason = data?.steps?.find(step => step?.type === "model_output")?.content?.find(item => item?.type === "text")?.text || data?.error?.message;
       const apiMessage = data?.error?.message || data?.message;

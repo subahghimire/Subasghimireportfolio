@@ -52,7 +52,9 @@ export default async function handler(req, res) {
     const scenes = Array.isArray(parsed.scenes) ? parsed.scenes.slice(0, 7) : [];
     if (!scenes.length) throw new Error("समाचारका लागि दृश्य भेटिएन।");
 
-    const results = await Promise.all(scenes.map(async (scene) => {
+    // Search scenes independently: one slow Wikimedia request must not
+    // discard photos that have already succeeded for the other scenes.
+    const settled = await Promise.allSettled(scenes.map(async (scene) => {
       const query = String(scene.searchQuery || "").trim().slice(0, 180);
       if (!query) return null;
       const params = new URLSearchParams({
@@ -62,7 +64,7 @@ export default async function handler(req, res) {
       });
       const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params.toString(), {
         headers: { "User-Agent": "NewsVoiceStudio/1.0 (editorial photo search)" },
-        signal: AbortSignal.timeout(18000)
+        signal: AbortSignal.timeout(10000)
       });
       if (!response.ok) return null;
       const data = await response.json();
@@ -82,7 +84,9 @@ export default async function handler(req, res) {
         license: strip(meta.LicenseShortName?.value || "Wikimedia Commons")
       };
     }));
-    const found = results.filter(Boolean);
+    const found = settled
+      .filter(result => result.status === "fulfilled" && result.value)
+      .map(result => result.value);
     if (!found.length) return res.status(404).json({ error: "यस समाचारसँग मिल्ने Wikimedia Commons फोटो भेटिएन। केहीबेरपछि फेरि प्रयास गर्नुहोस्।" });
     return res.status(200).json({ scenes: found });
   } catch (error) {
