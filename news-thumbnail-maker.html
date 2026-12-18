@@ -1225,7 +1225,6 @@ function draw(){
    factchecknepal:{x:W*.09,y:H*.85,align:'left',color:'#eafff2',face:font}
   }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
   font=cfg.face;cfg.align=$('align').value;
-  cfg.x+=headlineShiftX;cfg.y+=headlineShiftY;
   const maxWidth=(templateStyle==='interview'||templateStyle==='splitdesk')?W*.49:W*.84;
   const safeTop=H*.655,safeBottom=H*.955,availableHeight=safeBottom-safeTop;
   const requestedSize=size,spacing=Math.max(1.04,Math.min(1.18,Number($('lineSpacing')?.value??118)/100));
@@ -1241,6 +1240,7 @@ function draw(){
   // Bottom-anchor the complete headline inside the reserved dark panel.
   cfg.y=Math.min(safeBottom-size*.12,safeTop+size+(lines.length-1)*lh);
   if(cfg.y+(lines.length-1)*lh>safeBottom)cfg.y=safeBottom-(lines.length-1)*lh;
+  cfg.y=Math.max(safeTop+size,Math.min(safeBottom-(lines.length-1)*lh,cfg.y+headlineShiftY));
   ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';
   const shadowEnabled=$('textShadow')?.checked??true;ctx.shadowColor=templateStyle==='editorial'?'rgba(255,255,255,.10)':'rgba(0,0,0,.88)';ctx.shadowBlur=shadowEnabled&&templateStyle!=='editorial'?15:0;ctx.shadowOffsetY=shadowEnabled?3:0;
   let widest=0,minX=W,maxX=0;
