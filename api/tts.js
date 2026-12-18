@@ -88,24 +88,29 @@ export default async function handler(req, res) {
       let response;
       try {
         response = await fetch(
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
+          "https://generativelanguage.googleapis.com/v1beta/interactions",
           {
             method: "POST",
             headers: { "Content-Type": "application/json", "x-goog-api-key": apiKeys[index] },
             body: JSON.stringify({
-              contents: [{
-                role: "user",
-                parts: [{
+              model: "gemini-3.8-flash-lite-tts",
+              input: [{
+                type: "user_input",
+                content: [{
+                  type: "text",
                   text: spokenScript,
-                  speechMetadata: { style: speechStyle }
+                  annotations: [{
+                    type: "speech_metadata",
+                    style: speechStyle
+                  }]
                 }]
               }],
-              generationConfig: {
-                responseModalities: ["AUDIO"],
-                speechConfig: { voiceConfig: { voice: voiceName } }
+              response_format: { type: "audio" },
+              generation_config: {
+                speech_config: [{ voice: voiceName }]
               }
             }),
-            signal: AbortSignal.timeout(42000)
+            signal: AbortSignal.timeout(55000)
           }
         );
       } catch (error) {
@@ -161,11 +166,15 @@ export default async function handler(req, res) {
       return res.status(lastStatus).json({ error: lastMessage, code, requestId });
     }
 
-    const part = (data?.candidates?.[0]?.content?.parts || [])
-      .find(p => p?.inlineData?.data || p?.inline_data?.data);
-    const encoded = part?.inlineData?.data || part?.inline_data?.data;
+    // The Interactions API returns generated audio in steps[].content[]
+    // (not candidates[].content.parts as generateContent does).
+    const audioPart = (data?.steps || [])
+      .filter(step => step?.type === "model_output")
+      .flatMap(step => Array.isArray(step?.content) ? step.content : [])
+      .find(item => item?.type === "audio" && typeof item?.data === "string");
+    const encoded = audioPart?.data;
     if (!encoded) {
-      const blockReason = data?.promptFeedback?.blockReason;
+      const blockReason = data?.steps?.find(step => step?.type === "model_output")?.content?.find(item => item?.type === "text")?.text || data?.error?.message;
       const apiMessage = data?.error?.message || data?.message;
       console.error("[tts] Gemini response contained no audio", {
         requestId, model: "gemini-3.8-flash-lite-tts",
@@ -203,7 +212,7 @@ export default async function handler(req, res) {
       wav = audioBytes.subarray(0, declaredSize);
     } else {
       // Compatibility fallback for headerless 16-bit little-endian PCM.
-      const mimeType = part?.inlineData?.mimeType || part?.inline_data?.mime_type || "";
+      const mimeType = audioPart?.mime_type || "audio/wav";
       const rateMatch = /(?:rate|sample-rate)\s*=\s*(\d+)/i.exec(mimeType);
       const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
       const channels = 1;
