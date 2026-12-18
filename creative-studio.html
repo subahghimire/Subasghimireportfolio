@@ -50,7 +50,19 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <article class="toolcard"><div class="toolicon">⌕</div><h3>Smart Search</h3><p>Find visual inspiration, photos and icons from trusted libraries.</p><button class="textlink" data-go="assets">Search assets →</button></article>
 <article class="toolcard"><div class="toolicon">▤</div><h3>My Workspace</h3><p>Keep track of your recent creative sessions on this device.</p><button class="textlink" data-go="dashboard">View workspace →</button></article>
 <article class="toolcard"><div class="toolicon">⚙</div><h3>Studio Settings</h3><p>Adjust appearance and workspace preferences.</p><button class="textlink" data-go="settings">Open settings →</button></article>
-</div></section>
+</div><div class="sectionhead"><div><div class="eyebrow">DESIGN TRANSFORMATION</div><h2>Plain to powerful.</h2></div><p>Drag to compare a simple layout with a finished visual.</p></div>
+<div class="studio-compare" id="studioCompare" style="--compare:50%">
+<style>
+.studio-compare{position:relative;max-width:850px;margin:0 auto 18px;aspect-ratio:16/9;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(135deg,#1b2638,#475569);color:white}
+.studio-compare .compare-plain,.studio-compare .compare-designed{position:absolute;inset:0;display:flex;align-items:center;padding:8%;font:800 clamp(20px,4vw,48px)/1.05 "Space Grotesk";text-shadow:0 3px 16px #0009}
+.studio-compare .compare-designed{justify-content:flex-end;text-align:right;background:linear-gradient(125deg,#101827,#4b2a70 55%,#0e7490);clip-path:inset(0 0 0 var(--compare))}
+.studio-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.studio-compare:after{content:"";position:absolute;top:0;bottom:0;left:var(--compare);width:3px;background:#fff;pointer-events:none}
+.studio-compare .compare-tag{position:absolute;z-index:2;top:12px;padding:5px 9px;border-radius:7px;background:#07111ecc;font:700 9px "DM Sans";letter-spacing:.12em}
+.studio-compare .left-tag{left:12px}.studio-compare .right-tag{right:12px}
+</style>
+<div class="compare-plain">YOUR NEXT<br>BIG STORY</div><div class="compare-designed">MAKE IT<br>STAND OUT</div><span class="compare-tag left-tag">BEFORE</span><span class="compare-tag right-tag">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after design"></div>
+</section>
 <section class="page" id="page-templates"><div class="eyebrow">DESIGN LIBRARY</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Templates</h1><p style="color:var(--muted)">Search and filter starter layouts. Open the full editor to customize your news artwork.</p><div class="toolbar" id="filters"><button class="chip active" data-filter="all">All</button><button class="chip" data-filter="news">News</button><button class="chip" data-filter="social">Social</button><button class="chip" data-filter="minimal">Minimal</button><button class="chip" data-filter="bold">Bold</button></div><div class="grid" id="templateGrid">
 <article class="template" data-tags="news bold"><div class="template-preview">BREAKING<br>NEWS UPDATE</div><h3>Breaking bulletin</h3><p>High-contrast editorial headline layout.</p><a class="textlink" href="news-thumbnail-maker.html">Customize in editor →</a></article>
 <article class="template" data-tags="news minimal"><div class="template-preview">THE<br>BIG STORY</div><h3>Editorial focus</h3><p>Clean photo-led news composition.</p><a class="textlink" href="news-thumbnail-maker.html">Customize in editor →</a></article>
@@ -143,6 +155,7 @@ el('designVideo').onclick=()=>{if(!window.MediaRecorder||!canvas.captureStream){
 addText('YOUR STORY, YOUR VISUAL',.5,.48,11);buttons();
 })();
 
+const compare=document.querySelector('#studioCompare input');if(compare)compare.addEventListener('input',e=>document.getElementById('studioCompare').style.setProperty('--compare',e.target.value+'%'));
 const nav=document.getElementById('nav'), pages=[...document.querySelectorAll('.page')], crumb=document.getElementById('crumb');
 function go(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const label=nav.querySelector('[data-page="'+name+'"]')?.textContent.trim()||'Overview';crumb.textContent=label;window.scrollTo({top:0,behavior:'smooth'});}
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
