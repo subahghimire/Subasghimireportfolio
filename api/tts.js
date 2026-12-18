@@ -78,8 +78,7 @@ export default async function handler(req, res) {
     const voiceCharacter = "Use the exact selected Gemini prebuilt voice. Do not imitate or substitute another voice. Use clear pronunciation";
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
-    // Free no-key fallback keeps basic script-to-audio working when Gemini
-    // keys are absent or the Free Tier quota is exhausted.
+    // Gemini is the only TTS engine. Fail clearly when no Gemini key is configured.
     if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
 
     let data = null;
