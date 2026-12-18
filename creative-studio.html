@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0915"><meta name="description" content="24 HOUR Creative Studio — photo posts, social graphics, visual assets and motion design.">
-<title>Creative Studio · 24 HOUR</title>
+<meta name="theme-color" content="#0b0915"><meta name="description" content="Creative Studio by Subas Ghimire — templates, photo design and motion tools.">
+<title>Creative Studio | Subas Ghimire Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -24,7 +24,7 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <body>
 <div class="app">
 <aside class="sidebar">
-<a class="brand" href="creative-studio.html"><span class="mark">24</span><span>24 HOUR<small>CREATIVE STUDIO</small></span></a>
+<a class="brand" href="creative-studio.html"><span class="mark">SG</span><span>SUBAS GHIMIRE<small>CREATIVE STUDIO</small></span></a>
 <div class="navlabel">WORKSPACE</div>
 <nav class="nav" id="nav">
 <button class="active" data-page="home"><span>⌂</span> Overview</button>
@@ -38,10 +38,10 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <div class="side-bottom"><div class="side-note"><b>Creative workspace</b>Build visual stories, social graphics and motion designs in one place.</div><a class="outline" href="news-thumbnail-maker.html">Open Photo Studio ↗</a></div>
 </aside>
 <main>
-<header class="topbar"><div class="crumb">24 HOUR <span style="opacity:.45">/</span> <b id="crumb">Overview</b></div><div class="topright"><input class="search" id="globalSearch" placeholder="Search templates and tools…" type="search"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☼</button></div></header>
+<header class="topbar"><div class="crumb">SUBAS GHIMIRE <span style="opacity:.45">/</span> <b id="crumb">Overview</b></div><div class="topright"><input class="search" id="globalSearch" placeholder="Search templates and tools…" type="search"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☼</button></div></header>
 <div class="content">
 <section class="page active" id="page-home">
-<div class="hero"><div><div class="eyebrow">YOUR CREATIVE SPACE · 24 HOUR</div><h1>Make ideas<br><span>move people.</span></h1><p>A focused workspace for news photo posts, social graphics, visual assets and motion design. Start with a template or open the full editor.</p><div class="actions"><button class="primary" data-go="templates">Explore templates ↗</button><button class="secondary" data-go="editor">Open Photo Studio</button></div></div><div class="orb-stage"><div class="orbit"></div><div class="orb"></div><div class="floatcard one">✦ Design workspace<br><b>Ready to create</b></div><div class="floatcard two">▧ Visual assets · Motion</div></div></div>
+<div class="hero"><div><div class="eyebrow">SUBAS GHIMIRE · CREATIVE WORKSPACE</div><h1>Make ideas<br><span>move people.</span></h1><p>A focused workspace for news photo posts, social graphics, visual assets and motion design. Start with a template or open the full editor.</p><div class="actions"><button class="primary" data-go="templates">Explore templates ↗</button><button class="secondary" data-go="editor">Open Photo Studio</button></div></div><div class="orb-stage"><div class="orbit"></div><div class="orb"></div><div class="floatcard one">✦ Design workspace<br><b>Ready to create</b></div><div class="floatcard two">▧ Visual assets · Motion</div></div></div>
 <div class="sectionhead"><div><div class="eyebrow">START CREATING</div><h2>One studio. Many possibilities.</h2></div><p>Choose a workspace to get started.</p></div>
 <div class="grid">
 <article class="toolcard"><div class="toolicon">▦</div><h3>Template Library</h3><p>Browse editorial, social and announcement layouts.</p><button class="textlink" data-go="templates">Browse templates →</button></article>
@@ -59,14 +59,90 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <article class="template" data-tags="news social"><div class="template-preview">WORLD<br>IN FOCUS</div><h3>World report</h3><p>International news layout.</p><a class="textlink" href="news-thumbnail-maker.html">Customize in editor →</a></article>
 <article class="template" data-tags="bold"><div class="template-preview">SPECIAL<br>REPORT</div><h3>Special report</h3><p>Bold cover for in-depth stories.</p><a class="textlink" href="news-thumbnail-maker.html">Customize in editor →</a></article>
 </div></section>
-<section class="page" id="page-editor"><div class="eyebrow">IMAGE DESIGN</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Photo Studio</h1><p style="color:var(--muted)">The dedicated news editor includes photo upload, template selection, editable headline layers and PNG export.</p><div class="editorlink"><div><h3>24 HOUR · Photo Studio</h3><p>Open the full editor in its own workspace. Your existing templates and editing tools remain separate from this Creative Studio dashboard.</p><a class="textlink" href="news-thumbnail-maker.html">Launch Photo Studio ↗</a></div><a class="primary" href="news-thumbnail-maker.html">Open editor ↗</a></div></section>
+<section class="page" id="page-editor"><div class="eyebrow">IMAGE DESIGN</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Photo Studio</h1><p style="color:var(--muted)">The dedicated news editor includes photo upload, template selection, editable headline layers and PNG export.</p><div class="studio-editor">
+<style>
+.studio-editor{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:14px;margin-top:18px}
+.studio-toolbar,.studio-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.studio-toolbar select,.studio-controls input[type=text],.studio-controls select{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}
+.studio-toolbar button,.studio-controls button,.studio-upload{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:750;cursor:pointer}
+.studio-toolbar .studio-primary{background:linear-gradient(110deg,#8b5cf6,#06b6d4);color:white;border:0}
+.studio-work{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.studio-stage{min-width:0;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:300px}
+#designCanvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;touch-action:none;border-radius:6px;cursor:grab}
+.studio-controls{display:grid;align-content:start;gap:11px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.studio-controls label{display:grid;gap:5px;color:var(--muted);font-size:10px;font-weight:750}
+.studio-controls input[type=range]{width:100%}
+.studio-colors{display:flex;gap:7px;flex-wrap:wrap}
+.studio-colors button{width:28px;height:28px;padding:0;border-radius:50%}
+#studioStatus{min-height:18px;color:var(--cyan);font-size:10px;margin:0}
+@media(max-width:760px){.studio-work{grid-template-columns:1fr}.studio-controls{grid-template-columns:1fr 1fr}.studio-controls .wide{grid-column:1/-1}}
+</style>
+<div class="studio-toolbar">
+<select id="designSize" aria-label="Canvas size"><option value="1280x720">YouTube 1280 × 720</option><option value="1080x1350">Portrait 1080 × 1350</option><option value="1080x1080">Square 1080 × 1080</option><option value="1080x1920">Story 1080 × 1920</option></select>
+<button id="designUndo">Undo</button><button id="designRedo">Redo</button><button id="designPlay">▶ Preview motion</button><button id="designPng" class="studio-primary">Download PNG</button><button id="designVideo">Download WebM</button>
+</div>
+<div class="studio-work">
+<div class="studio-stage"><canvas id="designCanvas" width="1280" height="720" aria-label="Design canvas; drag text and photos to move them"></canvas></div>
+<div class="studio-controls">
+<div class="studio-row wide"><button id="designAddText">+ Add text</button><label class="studio-upload">+ Add photo<input id="designPhoto" type="file" accept="image/*" hidden></label><label class="studio-upload">Background photo<input id="designBgPhoto" type="file" accept="image/*" hidden></label></div>
+<label class="wide">Text content<input id="designText" type="text" maxlength="90" value="YOUR STORY, YOUR VISUAL"></label>
+<label>Text color<input id="designColor" type="color" value="#ffffff"></label>
+<label>Text size<input id="designScale" type="range" min="3" max="20" value="11"></label>
+<label>Rotation<input id="designRotate" type="range" min="-45" max="45" value="0"></label>
+<label>Text effect<select id="designEffect"><option value="outline">Outline</option><option value="glow">Glow</option><option value="shadow">3D shadow</option><option value="none">None</option></select></label>
+<label>Animation<select id="designAnimation"><option value="pop">Pop</option><option value="slide">Slide in</option><option value="fade">Fade</option><option value="bounce">Bounce</option><option value="type">Typewriter</option></select></label>
+<div class="wide"><span style="font-size:10px;color:var(--muted);font-weight:750">BACKGROUND</span><div class="studio-colors" id="designColors"></div></div>
+<div class="studio-row wide"><button id="designFront">Bring to front</button><button id="designDelete">Delete selected</button></div>
+<p id="studioStatus" class="wide" role="status">Choose a template or add your own photo and text.</p>
+</div></div></div></section>
 <section class="page" id="page-animation"><div class="eyebrow">MOTION DESIGN</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Animation Studio</h1><p style="color:var(--muted)">Create a simple motion preview and export it as a WebM clip from a supported browser.</p><div class="motionbox"><div class="motionpreview"><div class="motiontitle" id="motionTitle">YOUR STORY<br>IN MOTION</div></div><div class="panelbox"><label for="motionText">TITLE</label><input id="motionText" type="text" value="YOUR STORY IN MOTION"><label for="motionSpeed">MOTION SPEED</label><input id="motionSpeed" type="range" min="1" max="8" value="4"><div class="timeline"><span style="position:absolute;top:5px;left:9px;font-size:8px;color:var(--muted)">0s</span><span style="position:absolute;top:5px;right:9px;font-size:8px;color:var(--muted)">4s</span></div><button class="secondary" id="motionToggle">Pause preview</button><button class="primary" id="exportMotion">Export WebM preview</button><p id="motionStatus" style="color:var(--muted);font-size:10px;margin:0">This is a lightweight motion preview, not a full multi-track animation timeline.</p></div></div></section>
 <section class="page" id="page-assets"><div class="eyebrow">DISCOVER ASSETS</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Smart Search</h1><p style="color:var(--muted)">Search external photo and icon libraries. Results open directly in the selected library.</p><div class="panelbox"><label for="assetQuery">WHAT ARE YOU LOOKING FOR?</label><input id="assetQuery" type="text" placeholder="e.g. Nepal parliament, mountain landscape, microphone"><div class="assetrow"><a id="pexelsLink" target="_blank" rel="noopener">Search Pexels ↗</a><a id="unsplashLink" target="_blank" rel="noopener">Search Unsplash ↗</a><a id="iconifyLink" target="_blank" rel="noopener">Search Iconify ↗</a></div></div></section>
 <section class="page" id="page-dashboard"><div class="eyebrow">YOUR WORKSPACE</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">My Workspace</h1><p style="color:var(--muted)">Recent sessions are stored locally in this browser. No account sync is connected yet.</p><div class="grid"><article class="toolcard"><div class="toolicon">✎</div><h3>Photo Studio</h3><p>Open your photo editor.</p><a class="textlink" href="news-thumbnail-maker.html">Continue →</a></article><article class="toolcard"><div class="toolicon">◉</div><h3>Motion preview</h3><p>Try the motion playground.</p><button class="textlink" data-go="animation">Continue →</button></article></div></section>
 <section class="page" id="page-settings"><div class="eyebrow">PREFERENCES</div><h1 style="font:600 38px 'Space Grotesk';margin:8px 0">Settings</h1><div class="panelbox" style="max-width:600px"><label>APPEARANCE</label><button class="secondary" id="settingsTheme">Toggle dark / light mode</button><label>WORKSPACE</label><p style="font-size:11px;color:var(--muted);margin:0">Your theme preference is kept in this browser session. Account sync and cloud projects are not connected.</p></div></section>
-</div><footer class="footer">24 HOUR · CREATIVE STUDIO <span style="float:right">Designed for desktop and mobile</span></footer>
+</div><footer class="footer">SUBAS GHIMIRE · CREATIVE STUDIO <span style="float:right">Designed for desktop and mobile</span></footer>
 </main></div>
 <script>
+
+// Functional canvas editor adapted from the supplied design reference.
+(()=>{
+const el=id=>document.getElementById(id), canvas=el('designCanvas');
+if(!canvas)return;
+const ctx=canvas.getContext('2d'), palettes=[['#172d48','#5a1e63'],['#101820','#3d516b'],['#172e27','#3f795f'],['#202044','#8a4d9d'],['#10151f','#243e61'],['#38241c','#8e4c2c']];
+let W=1280,H=720,background=0,bgImage=null,objects=[],selected=-1,images=[],undo=[],redo=[],drag=null,playing=false,raf=0;
+const status=t=>el('studioStatus').textContent=t;
+const snapshot=()=>JSON.stringify({W,H,background,objects,bgIndex:bgImage===null?null:images.indexOf(bgImage)});
+function saveState(){undo.push(snapshot());if(undo.length>40)undo.shift();redo=[];buttons()}
+function buttons(){el('designUndo').disabled=!undo.length;el('designRedo').disabled=!redo.length}
+function restore(s){const v=JSON.parse(s);W=v.W;H=v.H;background=v.background;objects=v.objects;bgImage=v.bgIndex===null?null:images[v.bgIndex];canvas.width=W;canvas.height=H;el('designSize').value=W+'x'+H;selected=-1;sync();paint();buttons()}
+function addText(value,x=.5,y=.48,size=11){objects.push({type:'text',text:value,x,y,size,color:'#fff',rotate:0,effect:'outline'});selected=objects.length-1;saveState();sync();paint()}
+function dimensions(o){ctx.font='700 '+(o.size/100*Math.min(W,H)*1.4)+'px Arial';if(o.type==='image'){const im=images[o.image],w=o.size/100*W*1.2;return[w,w*im.height/im.width]}const lines=[];let line='';for(const word of o.text.split(' ')){const next=line?line+' '+word:word;if(line&&ctx.measureText(next).width>W*.84){lines.push(line);line=word}else line=next}lines.push(line);return[Math.max(24,...lines.map(x=>ctx.measureText(x).width)),lines.length*(o.size/100*Math.min(W,H)*1.4)*1.08,lines]}
+function paint(progress=1,showSelection=true){canvas.width=W;canvas.height=H;const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,palettes[background][0]);g.addColorStop(1,palettes[background][1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);if(bgImage){const k=Math.max(W/bgImage.width,H/bgImage.height);ctx.drawImage(bgImage,(W-bgImage.width*k)/2,(H-bgImage.height*k)/2,bgImage.width*k,bgImage.height*k)}
+objects.forEach((o,i)=>{const q=Math.min(1,Math.max(0,progress*1.45-i*.18));let [w,h,lines]=dimensions(o);ctx.save();ctx.translate(o.x*W,o.y*H);ctx.rotate(o.rotate*Math.PI/180);if(q<1){if(el('designAnimation').value==='fade')ctx.globalAlpha=q;if(el('designAnimation').value==='slide')ctx.translate((q-1)*W*.7,0);if(el('designAnimation').value==='pop')ctx.scale(.65+.35*q,.65+.35*q);if(el('designAnimation').value==='bounce')ctx.translate(0,-(1-q)*H*.15);if(el('designAnimation').value==='type'&&o.type==='text'){let count=Math.floor(o.text.length*q);lines=lines.map(line=>{const s=line.slice(0,Math.max(0,count));count-=line.length+1;return s})}}
+if(o.type==='image')ctx.drawImage(images[o.image],-w/2,-h/2,w,h);else{ctx.font='700 '+(o.size/100*Math.min(W,H)*1.4)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';lines.forEach((line,j)=>{const y=(j-(lines.length-1)/2)*(o.size/100*Math.min(W,H)*1.4)*1.08;ctx.fillStyle=o.color;if(o.effect==='outline'){ctx.lineWidth= Math.max(3,W/180);ctx.strokeStyle='#111';ctx.strokeText(line,0,y)}if(o.effect==='glow'){ctx.shadowColor=o.color;ctx.shadowBlur=24}if(o.effect==='shadow'){ctx.fillStyle='#000b';ctx.fillText(line,5, y+5);ctx.fillStyle=o.color}ctx.fillText(line,0,y);ctx.shadowBlur=0})}
+if(showSelection&&i===selected){ctx.strokeStyle='#67e8f9';ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.strokeRect(-w/2-9,-h/2-9,w+18,h+18)}ctx.restore()})}
+function sync(){const o=objects[selected];el('designText').value=o?.text||'';el('designColor').value=o?.color||'#ffffff';el('designScale').value=o?.size||11;el('designRotate').value=o?.rotate||0;el('designEffect').value=o?.effect||'outline'}
+function updateSelected(key,value){const o=objects[selected];if(!o||o.type!=='text')return;o[key]=value;paint()}
+['designText','designColor','designScale','designRotate','designEffect'].forEach((id)=>el(id).addEventListener('input',()=>{const map={designText:'text',designColor:'color',designScale:'size',designRotate:'rotate',designEffect:'effect'},key=map[id],v=el(id).value;updateSelected(key,['size','rotate'].includes(key)?Number(v):v)}));
+['designText','designColor','designScale','designRotate','designEffect'].forEach(id=>el(id).addEventListener('change',saveState));
+el('designAddText').onclick=()=>addText('New headline',.5,.2,10);
+el('designDelete').onclick=()=>{if(selected<0)return;objects.splice(selected,1);selected=-1;saveState();sync();paint()};
+el('designFront').onclick=()=>{if(selected<0)return;objects.push(...objects.splice(selected,1));selected=objects.length-1;saveState();paint()};
+el('designSize').onchange=e=>{[W,H]=e.target.value.split('x').map(Number);saveState();paint()};
+el('designUndo').onclick=()=>{if(!undo.length)return;redo.push(snapshot());restore(undo.pop())};el('designRedo').onclick=()=>{if(!redo.length)return;undo.push(snapshot());restore(redo.pop())};
+palettes.forEach((p,i)=>{const b=document.createElement('button');b.style.background='linear-gradient(135deg,'+p[0]+','+p[1]+')';b.title='Background '+(i+1);b.onclick=()=>{background=i;bgImage=null;saveState();paint()};el('designColors').append(b)});
+function readImage(file,done){if(!file)return;const reader=new FileReader();reader.onload=()=>{const im=new Image();im.onload=()=>{images.push(im);done(im)};im.onerror=()=>status('Could not open that image. Try JPG or PNG.');im.src=reader.result};reader.readAsDataURL(file)}
+el('designPhoto').onchange=e=>readImage(e.target.files[0],im=>{objects.push({type:'image',image:images.length-1,x:.68,y:.56,size:30,rotate:0});selected=objects.length-1;saveState();sync();paint();status('Photo added.');e.target.value=''});
+el('designBgPhoto').onchange=e=>readImage(e.target.files[0],im=>{bgImage=im;saveState();paint();status('Background photo added.');e.target.value=''});
+const point=e=>{const r=canvas.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+canvas.onpointerdown=e=>{const [x,y]=point(e);selected=-1;for(let i=objects.length-1;i>=0;i--){const o=objects[i],[w,h]=dimensions(o);if(Math.abs(x-o.x*W)<w/2+12&&Math.abs(y-o.y*H)<h/2+12){selected=i;drag=[x-o.x*W,y-o.y*H];canvas.setPointerCapture(e.pointerId);break}}sync();paint()};
+canvas.onpointermove=e=>{if(!drag)return;const [x,y]=point(e),o=objects[selected];o.x=Math.max(0,Math.min(1,(x-drag[0])/W));o.y=Math.max(0,Math.min(1,(y-drag[1])/H));paint()};
+canvas.onpointerup=canvas.onpointercancel=()=>{if(drag){drag=null;saveState()}};
+el('designPlay').onclick=()=>{cancelAnimationFrame(raf);playing=true;const start=performance.now();const step=now=>{const p=Math.min(1,(now-start)/2300);paint(p,false);if(p<1)raf=requestAnimationFrame(step);else{playing=false;paint()}};raf=requestAnimationFrame(step)};
+el('designPng').onclick=()=>{paint(1,false);canvas.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='subas-ghimire-design.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);paint()},'image/png')};
+el('designVideo').onclick=()=>{if(!window.MediaRecorder||!canvas.captureStream){status('Video export is not supported in this browser. Use Chrome or Edge.');return}const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!mime){status('No supported WebM encoder found.');return}const recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:mime}),parts=[];recorder.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};recorder.onstop=()=>{const url=URL.createObjectURL(new Blob(parts,{type:mime})),a=document.createElement('a');a.href=url;a.download='subas-ghimire-motion.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status('Video exported.')};recorder.start();el('designPlay').click();setTimeout(()=>{if(recorder.state!=='inactive')recorder.stop()},3000);status('Rendering motion video…')};
+addText('YOUR STORY, YOUR VISUAL',.5,.48,11);buttons();
+})();
+
 const nav=document.getElementById('nav'), pages=[...document.querySelectorAll('.page')], crumb=document.getElementById('crumb');
 function go(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));const label=nav.querySelector('[data-page="'+name+'"]')?.textContent.trim()||'Overview';crumb.textContent=label;window.scrollTo({top:0,behavior:'smooth'});}
 nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
