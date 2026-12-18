@@ -106,7 +106,7 @@ def main():
         upload_input.set_input_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         page.wait_for_timeout(750)
         expect(page.locator("#toolUploadStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
-        expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
+        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").evaluate("(c) => c.width > 0 && c.height > 0")
         canvas = page.locator("#postCanvas")
         canvas.scroll_into_view_if_needed()
@@ -169,7 +169,7 @@ def main():
         with page.expect_file_chooser() as chooser_info:
             page.locator("#topUpload").click()
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
-        expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
+        expect(page.locator("#photoStatus")).to_contain_text("फोटो तयार भयो", timeout=5000)
         assert page.locator("#postCanvas").is_visible()
         assert_no_horizontal_overflow(page, "mobile Photo Studio")
         page.locator("#postCanvas").scroll_into_view_if_needed()
