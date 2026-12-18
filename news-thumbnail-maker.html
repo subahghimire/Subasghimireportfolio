@@ -888,7 +888,7 @@ $('ytgAiGenerate').addEventListener('click',async()=>{
   const response=await fetch('/api/generate-thumbnail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,headline,expression:$('ytgExpression').value,image:{mimeType:photoMime,data:photoData}})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'AI thumbnail generation failed.');
   const image=new Image();image.onload=()=>{ctx.clearRect(0,0,1280,720);cover(image,0,0,1280,720);const shade=ctx.createLinearGradient(0,0,920,0);shade.addColorStop(0,'rgba(2,7,14,.92)');shade.addColorStop(.52,'rgba(2,7,14,.62)');shade.addColorStop(1,'rgba(2,7,14,0)');ctx.fillStyle=shade;ctx.fillRect(0,0,1280,720);paintHeadline(headline);ready=true;$('ytgDownload').disabled=false;setStatus('AI thumbnail तयार भयो। Preview हेरेर PNG download गर्नुहोस्.')};
-  image.onerror=()=>{throw new Error('AI image खुल्न सकेन। फेरि प्रयास गर्नुहोस्।')};image.src='data:'+(data.mimeType||'image/png')+';base64,'+data.image;
+  image.onerror=()=>setStatus('AI image खुल्न सकेन। फेरि प्रयास गर्नुहोस्।');image.src='data:'+(data.mimeType||'image/png')+';base64,'+data.image;
  }catch(err){setStatus(err.message||'AI thumbnail बनाउन सकिएन।');}
  finally{btn.disabled=false;$('ytgGenerate').disabled=false;btn.textContent='✦ GENERATE WITH AI';}
 });
