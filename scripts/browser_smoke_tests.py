@@ -111,7 +111,7 @@ def main():
         canvas = page.locator("#postCanvas")
         canvas.scroll_into_view_if_needed()
         box = canvas.bounding_box()
-        assert box, "thumbnail canvas has no visible bounds"
+        assert box, "Photo Studio canvas has no visible bounds"
         start_x, start_y = box["x"] + box["width"] * .35, box["y"] + box["height"] * .35
         page.mouse.move(start_x, start_y)
         page.mouse.down()
@@ -174,7 +174,7 @@ def main():
         assert_no_horizontal_overflow(page, "mobile Photo Studio")
         page.locator("#postCanvas").scroll_into_view_if_needed()
         mobile_box = page.locator("#postCanvas").bounding_box()
-        assert mobile_box, "mobile thumbnail canvas has no visible bounds"
+        assert mobile_box, "mobile Photo Studio canvas has no visible bounds"
         touch = mobile.new_cdp_session(page)
         start_x = mobile_box["x"] + mobile_box["width"] * .4
         start_y = mobile_box["y"] + mobile_box["height"] * .4
