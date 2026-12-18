@@ -36,7 +36,7 @@ try {
       ok: true, status: 200,
       json: async () => ({
         steps: [{
-          type: "model_output",
+          type: "audio_output",
           content: [{ type: "audio", mime_type: "audio/wav", data: wav.toString("base64") }]
         }]
       })
