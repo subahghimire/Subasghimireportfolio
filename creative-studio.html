@@ -30,7 +30,6 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 .asset-tabs button{border:0;background:transparent;color:var(--muted);padding:8px 15px;border-radius:7px;cursor:pointer;font:600 11px 'DM Sans'}
 .asset-tabs button.active{background:linear-gradient(120deg,var(--purple),var(--pink));color:white}
 .asset-source-note,.asset-results-head span,.asset-license-note{font-size:10px;color:var(--muted)}
-.asset-quicklinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.asset-quicklinks a{color:var(--cyan);font-size:10px;text-decoration:none}
 .asset-results-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 12px;gap:10px}.asset-results-head b{font:600 15px 'Space Grotesk'}
 .asset-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .asset-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
@@ -144,8 +143,8 @@ main{min-width:0}.topbar{height:70px;display:flex;align-items:center;justify-con
 <p style="color:var(--muted)">Search free photos and icons, preview them here, and download the original asset without leaving Creative Studio.</p>
 <div class="asset-search-panel">
   <div class="asset-searchbar"><input id="assetQuery" type="search" placeholder="Search photos or icons — e.g. Nepal parliament, Himalaya, microphone" autocomplete="off"><button class="primary" id="assetSearchBtn" type="button">Search assets</button></div>
-  <div class="asset-controls"><div class="asset-tabs" role="group" aria-label="Asset type"><button class="active" data-asset-type="photos" type="button">Photos</button><button data-asset-type="icons" type="button">Icons</button></div><span class="asset-source-note" id="assetSourceNote">Free photo results from Wikimedia Commons</span></div>
-  <div class="asset-quicklinks"><a id="pixabayLink" target="_blank" rel="noopener">Pixabay ↗</a><a id="pexelsLink" target="_blank" rel="noopener">Pexels ↗</a><a id="unsplashLink" target="_blank" rel="noopener">Unsplash ↗</a><a id="iconifyLink" target="_blank" rel="noopener">Iconify ↗</a></div>
+  <div class="asset-controls"><div class="asset-tabs" role="group" aria-label="Asset type"><button class="active" data-asset-type="photos" type="button">Photos</button><button data-asset-type="videos" type="button">Videos</button><button data-asset-type="icons" type="button">Icons</button></div><span class="asset-source-note" id="assetSourceNote">Free photo results from Wikimedia Commons</span></div>
+  
 </div>
 <div class="asset-results-head"><b id="assetResultsTitle">Explore free photos</b><span id="assetCount">Search to see results</span></div>
 <div class="asset-results" id="assetResults" aria-live="polite"><div class="asset-empty">Enter a keyword and select Search assets to preview photos or icons here.</div></div>
@@ -220,34 +219,28 @@ document.getElementById('exportMotion').addEventListener('click',async()=>{const
  let type='photos',busy=false,lastItems=[];
  const safe=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const setEmpty=t=>{grid.innerHTML='<div class="asset-empty">'+safe(t)+'</div>';count.textContent='';};
- const updateLinks=q=>{
-  const term=encodeURIComponent(q);
-  $('pixabayLink').href='https://pixabay.com/images/search/'+term+'/';
-  $('pexelsLink').href='https://www.pexels.com/search/'+term+'/';
-  $('unsplashLink').href='https://unsplash.com/s/photos/'+term;
-  $('iconifyLink').href='https://icon-sets.iconify.design/?query='+term;
- };
  const showModal=(src,name,download)=>{
   let modal=$('assetPreviewModal');
-  if(!modal){modal=document.createElement('div');modal.id='assetPreviewModal';modal.className='asset-modal';modal.innerHTML='<div class="asset-modal-box"><div class="asset-modal-top"><b id="assetModalTitle"></b><button type="button" id="assetModalClose">Close ✕</button></div><img id="assetModalImage" alt=""><div class="asset-card-actions" style="margin-top:12px"><a class="asset-download" id="assetModalDownload" target="_blank" rel="noopener">Download original</a><a id="assetModalSource" target="_blank" rel="noopener">Open source ↗</a></div></div>';document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});modal.querySelector('#assetModalClose').addEventListener('click',()=>modal.classList.remove('open'));}
-  modal.querySelector('#assetModalTitle').textContent=name||'Asset preview';modal.querySelector('#assetModalImage').src=src;modal.querySelector('#assetModalImage').alt=name||'Asset preview';modal.querySelector('#assetModalDownload').href=download||src;modal.querySelector('#assetModalSource').href=download||src;modal.classList.add('open');
+  if(!modal){modal=document.createElement('div');modal.id='assetPreviewModal';modal.className='asset-modal';modal.innerHTML='<div class="asset-modal-box"><div class="asset-modal-top"><b id="assetModalTitle"></b><button type="button" id="assetModalClose">Close ✕</button></div><div id="assetModalMedia"></div><div class="asset-card-actions" style="margin-top:12px"><a class="asset-download" id="assetModalDownload" target="_blank" rel="noopener">Download original</a></div></div>';document.body.appendChild(modal);modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});modal.querySelector('#assetModalClose').addEventListener('click',()=>modal.classList.remove('open'));}
+  modal.querySelector('#assetModalTitle').textContent=name||'Asset preview';const media=modal.querySelector('#assetModalMedia');media.innerHTML='';if(type==='videos'){const v=document.createElement('video');v.src=src;v.controls=true;v.autoplay=true;v.playsInline=true;v.style.cssText='display:block;max-width:100%;max-height:65vh;margin:0 auto;border-radius:8px';media.appendChild(v);}else{const img=document.createElement('img');img.src=src;img.alt=name||'Asset preview';media.appendChild(img);}modal.querySelector('#assetModalDownload').href=download||src;modal.classList.add('open');
  };
  const render=items=>{
   lastItems=items;count.textContent=items.length+' results';
   if(!items.length){setEmpty('No results found. Try a shorter or different keyword.');return;}
-  grid.innerHTML=items.map((x,i)=>'<article class="asset-card"><div class="asset-thumb '+(type==='icons'?'icon-thumb':'')+'" data-preview="'+i+'"><img loading="lazy" src="'+safe(x.preview)+'" alt="'+safe(x.title)+'"></div><div class="asset-card-info"><div class="asset-card-title">'+safe(x.title)+'</div><div class="asset-card-meta">'+safe(x.meta||'Free asset · Verify license')+'</div><div class="asset-card-actions"><button type="button" data-preview="'+i+'">Preview</button><a class="asset-download" href="'+safe(x.download||x.preview)+'" target="_blank" rel="noopener" download>Download</a></div></div></article>').join('');
+  grid.innerHTML=items.map((x,i)=>'<article class="asset-card"><div class="asset-thumb '+(type==='icons'?'icon-thumb':'')+'" data-preview="'+i+'">'+(type==='videos'?'<video muted playsinline preload="metadata" src="'+safe(x.preview)+'" poster="'+safe(x.poster||'')+'" style="width:100%;height:100%;object-fit:cover"></video>':'<img loading="lazy" src="'+safe(x.preview)+'" alt="'+safe(x.title)+'">')+'</div><div class="asset-card-info"><div class="asset-card-title">'+safe(x.title)+'</div><div class="asset-card-meta">'+safe(x.meta||'Free asset · Verify license')+'</div><div class="asset-card-actions"><button type="button" data-preview="'+i+'">Preview</button><a class="asset-download" href="'+safe(x.download||x.preview)+'" target="_blank" rel="noopener" download>Download</a></div></div></article>').join('');
   grid.querySelectorAll('[data-preview]').forEach(el=>el.addEventListener('click',()=>{const x=items[Number(el.dataset.preview)];showModal(x.preview,x.title,x.download)}));
  };
  async function search(){
   const q=input.value.trim();if(!q){setEmpty('Type a keyword first — for example Nepal, mountains, parliament or microphone.');input.focus();return;}
-  if(busy)return;busy=true;updateLinks(q);$('assetSearchBtn').disabled=true;$('assetSearchBtn').textContent='Searching…';setEmpty('Searching free '+type+'…');
+  if(busy)return;busy=true;$('assetSearchBtn').disabled=true;$('assetSearchBtn').textContent='Searching…';setEmpty('Searching free '+type+'…');
   try{
-   if(type==='photos'){
-    note.textContent='Searching Wikimedia Commons · free photo library';
-    const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&gsrnamespace=6&gsrlimit=36&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=560&format=json&origin=*';
-    const res=await fetch(url);if(!res.ok)throw new Error('Photo library request failed');const data=await res.json();
+   if(type==='photos'||type==='videos'){
+    note.textContent=type==='photos'?'Searching free photos · Wikimedia Commons':'Searching free videos · Wikimedia Commons';
+    const filter=type==='photos'?'filetype:bitmap':'filetype:video';
+    const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q+' '+filter)+'&gsrnamespace=6&gsrlimit=36&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=560&format=json&origin=*';
+    const res=await fetch(url);if(!res.ok)throw new Error('Media library request failed');const data=await res.json();
     const pages=Object.values(data.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0));
-    render(pages.filter(p=>p.imageinfo?.[0]?.thumburl).map(p=>{const info=p.imageinfo[0],meta=info.extmetadata||{};return{title:p.title.replace(/^File:/,''),preview:info.thumburl,download:info.url,meta:(meta.LicenseShortName?.value||'Commons license')+' · Wikimedia Commons'};}));
+    render(pages.filter(p=>p.imageinfo?.[0]?.url&&(type==='videos'?/\.(webm|ogv|ogg|mp4|mov)(\?|$)/i.test(p.imageinfo[0].url):p.imageinfo[0].thumburl)).map(p=>{const info=p.imageinfo[0],meta=info.extmetadata||{};return{title:p.title.replace(/^File:/,''),preview:type==='videos'?info.url:info.thumburl,poster:info.thumburl,download:info.url,meta:(meta.LicenseShortName?.value||'Commons license')+' · Wikimedia Commons'};}));
    }else{
     note.textContent='Searching Iconify · open icon library';
     const res=await fetch('https://api.iconify.design/search?query='+encodeURIComponent(q)+'&limit=40');if(!res.ok)throw new Error('Icon library request failed');const data=await res.json();
@@ -259,8 +252,8 @@ document.getElementById('exportMotion').addEventListener('click',async()=>{const
  grid.addEventListener('click',async e=>{const a=e.target.closest('a.asset-download');if(!a)return;e.preventDefault();const href=a.href;const old=a.textContent;a.textContent='Preparing…';try{const response=await fetch(href);if(!response.ok)throw new Error('download failed');const blob=await response.blob();const objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=(a.closest('.asset-card')?.querySelector('.asset-card-title')?.textContent||'creative-asset').replace(/[^a-z0-9_-]+/gi,'-')+(blob.type.includes('svg')?'.svg':blob.type.includes('png')?'.png':blob.type.includes('webp')?'.webp':blob.type.includes('jpeg')||blob.type.includes('jpg')?'.jpg':'.asset');document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1500);}catch(err){window.open(href,'_blank','noopener');}finally{a.textContent=old;}});
  $('assetSearchBtn').addEventListener('click',search);
  input.addEventListener('keydown',e=>{if(e.key==='Enter')search()});
- document.querySelectorAll('[data-asset-type]').forEach(btn=>btn.addEventListener('click',()=>{type=btn.dataset.assetType;document.querySelectorAll('[data-asset-type]').forEach(b=>b.classList.toggle('active',b===btn));title.textContent=type==='photos'?'Explore free photos':'Explore free icons';note.textContent=type==='photos'?'Free photo results from Wikimedia Commons':'Free SVG icons from Iconify';setEmpty('Enter a keyword and select Search assets to preview '+type+' here.');}));
- updateLinks('');
+ document.querySelectorAll('[data-asset-type]').forEach(btn=>btn.addEventListener('click',()=>{type=btn.dataset.assetType;document.querySelectorAll('[data-asset-type]').forEach(b=>b.classList.toggle('active',b===btn));title.textContent=type==='photos'?'Explore free photos':type==='videos'?'Explore free videos':'Explore free icons';note.textContent=type==='photos'?'Free photo results from Wikimedia Commons':type==='videos'?'Free video results from Wikimedia Commons':'Free SVG icons from Iconify';setEmpty('Enter a keyword and select Search assets to preview '+type+' here.');}));
+
 })();
 </script>
 
