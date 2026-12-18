@@ -95,9 +95,10 @@ def main():
                     assert_no_horizontal_overflow(page, f"{label} {path}")
             page.close()
 
-        # Thumbnail Studio: image upload, canvas rendering and PNG download.
+        # Photo Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        assert page.locator("#youtubeGenerator, #ytgCanvas, #ytgPhoto").count() == 0, "YouTube thumbnail tools must be absent"
         open_studio_editor(page)
         page.locator('#newCanvaRail [data-tool="uploads"]').click()
         upload_input = page.locator("#toolMediaFile")
@@ -170,7 +171,7 @@ def main():
         chooser_info.value.set_files({"name":"fixture.png","mimeType":"image/png","buffer":PIXEL})
         expect(page.locator("#photoStatus")).to_contain_text("Photo ready", timeout=5000)
         assert page.locator("#postCanvas").is_visible()
-        assert_no_horizontal_overflow(page, "mobile thumbnail editor")
+        assert_no_horizontal_overflow(page, "mobile Photo Studio")
         page.locator("#postCanvas").scroll_into_view_if_needed()
         mobile_box = page.locator("#postCanvas").bounding_box()
         assert mobile_box, "mobile thumbnail canvas has no visible bounds"
@@ -190,7 +191,7 @@ def main():
         browser.close()
     server.shutdown()
     assert not errors, "Browser JavaScript errors: " + " | ".join(errors)
-    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, thumbnail upload/PNG export, background-remover upload, mocked model and PNG result, AI Voice Studio WAV playback/download, and retired tool removal.")
+    print("Browser smoke tests passed: desktop + mobile emulation, all HTML page routes, key-page responsive layout, Photo Studio upload/PNG export, background-remover upload, mocked model and PNG result, AI Voice Studio WAV playback/download, and retired tool removal.")
     print("Note: real Gemini/Veo quota, external background-removal model, physical devices and hardware-specific media playback require separate live-device checks.")
 
 if __name__ == "__main__":
