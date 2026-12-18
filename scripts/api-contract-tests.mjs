@@ -146,6 +146,9 @@ try {
         candidates: [{ content: { parts: [{ text: scenePayload }] } }]
       }) };
     }
+    if (target.includes("Singha")) {
+      throw new DOMException("simulated Wikimedia timeout", "TimeoutError");
+    }
     return { ok: true, status: 200, json: async () => ({
       query: { pages: [{ title: "File:Kathmandu.jpg", imageinfo: [{
         thumburl: "https://upload.wikimedia.org/example.jpg",
@@ -159,7 +162,8 @@ try {
   await newsImages({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
     body: { text: "काठमाडौँ र सिंहदरबारबारे समाचार।" } }, imagesRes);
   assert.equal(imagesRes.code, 200);
-  assert.equal(imagesRes.jsonBody.scenes.length, 2);
+  assert.equal(imagesRes.jsonBody.scenes.length, 1,
+    "one Wikimedia timeout must not discard successful photos from other scenes");
   assert.deepEqual(seenKeys, ["test-only-key", "test-backup-key"]);
 
   const chatSource = await readFile(new URL("../api/chat.js", import.meta.url), "utf8");
