@@ -816,70 +816,86 @@ body{min-width:320px;overflow-x:hidden}
   <div class="snap-template-grid" id="snapTemplateGrid"></div>
 </section>
 
-<section class="ytg-wrap" id="youtubeGenerator">
- <div class="ytg-head"><div><span class="ytg-kicker">NEW · CINEMATIC 16:9</span><h2>YouTube Thumbnail Generator</h2><p>Upload your photo, add a short headline and create a cinematic 1280 × 720 thumbnail.</p></div><span class="ytg-tag">LOCAL · FREE</span></div>
+<section class="ytg-wrap" id="youtubeGenerator" aria-labelledby="ytgTitle">
+ <div class="ytg-head"><div><span class="ytg-kicker">ONE EDITOR · TWO GENERATION MODES</span><h2 id="ytgTitle">YouTube Thumbnail Studio</h2><p>1280 × 720 · Upload photo, write a clear headline, preview instantly or request an AI-generated background.</p></div><span class="ytg-tag">16:9 · HD PNG</span></div>
  <div class="ytg-layout">
-  <div class="ytg-preview"><canvas id="ytgCanvas" width="1280" height="720" aria-label="YouTube thumbnail preview"></canvas><div class="ytg-preview-foot"><span>1280 × 720 · 16:9</span><span id="ytgStatus" role="status">Upload a photo to begin.</span></div></div>
+  <div class="ytg-preview"><canvas id="ytgCanvas" width="1280" height="720" aria-label="YouTube thumbnail preview"></canvas><div class="ytg-preview-foot"><span>1280 × 720 · 16:9</span><span id="ytgStatus" role="status" aria-live="polite">Upload a photo to begin.</span></div></div>
   <div class="ytg-controls">
-   <label class="ytg-label">YOUR PHOTO<input id="ytgPhoto" type="file" accept="image/*"></label>
-   <label class="ytg-label">VIDEO TOPIC<input id="ytgTopic" type="text" maxlength="100" placeholder="e.g. Nepal breaking news"></label>
-   <label class="ytg-label">HEADLINE · 3–4 WORDS<input id="ytgHeadline" type="text" maxlength="60" placeholder="यहाँ मुख्य शीर्षक लेख्नुहोस्"></label>
-   <label class="ytg-label">PHOTO EXPRESSION<select id="ytgExpression"><option value="serious">Serious</option><option value="shocked">Shocked</option><option value="excited">Excited</option></select></label>
-   <p class="ytg-note">Face preservation: the uploaded photo is composited without AI face alteration. Choose a photo that already has your desired expression. Topic is used to select a subtle supporting visual; it is not printed on the thumbnail.</p>
-   <button class="ytg-generate" id="ytgGenerate" type="button">GENERATE THUMBNAIL</button>
-   <button class="ytg-download" id="ytgDownload" type="button" disabled>DOWNLOAD 1280 × 720 PNG</button>
+   <label class="ytg-label">YOUR PHOTO<input id="ytgPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+   <label class="ytg-label">VIDEO TOPIC<input id="ytgTopic" type="text" maxlength="140" placeholder="उदाहरण: नेपालको नयाँ राजनीतिक घटनाक्रम"></label>
+   <label class="ytg-label">HEADLINE · 3–7 WORDS<input id="ytgHeadline" type="text" maxlength="100" placeholder="यहाँ मुख्य शीर्षक लेख्नुहोस्"></label>
+   <label class="ytg-label">AI EXPRESSION<select id="ytgExpression"><option value="serious">Serious</option><option value="shocked">Shocked</option><option value="excited">Excited</option></select></label>
+   <div class="ytg-actions"><button class="ytg-generate" id="ytgGenerate" type="button">GENERATE PREVIEW</button><button class="ytg-ai" id="ytgAiGenerate" type="button">✦ GENERATE WITH AI</button><button class="ytg-download" id="ytgDownload" type="button" disabled>DOWNLOAD 1280 × 720 PNG</button></div>
+   <p class="ytg-note">Preview mode uses your original photo and a clean editorial layout. AI mode creates a new background while keeping your headline as crisp text. No extra decorative shapes or labels are added.</p>
   </div>
  </div>
 </section>
 <style>
-.ytg-wrap{width:min(1480px,calc(100% - 36px));margin:0 auto 26px;padding:22px;border:1px solid #354a63;border-radius:18px;background:linear-gradient(145deg,#142235,#09111c);box-shadow:0 20px 55px #0008}
-.ytg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.ytg-kicker{font:800 10px ui-monospace,monospace;letter-spacing:.16em;color:#86d2f7}.ytg-head h2{margin:7px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.04em}.ytg-head p{margin:0;color:#aebed0;font-size:13px}.ytg-tag{padding:8px 11px;border:1px solid #46647f;border-radius:30px;color:#b9e5fb;font:800 10px ui-monospace,monospace;white-space:nowrap}
-.ytg-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:18px;align-items:start}.ytg-preview{min-width:0;padding:10px;border:1px solid #40566f;border-radius:13px;background:#050a10}.ytg-preview canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#101b2b}.ytg-preview-foot{display:flex;justify-content:space-between;gap:10px;padding:9px 2px 0;color:#a7b9cc;font:10px ui-monospace,monospace}.ytg-controls{display:grid;gap:11px}.ytg-label{display:grid;gap:6px;color:#dbe8f4;font:800 10px ui-monospace,monospace;letter-spacing:.06em}.ytg-label input,.ytg-label select{width:100%;min-width:0;min-height:43px;padding:10px;border:1px solid #40566f;border-radius:8px;background:#08111c;color:#fff;font:14px Arial,sans-serif}.ytg-label input[type=file]{font-size:11px}.ytg-note{margin:0;color:#9fb2c7;font-size:11px;line-height:1.55}.ytg-generate,.ytg-download{min-height:46px;border:1px solid #f16a43;border-radius:9px;background:linear-gradient(110deg,#e84a32,#f39b3d);color:#fff;font-weight:900;letter-spacing:.04em;cursor:pointer}.ytg-download{border-color:#4b6a84;background:#172b40}.ytg-download:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:800px){.ytg-wrap{width:calc(100% - 24px);padding:14px}.ytg-layout{grid-template-columns:1fr}.ytg-controls{grid-template-columns:1fr 1fr}.ytg-note,.ytg-generate,.ytg-download{grid-column:1/-1}.ytg-head{align-items:flex-start}.ytg-preview-foot{font-size:9px}}
-@media(max-width:480px){.ytg-controls{grid-template-columns:1fr}.ytg-label,.ytg-note,.ytg-generate,.ytg-download{grid-column:1}.ytg-head{flex-direction:column}.ytg-preview-foot{flex-direction:column}}
+.ytg-wrap{width:min(1480px,calc(100% - 36px));margin:0 auto 28px;padding:clamp(14px,2vw,24px);border:1px solid rgba(127,183,221,.24);border-radius:20px;background:radial-gradient(ellipse at 92% 0%,rgba(83,160,213,.13),transparent 42%),linear-gradient(145deg,#101e30,#080f1a 72%);box-shadow:0 24px 65px #0008}
+.ytg-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}.ytg-kicker{font:800 10px ui-monospace,monospace;letter-spacing:.16em;color:#86d2f7}.ytg-head h2{margin:7px 0;font:700 clamp(23px,3vw,34px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.04em}.ytg-head p{margin:0;color:#aebed0;font-size:13px;line-height:1.55}.ytg-tag{padding:8px 11px;border:1px solid #46647f;border-radius:30px;color:#b9e5fb;font:800 10px ui-monospace,monospace;white-space:nowrap}
+.ytg-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.78fr);gap:18px;align-items:start}.ytg-preview{min-width:0;padding:10px;border:1px solid #40566f;border-radius:13px;background:#050a10}.ytg-preview canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:7px;background:#101b2b}.ytg-preview-foot{display:flex;justify-content:space-between;gap:10px;padding:9px 2px 0;color:#a7b9cc;font:10px ui-monospace,monospace}.ytg-controls{display:grid;gap:11px}.ytg-label{display:grid;gap:6px;color:#dbe8f4;font:800 10px ui-monospace,monospace;letter-spacing:.06em}.ytg-label input,.ytg-label select{width:100%;min-width:0;min-height:45px;padding:10px;border:1px solid #40566f;border-radius:8px;background:#08111c;color:#fff;font:14px 'DM Sans',Arial,sans-serif}.ytg-label input[type=file]{font-size:11px}.ytg-actions{display:grid;gap:8px}.ytg-generate,.ytg-ai,.ytg-download{min-height:46px;border:1px solid #4b7898;border-radius:9px;background:linear-gradient(110deg,#1d5475,#236f91);color:#fff;font-weight:900;letter-spacing:.04em;cursor:pointer}.ytg-ai{border-color:#8a8bc6;background:linear-gradient(110deg,#354d83,#665aa0)}.ytg-download{border-color:#4b6a84;background:#172b40}.ytg-download:disabled{opacity:.45;cursor:not-allowed}.ytg-generate:disabled,.ytg-ai:disabled{opacity:.55;cursor:wait}.ytg-note{margin:0;color:#9fb2c7;font-size:11px;line-height:1.6}
+@media(max-width:800px){.ytg-wrap{width:calc(100% - 24px);padding:14px}.ytg-layout{grid-template-columns:1fr}.ytg-controls{grid-template-columns:1fr 1fr}.ytg-actions,.ytg-note{grid-column:1/-1}.ytg-head{align-items:flex-start}.ytg-preview-foot{font-size:9px}}
+@media(max-width:480px){.ytg-controls{grid-template-columns:1fr}.ytg-label,.ytg-actions,.ytg-note{grid-column:1}.ytg-head{flex-direction:column}.ytg-preview-foot{flex-direction:column}}
 </style>
 <script>
 (()=>{'use strict';
-const $=id=>document.getElementById(id), canvas=$('ytgCanvas'),ctx=canvas.getContext('2d');
-let uploaded=null,ready=false;
+const $=id=>document.getElementById(id),canvas=$('ytgCanvas'),ctx=canvas.getContext('2d');
+let uploaded=null,photoData=null,photoMime='image/jpeg',ready=false;
 const setStatus=s=>{$('ytgStatus').textContent=s};
 function cover(img,x,y,w,h){const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
-function draw(){
- const W=1280,H=720,topic=$('ytgTopic').value.toLowerCase(),headline=$('ytgHeadline').value.trim();
- ctx.clearRect(0,0,W,H);
- const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#07182a');bg.addColorStop(.52,'#183b56');bg.addColorStop(1,'#080d16');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- if(uploaded){ctx.save();ctx.filter='blur(24px) brightness(.38) saturate(1.2)';cover(uploaded,0,0,W,H);ctx.restore()}
- const shade=ctx.createLinearGradient(0,0,W,0);shade.addColorStop(0,'rgba(3,9,17,.96)');shade.addColorStop(.47,'rgba(5,14,24,.72)');shade.addColorStop(.7,'rgba(5,12,20,.12)');shade.addColorStop(1,'rgba(3,8,14,.18)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
- // Topic-linked supporting visual, kept behind the portrait.
- ctx.save();ctx.globalAlpha=.22;ctx.translate(790,340);ctx.strokeStyle=topic.match(/war|army|military|soldier|सैनिक|युद्ध/)?'#ff9b55':topic.match(/earthquake|भूकम्प|disaster|बाढी/)?'#ffb15d':topic.match(/election|राजनीति|government|parliament/)?'#77c9ff':'#8fcdf2';ctx.lineWidth=10;
- if(topic.match(/war|army|military|soldier|सैनिक|युद्ध/)){ctx.beginPath();ctx.arc(0,0,115,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(-150,0);ctx.lineTo(150,0);ctx.moveTo(0,-150);ctx.lineTo(0,150);ctx.stroke()}
- else if(topic.match(/earthquake|भूकम्प|disaster|बाढी/)){ctx.beginPath();ctx.moveTo(-130,90);ctx.lineTo(-55,-75);ctx.lineTo(5,20);ctx.lineTo(75,-110);ctx.lineTo(145,90);ctx.stroke()}
- else if(topic.match(/election|राजनीति|government|parliament/)){ctx.beginPath();ctx.moveTo(-130,65);ctx.lineTo(0,-90);ctx.lineTo(130,65);ctx.moveTo(-100,65);ctx.lineTo(-100,125);ctx.moveTo(-35,65);ctx.lineTo(-35,125);ctx.moveTo(35,65);ctx.lineTo(35,125);ctx.moveTo(100,65);ctx.lineTo(100,125);ctx.moveTo(-145,130);ctx.lineTo(145,130);ctx.stroke()}
- else{ctx.beginPath();ctx.arc(0,0,115,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(0,0,80,0,Math.PI*2);ctx.stroke();ctx.moveTo(-150,0);ctx.lineTo(150,0);ctx.moveTo(0,-150);ctx.lineTo(0,150);ctx.stroke()}
- ctx.restore();
- // Portrait on the right, retaining the source pixels and aspect-cropped chest-up framing.
- if(uploaded){ctx.save();ctx.shadowColor='#ff9a50';ctx.shadowBlur=36;cover(uploaded,790,42,490,678);ctx.restore();const edge=ctx.createLinearGradient(740,0,900,0);edge.addColorStop(0,'rgba(5,12,20,1)');edge.addColorStop(1,'rgba(5,12,20,0)');ctx.fillStyle=edge;ctx.fillRect(730,0,190,H)}
- // Cinematic rim accents.
- ctx.fillStyle='#269bd4';ctx.fillRect(0,0,12,H);ctx.fillStyle='#ff8c45';ctx.fillRect(1268,0,12,H);
- // Headline: exactly the user's supplied text, no extra labels.
- const words=headline.split(/\s+/).filter(Boolean).slice(0,4),lines=[];
- if(words.length){let line='';for(const word of words){const next=line?line+' '+word:word;ctx.font='900 94px Impact,Arial Narrow,sans-serif';if(ctx.measureText(next).width>690&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line)}
- const maxLines=lines.slice(0,2),fontSize=maxLines.length>1?94:112;
- ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
- const total=maxLines.length*fontSize*1.04,startY=360-total/2;
- maxLines.forEach((line,i)=>{const y=startY+i*fontSize*1.04;const parts=line.split(' ');let x=54;ctx.font='900 '+fontSize+'px Impact,Arial Narrow,sans-serif';for(let j=0;j<parts.length;j++){const word=parts[j],highlight=j===parts.length-1;ctx.font='900 '+fontSize+'px Impact,Arial Narrow,sans-serif';ctx.lineWidth=17;ctx.strokeStyle='#03070d';ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.shadowOffsetY=7;ctx.strokeText(word,x,y);ctx.fillStyle=highlight?'#ffd447':'#ffffff';ctx.fillText(word,x,y);x+=ctx.measureText(word+' ').width+3}});
- // Empty safe zone at lower right for video duration overlay.
- ctx.clearRect(1110,650,155,48);
- ready=!!uploaded&&!!headline;$('ytgDownload').disabled=!ready;
+function headlineLines(text,maxWidth,fontSize){
+ const words=String(text||'').trim().split(/\s+/).filter(Boolean),lines=[];let size=fontSize;
+ const font=px=>'900 '+px+'px "Noto Sans Devanagari", "Arial", sans-serif';
+ for(;size>=42;size-=2){lines.length=0;let line='';ctx.font=font(size);for(const word of words){const next=line?line+' '+word:word;if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);if(lines.length<=3&&lines.every(x=>ctx.measureText(x).width<=maxWidth))break}
+ return {lines:lines.slice(0,3),size};
 }
-$('ytgPhoto').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){setStatus('Please choose an image file.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{uploaded=img;URL.revokeObjectURL(url);setStatus('Photo loaded. Add a headline and generate.');draw()};img.onerror=()=>{URL.revokeObjectURL(url);setStatus('Could not read this photo. Try another image.')} ;img.src=url});
-['ytgTopic','ytgHeadline','ytgExpression'].forEach(id=>$(id).addEventListener('input',draw));
-$('ytgGenerate').addEventListener('click',()=>{const count=$('ytgHeadline').value.trim().split(/\s+/).filter(Boolean).length;if(!uploaded){setStatus('Upload your photo first.');return}if(count<3||count>4){setStatus('Headline must contain 3–4 words.');return}draw();setStatus('Thumbnail generated. Review the preview and download.');});
+function paintHeadline(headline){
+ const {lines,size}=headlineLines(headline,690,92);if(!lines.length)return;
+ const lineH=size*1.13,total=(lines.length-1)*lineH+size,startY=(720-total)/2+size*.5;
+ ctx.save();ctx.textAlign='left';ctx.textBaseline='middle';ctx.lineJoin='round';
+ lines.forEach((line,i)=>{let x=64;const y=startY+i*lineH,words=line.split(/\s+/);words.forEach((word,j)=>{ctx.font='900 '+size+'px "Noto Sans Devanagari", "Arial", sans-serif';ctx.lineWidth=10;ctx.strokeStyle='rgba(2,7,14,.94)';ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=12;ctx.shadowOffsetY=4;ctx.strokeText(word,x,y);ctx.fillStyle=j===words.length-1?'#ffd66b':'#fff';ctx.fillText(word,x,y);x+=ctx.measureText(word+' ').width+5})});
+ ctx.restore();
+}
+function draw(){
+ const W=1280,H=720;ctx.clearRect(0,0,W,H);const base=ctx.createLinearGradient(0,0,W,H);base.addColorStop(0,'#0a1b2d');base.addColorStop(1,'#050a12');ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+ if(uploaded){ctx.save();ctx.filter='blur(22px) brightness(.38) saturate(1.15)';cover(uploaded,0,0,W,H);ctx.restore();ctx.save();cover(uploaded,770,0,510,H);ctx.restore()}
+ const shade=ctx.createLinearGradient(0,0,W,0);shade.addColorStop(0,'rgba(2,8,16,.98)');shade.addColorStop(.43,'rgba(3,10,18,.86)');shade.addColorStop(.62,'rgba(3,10,18,.32)');shade.addColorStop(.78,'rgba(3,10,18,.02)');shade.addColorStop(1,'rgba(3,10,18,.04)');ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ const lower=ctx.createLinearGradient(0,460,0,H);lower.addColorStop(0,'rgba(2,7,13,0)');lower.addColorStop(1,'rgba(2,7,13,.42)');ctx.fillStyle=lower;ctx.fillRect(0,0,W,H);
+ paintHeadline($('ytgHeadline').value.trim());
+ ready=!!uploaded&&!!$('ytgHeadline').value.trim();$('ytgDownload').disabled=!ready;
+}
+function loadPhoto(file){
+ if(!file)return;if(!/^image\/(jpeg|png|webp)$/.test(file.type)){setStatus('JPG, PNG वा WEBP फोटो छान्नुहोस्।');return}
+ const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{uploaded=img;URL.revokeObjectURL(url);
+ const c=document.createElement('canvas'),scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.84);photoData=data.split(',')[1];photoMime='image/jpeg';draw();setStatus('Photo loaded. Headline राखेर Generate गर्नुहोस्।')};
+ img.onerror=()=>{URL.revokeObjectURL(url);setStatus('फोटो खोल्न सकिएन। अर्को फोटो छान्नुहोस्।')};img.src=url;
+}
+$('ytgPhoto').addEventListener('change',e=>loadPhoto(e.target.files?.[0]));
+['ytgTopic','ytgHeadline'].forEach(id=>$(id).addEventListener('input',draw));
+$('ytgExpression').addEventListener('change',draw);
+$('ytgGenerate').addEventListener('click',()=>{
+ const count=$('ytgHeadline').value.trim().split(/\s+/).filter(Boolean).length;
+ if(!uploaded){setStatus('पहिले फोटो upload गर्नुहोस्।');return}
+ if(count<3||count>7){setStatus('Headline ३ देखि ७ शब्दको राख्नुहोस्।');return}
+ draw();setStatus('Thumbnail preview तयार भयो। अब PNG download गर्न सक्नुहुन्छ।');
+});
+$('ytgAiGenerate').addEventListener('click',async()=>{
+ const topic=$('ytgTopic').value.trim(),headline=$('ytgHeadline').value.trim(),count=headline.split(/\s+/).filter(Boolean).length;
+ if(!uploaded||!photoData){setStatus('AI thumbnail का लागि फोटो upload गर्नुहोस्।');return}
+ if(!topic||count<3||count>7){setStatus('Topic लेख्नुहोस् र headline ३–७ शब्दमा राख्नुहोस्।');return}
+ const btn=$('ytgAiGenerate');btn.disabled=true;$('ytgGenerate').disabled=true;btn.textContent='GENERATING WITH GEMINI…';setStatus('Gemini AI ले background बनाउँदैछ। केही समय लाग्न सक्छ।');
+ try{
+  const response=await fetch('/api/generate-thumbnail',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic,headline,expression:$('ytgExpression').value,image:{mimeType:photoMime,data:photoData}})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'AI thumbnail generation failed.');
+  const image=new Image();image.onload=()=>{ctx.clearRect(0,0,1280,720);cover(image,0,0,1280,720);const shade=ctx.createLinearGradient(0,0,920,0);shade.addColorStop(0,'rgba(2,7,14,.92)');shade.addColorStop(.52,'rgba(2,7,14,.62)');shade.addColorStop(1,'rgba(2,7,14,0)');ctx.fillStyle=shade;ctx.fillRect(0,0,1280,720);paintHeadline(headline);ready=true;$('ytgDownload').disabled=false;setStatus('AI thumbnail तयार भयो। Preview हेरेर PNG download गर्नुहोस्.')};
+  image.onerror=()=>setStatus('AI image खुल्न सकेन। फेरि प्रयास गर्नुहोस्।');image.src='data:'+(data.mimeType||'image/png')+';base64,'+data.image;
+ }catch(err){setStatus(err.message||'AI thumbnail बनाउन सकिएन।');}
+ finally{btn.disabled=false;$('ytgGenerate').disabled=false;btn.textContent='✦ GENERATE WITH AI';}
+});
 $('ytgDownload').addEventListener('click',()=>{if(!ready)return;canvas.toBlob(blob=>{if(!blob){setStatus('PNG export failed.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='youtube-thumbnail-1280x720.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus('PNG download started.')},'image/png')});
 draw();
 })();
 </script>
-
 <main class="studio">
 <div class="canva-topbar"><div><div class="doc-title">24 HOUR · Facebook Studio</div><div class="doc-sub">नयाँ डिजाइन · 1080 × 1350 px</div></div><div class="top-actions"><button type="button" id="topUndo">↶ Undo</button><button type="button" id="topRedo">↷ Redo</button><button type="button" id="topUpload">↑ Upload photo</button><button type="button" id="topReset">Reset</button><button type="button" class="primary" id="topDownload">Download</button></div></div>
 <div class="workspace">
@@ -907,12 +923,6 @@ draw();
 <div class="field"><label><input id="showBreakingText" type="checkbox"> BREAKING text देखाउने (ON/OFF)</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32" placeholder="BREAKING NEWS वा आफ्नो label"></div>
 <p class="note">आफ्नो page वा channel को नाम राख्न, लुकाउन वा फेरि देखाउन सकिन्छ। अरू प्रयोगकर्ताले पनि आफ्नै नाम राखेर डिजाइन बनाउन सक्छन्।</p>
 </div><div class="group" id="headlineGroup"><div class="group-title">TEXT EDITOR</div><div class="field"><label for="headline">Main headline</label><textarea id="headline" maxlength="180">नेपालको राजनीतिमा ठूलो हलचल</textarea></div><div class="field"><label for="highlight">Red highlight words (comma separated)</label><input id="highlight" type="text" maxlength="90" placeholder="सरकार, निर्णय, संसद"></div><div class="field"><label for="accent">Highlight colour</label><input id="accent" type="color" value="#ed2638"></div><div class="two"><div class="field"><label for="fontSize">Text size</label><input id="fontSize" type="range" min="28" max="120" value="76"></div><div class="field"><label for="textColor">Text colour</label><input id="textColor" type="color" value="#ffffff"></div></div><div class="two"><div class="field"><label for="align">Alignment</label><select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="field"><label for="font">Font</label><select id="font"><option value="'Noto Sans Devanagari',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select></div></div><label class="check"><input id="showHeadline" type="checkbox" checked> Show headline</label></div>
-<div class="group" id="textDesignGroup"><div class="group-title">TEXT STYLE & LAYERS</div>
-<label class="check"><input id="sideMarker" type="checkbox" checked> Add slim vertical side shape</label>
-<div class="two"><div class="field"><label for="markerWidth">Shape width</label><input id="markerWidth" type="range" min="3" max="18" value="7"></div><div class="field"><label for="markerGap">Text gap</label><input id="markerGap" type="range" min="5" max="32" value="13"></div></div>
-<div class="field"><label for="lineSpacing">Headline line spacing</label><input id="lineSpacing" type="range" min="105" max="150" value="124"></div>
-<label class="check"><input id="textShadow" type="checkbox" checked> Text shadow for readability</label>
-<p class="note">Vertical shape headline को छेउमा बस्छ र text का वास्तविक line हरूको उचाइअनुसार मात्र देखिन्छ—फिक्स ठूलो bar हुँदैन।</p></div>
 <div class="actions"><button class="btn secondary" id="reset" type="button">RESET DESIGN</button><button class="btn" id="download" type="button">DOWNLOAD HD PNG ↓</button></div>
 
 <div class="status" id="status" role="status" aria-live="polite"></div><p class="note">Export exact selected dimensions as PNG. Photo and text editing run locally in your browser.</p>
@@ -1254,12 +1264,6 @@ function draw(){
    parts.forEach(part=>{const key=part.replace(/[^\\p{L}\\p{N}]+/gu,'').toLocaleLowerCase();ctx.fillStyle=highlightWords.includes(key)?accent:cfg.color;ctx.fillText(part,px,cfg.y+i*lh);px+=ctx.measureText(part).width;});
   });
   ctx.restore();
-  const actualHeight=(lines.length-1)*lh+size,markerW=Math.max(3,Number($('markerWidth').value));
-  // Anchor the accent shape to the actual rendered text bounds, including center/right alignment.
-  const markerGap=Number($('markerGap').value);
-  const markerX=Math.max(W*.025,Math.min(W*.92,minX-markerGap-markerW));
-  const markerY=Math.max(H*.655,Math.min(H-actualHeight-H*.045,cfg.y-size*.88));
-  if($('sideMarker').checked){ctx.save();ctx.fillStyle=accent;rounded(markerX,markerY,markerW,actualHeight,Math.max(2,markerW*.45));ctx.fill();ctx.restore()}
  }
  $('formatBadge').textContent=$('format').value==='portrait'?'4:5 · PORTRAIT':$('format').value==='square'?'1:1 · SQUARE':'1.91:1 · LANDSCAPE';$('sizeLabel').textContent=W+' × '+H+' px';$('photoStatus').textContent=video?'Video ready · '+(video.videoWidth||0)+' × '+(video.videoHeight||0):photo?'Photo ready · '+(photo.naturalWidth||photo.width)+' × '+(photo.naturalHeight||photo.height):'Video वा photo upload गर्नुहोस्';
 }
@@ -1292,7 +1296,7 @@ function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Vide
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{clearMedia();$('mediaFile').value='';draw();status('Media हटाइयो।')});
-['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','sideMarker','markerWidth','markerGap','lineSpacing','textShadow','highlight','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='format')headlinePos=null;if(id==='overlay')$('overlayValue').textContent=$('overlay').value+'%';draw()}));
+['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','lineSpacing','textShadow','highlight','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='format')headlinePos=null;if(id==='overlay')$('overlayValue').textContent=$('overlay').value+'%';draw()}));
  ['show24Hour','showBreakingText'].forEach(id=>$(id).addEventListener('change',draw));
 document.querySelectorAll('.template-preview').forEach(btn=>btn.addEventListener('click',()=>{$('template').value=btn.dataset.template;document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw();const preview=document.querySelector('.preview-panel');if(preview&&window.matchMedia('(max-width:900px)').matches)preview.scrollIntoView({behavior:'smooth',block:'start'});}));
 $('template').addEventListener('change',()=>{document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.template===$('template').value)));draw()});
@@ -1440,7 +1444,7 @@ async function exportVideo(){
  }
 }
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
-$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;$('accent').value='#ed2638';$('showHeadline').checked=true;$('sideMarker').checked=true;$('markerWidth').value=7;$('markerGap').value=13;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
+$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;$('accent').value='#ed2638';$('showHeadline').checked=true;$('lineSpacing').value=124;$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();
 
@@ -1467,11 +1471,6 @@ function renderStudioObjects(){
  studioObjects.forEach((o,i)=>{if(o.hidden)return;ctx.save();ctx.globalAlpha=(o.opacity??100)/100;
  if(o.type==='gradient'){/* rendered between the photo and editorial text in baseDraw */}
  else if(o.type==='text'){ctx.font=(o.weight||'700')+' '+(o.size||70)+'px '+(o.font||'Arial');ctx.fillStyle=o.color||'#fff';ctx.textAlign=o.align||'left';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;ctx.fillText(o.text||'Text',o.x??W*.5,o.y??H*.5);}
- else if(o.type==='rect'){ctx.fillStyle=o.color||'#ed2638';ctx.fillRect(o.x,o.y,o.w,o.h);}
- else if(o.type==='circle'){ctx.fillStyle=o.color||'#ed2638';ctx.beginPath();ctx.arc(o.x,o.y,o.r||65,0,Math.PI*2);ctx.fill();}
- else if(o.type==='line'){ctx.strokeStyle=o.color||'#ed2638';ctx.lineWidth=o.w||10;ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(o.x2,o.y2);ctx.stroke();}
- else if(o.type==='draw'){ctx.strokeStyle=o.color||'#ed2638';ctx.lineWidth=o.width||8;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();(o.points||[]).forEach((p,j)=>j?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();}
- else if(o.type==='sticker'){ctx.font=(o.size||100)+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=o.color||'#ed2638';ctx.fillText(o.text||'★',o.x,o.y);}
  ctx.restore();
  });
 }
@@ -1486,7 +1485,7 @@ function showTool(name){
  const field=(id,label,value)=>'<label>'+label+'<input id="'+id+'" value="'+value+'"></label>';
  let html='';
  if(name==='design')html='<div class="tool-section template-browser"><h4>आफ्नो डिजाइन छान्नुहोस्</h4><label class="template-search-wrap"><span>⌕</span><input id="templateSearch" type="search" placeholder="Search templates — breaking, politics, world..."></label><div class="template-categories" id="templateCategories" aria-label="Template categories"></div><div class="template-result-count" id="templateResultCount">14 templates</div><div class="template-browser-grid" id="templateBrowserGrid"></div></div><div class="tool-section"><h4>Canvas size</h4><select id="toolFormat"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="landscape">Landscape · 1200 × 628</option></select><div class="tool-grid">'+btn('resetDesign','Reset design')+'</div></div>';
- if(name==='elements')html='<div class="tool-section"><h4>Shapes</h4><div class="tool-grid">'+btn('addRect','Rectangle')+btn('addCircle','Circle')+btn('addLine','Line')+btn('addStar','Star sticker')+'</div></div><div class="tool-section"><h4>Shape colour</h4>'+color('elementColor','Fill colour','#ed2638')+range('elementSize','Size',20,500,160)+'</div><p class="tool-note">Add an element, then select it in Layers to change its opacity or remove it.</p>';
+
  if(name==='text')html='<div class="tool-section"><h4>मुख्य समाचार शीर्षक</h4><label>Headline<textarea id="toolHeadline"></textarea></label>'+color('toolHeadlineColor','Headline colour','#ffffff')+range('toolHeadlineSize','Headline size',28,120,76)+'<div class="tool-grid"><select id="toolHeadlineFont"><option value="\'Noto Sans Devanagari\',Arial,sans-serif">Nepali Sans</option><option value="Arial,sans-serif">Arial</option><option value="Impact,sans-serif">Impact</option><option value="Georgia,serif">Georgia</option></select><select id="toolHeadlineAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><label>Highlight words<input id="toolHighlight" placeholder="सरकार, संसद"></label>'+color('toolAccent','Highlight colour','#ed2638')+'</div><div class="tool-section"><h4>Add separate text layer</h4>'+field('newTextValue','Your text','Add a headline')+btn('addText','Add text to canvas',true)+'</div><div class="tool-section"><h4>Text styling</h4>'+color('newTextColor','Text colour','#ffffff')+range('newTextSize','Font size',20,180,72)+'<select id="newTextFont"><option value="Arial">Arial</option><option value="Georgia">Georgia</option><option value="Impact">Impact</option><option value="sans-serif">Sans Serif</option></select></div>';
  if(name==='uploads')html='<div class="tool-section photo-step"><h4>फोटो राख्नुहोस्</h4><p class="tool-note">मोबाइल ग्यालरीबाट JPG, PNG वा WEBP फोटो छान्नुहोस्। फोटो छानेपछि preview तुरुन्तै क्यानभासमा देखिन्छ।</p><label class="tool-upload-picker" for="toolMediaFile"><span>＋ फोटो छान्नुहोस्</span><small>JPG · PNG · WEBP · २० MB सम्म</small></label><input id="toolMediaFile" class="tool-media-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif">'+btn('pasteMedia','Paste फोटो')+btn('removePhotoStep','फोटो हटाउनुहोस्')+'<p class="tool-upload-status" id="toolUploadStatus" aria-live="polite">अहिलेसम्म फोटो छानिएको छैन।</p></div>';
  if(name==='background')html='<div class="tool-section"><h4>Canvas background</h4>'+color('backgroundColor','Background colour',backgroundColor)+btn('applyBackground','Apply background',true)+'</div><p class="tool-note">This colour appears behind your photo and design elements.</p>';
@@ -1579,7 +1578,6 @@ function showTool(name){
  on('resetDesign',()=>$('reset').click());
  $('toolFormat').value=$('format').value;$('toolFormat').onchange=()=>{$('format').value=val('toolFormat');draw()};
 }
- if(name==='elements'){on('addRect',()=>addObject({type:'rect',x:dims()[0]*.35,y:dims()[1]*.4,w:Number(val('elementSize')),h:Number(val('elementSize'))*.55,color:val('elementColor')}));on('addCircle',()=>addObject({type:'circle',x:dims()[0]*.5,y:dims()[1]*.5,r:Number(val('elementSize'))/2,color:val('elementColor')}));on('addLine',()=>addObject({type:'line',x:dims()[0]*.25,y:dims()[1]*.5,x2:dims()[0]*.75,y2:dims()[1]*.5,w:Math.max(4,Number(val('elementSize'))/25),color:val('elementColor')}));on('addStar',()=>addObject({type:'sticker',text:'★',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('elementSize')),color:val('elementColor')}));}
  if(name==='text'){ $('toolHeadline').value=$('headline').value;$('toolHeadlineColor').value=$('textColor').value;$('toolHeadlineSize').value=$('fontSize').value;$('toolHeadlineFont').value=$('font').value;$('toolHeadlineAlign').value=$('align').value;$('toolHighlight').value=$('highlight').value;$('toolAccent').value=$('accent').value;$('toolHeadline').oninput=()=>{$('headline').value=val('toolHeadline');draw()};$('toolHeadlineColor').oninput=()=>{$('textColor').value=val('toolHeadlineColor');draw()};$('toolHeadlineSize').oninput=()=>{$('fontSize').value=val('toolHeadlineSize');draw()};$('toolHeadlineFont').onchange=()=>{$('font').value=val('toolHeadlineFont');draw()};$('toolHeadlineAlign').onchange=()=>{$('align').value=val('toolHeadlineAlign');draw()};$('toolHighlight').oninput=()=>{$('highlight').value=val('toolHighlight');draw()};$('toolAccent').oninput=()=>{$('accent').value=val('toolAccent');draw()};on('addText',()=>addObject({type:'text',text:val('newTextValue')||'Text',x:dims()[0]*.5,y:dims()[1]*.5,size:Number(val('newTextSize')),color:val('newTextColor'),font:val('newTextFont'),align:'center'}));}
  if(name==='uploads'){
  const picker=$('toolMediaFile');
@@ -1753,7 +1751,5 @@ showTool('uploads');draw();saveHistory();
 })();
 </script>
 <script src="/assets/ui-feedback.js?v=1"></script>
-<script>
-(()=>{const add=()=>{const intro=document.querySelector('.intro');if(!intro||document.getElementById('aiYoutubeThumbEntry'))return;const link=document.createElement('a');link.id='aiYoutubeThumbEntry';link.href='/ai-youtube-thumbnail.html';link.textContent='✦ AI YouTube Thumbnail Generator';link.style.cssText='display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:13px 18px;border:1px solid #78c9f3;border-radius:10px;background:linear-gradient(110deg,#183b55,#17283a);color:#f2f8ff;font-weight:900;text-decoration:none;box-shadow:0 8px 24px #0005';intro.appendChild(link)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();
-</script>
+
 </body></html>

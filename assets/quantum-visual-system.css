@@ -35,3 +35,24 @@ body::after{opacity:.13!important;background-image:radial-gradient(rgba(190,229,
 @keyframes qDrift{0%{transform:translate3d(0,0,0) rotate(0);opacity:.35}100%{transform:translate3d(-1.2%,.8%,0) rotate(1.2deg);opacity:.72}}
 @media(max-width:640px){.hero::after{opacity:.28;animation:none}.hero .portrait-area::before{inset:-3%;animation-duration:70s}.hero .portrait-area::after{width:5px;height:5px}.work:hover,.svc:hover{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.hero::after,.hero .portrait-area::before,.hero .portrait-area::after{animation:none!important}.work,.svc{transition:none!important}}
+
+/* Quantum visual evolution — homepage-only layered light, orbital framing and depth. */
+.hero{isolation:isolate}
+.hero-copy:after{content:"";position:absolute;z-index:-1;pointer-events:none;left:-13%;top:4%;width:min(34vw,420px);aspect-ratio:1;border:1px solid rgba(137,209,255,.11);border-radius:50%;box-shadow:0 0 0 22px rgba(113,173,255,.025),0 0 0 54px rgba(170,151,255,.02),inset 0 0 75px rgba(91,167,255,.045);animation:qHeroHalo 32s linear infinite}
+.hero .portrait-area{position:relative}
+.hero .portrait-area .photo{position:relative;overflow:hidden}
+.hero .portrait-area .photo:before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(127,210,255,.15),transparent 28%,transparent 70%,rgba(170,151,255,.11));mix-blend-mode:screen}
+.hero .portrait-area .photo img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+.hero .portrait-area:hover .photo img{transform:scale(1.035);filter:saturate(1.08) contrast(1.035)}
+.hero .orbit{filter:drop-shadow(0 0 14px rgba(102,192,255,.22))}
+.hero .orbit i{box-shadow:0 0 0 7px rgba(137,218,255,.06),0 0 24px 9px rgba(112,204,255,.65)}
+.hero-status .dot{box-shadow:0 0 0 5px rgba(112,220,185,.08),0 0 22px rgba(112,220,185,.75)}
+.section-top .num{color:#9bdcff;text-shadow:0 0 22px rgba(115,192,255,.35)}
+.block,.work,.svc,.process,.contact{backdrop-filter:blur(14px)}
+.work-art{position:relative;isolation:isolate;overflow:hidden}
+.work-art:after{content:"";position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 120deg,transparent,rgba(134,209,255,.13),transparent,rgba(171,153,255,.11),transparent);animation:qCardAura 18s linear infinite}
+.stats>div{background:linear-gradient(145deg,rgba(20,42,67,.56),rgba(9,18,33,.58))!important}
+@keyframes qHeroHalo{to{transform:rotate(360deg)}}
+@keyframes qCardAura{to{transform:rotate(360deg)}}
+@media(max-width:760px){.hero-copy:after{width:55vw;left:-8%;opacity:.45}.hero .portrait-area:hover .photo img{transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-copy:after,.work-art:after{animation:none!important}.hero .portrait-area .photo img{transition:none!important}}
