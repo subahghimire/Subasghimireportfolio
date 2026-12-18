@@ -87,6 +87,7 @@ def main():
         for context, label in [(desktop,"desktop"),(mobile,"mobile-emulated")]:
             page = context.new_page()
             page.on("pageerror", lambda err, current=page: errors.append(current.url + " :: " + str(err)))
+            page.on("console", lambda msg, current=page: errors.append(current.url + " :: console error: " + msg.text) if msg.type == "error" else None)
             for path in all_routes:
                 response = page.goto(base + path, wait_until="domcontentloaded")
                 assert response and response.status == 200, f"{label} {path}: HTTP {response.status if response else 'none'}"
@@ -98,6 +99,9 @@ def main():
         # Photo Studio: image upload, canvas rendering and PNG download.
         page = desktop.new_page()
         page.goto(base + "/news-thumbnail-maker.html", wait_until="domcontentloaded")
+        page.wait_for_timeout(150)
+        if errors:
+            raise AssertionError("Photo Studio initialization errors: " + " | ".join(errors))
         assert page.locator("#youtubeGenerator, #ytgCanvas, #ytgPhoto").count() == 0, "YouTube thumbnail tools must be absent"
         open_studio_editor(page)
         page.locator('#newCanvaRail [data-tool="uploads"]').click()
