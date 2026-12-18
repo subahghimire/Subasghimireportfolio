@@ -643,6 +643,98 @@ body{min-width:320px;overflow-x:hidden}
 .layer-properties label{display:grid;gap:6px;color:#cbd8e5;font-size:10px}
 .layer-properties input:not([type=range]){width:100%;min-width:0;padding:9px;border:1px solid #40566d;border-radius:7px;background:#08111b;color:#fff}
 .layer-properties input[type=range]{width:100%;accent-color:#ed3545}
+
+
+/* Photo Studio desktop fit: fixed tool rail + wide live canvas + right inspector.
+   Mobile rules below remain intentionally unchanged. */
+@media (min-width: 901px) {
+  .studio { padding-top: 18px; }
+  .studio > .wrap { width: min(1760px, calc(100% - 32px)); }
+  .workspace {
+    display: grid !important;
+    grid-template-columns: 68px minmax(0, 1fr) minmax(320px, 370px) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    min-height: calc(100vh - 170px) !important;
+    overflow: visible !important;
+  }
+  .canva-toolrail {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    position: sticky !important;
+    top: 12px !important;
+    align-self: start !important;
+    width: 68px !important;
+    height: calc(100vh - 190px) !important;
+    min-height: 440px !important;
+    max-height: 760px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 8px 5px !important;
+    gap: 7px !important;
+    border: 1px solid #344b62 !important;
+    border-radius: 13px !important;
+    background: #101b29 !important;
+  }
+  .canva-toolrail button {
+    flex: 0 0 58px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 58px !important;
+    padding: 5px 2px !important;
+  }
+  .preview-panel {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-self: start !important;
+    position: relative !important;
+  }
+  .preview {
+    min-width: 0 !important;
+    padding: clamp(12px, 1.5vw, 22px) !important;
+  }
+  .canvas-shell {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    max-height: calc(100vh - 290px) !important;
+  }
+  .canvas-shell canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 290px) !important;
+    object-fit: contain !important;
+  }
+  #canvaToolPanel {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: calc(100vh - 170px) !important;
+    min-height: 440px !important;
+    max-height: 820px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid #dce3eb !important;
+    border-radius: 14px !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.16) !important;
+  }
+  #canvaToolPanel .tool-content { min-width: 0 !important; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .workspace { grid-template-columns: 58px minmax(0,1fr) minmax(285px,320px) !important; gap: 8px !important; }
+  .canva-toolrail { width: 58px !important; }
+  #canvaToolPanel { height: calc(100vh - 150px) !important; }
+}
+
 </style>
 <link rel="stylesheet" href="assets/newsroom-design.css?v=1">
 <style id="thumbnail-studio-mobile-refinement">
