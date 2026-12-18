@@ -23,36 +23,42 @@ const originalKey = process.env.GEMINI_API_KEY;
 process.env.GEMINI_API_KEY = "test-only-key";
 
 try {
-  // TTS: verify the current Gemini generateContent request shape and WAV output.
+  // TTS: verify the current Gemini 3.8 Interactions request and WAV response.
   const tts = await loadHandler("api/tts.js");
   let ttsRequest;
-  const pcm = Buffer.alloc(4800);
+  const wav = Buffer.alloc(4800);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVE", 8);
   globalThis.fetch = async (url, options) => {
     ttsRequest = { url: String(url), options };
     return {
       ok: true, status: 200,
       json: async () => ({
-        candidates: [{ content: { parts: [{
-          inlineData: { mimeType: "audio/pcm;rate=24000", data: pcm.toString("base64") }
-        }] } }]
+        steps: [{
+          type: "model_output",
+          content: [{ type: "audio", mime_type: "audio/wav", data: wav.toString("base64") }]
+        }]
       })
     };
   };
+  const exactScript = "नेपालको समाचार";
   const ttsRes = mockResponse();
   await tts({ method: "POST", headers: { origin: "https://subas-ghimire.vercel.app" },
-    body: { text: "नेपालको समाचार", language: "ne", voiceName: "Kore", emotion: "neutral" } }, ttsRes);
+    body: { text: exactScript, language: "ne", voiceName: "Kore", emotion: "neutral" } }, ttsRes);
   assert.equal(ttsRes.code, 200, "TTS handler should return 200");
   assert.equal(ttsRes.headers["content-type"], "audio/wav");
   assert.equal(ttsRes.body.toString("ascii", 0, 4), "RIFF", "TTS output must be a WAV file");
   assert.equal(ttsRes.body.toString("ascii", 8, 12), "WAVE");
-  assert.equal(ttsRequest.url, "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent");
+  assert.equal(ttsRequest.url, "https://generativelanguage.googleapis.com/v1beta/interactions");
   const ttsPayload = JSON.parse(ttsRequest.options.body);
-  assert.deepEqual(ttsPayload.generationConfig.responseModalities, ["AUDIO"]);
-  assert.equal(ttsPayload.generationConfig.speechConfig.voiceConfig.voice, "Kore");
-  assert.equal(ttsPayload.contents[0].parts[0].text, "नेपालको समाचार",
+  assert.equal(ttsPayload.model, "gemini-3.8-flash-lite-tts");
+  assert.equal(ttsPayload.input[0].content[0].text, exactScript,
     "TTS must send only the exact user-provided script as spoken text");
-  assert.ok(ttsPayload.contents[0].parts[0].speechMetadata.style.includes("Nepali (Nepal)"));
-  assert.ok(!ttsPayload.contents[0].parts[0].text.includes("Read the following"));
+  assert.ok(ttsPayload.input[0].content[0].annotations[0].style.includes("Nepali (Nepal)"));
+  assert.equal(ttsPayload.generation_config.speech_config[0].voice, "Kore",
+    "TTS must preserve the exact selected Gemini voice");
+  assert.ok(!ttsPayload.input[0].content[0].text.includes("Read the following"));
   
   // Video: verify retired Veo models are not called and status/download work.
   const video = await loadHandler("api/video.js");
