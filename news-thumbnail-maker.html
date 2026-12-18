@@ -806,69 +806,70 @@ body{min-width:320px;overflow-x:hidden}
 }
 </style>
 
-<style id="photo-studio-desktop-fit">
-/* Desktop Photo Studio: prevent the editor controls from collapsing into a narrow right rail. */
+<style id="photo-studio-desktop-original-layout">
+/* Keep the original two-column Photo Studio layout on desktop.
+   newsroom-design.css applies a shared .workspace grid after the page styles,
+   so these page-specific desktop rules must remain last. */
 @media (min-width: 901px) {
-  .studio .wrap,
-  body:has(.workspace) .wrap {
-    width: min(1800px, calc(100% - 32px)) !important;
-    max-width: 1800px !important;
+  .studio {
+    width: 100% !important;
+    max-width: none !important;
   }
-  .workspace {
+  .studio > .workspace {
     display: grid !important;
-    grid-template-columns: 64px minmax(300px, 360px) minmax(0, 1fr) !important;
-    grid-template-rows: minmax(620px, calc(100vh - 80px)) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 390px) !important;
+    grid-template-rows: auto auto !important;
     width: 100% !important;
     min-width: 0 !important;
-    align-items: stretch !important;
-    overflow: hidden !important;
+    gap: 22px !important;
+    align-items: start !important;
+    overflow: visible !important;
   }
-  .workspace > .canva-toolrail,
-  .workspace > #newCanvaRail {
+  .studio > .workspace > .preview-panel {
     grid-column: 1 !important;
-    grid-row: 1 !important;
-    width: 64px !important;
-    min-width: 64px !important;
-    height: 100% !important;
-    min-height: 620px !important;
-    position: sticky !important;
-    top: 0 !important;
+    grid-row: 1 / span 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    position: sticky;
+    top: 76px;
   }
-  .workspace > #canvaToolPanel {
+  .studio > .workspace > #newCanvaRail {
     grid-column: 2 !important;
     grid-row: 1 !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: 100% !important;
-    min-height: 620px !important;
-    max-height: none !important;
-    overflow: auto !important;
-  }
-  .workspace > .preview-panel {
-    grid-column: 3 !important;
-    grid-row: 1 !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: 100% !important;
-    min-height: 620px !important;
-    overflow: auto !important;
-  }
-  .preview-panel .preview {
     width: 100% !important;
     min-width: 0 !important;
-    padding: clamp(18px, 2vw, 32px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    position: static !important;
   }
-  .preview-panel .canvas-shell {
+  .studio > .workspace > #canvaToolPanel {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .studio > .workspace > .preview-panel .preview {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .studio > .workspace > .preview-panel .canvas-shell {
     width: min(100%, 1180px) !important;
     max-width: 1180px !important;
     margin-inline: auto !important;
   }
-  .preview-panel canvas {
+  .studio > .workspace > .preview-panel canvas {
     display: block !important;
     width: 100% !important;
     height: auto !important;
+    max-width: 100% !important;
   }
 }
 </style>
