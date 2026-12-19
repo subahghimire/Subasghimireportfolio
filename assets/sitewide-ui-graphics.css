@@ -32,3 +32,71 @@ img,video{max-width:100%}hr{border-color:var(--ui-line)}
 :where(.eyebrow,.kicker,.section-label,.panel-label){letter-spacing:.14em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:700px){body:before{background-size:42px 42px;opacity:.1}:is(.work,.svc,.job,.step,.tool,.stats>div,.faq details,.tool-card,.feature-card,.hub-card,.media-card,.asset-card,.result-card):hover{transform:none}:is(.panel,.card,.tool-card,.studio-card,.admin-card,.hub-card,.editor-panel,.control-panel,.preview-panel){backdrop-filter:blur(7px)}}
+
+
+/* UNIVERSAL PRISMATIC LIGHT SWEEP — shared across the full website */
+:root{
+ --sweep-cyan:rgba(123,235,255,.32);
+ --sweep-violet:rgba(174,151,255,.22);
+ --sweep-duration:8.5s;
+}
+@keyframes sgLightSweep{
+ 0%,58%{transform:translate3d(-155%,0,0) skewX(-18deg);opacity:0}
+ 64%{opacity:.72}
+ 84%{opacity:.38}
+ 100%{transform:translate3d(235%,0,0) skewX(-18deg);opacity:0}
+}
+@keyframes sgAmbientPulse{
+ 0%,100%{filter:brightness(1)}
+ 50%{filter:brightness(1.055)}
+}
+/* Sweep across shared cards, panels, tool surfaces, media tiles and navigation controls. */
+:is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile){
+ position:relative;
+ isolation:isolate;
+}
+:is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:3;
+ border-radius:inherit;
+ pointer-events:none;
+ background:linear-gradient(108deg,transparent 0%,transparent 35%,var(--sweep-cyan) 47%,rgba(255,255,255,.24) 50%,var(--sweep-violet) 53%,transparent 66%,transparent 100%);
+ background-size:260% 100%;
+ background-position:160% 0;
+ opacity:0;
+ animation:sgLightSweep var(--sweep-duration) cubic-bezier(.2,.65,.25,1) infinite;
+}
+:is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile):nth-child(3n)::after{animation-delay:2.2s}
+:is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile):nth-child(3n + 1)::after{animation-delay:4.4s}
+/* A thin animated glint on interactive controls, without changing their layout or click targets. */
+:is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"]){
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+}
+:is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"])::after{
+ content:"";
+ position:absolute;
+ inset:-2px auto -2px -75%;
+ width:42%;
+ pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),rgba(123,235,255,.2),transparent);
+ transform:skewX(-20deg);
+ animation:sgControlGlint 6.8s ease-in-out infinite;
+}
+@keyframes sgControlGlint{
+ 0%,72%{left:-75%;opacity:0}
+ 78%{opacity:.8}
+ 100%{left:145%;opacity:0}
+}
+/* Keep sweep effects subtle and cheap on touch devices; retain the effect on mobile. */
+@media(max-width:700px){
+ :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after{animation-duration:12s}
+ :is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"])::after{animation-duration:9s}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after,
+ :is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"])::after{animation:none!important;display:none!important}
+}
