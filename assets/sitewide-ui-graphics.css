@@ -93,7 +93,7 @@ img,video{max-width:100%}hr{border-color:var(--ui-line)}
 }
 /* Keep sweep effects subtle and cheap on touch devices; retain the effect on mobile. */
 @media(max-width:700px){
- :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after{animation-duration:12s;opacity:.0}
+ :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after{animation-duration:12s}
  :is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"])::after{animation-duration:9s}
 }
 @media(prefers-reduced-motion:reduce){
