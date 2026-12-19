@@ -157,3 +157,17 @@ html body :is(.workspace,.layout,.grid,.hub-grid,.tool-grid),html body :is(.work
  html body::before{animation:none!important}
  html body :is(*,*::before,*::after){scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Keep studio/editor surfaces in the same cosmic palette; preserve the audio generator's own console treatment. */
+html body .studio .panel,
+html body .panel:not(#audio-generator){
+ background-image:linear-gradient(145deg,rgba(24,32,61,.97),rgba(8,13,29,.98))!important;
+ border-color:rgba(135,183,255,.24)!important;
+ box-shadow:0 22px 68px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html body :is(header,.top,.nav,.navlinks){
+ backdrop-filter:blur(10px)!important;
+}
+@media(max-width:700px){
+ html body :is(header,.top,.nav){backdrop-filter:blur(6px)!important}
+}
