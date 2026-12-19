@@ -1,0 +1,221 @@
+/* Advanced Creative UI — broadcast-grade audio, photo and newsroom workspaces.
+   Presentation-only layer: existing controls, IDs, generation endpoints and app logic remain intact. */
+:root{
+ --adv-ink:#f4f7ff;--adv-muted:#aab5ca;--adv-line:rgba(157,180,255,.18);
+ --adv-cyan:#79e7f4;--adv-violet:#a995ff;--adv-blue:#719cff;
+ --adv-glass:rgba(17,23,42,.78);--adv-deep:#080d19;
+ --adv-shadow:0 24px 70px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035);
+}
+:where(.tool-panel,.panel,.group,.writer,.card,.toolcard,.upload,.checker,.canvas-shell){
+ border-color:var(--adv-line)!important;
+}
+:where(.tool-panel,.panel,.writer,.toolcard){
+ box-shadow:var(--adv-shadow);
+}
+:where(.tool-panel>header,.panel-head,.panel .head){
+ background:linear-gradient(105deg,rgba(121,231,244,.075),rgba(169,149,255,.055) 55%,transparent)!important;
+ border-bottom-color:var(--adv-line)!important;
+}
+:where(.eyebrow,.kicker,.group-title,.panel-head small,.panel-head span){
+ color:var(--adv-cyan)!important;
+}
+:where(input:not([type=checkbox]):not([type=range]):not([type=color]),textarea,select){
+ border-color:rgba(157,180,255,.2)!important;
+ background:rgba(5,10,22,.86)!important;
+ color:var(--adv-ink)!important;
+}
+:where(input,textarea,select):focus-visible{
+ border-color:rgba(121,231,244,.8)!important;
+ box-shadow:0 0 0 3px rgba(121,231,244,.12),0 0 28px rgba(121,231,244,.08)!important;
+}
+:where(button,.btn,[role=button]){
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease;
+}
+:where(button,.btn,[role=button]):not(:disabled):hover{
+ filter:brightness(1.1);box-shadow:0 12px 34px rgba(88,129,255,.2);
+}
+:where(.tool-panel,.panel,.card,.writer,.group){position:relative}
+:where(.tool-panel,.panel,.writer,.group)::selection{background:rgba(121,231,244,.25)}
+/* Audio generation — console-like studio, clear script / voice / output hierarchy. */
+#audio-generator{
+ grid-column:1/-1!important;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(121,231,244,.24)!important;border-radius:24px!important;
+ background:
+  radial-gradient(ellipse at 88% 0%,rgba(113,156,255,.17),transparent 36%),
+  radial-gradient(ellipse at 8% 100%,rgba(121,231,244,.10),transparent 42%),
+  linear-gradient(145deg,rgba(19,27,49,.97),rgba(8,13,26,.98))!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.4),0 0 55px rgba(91,121,255,.08)!important;
+}
+#audio-generator:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+ background-image:linear-gradient(rgba(143,168,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(143,168,255,.055) 1px,transparent 1px);
+ background-size:34px 34px;mask-image:linear-gradient(135deg,#000,transparent 78%);
+}
+#audio-generator>header{
+ min-height:86px;padding:22px 26px!important;gap:16px;
+ background:linear-gradient(100deg,rgba(121,231,244,.11),rgba(169,149,255,.09) 60%,rgba(255,255,255,.015))!important;
+ border-bottom:1px solid rgba(157,180,255,.2)!important;
+}
+#audio-generator>header h2{font-size:clamp(21px,2.5vw,30px)!important;letter-spacing:-.035em}
+#audio-generator>header .eyebrow{padding:8px 11px;border:1px solid rgba(121,231,244,.22);border-radius:999px;background:rgba(5,12,26,.55)}
+#audio-generator .tool-content{padding:24px 26px!important;gap:19px!important}
+#audio-generator .tool-content>label:first-child{
+ padding:18px;border:1px solid rgba(157,180,255,.18);border-radius:17px;
+ background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+ gap:11px!important;color:#dce8ff!important;
+}
+#audio-generator .tool-content>label:first-child:before{
+ content:"01  /  SCRIPT INPUT";display:block;color:var(--adv-cyan);
+ font:800 10px ui-monospace,monospace;letter-spacing:.16em;
+}
+#audio-generator #voiceText{
+ min-height:210px!important;padding:18px!important;border-radius:12px!important;
+ background:rgba(3,8,19,.82)!important;font-size:15px!important;line-height:1.85!important;
+ border-color:rgba(121,231,244,.22)!important;resize:vertical;
+}
+#audio-generator .tool-content>.two{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important;
+ padding:17px;border:1px solid rgba(157,180,255,.16);border-radius:17px;
+ background:rgba(255,255,255,.025);
+}
+#audio-generator .tool-content>.two label{
+ padding:13px;border:1px solid rgba(157,180,255,.13);border-radius:12px;
+ background:rgba(8,14,29,.58);gap:9px!important;color:#dce8ff!important;
+}
+#audio-generator .tool-content>.two label:before{
+ content:"VOICE CONFIGURATION";font:800 8px ui-monospace,monospace;
+ letter-spacing:.13em;color:rgba(169,149,255,.9);
+}
+#audio-generator .tool-content>.two label:nth-child(2):before{content:"PERFORMANCE & EMOTION"}
+#audio-generator .tool-content>.two label:nth-child(3):before{content:"LANGUAGE & LOCALE"}
+#audio-generator .tool-content>.two select{min-height:48px!important}
+#audio-generator .tool-content>.actions{
+ display:flex!important;align-items:center;gap:10px!important;flex-wrap:wrap;
+ padding:14px;border:1px solid rgba(157,180,255,.17);border-radius:16px;
+ background:linear-gradient(100deg,rgba(121,231,244,.055),rgba(169,149,255,.045));
+}
+#audio-generator #generateVoice{
+ min-height:52px!important;padding:14px 22px!important;border:1px solid rgba(121,231,244,.52)!important;
+ border-radius:12px!important;background:linear-gradient(110deg,#167d99,#5656c8 58%,#7759b7)!important;
+ color:#fff!important;font-weight:900;letter-spacing:.07em;
+ box-shadow:0 10px 28px rgba(61,126,220,.22),inset 0 1px rgba(255,255,255,.2);
+}
+#audio-generator .btn.secondary{
+ min-height:48px!important;border:1px solid rgba(157,180,255,.24)!important;
+ border-radius:12px!important;background:rgba(255,255,255,.055)!important;color:#e8f3ff!important;
+}
+#audio-generator #generatedAudio{
+ width:100%;height:58px!important;padding:8px;border:1px solid rgba(121,231,244,.28);
+ border-radius:14px;background:rgba(3,8,19,.8);accent-color:var(--adv-cyan);
+}
+#audio-generator #voiceStatus{
+ min-height:58px;padding:16px 18px!important;border:1px solid rgba(121,231,244,.2)!important;
+ border-radius:14px!important;background:linear-gradient(100deg,rgba(12,28,48,.9),rgba(20,18,46,.75))!important;
+ color:#d8eaff!important;line-height:1.7!important;
+}
+#audio-generator #voiceStatus:before{content:"GENERATION STATUS  /  ";color:var(--adv-cyan);font:800 9px ui-monospace,monospace;letter-spacing:.12em}
+/* Photo / thumbnail studio — immersive canvas and control-deck treatment. */
+.studio .intro{padding:20px 0 24px;border-bottom-color:var(--adv-line)}
+.studio .intro h1{letter-spacing:-.06em}
+.studio .intro h1 span{color:var(--adv-cyan)!important}
+.studio .workspace{gap:20px}
+.studio .panel{
+ border:1px solid rgba(157,180,255,.19)!important;border-radius:20px!important;
+ background:linear-gradient(145deg,rgba(19,27,46,.96),rgba(8,13,25,.98))!important;
+ box-shadow:0 24px 75px rgba(0,0,0,.38)!important;
+}
+.studio .panel-head{min-height:56px;padding:15px 18px!important}
+.studio .canvas-shell{
+ border:1px solid rgba(121,231,244,.3)!important;border-radius:15px!important;
+ background:#050916!important;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 34px rgba(121,231,244,.07)!important;
+}
+.studio .canvas-shell canvas{filter:drop-shadow(0 8px 20px rgba(0,0,0,.18))}
+.studio .controls{gap:13px!important}
+.studio .group{
+ border:1px solid rgba(157,180,255,.17)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(20,28,48,.78),rgba(8,14,27,.88))!important;
+ padding:14px!important;box-shadow:inset 0 1px rgba(255,255,255,.025);
+}
+.studio .group-title{font-size:10px!important;color:var(--adv-cyan)!important}
+.studio .template-preview{
+ border:1px solid rgba(157,180,255,.18)!important;border-radius:12px!important;
+ background:linear-gradient(145deg,rgba(22,31,54,.95),rgba(8,13,25,.95))!important;
+}
+.studio .template-preview[aria-pressed=true]{
+ border-color:var(--adv-cyan)!important;background:rgba(32,72,100,.42)!important;
+ box-shadow:0 0 0 2px rgba(121,231,244,.14),0 10px 28px rgba(49,125,190,.14)!important;
+}
+.studio .template-mini{border:1px solid rgba(157,180,255,.15)}
+.studio .field label,.studio .label{color:#dce8ff!important}
+.studio .upload{
+ border:1px dashed rgba(121,231,244,.38)!important;border-radius:14px!important;
+ background:linear-gradient(120deg,rgba(121,231,244,.07),rgba(169,149,255,.055))!important;
+}
+.studio .btn{
+ border:1px solid rgba(121,231,244,.32)!important;border-radius:11px!important;
+ background:linear-gradient(110deg,#246d94,#5557b8)!important;box-shadow:0 8px 24px rgba(49,105,185,.18);
+}
+.studio .btn.secondary{background:rgba(255,255,255,.055)!important;border-color:rgba(157,180,255,.2)!important}
+/* Background remover — transparent-image inspection bay. */
+body:has(#photoInput) main.wrap{max-width:1320px}
+body:has(#photoInput) .workspace{gap:20px}
+body:has(#photoInput) .panel{
+ border:1px solid rgba(157,180,255,.2)!important;border-radius:22px!important;
+ background:linear-gradient(145deg,rgba(20,27,47,.97),rgba(8,13,26,.98))!important;
+ box-shadow:0 24px 70px rgba(0,0,0,.38)!important;
+}
+body:has(#photoInput) .checker{
+ min-height:420px!important;border:1px dashed rgba(121,231,244,.34)!important;border-radius:16px!important;
+ box-shadow:inset 0 0 55px rgba(121,231,244,.035);
+}
+body:has(#photoInput) .upload{
+ border:1px dashed rgba(121,231,244,.4)!important;border-radius:15px!important;
+ background:linear-gradient(120deg,rgba(121,231,244,.08),rgba(169,149,255,.06))!important;
+}
+body:has(#photoInput) .btn{
+ border:1px solid rgba(121,231,244,.34)!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#216d91,#5756b9)!important;
+}
+body:has(#photoInput) .status{
+ border-color:rgba(121,231,244,.2)!important;background:rgba(5,12,25,.8)!important;
+}
+/* Creative workspace dashboard and cards. */
+body:has(#toolGrid) .clockbar{
+ border:1px solid rgba(157,180,255,.2)!important;border-radius:17px!important;
+ background:linear-gradient(105deg,rgba(22,34,61,.82),rgba(9,17,32,.88))!important;
+ box-shadow:var(--adv-shadow);
+}
+body:has(#toolGrid) .card{
+ border:1px solid rgba(157,180,255,.18)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,rgba(22,29,49,.95),rgba(8,13,25,.98))!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.24);
+}
+body:has(#toolGrid) .card .icon{
+ background:linear-gradient(135deg,rgba(121,231,244,.18),rgba(169,149,255,.2))!important;
+ color:var(--adv-cyan)!important;border:1px solid rgba(121,231,244,.2);
+}
+body:has(#toolGrid) .card.feature{
+ border-color:rgba(121,231,244,.3)!important;
+ background:linear-gradient(145deg,rgba(27,55,78,.85),rgba(12,16,35,.98))!important;
+}
+body:has(#toolGrid) .card .go{color:var(--adv-cyan)!important}
+@media(max-width:900px){
+ #audio-generator .tool-content>.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body:has(#photoInput) .checker{min-height:300px!important}
+}
+@media(max-width:620px){
+ #audio-generator{border-radius:17px!important}
+ #audio-generator>header{min-height:0;padding:17px!important;align-items:flex-start!important;flex-direction:column}
+ #audio-generator .tool-content{padding:13px!important;gap:13px!important}
+ #audio-generator .tool-content>label:first-child{padding:12px!important}
+ #audio-generator #voiceText{min-height:165px!important;font-size:16px!important}
+ #audio-generator .tool-content>.two{grid-template-columns:minmax(0,1fr)!important;padding:10px!important}
+ #audio-generator .tool-content>.two label{padding:11px!important}
+ #audio-generator .tool-content>.actions{display:grid!important;grid-template-columns:1fr!important;padding:10px!important}
+ #audio-generator .tool-content>.actions>*{width:100%!important}
+ .studio .panel{border-radius:15px!important}
+ body:has(#photoInput) .checker{min-height:245px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #audio-generator *,body:has(#toolGrid) .card,.studio .template-preview{transition:none!important;animation:none!important}
+}
