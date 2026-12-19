@@ -100,3 +100,74 @@ img,video{max-width:100%}hr{border-color:var(--ui-line)}
  :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.faq details,.stats>div,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile)::after,
  :is(button,.btn,.nav-cta,[role="button"],input[type="submit"],input[type="button"])::after{animation:none!important;display:none!important}
 }
+
+
+/* SG PREMIUM COSMIC UI — lightweight, responsive, feature-preserving visual layer */
+:root{
+ --cosmic-ink:#f3f5ff;--cosmic-muted:#aeb8d2;--cosmic-cyan:#79e7f4;--cosmic-violet:#a995ff;--cosmic-blue:#779dff;
+ --cosmic-line:rgba(150,178,255,.2);--cosmic-shadow:0 18px 54px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.035);
+}
+html{background:#050713!important}
+html body{
+ color:var(--cosmic-ink);
+ background:radial-gradient(ellipse at 14% 8%,rgba(69,91,190,.18),transparent 34%),radial-gradient(ellipse at 88% 24%,rgba(35,151,180,.13),transparent 32%),radial-gradient(ellipse at 50% 100%,rgba(111,72,180,.12),transparent 42%),linear-gradient(180deg,#070a19 0%,#080b18 48%,#050713 100%)!important;
+ background-attachment:fixed!important;
+}
+html body::before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-2!important;pointer-events:none!important;opacity:.72!important;
+ background-image:
+ radial-gradient(1px 1px at 8% 17%,rgba(255,255,255,.82) 50%,transparent 100%),
+ radial-gradient(1px 1px at 19% 71%,rgba(157,210,255,.72) 50%,transparent 100%),
+ radial-gradient(1px 1px at 31% 34%,rgba(255,255,255,.7) 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 44% 83%,rgba(180,169,255,.8) 50%,transparent 100%),
+ radial-gradient(1px 1px at 58% 14%,rgba(255,255,255,.7) 50%,transparent 100%),
+ radial-gradient(1px 1px at 72% 58%,rgba(141,224,255,.7) 50%,transparent 100%),
+ radial-gradient(1.5px 1.5px at 87% 27%,rgba(255,255,255,.8) 50%,transparent 100%),
+ radial-gradient(1px 1px at 94% 86%,rgba(190,170,255,.75) 50%,transparent 100%),
+ radial-gradient(ellipse at 12% 0%,rgba(64,83,177,.19),transparent 38%),
+ radial-gradient(ellipse at 92% 34%,rgba(29,135,166,.13),transparent 35%),
+ radial-gradient(ellipse at 52% 100%,rgba(105,70,170,.12),transparent 42%)!important;
+ background-size:100% 100%!important;animation:none!important;
+}
+html body :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile){
+ border-color:var(--cosmic-line);box-shadow:var(--cosmic-shadow);
+}
+html body :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile){
+ background-image:linear-gradient(145deg,rgba(26,33,62,.42),rgba(8,13,29,.24));
+}
+html body :is(h1,h2,h3,.section-title,.panel-head){text-wrap:balance}
+html body :is(.kicker,.eyebrow,.section-label,.panel-label,.panel-head small){color:var(--cosmic-cyan)}
+html body :is(a,button,.btn,[role=button]){-webkit-tap-highlight-color:transparent}
+html body :is(button,.btn,.nav-cta,[role=button],input[type=submit],input[type=button]){box-shadow:0 7px 24px rgba(74,105,207,.13)}
+html body :is(input,textarea,select){border-color:rgba(143,175,255,.24)}
+html body :is(input,textarea,select):focus-visible{outline:2px solid var(--cosmic-cyan)!important;outline-offset:2px;box-shadow:0 0 0 3px rgba(121,231,244,.1)!important}
+html body :is(img,video,canvas,svg){max-width:100%}
+html body :is(.workspace,.layout,.grid,.hub-grid,.tool-grid),html body :is(.workspace>*,.layout>*,.grid>*,.hub-grid>*,.tool-grid>*){min-width:0}
+@media(hover:hover) and (pointer:fine){
+ html body :is(.card,.panel,.tool-card,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.hub-card,.media-card,.asset-card,.result-card):hover{border-color:rgba(121,231,244,.34);box-shadow:0 20px 58px rgba(45,75,160,.18)}
+}
+@media(max-width:900px){html body{background-attachment:scroll!important}}
+@media(max-width:700px){
+ html body::before{opacity:.48!important}
+ html body :is(.card,.panel,.tool-card,.toolcard,.studio-card,.feature-card,.work,.svc,.job,.step,.tool,.admin-card,.hub-card,.workspace-card,.media-card,.asset-card,.result-card,.editor-panel,.control-panel,.preview-panel,.tool-panel,.writer,.group,.upload,.template-preview,.media-tile,.asset-tile){backdrop-filter:blur(6px)}
+ html body :is(.wrap,.hub,.studio){max-width:100%;min-width:0}
+ html body :is(.workspace,.hub-grid){grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body::before{animation:none!important}
+ html body :is(*,*::before,*::after){scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+/* Keep studio/editor surfaces in the same cosmic palette; preserve the audio generator's own console treatment. */
+html body .studio .panel,
+html body .panel:not(#audio-generator){
+ background-image:linear-gradient(145deg,rgba(24,32,61,.97),rgba(8,13,29,.98))!important;
+ border-color:rgba(135,183,255,.24)!important;
+ box-shadow:0 22px 68px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html body :is(header,.top,.nav,.navlinks){
+ backdrop-filter:blur(10px)!important;
+}
+@media(max-width:700px){
+ html body :is(header,.top,.nav){backdrop-filter:blur(6px)!important}
+}
