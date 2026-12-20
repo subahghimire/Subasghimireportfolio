@@ -1548,15 +1548,8 @@ const toolNames={design:'STYLE / डिजाइन',text:'HEADLINE / शीर�
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
 function applySnapshot(s){try{const x=JSON.parse(s);studioObjects=x.studioObjects||[];backgroundColor=x.backgroundColor||'#101722';extraFilter=x.extraFilter||'none';objectOpacity=x.objectOpacity??100;selectedObject=-1;draw()}catch(e){}}
-function addObject(o){studioObjects.push({...o,opacity:100});selectedObject=studioObjects.length-1;saveHistory();draw();showTool('layers');}
-function renderStudioObjects(){
- const [W,H]=dims();
- studioObjects.forEach((o,i)=>{if(o.hidden)return;ctx.save();ctx.globalAlpha=(o.opacity??100)/100;
- if(o.type==='gradient'){/* rendered between the photo and editorial text in baseDraw */}
- else if(o.type==='text'){ctx.font=(o.weight||'700')+' '+(o.size||70)+'px '+(o.font||'Arial');ctx.fillStyle=o.color||'#fff';ctx.textAlign=o.align||'left';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=8;ctx.fillText(o.text||'Text',o.x??W*.5,o.y??H*.5);}
- ctx.restore();
- });
-}
+function addObject(o){if(!o||o.type!=='gradient'||studioObjects.some(x=>x.type==='gradient'))return;studioObjects=[{type:'gradient',opacity:100,hidden:false}];selectedObject=-1;saveHistory();draw();}
+function renderStudioObjects(){/* All template artwork is rendered by the design itself. The only editable overlay is the single black gradient, rendered in baseDraw. */}
 const baseDraw=draw;
 draw=function(){baseDraw();renderStudioObjects();};
 function showTool(name){
@@ -1573,10 +1566,10 @@ function showTool(name){
  if(name==='uploads')html='<div class="tool-section photo-step"><h4>फोटो खोज्नुहोस्</h4><p class="tool-note">Wikimedia Commons मा फोटो खोज्नुहोस् र छानेर Canvas मा राख्नुहोस्।</p><label>Search photo<input id="commonsPhotoQuery" type="search" placeholder="जस्तै: Nepal parliament"></label>'+btn('commonsPhotoSearch','Search photos',true)+'<div id="commonsPhotoResults" class="commons-photo-results"></div></div><div class="tool-section photo-step"><h4>फोटो राख्नुहोस्</h4><p class="tool-note">मोबाइल ग्यालरीबाट JPG, PNG वा WEBP फोटो छान्नुहोस्। फोटो छानेपछि preview तुरुन्तै क्यानभासमा देखिन्छ।</p><label class="tool-upload-picker" for="toolMediaFile"><span>＋ फोटो छान्नुहोस्</span><small>JPG · PNG · WEBP · २० MB सम्म</small></label><input id="toolMediaFile" class="tool-media-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,.jpg,.jpeg,.png,.webp,.gif,.avif">'+btn('pasteMedia','Paste फोटो')+btn('removePhotoStep','फोटो हटाउनुहोस्')+'<p class="tool-upload-status" id="toolUploadStatus" aria-live="polite">अहिलेसम्म फोटो छानिएको छैन।</p></div>';
  if(name==='background')html='<div class="tool-section"><h4>Canvas background</h4>'+color('backgroundColor','Background colour',backgroundColor)+btn('applyBackground','Apply background',true)+'</div><p class="tool-note">This colour appears behind your photo and design elements.</p>';
  if(name==='draw')html='<div class="tool-section"><h4>Freehand drawing</h4><p class="tool-note">Choose a colour and brush size, then draw directly on the canvas.</p>'+color('drawColor','Brush colour',drawColor)+range('drawWidth','Brush size',1,50,drawWidth)+btn('toggleDraw','Enable drawing',true)+btn('clearDraw','Clear drawings')+'</div>';
- if(name==='layers')html='<div class="tool-section"><h4>Design layers</h4><div id="layerList"></div><div class="tool-grid">'+btn('addGradientLayer','Add black gradient')+btn('layerUp','Move up')+btn('layerDown','Move down')+btn('deleteLayer','Delete layer')+'</div></div><p class="tool-note">Select a layer to edit its position and transparency. Top layers render above lower layers.</p>';
+ if(name==='layers')html='<div class="tool-section"><h4>Black overlay</h4><p class="tool-note">डिजाइनमा एउटै कालो gradient overlay मात्र राखिएको छ। अन्य overlay, shape वा sticker थपिँदैन।</p>'+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??100)+'</div>';
  if(name==='position')html='<div class="tool-section"><h4>Position selected layer</h4><div class="tool-grid">'+btn('alignLeft','Left')+btn('alignCenter','Center')+btn('alignRight','Right')+btn('alignTop','Top')+btn('alignMiddle','Middle')+btn('alignBottom','Bottom')+'</div></div><div class="tool-section"><h4>Layer order</h4>'+btn('layerUp','Bring forward')+btn('layerDown','Send backward')+'</div>';
  if(name==='crop')html='<div class="tool-section"><h4>Photo crop & zoom</h4><select id="cropFit"><option value="contain" selected>Fit full photo · No crop</option><option value="cover">Fill frame · Crop edges</option></select>'+range('cropZoom','Zoom',50,300,Number($('zoom').value))+'</div><div class="tool-grid">'+btn('centerPhoto','Center photo')+btn('flipPhotoTool','Flip horizontally')+'</div><p class="tool-note">Drag the photo on the canvas to reposition it.</p>';
- if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Gradient layer strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??65)+'</div>';
+ if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??100)+'</div>';
  if(name==='effects')html='<div class="tool-section"><h4>Photo filters</h4><select id="photoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(.75)">Warm vintage</option><option value="saturate(1.7)">Vibrant</option><option value="contrast(1.35) saturate(1.2)">High contrast</option><option value="hue-rotate(25deg) saturate(1.25)">Cool tone</option></select>'+btn('applyFilter','Apply filter',true)+btn('clearFilter','Remove filter')+'</div>';
  if(name==='transparency')html='<div class="tool-section"><h4>Selected layer opacity</h4>'+range('layerOpacity','Transparency',0,100,selectedObject>=0?(studioObjects[selectedObject]?.opacity??100):100)+'</div><p class="tool-note">0% is transparent; 100% is fully visible.</p>';
  toolPanel.innerHTML=html;
@@ -1633,7 +1626,7 @@ function showTool(name){
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
  if(name==='layers'){
- on('addGradientLayer',()=>{if(!studioObjects.some(o=>o.type==='gradient')){studioObjects.unshift({type:'gradient',opacity:100,hidden:false});selectedObject=0;saveHistory();draw();showTool('layers')}});
+ bindRange('toolOverlay',v=>{studioObjects=[{type:'gradient',opacity:v,hidden:false}];saveHistory();draw()});
  const list=$('layerList');
  const base=[['Canvas background','BACKGROUND'],['Photo / image',photo||video?'PHOTO ADDED':'EMPTY PHOTO'],['Template graphics','TEMPLATE'],['Main headline','HEADLINE']];
  list.innerHTML='<div class="layer-base-list">'+base.map((x,i)=>'<div class="layer-row base-layer"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div>'+
@@ -1650,7 +1643,7 @@ function showTool(name){
 }
  if(name==='position'){['alignLeft','alignCenter','alignRight','alignTop','alignMiddle','alignBottom'].forEach(id=>on(id,()=>{const o=studioObjects[selectedObject];if(!o)return;const [W,H]=dims();if(id==='alignLeft')o.x=40;if(id==='alignCenter')o.x=W/2;if(id==='alignRight')o.x=W-40;if(id==='alignTop')o.y=60;if(id==='alignMiddle')o.y=H/2;if(id==='alignBottom')o.y=H-60;saveHistory();draw()}));on('layerUp',()=>moveLayer(1));on('layerDown',()=>moveLayer(-1))}
  if(name==='crop'){$('cropFit').value=$('fit').value;$('cropFit').onchange=()=>{$('fit').value=val('cropFit');draw()};bindRange('cropZoom',v=>{$('zoom').value=v;draw()});on('centerPhoto',()=>{offsetX=offsetY=0;draw()});on('flipPhotoTool',()=>{$('flipPhoto').checked=!$('flipPhoto').checked;draw()})}
- if(name==='adjust'){bindRange('toolBrightness',v=>{$('brightness').value=v;draw()});bindRange('toolContrast',v=>{$('contrast').value=v;draw()});bindRange('toolOverlay',v=>{let g=studioObjects.find(o=>o.type==='gradient');if(!g){g={type:'gradient',opacity:100,hidden:false};studioObjects.unshift(g)}g.opacity=v;saveHistory();draw()})}
+ if(name==='adjust'){bindRange('toolBrightness',v=>{$('brightness').value=v;draw()});bindRange('toolContrast',v=>{$('contrast').value=v;draw()});bindRange('toolOverlay',v=>{studioObjects=[{type:'gradient',opacity:v,hidden:false}];saveHistory();draw()})}
  if(name==='effects'){$('photoFilter').value=extraFilter;$('photoFilter').onchange=()=>{};on('applyFilter',()=>{extraFilter=val('photoFilter');saveHistory();draw()});on('clearFilter',()=>{extraFilter='none';saveHistory();draw()})}
  if(name==='transparency'){bindRange('layerOpacity',v=>{if(selectedObject<0)return;studioObjects[selectedObject].opacity=v;objectOpacity=v;draw()})}
 }
