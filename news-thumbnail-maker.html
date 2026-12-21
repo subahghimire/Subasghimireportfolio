@@ -1106,7 +1106,7 @@ function draw(){
  }else if(templateStyle==='cinematic'){
   ctx.fillStyle='rgba(0,0,0,.22)';ctx.fillRect(0,H*.60,W,H*.40);
   ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=Math.max(2,W*.002);
-  ctx.beginPath();ctx.moveTo(W*.08,H*.70);ctx.lineTo(W*.92,H*.70);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W*.08,H*.70);ctx.lineTo(W*.92,H*.70);/* template outline removed */
   ctx.fillStyle='#d8bd91';ctx.fillRect(W*.08,H*.735,W*.075,Math.max(4,H*.005));
  }else if(templateStyle==='redstorm'){
   ctx.fillStyle='#c8172c';ctx.beginPath();ctx.moveTo(0,H*.70);ctx.lineTo(W,H*.61);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
@@ -1114,7 +1114,7 @@ function draw(){
  }else if(templateStyle==='political'){
   ctx.fillStyle='rgba(5,12,20,.82)';ctx.fillRect(W*.055,H*.66,W*.89,H*.28);
   ctx.fillStyle='#d5b56d';ctx.fillRect(W*.055,H*.66,W*.012,H*.28);
-  ctx.strokeStyle='#d5b56d';ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.055,H*.66,W*.89,H*.28);
+  ctx.strokeStyle='#d5b56d';ctx.lineWidth=Math.max(2,W*.002);/* template outline removed */
  }else if(templateStyle==='interview'){
   ctx.fillStyle='rgba(4,10,17,.88)';ctx.fillRect(W*.39,H*.64,W*.61,H*.36);
   ctx.fillStyle='#75c5e8';ctx.fillRect(W*.39,H*.64,W*.012,H*.36);
@@ -1133,7 +1133,7 @@ function draw(){
  }else if(templateStyle==='nightalert'){
   ctx.strokeStyle='#69c8ff';ctx.lineWidth=Math.max(3,W*.004);
   const m=W*.045,l=W*.09;
-  ctx.beginPath();ctx.moveTo(m,H*.76);ctx.lineTo(m,H-m);ctx.lineTo(m+l,H-m);ctx.moveTo(W-m-l,H-m);ctx.lineTo(W-m,H-m);ctx.lineTo(W-m,H*.76);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(m,H*.76);ctx.lineTo(m,H-m);ctx.lineTo(m+l,H-m);ctx.moveTo(W-m-l,H-m);ctx.lineTo(W-m,H-m);ctx.lineTo(W-m,H*.76);/* template outline removed */
   ctx.fillStyle='rgba(5,16,32,.76)';ctx.fillRect(W*.07,H*.72,W*.86,H*.22);
  }else if(templateStyle==='editorial'){
   ctx.fillStyle='rgba(242,240,232,.94)';ctx.fillRect(W*.055,H*.68,W*.89,H*.25);
@@ -1147,7 +1147,7 @@ function draw(){
   ctx.fillStyle='rgba(0,0,0,.62)';ctx.fillRect(0,H*.76,W*.025,H*.24);
  }else if(templateStyle==='midnightdesk'){
   ctx.strokeStyle='rgba(231,241,255,.82)';ctx.lineWidth=Math.max(2,W*.0025);
-  ctx.strokeRect(W*.045,H*.045,W*.91,H*.91);
+  /* template outline removed */
   ctx.fillStyle='#ed2638';ctx.fillRect(W*.075,H*.72,W*.055,Math.max(5,H*.008));
   ctx.fillStyle='rgba(3,7,16,.60)';ctx.fillRect(W*.06,H*.75,W*.88,H*.18);
  }else if(['election','parliament','economy','business','sports','scoreboard','crime','justice','technology','science','livebulletin','exclusive','factcheck','featurestory','quote','nepalbulletin','kathmandudesk','provincialreport','breakingnepal','nepalpolitics','governmentwatch','leaderstatement','electionresult','parliamentupdate','publicdebate','nepalbusiness','marketwatch','budgetreport','tourismnepal','heritagefeature','weatheralert','disasterupdate','crimebulletin','courtdecision','sportsnepal','cricketlive','footballreport','technepal','aiupdate','sciencefeature','healthbulletin','educationdesk','youthvoice','exclusivefile','factchecknepal'].includes(templateStyle)){
@@ -1194,13 +1194,13 @@ function draw(){
   const [tone,shade,top]=designs[templateStyle];
   ctx.fillStyle=shade;ctx.fillRect(0,H*top,W,H*(1-top));
   ctx.fillStyle=tone;
-  if(templateStyle==='election'||templateStyle==='parliament'){ctx.fillRect(W*.06,H*(top+.04),W*.18,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.055,H*(top+.02),W*.89,H*.25);}
+  if(templateStyle==='election'||templateStyle==='parliament'){ctx.fillRect(W*.06,H*(top+.04),W*.18,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);/* template outline removed */}
   else if(templateStyle==='economy'||templateStyle==='business'){ctx.fillRect(W*.07,H*(top+.05),W*.025,H*.22);ctx.fillRect(W*.11,H*(top+.05),W*.12,Math.max(5,H*.008));ctx.fillRect(W*.78,H*(top+.08),W*.13,Math.max(4,H*.006));}
   else if(templateStyle==='sports'||templateStyle==='scoreboard'){ctx.beginPath();ctx.moveTo(0,H*top);ctx.lineTo(W,H*(top-.07));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.fillStyle=shade;ctx.fillRect(W*.06,H*(top+.12),W*.88,H*.12);}
   else if(templateStyle==='crime'||templateStyle==='justice'){ctx.fillRect(0,H*top,W,Math.max(6,H*.012));ctx.fillRect(W*.06,H*(top+.07),W*.035,H*.19);}
-  else if(templateStyle==='technology'||templateStyle==='science'){ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.003);ctx.strokeRect(W*.05,H*(top+.05),W*.90,H*.22);ctx.beginPath();ctx.moveTo(W*.72,H*(top+.05));ctx.lineTo(W*.90,H*(top+.27));ctx.stroke();}
+  else if(templateStyle==='technology'||templateStyle==='science'){ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.003);/* template outline removed */ctx.beginPath();ctx.moveTo(W*.72,H*(top+.05));ctx.lineTo(W*.90,H*(top+.27));/* template outline removed */}
   else if(templateStyle==='livebulletin'){ctx.fillRect(0,H*.94,W,H*.06);ctx.fillStyle='#fff';ctx.fillRect(W*.06,H*(top+.05),W*.14,Math.max(5,H*.009));}
-  else if(templateStyle==='exclusive'||templateStyle==='factcheck'){ctx.fillRect(W*.06,H*(top+.05),W*.22,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);ctx.strokeRect(W*.06,H*(top+.02),W*.88,H*.23);}
+  else if(templateStyle==='exclusive'||templateStyle==='factcheck'){ctx.fillRect(W*.06,H*(top+.05),W*.22,Math.max(5,H*.009));ctx.strokeStyle=tone;ctx.lineWidth=Math.max(2,W*.002);/* template outline removed */}
   else if(templateStyle==='featurestory'||templateStyle==='quote'){ctx.fillRect(W*.08,H*(top+.05),W*.012,H*.20);ctx.fillRect(W*.12,H*(top+.05),W*.20,Math.max(3,H*.005));}
   // Each added Nepal-inspired preset gets its own composition, not only a colour swap.
   const bespokeOrder=['nepalbulletin','kathmandudesk','provincialreport','breakingnepal','nepalpolitics','governmentwatch','leaderstatement','electionresult','parliamentupdate','publicdebate','nepalbusiness','marketwatch','budgetreport','tourismnepal','heritagefeature','weatheralert','disasterupdate','crimebulletin','courtdecision','sportsnepal','cricketlive','footballreport','technepal','aiupdate','sciencefeature','healthbulletin','educationdesk','youthvoice','exclusivefile','factchecknepal'];
@@ -1209,36 +1209,36 @@ function draw(){
    const x=W*.055,y=H*top,w=W*.89,h=H*(1-top),u=Math.max(3,W*.009);
    ctx.save();ctx.lineWidth=u;ctx.strokeStyle=tone;ctx.fillStyle=tone;
    switch(layoutIndex){
-    case 0: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y,w*.24,u*1.4);ctx.fillRect(x+w*.78,y+h*.82,w*.22,h*.18);break;
-    case 1: ctx.fillRect(0,y+h*.18,W*.31,h*.82);ctx.strokeRect(W*.36,y+h*.08,W*.58,h*.76);ctx.fillRect(W*.36,y+h*.08,W*.13,u);break;
+    case 0: /* template outline removed */ctx.fillRect(x,y,w*.24,u*1.4);ctx.fillRect(x+w*.78,y+h*.82,w*.22,h*.18);break;
+    case 1: ctx.fillRect(0,y+h*.18,W*.31,h*.82);/* template outline removed */ctx.fillRect(W*.36,y+h*.08,W*.13,u);break;
     case 2: ctx.beginPath();ctx.moveTo(0,y+h*.25);ctx.lineTo(W*.28,y);ctx.lineTo(W*.28,y+h);ctx.lineTo(0,y+h);ctx.fill();ctx.fillRect(W*.34,y+h*.12,W*.58,u);ctx.fillRect(W*.34,y+h*.88,W*.58,u);break;
     case 3: ctx.fillRect(0,y+h*.66,W,h*.34);ctx.fillRect(W*.06,y+h*.12,W*.025,h*.42);ctx.fillRect(W*.11,y+h*.12,W*.56,u*1.2);break;
-    case 4: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x,y+h*.28);ctx.lineTo(x+w,y+h*.28);ctx.moveTo(x+w*.67,y+h*.28);ctx.lineTo(x+w*.67,y+h);ctx.stroke();ctx.fillRect(x,y+h*.28,w*.035,h*.72);break;
-    case 5: ctx.fillRect(x,y,w*.29,h);ctx.fillRect(x+w*.34,y+h*.12,w*.60,u);ctx.fillRect(x+w*.34,y+h*.82,w*.60,u);ctx.strokeRect(x+w*.34,y+h*.22,w*.60,h*.48);break;
-    case 6: ctx.beginPath();ctx.arc(W*.5,y+h*.43,Math.min(W,H)*.18,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.12,y+h*.83,W*.76,u);ctx.fillRect(W*.12,y+h*.91,W*.38,u*.7);break;
-    case 7: for(let n=0;n<3;n++){ctx.fillRect(x+n*w/3,y,w/3-u,h*.16);ctx.strokeRect(x+n*w/3,y+h*.2,w/3-u,h*.68)}ctx.fillRect(x,y+h*.91,w,u);break;
-    case 8: ctx.strokeRect(x,y,w,h);ctx.fillRect(x,y+h*.12,w,u);ctx.fillRect(x+w*.06,y+h*.28,w*.38,h*.48);ctx.fillRect(x+w*.49,y+h*.28,w*.45,u);ctx.fillRect(x+w*.49,y+h*.43,w*.34,u*.65);break;
-    case 9: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.78,y+h*.1);ctx.lineTo(x+w,y+h*.5);ctx.lineTo(x+w*.78,y+h*.9);ctx.lineTo(x,y+h*.9);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.07,y+h*.18,u,h*.64);break;
-    case 10: ctx.fillRect(x,y+h*.12,w*.18,h*.7);ctx.fillRect(x+w*.24,y+h*.12,w*.76,u);ctx.fillRect(x+w*.24,y+h*.30,w*.58,u*.7);ctx.strokeRect(x+w*.24,y+h*.43,w*.7,h*.42);break;
+    case 4: /* template outline removed */ctx.beginPath();ctx.moveTo(x,y+h*.28);ctx.lineTo(x+w,y+h*.28);ctx.moveTo(x+w*.67,y+h*.28);ctx.lineTo(x+w*.67,y+h);/* template outline removed */ctx.fillRect(x,y+h*.28,w*.035,h*.72);break;
+    case 5: ctx.fillRect(x,y,w*.29,h);ctx.fillRect(x+w*.34,y+h*.12,w*.60,u);ctx.fillRect(x+w*.34,y+h*.82,w*.60,u);/* template outline removed */break;
+    case 6: ctx.beginPath();ctx.arc(W*.5,y+h*.43,Math.min(W,H)*.18,0,Math.PI*2);/* template outline removed */ctx.fillRect(W*.12,y+h*.83,W*.76,u);ctx.fillRect(W*.12,y+h*.91,W*.38,u*.7);break;
+    case 7: for(let n=0;n<3;n++){ctx.fillRect(x+n*w/3,y,w/3-u,h*.16);/* template outline removed */break;
+    case 8: /* template outline removed */ctx.fillRect(x,y+h*.12,w,u);ctx.fillRect(x+w*.06,y+h*.28,w*.38,h*.48);ctx.fillRect(x+w*.49,y+h*.28,w*.45,u);ctx.fillRect(x+w*.49,y+h*.43,w*.34,u*.65);break;
+    case 9: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.78,y+h*.1);ctx.lineTo(x+w,y+h*.5);ctx.lineTo(x+w*.78,y+h*.9);ctx.lineTo(x,y+h*.9);ctx.closePath();/* template outline removed */ctx.fillRect(x+w*.07,y+h*.18,u,h*.64);break;
+    case 10: ctx.fillRect(x,y+h*.12,w*.18,h*.7);ctx.fillRect(x+w*.24,y+h*.12,w*.76,u);ctx.fillRect(x+w*.24,y+h*.30,w*.58,u*.7);/* template outline removed */break;
     case 11: for(let n=0;n<5;n++){ctx.fillRect(x+n*w*.19,y+h*(.78-n*.11),w*.11,h*(.22+n*.11))}ctx.fillRect(x,y+h*.96,w,u);break;
-    case 12: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.04,y+h*.08,w*.92,h*.16);ctx.fillRect(x+w*.04,y+h*.32,w*.42,h*.52);ctx.fillRect(x+w*.51,y+h*.32,w*.45,u);break;
-    case 13: ctx.beginPath();ctx.moveTo(0,y+h*.72);ctx.lineTo(W*.22,y+h*.38);ctx.lineTo(W*.39,y+h*.58);ctx.lineTo(W*.62,y+h*.16);ctx.lineTo(W*.84,y+h*.53);ctx.lineTo(W,y+h*.34);ctx.lineTo(W,y+h);ctx.lineTo(0,y+h);ctx.closePath();ctx.stroke();ctx.fillRect(W*.07,y+h*.82,W*.86,u);break;
-    case 14: ctx.strokeRect(x,y,w,h);ctx.strokeRect(x+w*.08,y+h*.12,w*.84,h*.72);ctx.fillRect(x+w*.08,y+h*.12,w*.84,u);ctx.fillRect(x+w*.08,y+h*.80,w*.2,u);break;
+    case 12: /* template outline removed */ctx.fillRect(x+w*.04,y+h*.08,w*.92,h*.16);ctx.fillRect(x+w*.04,y+h*.32,w*.42,h*.52);ctx.fillRect(x+w*.51,y+h*.32,w*.45,u);break;
+    case 13: ctx.beginPath();ctx.moveTo(0,y+h*.72);ctx.lineTo(W*.22,y+h*.38);ctx.lineTo(W*.39,y+h*.58);ctx.lineTo(W*.62,y+h*.16);ctx.lineTo(W*.84,y+h*.53);ctx.lineTo(W,y+h*.34);ctx.lineTo(W,y+h);ctx.lineTo(0,y+h);ctx.closePath();/* template outline removed */ctx.fillRect(W*.07,y+h*.82,W*.86,u);break;
+    case 14: /* template outline removed *//* template outline removed */ctx.fillRect(x+w*.08,y+h*.12,w*.84,u);ctx.fillRect(x+w*.08,y+h*.80,w*.2,u);break;
     case 15: for(let n=0;n<4;n++){ctx.beginPath();ctx.arc(W*.82,y+h*.18,Math.max(4,W*.012)*(n+1),0,Math.PI*2);ctx.stroke()}ctx.fillRect(x,y+h*.76,w,u);ctx.fillRect(x,y+h*.88,w*.54,u*.7);break;
-    case 16: ctx.fillRect(0,y+h*.72,W,h*.28);ctx.beginPath();ctx.moveTo(W*.06,y+h*.65);ctx.lineTo(W*.22,y+h*.32);ctx.lineTo(W*.36,y+h*.65);ctx.lineTo(W*.51,y+h*.25);ctx.lineTo(W*.68,y+h*.65);ctx.stroke();break;
-    case 17: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.08,y+h*.12);ctx.lineTo(x+w*.92,y+h*.88);ctx.moveTo(x+w*.92,y+h*.12);ctx.lineTo(x+w*.08,y+h*.88);ctx.stroke();ctx.fillRect(x,y+h*.46,w,u);break;
-    case 18: ctx.fillRect(x,y,w*.22,h);ctx.strokeRect(x+w*.29,y+h*.08,w*.66,h*.78);ctx.fillRect(x+w*.36,y+h*.17,w*.52,u);ctx.fillRect(x+w*.36,y+h*.29,w*.36,u*.65);break;
-    case 19: ctx.beginPath();ctx.moveTo(0,y+h*.2);ctx.lineTo(W*.5,y+h*.02);ctx.lineTo(W,y+h*.2);ctx.lineTo(W,y+h*.82);ctx.lineTo(W*.5,y+h);ctx.lineTo(0,y+h*.82);ctx.closePath();ctx.stroke();ctx.fillRect(W*.08,y+h*.85,W*.84,u);break;
-    case 20: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.arc(W*.28,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.arc(W*.72,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.stroke();ctx.fillRect(W*.44,y+h*.46,W*.12,u*2);break;
-    case 21: ctx.fillRect(0,y+h*.14,W*.36,h*.86);ctx.fillRect(W*.42,y+h*.16,W*.52,u);ctx.fillRect(W*.42,y+h*.31,W*.42,u*.7);ctx.strokeRect(W*.42,y+h*.43,W*.52,h*.38);break;
-    case 22: for(let n=0;n<6;n++){ctx.strokeRect(x+n*w*.16,y+h*.12,w*.12,h*.52)}ctx.fillRect(x,y+h*.77,w,u);ctx.fillRect(x,y+h*.89,w*.66,u*.7);break;
-    case 23: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.19,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.12);ctx.lineTo(W*.5,y+h*.72);ctx.moveTo(W*.2,y+h*.42);ctx.lineTo(W*.8,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.88,w,u);break;
-    case 24: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.5,y);ctx.lineTo(x+w*.5,y+h);ctx.moveTo(x,y+h*.5);ctx.lineTo(x+w,y+h*.5);ctx.stroke();ctx.fillRect(x+w*.06,y+h*.08,w*.18,u);break;
-    case 25: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.16,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(W*.5,y+h*.22);ctx.lineTo(W*.5,y+h*.62);ctx.moveTo(W*.3,y+h*.42);ctx.lineTo(W*.7,y+h*.42);ctx.stroke();ctx.fillRect(x,y+h*.82,w,u);break;
-    case 26: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.08,y+h*.12,w*.34,h*.55);ctx.fillRect(x+w*.48,y+h*.12,w*.44,u);ctx.fillRect(x+w*.48,y+h*.27,w*.32,u*.7);ctx.fillRect(x+w*.08,y+h*.78,w*.84,u);break;
-    case 27: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.5,y+h*.02);ctx.lineTo(x+w,y+h*.1);ctx.lineTo(x+w*.9,y+h*.76);ctx.lineTo(x+w*.5,y+h*.96);ctx.lineTo(x+w*.1,y+h*.76);ctx.closePath();ctx.stroke();ctx.fillRect(x+w*.18,y+h*.82,w*.64,u);break;
-    case 28: ctx.strokeRect(x,y,w,h);ctx.fillRect(x+w*.06,y+h*.08,w*.88,h*.12);ctx.fillRect(x+w*.06,y+h*.78,w*.88,u);ctx.fillRect(x+w*.06,y+h*.89,w*.42,u*.7);break;
-    case 29: ctx.strokeRect(x,y,w,h);ctx.beginPath();ctx.moveTo(x+w*.12,y+h*.18);ctx.lineTo(x+w*.88,y+h*.18);ctx.moveTo(x+w*.12,y+h*.3);ctx.lineTo(x+w*.72,y+h*.3);ctx.moveTo(x+w*.12,y+h*.42);ctx.lineTo(x+w*.82,y+h*.42);ctx.stroke();ctx.fillRect(x+w*.12,y+h*.72,w*.76,u*1.2);break;
+    case 16: ctx.fillRect(0,y+h*.72,W,h*.28);ctx.beginPath();ctx.moveTo(W*.06,y+h*.65);ctx.lineTo(W*.22,y+h*.32);ctx.lineTo(W*.36,y+h*.65);ctx.lineTo(W*.51,y+h*.25);ctx.lineTo(W*.68,y+h*.65);/* template outline removed */break;
+    case 17: /* template outline removed */ctx.beginPath();ctx.moveTo(x+w*.08,y+h*.12);ctx.lineTo(x+w*.92,y+h*.88);ctx.moveTo(x+w*.92,y+h*.12);ctx.lineTo(x+w*.08,y+h*.88);/* template outline removed */ctx.fillRect(x,y+h*.46,w,u);break;
+    case 18: ctx.fillRect(x,y,w*.22,h);/* template outline removed */ctx.fillRect(x+w*.36,y+h*.17,w*.52,u);ctx.fillRect(x+w*.36,y+h*.29,w*.36,u*.65);break;
+    case 19: ctx.beginPath();ctx.moveTo(0,y+h*.2);ctx.lineTo(W*.5,y+h*.02);ctx.lineTo(W,y+h*.2);ctx.lineTo(W,y+h*.82);ctx.lineTo(W*.5,y+h);ctx.lineTo(0,y+h*.82);ctx.closePath();/* template outline removed */ctx.fillRect(W*.08,y+h*.85,W*.84,u);break;
+    case 20: /* template outline removed */ctx.beginPath();ctx.arc(W*.28,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);ctx.arc(W*.72,y+h*.48,Math.min(W,H)*.13,0,Math.PI*2);/* template outline removed */ctx.fillRect(W*.44,y+h*.46,W*.12,u*2);break;
+    case 21: ctx.fillRect(0,y+h*.14,W*.36,h*.86);ctx.fillRect(W*.42,y+h*.16,W*.52,u);ctx.fillRect(W*.42,y+h*.31,W*.42,u*.7);/* template outline removed */break;
+    case 22: for(let n=0;n<6;n++){/* template outline removed */ctx.fillRect(x,y+h*.89,w*.66,u*.7);break;
+    case 23: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.19,0,Math.PI*2);/* template outline removed */ctx.beginPath();ctx.moveTo(W*.5,y+h*.12);ctx.lineTo(W*.5,y+h*.72);ctx.moveTo(W*.2,y+h*.42);ctx.lineTo(W*.8,y+h*.42);/* template outline removed */ctx.fillRect(x,y+h*.88,w,u);break;
+    case 24: /* template outline removed */ctx.beginPath();ctx.moveTo(x+w*.5,y);ctx.lineTo(x+w*.5,y+h);ctx.moveTo(x,y+h*.5);ctx.lineTo(x+w,y+h*.5);/* template outline removed */ctx.fillRect(x+w*.06,y+h*.08,w*.18,u);break;
+    case 25: ctx.beginPath();ctx.arc(W*.5,y+h*.42,Math.min(W,H)*.16,0,Math.PI*2);/* template outline removed */ctx.beginPath();ctx.moveTo(W*.5,y+h*.22);ctx.lineTo(W*.5,y+h*.62);ctx.moveTo(W*.3,y+h*.42);ctx.lineTo(W*.7,y+h*.42);/* template outline removed */ctx.fillRect(x,y+h*.82,w,u);break;
+    case 26: /* template outline removed */ctx.fillRect(x+w*.08,y+h*.12,w*.34,h*.55);ctx.fillRect(x+w*.48,y+h*.12,w*.44,u);ctx.fillRect(x+w*.48,y+h*.27,w*.32,u*.7);ctx.fillRect(x+w*.08,y+h*.78,w*.84,u);break;
+    case 27: ctx.beginPath();ctx.moveTo(x,y+h*.1);ctx.lineTo(x+w*.5,y+h*.02);ctx.lineTo(x+w,y+h*.1);ctx.lineTo(x+w*.9,y+h*.76);ctx.lineTo(x+w*.5,y+h*.96);ctx.lineTo(x+w*.1,y+h*.76);ctx.closePath();/* template outline removed */ctx.fillRect(x+w*.18,y+h*.82,w*.64,u);break;
+    case 28: /* template outline removed */ctx.fillRect(x+w*.06,y+h*.08,w*.88,h*.12);ctx.fillRect(x+w*.06,y+h*.78,w*.88,u);ctx.fillRect(x+w*.06,y+h*.89,w*.42,u*.7);break;
+    case 29: /* template outline removed */ctx.beginPath();ctx.moveTo(x+w*.12,y+h*.18);ctx.lineTo(x+w*.88,y+h*.18);ctx.moveTo(x+w*.12,y+h*.3);ctx.lineTo(x+w*.72,y+h*.3);ctx.moveTo(x+w*.12,y+h*.42);ctx.lineTo(x+w*.82,y+h*.42);/* template outline removed */ctx.fillRect(x+w*.12,y+h*.72,w*.76,u*1.2);break;
    }
    ctx.restore();
   }
