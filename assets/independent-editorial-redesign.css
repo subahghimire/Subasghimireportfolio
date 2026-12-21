@@ -89,10 +89,20 @@ footer{border-color:var(--line)}.footer-mark{color:rgba(185,213,255,.13)}
 .nav-more-heading span,.nav-more-languages>span,.nav-more-column h3{color:#c5dcff}
 .nav-more-column a:hover{background:rgba(139,184,255,.08);border-color:var(--line);color:#c5dcff}
 .nav-link-icon{background:#14243c;border-color:var(--line);color:#c5dcff}
-body.light-mode{--bg:#f3f6fb;--bg-2:#eaf0f8;--panel:#fff;--panel-2:#fff;--ink:#101a2b;--muted:#53647a;--line:rgba(37,62,102,.14);--line-2:rgba(37,62,102,.28);--accent:#315fb7;--accent-soft:#244d9b;--accent-deep:#244d9b;background:#f3f6fb;color:#101a2b}
-body.light-mode:before{background:radial-gradient(ellipse at 82% 10%,rgba(72,111,214,.10),transparent 42%),linear-gradient(145deg,#f3f6fb,#edf2fa)!important;opacity:1!important}
+body.light-mode{--bg:#f3f6fb;--bg-2:#eaf0f8;--panel:#fff;--panel-2:#fff;--ink:#101a2b;--muted:#53647a;--line:rgba(37,62,102,.14);--line-2:rgba(37,62,102,.28);--accent:#315fb7;--accent-soft:#244d9b;--accent-deep:#244d9b;background:#f3f6fb!important;color:#101a2b}
+body.light-mode:before{background:none!important;opacity:0!important}
 body.light-mode header{background:rgba(246,249,253,.94)}
 body.light-mode .hero h1{color:#101a2b;-webkit-text-fill-color:#101a2b}
+body.light-mode .hero-status{color:#53647a;border-color:rgba(37,62,102,.16)}
+body.light-mode .eyebrow,body.light-mode .kicker,body.light-mode .section-top .kicker{color:#244d9b}
+body.light-mode .lead{color:#53647a}
+body.light-mode .lead b{color:#101a2b}
+body.light-mode .meta span{color:#53647a;border-color:rgba(37,62,102,.2)}
+body.light-mode .section-note{color:#53647a}
+body.light-mode .float-tag{background:#fff;color:#244d9b;border-color:rgba(37,62,102,.2)}
+body.light-mode .marquee{background:#e9eff8}
+body.light-mode .marquee-track{color:#53647a}
+body.light-mode .credits ul{color:#18263b}
 body.light-mode .hero h1 em{color:#315fb7;-webkit-text-fill-color:#315fb7}
 body.light-mode .nav-more>summary{background:#fff;color:#18263b}
 body.light-mode .nav-more>summary:hover,body.light-mode .nav-more[open]>summary{background:#f4f7fc;color:#18263b}
