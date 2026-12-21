@@ -27,7 +27,7 @@ header{background:rgba(8,11,19,.9);border-bottom:1px solid var(--line);box-shado
 .hero-status{border-color:var(--line);color:#aebbd0}
 .eyebrow,.kicker,.section-top .kicker{color:var(--accent-soft)}
 .dot{background:#9dc6ff;box-shadow:0 0 10px rgba(139,184,255,.7)}
-.hero h1{font-size:clamp(66px,9vw,126px);letter-spacing:-.075em;text-shadow:none;margin:30px 0 24px}
+.hero h1{font-size:clamp(66px,9vw,126px);letter-spacing:-.075em;text-shadow:none;margin:30px 0 24px;color:var(--ink);background:none;-webkit-background-clip:border-box;-webkit-text-fill-color:var(--ink)}
 .hero h1 em{color:#b9d5ff;background:none;-webkit-text-fill-color:currentColor}
 .h1-intro{font-size:10px;letter-spacing:.32em;color:#9ba9bd;margin-bottom:22px}
 .lead{font-size:16px;max-width:46ch;color:#b4bfd0}.lead b{color:#f4f7ff}
@@ -90,8 +90,12 @@ footer{border-color:var(--line)}.footer-mark{color:rgba(185,213,255,.13)}
 .nav-more-column a:hover{background:rgba(139,184,255,.08);border-color:var(--line);color:#c5dcff}
 .nav-link-icon{background:#14243c;border-color:var(--line);color:#c5dcff}
 body.light-mode{--bg:#f3f6fb;--bg-2:#eaf0f8;--panel:#fff;--panel-2:#fff;--ink:#101a2b;--muted:#53647a;--line:rgba(37,62,102,.14);--line-2:rgba(37,62,102,.28);--accent:#315fb7;--accent-soft:#244d9b;--accent-deep:#244d9b;background:#f3f6fb;color:#101a2b}
-body.light-mode:before{background:radial-gradient(ellipse at 82% 10%,rgba(72,111,214,.10),transparent 42%),linear-gradient(145deg,#f3f6fb,#edf2fa)}
+body.light-mode:before{background:radial-gradient(ellipse at 82% 10%,rgba(72,111,214,.10),transparent 42%),linear-gradient(145deg,#f3f6fb,#edf2fa)!important;opacity:1!important}
 body.light-mode header{background:rgba(246,249,253,.94)}
+body.light-mode .hero h1{color:#101a2b;-webkit-text-fill-color:#101a2b}
+body.light-mode .hero h1 em{color:#315fb7;-webkit-text-fill-color:#315fb7}
+body.light-mode .nav-more>summary{background:#fff;color:#18263b}
+body.light-mode .nav-more>summary:hover,body.light-mode .nav-more[open]>summary{background:#f4f7fc;color:#18263b}
 body.light-mode .work,body.light-mode .process,body.light-mode .contact,body.light-mode .nav-more-menu{background:#fff}
 body.light-mode .work-text p,body.light-mode .about-copy p,body.light-mode .svc p,body.light-mode .faq p,body.light-mode .contact-lead{color:#53647a}
 body.light-mode .cform input,body.light-mode .cform textarea,body.light-mode .cform select{background:#f6f8fc;color:#101a2b}
