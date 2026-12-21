@@ -13,7 +13,7 @@
 .command-close:hover{background:rgba(139,184,255,.12);border-color:#8bb8ff}
 .command-input-wrap{position:relative}
 .command-input-wrap svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:#9ba9bd;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.command-input{width:100%;min-height:52px;padding:0 14px 0 42px;border:1px solid rgba(157,180,218,.25);border-radius:11px;background:#09111e;color:#f4f7ff;font:500 15px/1.4 inherit;outline:none}
+.command-input{width:100%;min-height:52px;padding:0 14px 0 42px;border:1px solid rgba(157,180,218,.25);border-radius:11px;background:#09111e;color:#f4f7ff;font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;outline:none}
 .command-input::placeholder{color:#8190a6}
 .command-input:focus-visible{border-color:#8bb8ff;box-shadow:0 0 0 3px rgba(139,184,255,.14);outline:none}
 .command-results{max-height:min(55vh,410px);overflow:auto;padding:8px}
@@ -30,7 +30,7 @@
 .case-tools{grid-column:1/-1;display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.5fr);align-items:center;gap:12px 18px;margin:0 0 18px;padding:16px;border:1px solid rgba(157,180,218,.18);border-radius:14px;background:rgba(13,21,35,.72)}
 .case-search{position:relative;display:block;min-width:0}
 .case-search svg{position:absolute;top:50%;left:13px;transform:translateY(-50%);color:#9ba9bd;pointer-events:none}
-.case-search input{width:100%;min-height:44px;padding:0 14px 0 39px;border:1px solid rgba(157,180,218,.24);border-radius:10px;background:#09111e;color:#f4f7ff;font:500 13px/1.4 inherit}
+.case-search input{width:100%;min-height:44px;padding:0 14px 0 39px;border:1px solid rgba(157,180,218,.24);border-radius:10px;background:#09111e;color:#f4f7ff;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4}
 .case-search input::placeholder{color:#8b99ad}
 .case-search input:focus-visible{border-color:#8bb8ff;outline:2px solid rgba(139,184,255,.2);outline-offset:1px}
 .case-filters{display:flex;flex-wrap:wrap;gap:7px}
