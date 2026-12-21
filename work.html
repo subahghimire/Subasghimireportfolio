@@ -115,7 +115,7 @@ body.light-mode .facts div{background:var(--panel)}
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/independent-editorial-redesign.css?v=6"></head>
+<link rel="stylesheet" href="assets/newsroom-design.css?v=1"><link rel="stylesheet" href="assets/independent-editorial-redesign.css?v=6<link rel="stylesheet" href="/assets/command-palette.css?v=1">"></head>
 <body>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.add("light-mode")}}catch(e){}</script>
 <a class="skip-link" href="#work-top">Skip to content</a>
@@ -149,7 +149,6 @@ body.light-mode .facts div{background:var(--panel)}
             <a href="cv.html"><span class="nav-link-icon">↗</span><span>CV & Profile<small>Experience and contact</small></span></a>
             <a href="signup.html"><span class="nav-link-icon">＋</span><span>Sign up<small>Member access</small></span></a>
             <a href="members.html"><span class="nav-link-icon">◎</span><span>Members<small>Member area</small></span></a>
-            <a href="admin.html"><span class="nav-link-icon">⚙</span><span>Admin<small>Site management</small></span></a>
             <a href="privacy.html"><span class="nav-link-icon">⌑</span><span>Privacy<small>Policies</small></span></a>
           </div>
         </div>
@@ -180,8 +179,23 @@ body.light-mode .facts div{background:var(--panel)}
 </section>
 
 <section class="wrap cases" aria-label="Case studies">
+  <div class="case-tools" role="search" aria-label="Search and filter case studies">
+    <label class="case-search">
+      <span class="sr-only">Search case studies</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input id="caseSearch" type="search" placeholder="Search work, tools or format…" autocomplete="off">
+    </label>
+    <div class="case-filters" role="group" aria-label="Filter case studies by format">
+      <button type="button" data-case-filter="all" aria-pressed="true">All <span>4</span></button>
+      <button type="button" data-case-filter="broadcast" aria-pressed="false">Broadcast</button>
+      <button type="button" data-case-filter="studio" aria-pressed="false">Studio</button>
+      <button type="button" data-case-filter="motion" aria-pressed="false">Motion</button>
+      <button type="button" data-case-filter="short-form" aria-pressed="false">Short-form</button>
+    </div>
+    <p class="case-count" id="caseCount" role="status" aria-live="polite">Showing all 4 case studies.</p>
+  </div>
 
-  <article class="case">
+  <article class="case" data-case-category="broadcast">
     <div class="case-head">
       <span class="case-no">01</span>
       <div>
@@ -212,7 +226,7 @@ body.light-mode .facts div{background:var(--panel)}
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" data-case-category="studio">
     <div class="case-head">
       <span class="case-no">02</span>
       <div>
@@ -243,7 +257,7 @@ body.light-mode .facts div{background:var(--panel)}
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" data-case-category="motion">
     <div class="case-head">
       <span class="case-no">03</span>
       <div>
@@ -274,7 +288,7 @@ body.light-mode .facts div{background:var(--panel)}
     </div>
   </article>
 
-  <article class="case">
+  <article class="case" data-case-category="short-form">
     <div class="case-head">
       <span class="case-no">04</span>
       <div>
@@ -305,6 +319,7 @@ body.light-mode .facts div{background:var(--panel)}
     </div>
   </article>
 
+  <p class="case-empty" id="caseEmpty" hidden>No case studies match. Clear the search or choose “All”.</p>
 </section>
 
 <section class="wrap panels" aria-label="References">
@@ -390,5 +405,6 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
 </script>
 <script>(function(){var h=location.hostname;if(/(^|\.)vercel\.app$|\.com\.np$/.test(h)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(s){var e=document.createElement("script");e.defer=true;e.src=s;document.head.appendChild(e)})}})();</script>
 <script src="/assets/ui-feedback.js?v=1"></script>
+<script src="/assets/command-palette.js?v=1" defer></script>
 </body>
 </html>
