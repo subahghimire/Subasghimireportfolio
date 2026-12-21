@@ -1,0 +1,50 @@
+/* Unified Subas Newsroom Tool System — shared visual layer; preserves each tool's layout and behavior. */
+:root{
+  --sg-bg:#07101d;--sg-panel:#0d1a2b;--sg-panel-2:#112239;--sg-line:rgba(142,190,235,.18);
+  --sg-line-strong:rgba(142,190,235,.34);--sg-ink:#edf5ff;--sg-muted:#9fb2ca;
+  --sg-accent:#91c9ff;--sg-accent-2:#a9a1ff;--sg-radius:14px;
+}
+html{color-scheme:dark}
+body{background-color:var(--sg-bg)!important;color:var(--sg-ink)}
+body:has(main),body:has(#app),body:has(.app-shell),body:has(.workspace),body:has(.studio){background-image:radial-gradient(ellipse at 85% 0%,rgba(63,132,210,.13),transparent 42%),radial-gradient(ellipse at 8% 35%,rgba(110,93,207,.09),transparent 38%),linear-gradient(145deg,#07101d,#0a1728 55%,#07101d)!important}
+:where(header,nav,.sidebar,.topbar,.toolbar,.panel,.card,.tool-card,.workspace-panel,.studio-panel,.editor-panel,.inspector,.media-panel,.settings-panel,.control-panel,.modal,.dialog,.section-card){
+  border-color:var(--sg-line)!important;
+}
+:where(.card,.tool-card,.workspace-panel,.studio-panel,.editor-panel,.inspector,.media-panel,.settings-panel,.control-panel,.modal,.dialog,.section-card){
+  border-radius:var(--sg-radius);
+}
+:where(.card,.tool-card,.workspace-panel,.studio-panel,.editor-panel,.inspector,.media-panel,.settings-panel,.control-panel,.section-card){
+  background-color:rgba(13,26,43,.88)!important;box-shadow:0 16px 42px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.025);
+}
+:where(button,.btn,[role=button],input[type=button],input[type=submit]){
+  border-radius:10px;transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+:where(button,.btn,[role=button],input[type=button],input[type=submit]):focus-visible,
+:where(input,textarea,select):focus-visible{outline:2px solid var(--sg-accent)!important;outline-offset:2px}
+:where(button.primary,.btn-primary,.primary-btn,[type=submit]){
+  background:linear-gradient(115deg,#8edcf0,#8eaaff 58%,#b4a4ff)!important;color:#071321!important;border-color:transparent!important;
+}
+:where(button.primary,.btn-primary,.primary-btn,[type=submit]):hover{filter:brightness(1.08);box-shadow:0 9px 26px rgba(112,173,255,.2)}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){
+  background-color:#081525!important;color:var(--sg-ink)!important;border-color:var(--sg-line-strong)!important;border-radius:9px;
+}
+:where(input,textarea,select)::placeholder{color:#748ba6!important}
+:where(label,.muted,.text-muted,.help-text,.hint,.description){color:var(--sg-muted)}
+:where(a){text-underline-offset:3px}
+:where(hr,.divider){border-color:var(--sg-line)!important}
+:where(.badge,.tag,.chip,.status-pill){border-color:var(--sg-line)!important;background:rgba(27,49,77,.72);color:#c8e4ff}
+:where(.tab,.tab-button,[role=tab]){border-color:var(--sg-line)!important}
+:where(.tab[aria-selected=true],.tab.active,.tab-button.active,[role=tab][aria-selected=true]){
+  color:#d9edff!important;border-color:var(--sg-accent)!important;background:rgba(105,164,232,.12)!important;
+}
+:where(canvas,video,img){max-width:100%}
+:where(.preview,.preview-stage,.canvas-wrap,.video-stage,.drop-zone){border-color:var(--sg-line)!important}
+:where(.drop-zone,.upload-zone,[data-dropzone]){background:rgba(13,28,47,.72)!important;border-style:dashed}
+:where(.drop-zone:hover,.upload-zone:hover,[data-dropzone]:hover){border-color:var(--sg-accent)!important}
+@media(max-width:700px){
+  body{min-width:320px}
+  :where(button,.btn,[role=button],input[type=button],input[type=submit]){min-height:40px}
+  :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select){font-size:16px!important}
+  :where(.card,.tool-card,.workspace-panel,.studio-panel,.editor-panel,.inspector,.media-panel,.settings-panel,.control-panel,.section-card){border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
