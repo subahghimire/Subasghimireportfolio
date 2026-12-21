@@ -94,7 +94,7 @@ body.light-mode:before{background:none!important;opacity:0!important}
 body.light-mode header{background:rgba(246,249,253,.94)}
 body.light-mode .hero h1{color:#101a2b;-webkit-text-fill-color:#101a2b}
 body.light-mode .hero-status{color:#53647a;border-color:rgba(37,62,102,.16)}
-body.light-mode .eyebrow,body.light-mode .kicker,body.light-mode .section-top .kicker{color:#244d9b}
+body.light-mode .eyebrow,body.light-mode .kicker,body.light-mode .section-top .kicker{color:#244d9b!important}
 body.light-mode .lead{color:#53647a}
 body.light-mode .lead b{color:#101a2b}
 body.light-mode .meta span{color:#53647a;border-color:rgba(37,62,102,.2)}
