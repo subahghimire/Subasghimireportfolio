@@ -1041,7 +1041,10 @@ function draw(){
   shade.addColorStop(.76,'rgba(0,0,0,'+(strength*.88)+')');
   shade.addColorStop(.84,'rgba(0,0,0,'+strength+')');
   shade.addColorStop(1,'rgba(0,0,0,'+strength+')');
-  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);ctx.restore();
+  ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  // Thin editorial red rule marks the upper edge of the black gradient zone.
+  ctx.fillStyle='#ed2638';ctx.fillRect(0,H*.46,W,Math.max(3,H*.003));
+  ctx.restore();
  }
  if(!photo&&!video){ctx.save();const cx=W/2,cy=H*.48,r=Math.min(W,H)*.105;ctx.strokeStyle='rgba(174,207,229,.55)';ctx.lineWidth=Math.max(3,W*.004);ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='rgba(174,207,229,.8)';ctx.lineWidth=Math.max(4,W*.006);ctx.beginPath();ctx.moveTo(cx-r*.48,cy);ctx.lineTo(cx+r*.48,cy);ctx.moveTo(cx,cy-r*.48);ctx.lineTo(cx,cy+r*.48);ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#e6f1f8';ctx.font='800 '+Math.round(W*.035)+'px Arial,sans-serif';ctx.fillText('PHOTO PREVIEW',cx,cy+r*1.85);ctx.fillStyle='#9eb6c9';ctx.font='500 '+Math.round(W*.019)+'px Arial,sans-serif';ctx.fillText('Upload or paste a photo to begin',cx,cy+r*2.35);ctx.restore();}
  // Clean top masthead: BREAKING left, 24 HOUR right, aligned on one baseline.
