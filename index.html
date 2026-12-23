@@ -201,13 +201,11 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
   <div class="hero-copy">
     <div class="hero-status">
       <span class="eyebrow"><i class="dot"></i> VIDEO EDITOR · VISUAL STORYTELLER</span>
-      <span class="hero-clock" id="heroClock">KATHMANDU · --:-- NPT</span>
     </div>
     <h1><span class="h1-intro">HI, I'M</span>Subas<br><em>Ghimire.</em></h1>
     <p class="lead">I turn ideas into stories — through thoughtful editing, strong visuals and precise timing. <b>Broadcast news, talk shows and post-production</b>, cut in Kathmandu.</p>
     <div class="actions">
       <a class="btn primary" href="#work">EXPLORE MY WORK ↘</a>
-      <a class="btn secondary" href="about.html">MORE ABOUT ME ↗</a>
       <a class="btn secondary" href="./CV/Subas-Ghimire-CV.pdf" download>DOWNLOAD CV ↓</a>
     </div>
     <div class="meta"><span>BASED IN NEPAL</span><span>NEWS · TALK SHOWS · POST-PRODUCTION</span></div>
@@ -218,22 +216,12 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
       <picture><source type="image/webp" srcset="IMG-20260718-WA0001.webp"><img src="IMG-20260718-WA0001.jpg" alt="Subas Ghimire, video editor at Kantipur Television, Nepal" width="1400" height="933" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='SUBASH_GHIMIRE_13407010099907_profile_pic.jpg'"></picture>
       <div class="photo-label"><small>VISUAL EDITOR</small><strong>SUBAS GHIMIRE</strong></div>
     </div>
-    <div class="float-tag"><i class="dot"></i> EDITING IN PROGRESS</div>
   </div>
 </section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-group"><span>STORY FIRST</span><b>✳</b><span>DETAIL MATTERS</span><b>✳</b><span>EVERY FRAME COUNTS</span><b>✳</b></div>
-    <div class="marquee-group"><span>STORY FIRST</span><b>✳</b><span>DETAIL MATTERS</span><b>✳</b><span>EVERY FRAME COUNTS</span><b>✳</b></div>
-  </div>
-</div>
-
 
 <div class="credits wrap" aria-label="Channels I have worked with">
   <span class="kicker">WORKED WITH</span>
   <ul><li>Kantipur Television</li><li>Global Television HD</li><li>Janata Television</li></ul>
-  <span class="aside">KATHMANDU · NPT UTC+5:45</span>
 
 </div>
 
@@ -248,16 +236,6 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
         <p class="large">I'm Subas Ghimire, a Video Editor / Visual Editor at <strong>Kantipur Television</strong>.</p>
         <p>I work across news and talk-show formats, bringing together footage, sound, graphics and timing to make each story clear and engaging. I'm always exploring better workflows and new post-production techniques.</p>
       </div>
-    </div>
-    <div class="stats">
-      <div><strong>NEWS</strong><span>Fast-paced storytelling</span></div>
-      <div><strong>STUDIO</strong><span>Talk show formats</span></div>
-      <div><strong>VISUALS</strong><span>Post-production detail</span></div>
-    </div>
-    <div class="cv-cta">
-      <a class="btn primary" href="./CV/Subas-Ghimire-CV.pdf" download>DOWNLOAD MY CV ↓</a>
-      <a class="btn secondary" href="cv.html">VIEW CV</a>
-      <a class="btn secondary" href="about.html">MORE ABOUT ME →</a>
     </div>
   </div>
 </section>
@@ -413,7 +391,6 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
   </div>
   <div class="footer-bottom">
     <span>© <span id="year"></span> SUBAS GHIMIRE</span>
-    <span>KATHMANDU <span id="npt">--:--</span> NPT</span>
     <a href="#home">BACK TO TOP ↑</a>
   </div>
 </footer>
@@ -477,18 +454,6 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   });
  },{rootMargin:'-40% 0px -55% 0px'});
  map.forEach((_,id)=>{const el=document.getElementById(id);if(el)spy.observe(el);});
-})();
-
-// ---- Kathmandu clock ----
-(function(){
- const els=[document.getElementById('npt'),document.getElementById('heroClock')].filter(Boolean);
- if(!els.length)return;
- const tick=()=>{
-  let t='UTC+5:45';
-  try{t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit'});}catch(e){}
-  els.forEach(el=>{el.textContent=el.id==='heroClock'?'KATHMANDU · '+t+' NPT':t;});
- };
- tick();setInterval(tick,30000);
 })();
 
 // ---- Copy email ----
