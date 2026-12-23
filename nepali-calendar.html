@@ -15,32 +15,32 @@ main{padding:36px 0 64px}.intro{margin:0 0 22px}.eyebrow{font:700 10px 'Space Gr
 .layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.72fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#151e3b,#0e152b);box-shadow:0 22px 70px #0005;overflow:hidden}
 .toolbar{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.month-info{min-width:0}.month-title{font-size:clamp(21px,3vw,29px);font-weight:800}.month-sub{font:500 10px 'Space Grotesk',sans-serif;color:var(--muted);margin-top:4px;letter-spacing:.05em}.controls{display:flex;align-items:center;gap:7px}.controls button,.controls select{height:39px;border:1px solid #ffffff22;border-radius:11px;background:#ffffff0b;color:var(--ink);padding:0 11px;font:600 12px 'Noto Sans Devanagari',sans-serif}.controls button{cursor:pointer}.controls button:hover{border-color:var(--mint);background:#69e4cb18}.controls .arrow{width:39px;padding:0;font-size:21px}.controls select{max-width:115px;outline:none}.controls option{background:#111831;color:white}.today-btn{color:var(--mint)!important;border-color:#69e4cb55!important}
 .weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:0 15px}.weekdays{padding-top:14px;padding-bottom:7px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:7px 0}.weekday.weekend{color:var(--red)}
-.days{padding-bottom:17px}.day{position:relative;min-height:76px;border:1px solid transparent;border-radius:12px;background:#ffffff07;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:'Noto Sans Devanagari',sans-serif;transition:background .15s,border-color .15s}.day .bs{font-size:18px;font-weight:700;line-height:1.3}.day .ad{font:500 10px 'DM Sans',sans-serif;color:#8290ad}.day:hover{background:#8274ff20;border-color:#8274ff88}.day.outside{opacity:.22;cursor:default}.day.weekend:not(.outside) .bs{color:var(--red)}.day.today{border-color:var(--mint);background:#69e4cb16}.day.today:after{content:'आज';position:absolute;top:4px;right:5px;font-size:8px;color:var(--mint)}.day.selected{background:linear-gradient(145deg,#655be0,#247f89);border-color:#a9fff0;box-shadow:0 5px 18px #3bd6c422}.day.selected .bs,.day.selected .ad{color:white}
+.days{padding-bottom:17px}.day{position:relative;min-height:76px;border:1px solid transparent;border-radius:12px;background:#ffffff07;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:'Noto Sans Devanagari',sans-serif;transition:background .15s,border-color .15s}.day .bs{font-size:18px;font-weight:700;line-height:1.3}.day .ad{font:500 10px 'DM Sans',sans-serif;color:#8290ad}.day .tithi{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:#a9b7d5}.day.has-event:before{content:'';position:absolute;left:7px;top:7px;width:6px;height:6px;border-radius:50%;background:#ffc66d}.day.is-holiday:before{background:#ff858b}.day .holiday-mark{font-size:8px;color:#ffb2b5;line-height:1}.day:hover{background:#8274ff20;border-color:#8274ff88}.day.outside{opacity:.22;cursor:default}.day.weekend:not(.outside) .bs{color:var(--red)}.day.today{border-color:var(--mint);background:#69e4cb16}.day.today:after{content:'आज';position:absolute;top:4px;right:5px;font-size:8px;color:var(--mint)}.day.selected{background:linear-gradient(145deg,#655be0,#247f89);border-color:#a9fff0;box-shadow:0 5px 18px #3bd6c422}.day.selected .bs,.day.selected .ad,.day.selected .tithi{color:white}
 .legend{padding:0 20px 17px;display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.key{width:8px;height:8px;border-radius:50%;background:var(--mint)}.key.red{background:var(--red)}
-.details{padding:22px}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-label{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.15em;color:var(--mint)}.today-chip{font-size:9px;color:var(--mint);border:1px solid #69e4cb55;padding:5px 8px;border-radius:20px}.big-date{font-size:42px;font-weight:800;line-height:1.2;margin:15px 0 2px}.full-date{font-size:15px;font-weight:700}.ad-date{font:500 12px 'DM Sans',sans-serif;color:var(--muted);margin-top:6px}.rule{height:1px;background:var(--line);margin:20px 0}.detail-hint{font-size:11px;line-height:1.8;color:var(--muted)}.today-link{display:inline-flex;margin-top:14px;color:var(--mint);font-size:11px;text-decoration:none}
+.details{padding:22px}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-label{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.15em;color:var(--mint)}.today-chip{font-size:9px;color:var(--mint);border:1px solid #69e4cb55;padding:5px 8px;border-radius:20px}.big-date{font-size:42px;font-weight:800;line-height:1.2;margin:15px 0 2px}.full-date{font-size:15px;font-weight:700}.ad-date{font:500 12px 'DM Sans',sans-serif;color:var(--muted);margin-top:6px}.rule{height:1px;background:var(--line);margin:20px 0}.detail-hint{font-size:11px;line-height:1.8;color:var(--muted)}.tithi-info{margin-top:12px;padding:12px;border:1px solid #69e4cb35;background:#69e4cb0c;border-radius:12px}.tithi-name{font-size:15px;font-weight:700;color:#a9fff0}.event-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px}.event-list li{font-size:11px;line-height:1.6;color:#ffe0a8}.event-list li:before{content:'• ';color:#ffc66d}.no-event{font-size:11px;color:var(--muted)}.source-credit{margin-top:16px;font-size:10px;color:var(--muted)}.source-credit a{color:var(--mint)}.mobile-datebar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;margin:0 0 14px;border:1px solid #69e4cb44;border-radius:14px;background:#69e4cb0d}.mobile-datebar strong{font-size:13px}.mobile-datebar span{font-size:10px;color:var(--muted)}.today-link{display:inline-flex;margin-top:14px;color:var(--mint);font-size:11px;text-decoration:none}
 .status{display:none;margin:12px 18px 0;padding:10px 12px;border-radius:10px;background:#ff858b16;color:#ffb6ba;font-size:11px}
 @media(max-width:760px){main{padding:27px 0 48px}.layout{grid-template-columns:1fr}.details{order:-1;padding:17px}.big-date{font-size:32px}.toolbar{padding:15px}.weekdays,.days{padding-left:8px;padding-right:8px;gap:4px}.day{min-height:62px;border-radius:9px}.day .bs{font-size:16px}.day .ad{font-size:9px}.weekday{font-size:10px}.legend{padding-left:12px}}
-@media(max-width:390px){.controls{gap:4px}.controls button,.controls select{height:36px;padding:0 8px;font-size:11px}.controls .arrow{width:34px;padding:0}.day{min-height:54px}.day .bs{font-size:14px}.day .ad{font-size:8px}.weekday{font-size:9px}}
+@media(max-width:390px){.controls{gap:4px}.controls button,.controls select{height:36px;padding:0 8px;font-size:11px}.controls .arrow{width:34px;padding:0}.day{min-height:54px}.day .bs{font-size:14px}.day .ad{font-size:8px}.day .tithi{font-size:7px}.weekday{font-size:9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">SG · SUBAS GHIMIRE</a><a class="back" href="index.html#creative-studio">← वेबसाइटमा फर्कनुहोस्</a></div></header>
 <main class="wrap">
-<section class="intro"><div class="eyebrow">BIKRAM SAMBAT · NEPAL</div><h1>नेपाली पात्रो</h1><p>महिना छान्नुहोस् वा अघिल्लो/अर्को महिना हेर्नुहोस्। मिति थिचेर विस्तृत जानकारी हेर्न सक्नुहुन्छ।</p></section>
+<section class="intro"><div class="eyebrow">BIKRAM SAMBAT · NEPAL</div><h1>नेपाली पात्रो</h1><p>बिदा, चाडपर्व, तिथि र आजको मिति — नेपाल समयअनुसार</p></section><div class="mobile-datebar"><div><strong id="mobileToday">आजको मिति लोड हुँदैछ…</strong><br><span id="mobileTithi">तिथि र पर्वको विवरण आउँदैछ</span></div><span>नेपाल समय · UTC+5:45</span></div>
 <div class="layout">
 <section class="panel" aria-label="नेपाली पात्रो">
 <div class="toolbar"><div class="month-info"><div class="month-title" id="monthTitle">पात्रो खुल्दैछ…</div><div class="month-sub" id="monthSub">BIKRAM SAMBAT</div></div><div class="controls"><button class="arrow" id="prev" type="button" aria-label="अघिल्लो महिना">‹</button><select id="monthSelect" aria-label="महिना छान्नुहोस्"></select><select id="yearSelect" aria-label="वर्ष छान्नुहोस्"></select><button class="arrow" id="next" type="button" aria-label="अर्को महिना">›</button><button class="today-btn" id="todayBtn" type="button">आज</button></div></div>
 <div class="weekdays" id="weekdays"></div><div class="days" id="days"></div>
-<div class="legend"><span><i class="key"></i>आजको मिति</span><span><i class="key red"></i>शनिबार / आइतबार</span><span>माथि ठूलो अंक = विक्रम संवत् · तल सानो = ईस्वी</span></div>
+<div class="legend"><span><i class="key"></i>आजको मिति</span><span><i class="key red"></i>शनिबार</span><span>माथि ठूलो अंक = विक्रम संवत् · तल सानो = ईस्वी</span></div>
 <div class="status" id="status" role="alert"></div>
 </section>
-<aside class="panel details"><div class="detail-top"><div class="detail-label">DATE DETAILS</div><div class="today-chip" id="todayChip">आजको मिति</div></div><div class="big-date" id="bigDate">—</div><div class="full-date" id="fullDate">—</div><div class="ad-date" id="adDate">—</div><div class="rule"></div><div class="detail-hint">कुनै पनि मितिमा थिचेर त्यस दिनको विक्रम संवत् र ईस्वी मिति हेर्नुहोस्। आज बटन थिच्दा हालको महिनामा फर्किन्छ।</div><a href="#" class="today-link" id="resetToday">आजको मितिमा फर्कनुहोस् ↗</a></aside>
+<aside class="panel details"><div class="detail-top"><div class="detail-label">DATE DETAILS</div><div class="today-chip" id="todayChip">आजको मिति</div></div><div class="big-date" id="bigDate">—</div><div class="full-date" id="fullDate">—</div><div class="ad-date" id="adDate">—</div><div class="tithi-info"><div class="detail-label">तिथि</div><div class="tithi-name" id="tithiName">लोड हुँदैछ…</div><ul class="event-list" id="eventList"></ul></div><div class="rule"></div><div class="detail-hint">कुनै पनि मितिमा थिचेर त्यस दिनको मिति, तिथि, पर्व र बिदा हेर्नुहोस्।</div><a href="#" class="today-link" id="resetToday">आजको मितिमा फर्कनुहोस् ↗</a><div class="source-credit">पात्रो तथ्याङ्क: <a href="https://trisambat.com/developers?lang=ne" target="_blank" rel="noopener">Trisambat</a> · तिथि काठमाडौंको सूर्योदयअनुसार गणना गरिएको हो.</div></aside>
 </div>
 </main>
 <script type="module">
 import {todayBs,getBsMonthCalendar,getWeekdayLabels,formatBs,toNepaliDigits,bsToAdIso} from 'https://esm.sh/@inicrea/bikram-sambat-core@0.1.3';
 const $=id=>document.getElementById(id);
-const today=todayBs();let viewYear=today.year,viewMonth=today.month,selected={...today};
+let today=todayBs();let viewYear=today.year,viewMonth=today.month,selected={...today};let monthData=[];
 const monthNames=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फागुन','चैत'];
 const fmt=bs=>formatBs(bs,'YYYY MMMM DD, dddd',{locale:'ne'});
 function showError(e){$('status').style.display='block';$('status').textContent='पात्रो लोड हुन सकेन। इन्टरनेट जडान जाँचेर पेज फेरि खोल्नुहोस्।';console.error(e)}
@@ -48,11 +48,16 @@ function fillSelectors(){
  $('monthSelect').replaceChildren(...monthNames.map((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=n;o.style.background='#111831';return o}));
  $('yearSelect').replaceChildren(...Array.from({length:126},(_,i)=>{const y=1975+i,o=document.createElement('option');o.value=String(y);o.textContent=toNepaliDigits(y);o.style.background='#111831';return o}));
 }
+function apiDay(){return monthData.find(d=>Number(d.bs?.day)===Number(selected.day))||null}
+function eventLabel(e){return e.name?.ne||e.name_ne||e.title?.ne||e.title||e.text?.ne||e.name||e.label?.ne||e.label||''}
 function updateDetails(){
  $('bigDate').textContent=toNepaliDigits(selected.day);
  $('fullDate').textContent=fmt(selected);
  $('adDate').textContent='ईस्वी मिति: '+bsToAdIso(selected);
  $('todayChip').textContent=selected.year===today.year&&selected.month===today.month&&selected.day===today.day?'आजको मिति':'छानिएको मिति';
+ const info=apiDay(),t=info?.text?.tithi?.ne||info?.tithi?.ne||info?.tithi||'तिथि विवरण उपलब्ध छैन';$('tithiName').textContent=typeof t==='string'?t:'तिथि विवरण उपलब्ध छैन';
+ const list=$('eventList');list.replaceChildren();const events=Array.isArray(info?.events)?info.events:[];if(info?.holiday===true&&info?.weekday!==6&&!events.some(e=>e.holiday))events.unshift({name:'सार्वजनिक बिदा'});if(info?.weekday===6&&!events.length)events.unshift({name:'शनिबार — साप्ताहिक बिदा'});events.forEach(e=>{const li=document.createElement('li');li.textContent=eventLabel(e)||'पर्व / विशेष दिन';list.append(li)});if(!events.length){const li=document.createElement('li');li.className='no-event';li.textContent='यस दिन कुनै विशेष पर्व वा सार्वजनिक बिदा सूचीकृत छैन।';list.append(li)}
+ $('mobileToday').textContent=fmt(today);$('mobileTithi').textContent=selected.year===today.year&&selected.month===today.month&&selected.day===today.day?(typeof t==='string'?t:'आजको तिथि'):'';
 }
 function render(){
  try{
@@ -61,14 +66,13 @@ function render(){
   $('monthSub').textContent='विक्रम संवत् '+toNepaliDigits(viewYear)+' · '+toNepaliDigits(cal.daysInMonth)+' दिन';
   $('monthSelect').value=String(viewMonth);$('yearSelect').value=String(viewYear);
   const w=$('weekdays');w.replaceChildren();
-  getWeekdayLabels('ne').forEach((name,i)=>{const el=document.createElement('div');el.className='weekday'+(i===0||i===6?' weekend':'');el.textContent=name;w.append(el)});
+  getWeekdayLabels('ne').forEach((name,i)=>{const el=document.createElement('div');el.className='weekday'+(i===6?' weekend':'');el.textContent=name;w.append(el)});
   const days=$('days');days.replaceChildren();
   cal.weeks.flat().forEach(d=>{
-   const b=document.createElement('button');b.type='button';b.className='day'+(d.outside?' outside':'')+(d.today?' today':'')+(d.weekend?' weekend':'')+(!d.outside&&d.year===selected.year&&d.month===selected.month&&d.day===selected.day?' selected':'');
+   const b=document.createElement('button');b.type='button';const meta=monthData.find(x=>Number(x.bs?.day)===Number(d.day)&&!d.outside);const events=Array.isArray(meta?.events)?meta.events:[];const holiday=meta?.holiday===true||events.some(e=>e.holiday==='national'||e.holiday===true);b.className='day'+(d.outside?' outside':'')+(d.today?' today':'')+(d.weekend?' weekend':'')+(events.length?' has-event':'')+(holiday?' is-holiday':'')+(!d.outside&&d.year===selected.year&&d.month===selected.month&&d.day===selected.day?' selected':'');
    b.disabled=!!d.outside;b.setAttribute('aria-label',fmt({year:d.year,month:d.month,day:d.day}));
    const bs=document.createElement('span');bs.className='bs';bs.textContent=toNepaliDigits(d.day);
-   const ad=document.createElement('small');ad.className='ad';ad.textContent=d.ad?String(Number(d.ad.slice(8,10))):'';
-   b.append(bs,ad);
+   const ad=document.createElement('small');ad.className='ad';ad.textContent=d.ad?String(Number(d.ad.slice(8,10))):'';const ti=document.createElement('small');ti.className='tithi';ti.textContent=meta?.text?.tithi?.ne||'';b.append(bs,ad,ti);if(holiday){const hm=document.createElement('small');hm.className='holiday-mark';hm.textContent='बिदा';b.append(hm)}
    if(!d.outside)b.addEventListener('click',()=>{selected={year:d.year,month:d.month,day:d.day};updateDetails();render()});
    days.append(b);
   });
@@ -77,11 +81,12 @@ function render(){
 }
 function moveMonth(delta){viewMonth+=delta;if(viewMonth<1){viewMonth=12;viewYear--}if(viewMonth>12){viewMonth=1;viewYear++}render()}
 function goToday(){viewYear=today.year;viewMonth=today.month;selected={...today};updateDetails();render()}
-$('prev').addEventListener('click',()=>moveMonth(-1));$('next').addEventListener('click',()=>moveMonth(1));
-$('monthSelect').addEventListener('change',e=>{viewMonth=Number(e.target.value);render()});
-$('yearSelect').addEventListener('change',e=>{viewYear=Number(e.target.value);render()});
-$('todayBtn').addEventListener('click',goToday);$('resetToday').addEventListener('click',e=>{e.preventDefault();goToday()});
-fillSelectors();updateDetails();render();
+$('todayBtn').addEventListener('click',()=>{goToday();loadMonth().then(()=>{updateDetails();render()})});$('resetToday').addEventListener('click',e=>{e.preventDefault();goToday();loadMonth().then(()=>{updateDetails();render()})});
+async function loadData(){try{const todayRes=await fetch('https://trisambat.com/api/v1/today.json',{cache:'no-store'});if(todayRes.ok){const td=await todayRes.json();if(td.bs){today={year:td.bs.year,month:td.bs.month,day:td.bs.day};viewYear=today.year;viewMonth=today.month;selected={...today}}}await loadMonth();}catch(e){console.warn('Calendar data API unavailable',e)}updateDetails();render()}
+async function loadMonth(){try{const url=`https://trisambat.com/api/v1/bs/${viewYear}/${String(viewMonth).padStart(2,'0')}.json`;const r=await fetch(url);if(!r.ok)throw new Error('Calendar API '+r.status);const data=await r.json();monthData=Array.isArray(data.days)?data.days:Object.values(data.days||{});}catch(e){monthData=[];console.warn(e)}}
+function changeMonth(delta){moveMonth(delta);loadMonth().then(()=>{updateDetails();render()})}
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('monthSelect').onchange=e=>{viewMonth=Number(e.target.value);loadMonth().then(()=>{updateDetails();render()})};$('yearSelect').onchange=e=>{viewYear=Number(e.target.value);loadMonth().then(()=>{updateDetails();render()})};
+fillSelectors();updateDetails();render();loadData();
 </script>
 </body>
 </html>
