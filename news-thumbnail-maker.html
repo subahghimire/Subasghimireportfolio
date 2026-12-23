@@ -1064,7 +1064,7 @@ body{background:radial-gradient(ellipse at 82% -8%,#7d182433,transparent 38%),li
 <div class="two"><div class="field"><label for="brightness">Photo brightness</label><input id="brightness" type="range" min="40" max="160" value="100"></div><div class="field"><label for="contrast">Photo contrast</label><input id="contrast" type="range" min="50" max="170" value="100"></div></div>
 <label class="check"><input id="flipPhoto" type="checkbox"> Flip photo horizontally</label><p class="note">फोनमा copy गरेको image भए PASTE PHOTO थिच्नुहोस्। Canvas मा फोटो drag गरेर मिलाउन सकिन्छ।</p></div>
 <div class="group" id="photoTreatmentGroup"><div class="group-title">PHOTO ADJUSTMENTS</div>
-<div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">20%</output></div><input id="overlay" type="range" min="0" max="100" value="20" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 20% राखिएको छ। Slider 100% पुर्‍याउँदा फोटोमा अझ गाढा, लगभग पूर्ण black gradient आउँछ।</p></div>
+<div class="overlay-control"><div class="overlay-heading"><label for="overlay">BLACK GRADIENT OVERLAY</label><output id="overlayValue" for="overlay">65%</output></div><input id="overlay" type="range" min="0" max="100" value="65" aria-describedby="overlayHint"><div class="overlay-scale"><span>0 · Clear</span><span>100 · Deep black</span></div><p class="note" id="overlayHint">Default 65% राखिएको छ। Slider घटबढ गरेर black gradient को मात्रा मिलाउनुहोस्।</p></div>
 <div class="field"><label><input id="show24Hour" type="checkbox" checked> Logo / Brand name देखाउने (ON/OFF)</label><input id="hourLabel" type="text" value="24 HOUR" maxlength="32" placeholder="आफ्नो Logo / Page name लेख्नुहोस्"></div>
 <div class="field"><label><input id="showBreakingText" type="checkbox"> BREAKING text देखाउने (ON/OFF)</label><input id="breakingText" type="text" value="BREAKING NEWS" maxlength="32" placeholder="BREAKING NEWS वा आफ्नो label"></div>
 <p class="note">आफ्नो page वा channel को नाम राख्न, लुकाउन वा फेरि देखाउन सकिन्छ। अरू प्रयोगकर्ताले पनि आफ्नै नाम राखेर डिजाइन बनाउन सक्छन्।</p>
@@ -1099,11 +1099,11 @@ function draw(){
   const shade=ctx.createLinearGradient(0,0,0,H);
   // Reference-style editorial fade: keep the upper photo clean, then
   // reach a solid black headline zone before the lower caption area.
-  shade.addColorStop(0,'rgba(0,0,0,0)');
-  shade.addColorStop(.46,'rgba(0,0,0,0)');
-  shade.addColorStop(.64,'rgba(0,0,0,'+(strength*.30)+')');
-  shade.addColorStop(.76,'rgba(0,0,0,'+(strength*.88)+')');
-  shade.addColorStop(.84,'rgba(0,0,0,'+strength+')');
+  shade.addColorStop(0,'rgba(0,0,0,'+(strength*.10)+')');
+  shade.addColorStop(.22,'rgba(0,0,0,'+(strength*.16)+')');
+  shade.addColorStop(.44,'rgba(0,0,0,'+(strength*.30)+')');
+  shade.addColorStop(.62,'rgba(0,0,0,'+(strength*.55)+')');
+  shade.addColorStop(.78,'rgba(0,0,0,'+(strength*.86)+')');
   shade.addColorStop(1,'rgba(0,0,0,'+strength+')');
   ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
   ctx.restore();
@@ -1455,7 +1455,7 @@ async function exportVideo(){
  }
 }
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
-$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;studioObjects=[{type:'gradient',opacity:20,hidden:false}];selectedObject=-1;$('accent').value='#cbd5e1';$('showHeadline').checked=true;if($('lineSpacing'))$('lineSpacing').value=124;if($('textShadow'))$('textShadow').checked=true;const activeTool=document.querySelector('#newCanvaRail button.active')?.dataset.tool||'uploads';showTool(activeTool);draw();status('Design reset भयो।')});
+$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=65;if($('overlayValue'))$('overlayValue').textContent='65%';studioObjects=[{type:'gradient',opacity:65,hidden:false}];selectedObject=-1;$('accent').value='#cbd5e1';$('showHeadline').checked=true;if($('lineSpacing'))$('lineSpacing').value=124;if($('textShadow'))$('textShadow').checked=true;const activeTool=document.querySelector('#newCanvaRail button.active')?.dataset.tool||'uploads';showTool(activeTool);draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();
 
@@ -1479,12 +1479,12 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
-let studioObjects=[{type:'gradient',opacity:20,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#cbd5e1',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
+let studioObjects=[{type:'gradient',opacity:65,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#cbd5e1',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'STYLE / डिजाइन',text:'HEADLINE / शीर्षक',uploads:'PHOTO / फोटो',adjust:'FINISH / अन्तिम मिलान',elements:'Elements',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',effects:'Effects',transparency:'Transparency'};
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
 function applySnapshot(s){try{const x=JSON.parse(s);studioObjects=x.studioObjects||[];backgroundColor=x.backgroundColor||'#101722';extraFilter=x.extraFilter||'none';objectOpacity=x.objectOpacity??100;selectedObject=-1;draw()}catch(e){}}
-function setGradientStrength(value){let layer=studioObjects.find(o=>o.type==='gradient');if(!layer){layer={type:'gradient',opacity:20,hidden:false};studioObjects.unshift(layer)}layer.opacity=Math.max(0,Math.min(100,Number(value)||0));layer.hidden=false;draw()}
+function setGradientStrength(value){let layer=studioObjects.find(o=>o.type==='gradient');if(!layer){layer={type:'gradient',opacity:65,hidden:false};studioObjects.unshift(layer)}layer.opacity=Math.max(0,Math.min(100,Number(value)||0));layer.hidden=false;draw()}
 function addObject(o){if(!o||typeof o!=='object')return;if(o.type==='gradient'){setGradientStrength(o.opacity??20);saveHistory();return}if(!['text','rect','circle','line','sticker','draw'].includes(o.type))return;studioObjects.push({...o,hidden:false,opacity:o.opacity??100});selectedObject=studioObjects.length-1;saveHistory();draw()}
 function renderStudioObjects(){const [W,H]=dims();studioObjects.forEach(o=>{if(!o||o.hidden||o.type==='gradient')return;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(100,Number(o.opacity??100)))/100;ctx.fillStyle=o.color||'#ffffff';ctx.strokeStyle=o.color||'#ffffff';if(o.type==='text'||o.type==='sticker'){const size=Math.max(12,Number(o.size)||64),font=o.font||'Nirmala UI, "Noto Sans Devanagari", Mangal, Arial, sans-serif';ctx.font='900 '+size+'px '+font;ctx.textAlign=o.align||'center';ctx.textBaseline='middle';const lines=String(o.text||'Text').split(/\n/),lh=size*1.18;lines.forEach((line,i)=>ctx.fillText(line,Number(o.x??W/2),Number(o.y??H/2)+(i-(lines.length-1)/2)*lh,W*.88))}else if(o.type==='rect'){ctx.fillRect(Number(o.x)||0,Number(o.y)||0,Math.max(1,Number(o.w)||120),Math.max(1,Number(o.h)||70))}else if(o.type==='circle'){ctx.beginPath();ctx.arc(Number(o.x)||W/2,Number(o.y)||H/2,Math.max(2,Number(o.r)||40),0,Math.PI*2);ctx.fill()}else if(o.type==='line'){ctx.lineWidth=Math.max(1,Number(o.w)||6);ctx.beginPath();ctx.moveTo(Number(o.x)||0,Number(o.y)||0);ctx.lineTo(Number(o.x2)||W,Number(o.y2)||H);ctx.stroke()}else if(o.type==='draw'&&Array.isArray(o.points)&&o.points.length){ctx.lineWidth=Math.max(1,Number(o.width)||8);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(o.points[0].x,o.points[0].y);o.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke()}ctx.restore()})}
 const baseDraw=draw;
