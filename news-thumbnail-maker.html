@@ -1188,9 +1188,9 @@ function draw(){
    youthvoice:{x:W*.5,y:H*.86,align:'center',color:'#fff0dc',face:"Georgia,serif"},
    exclusivefile:{x:W*.08,y:H*.87,align:'left',color:'#fff3d7',face:"Georgia,serif"},
    factchecknepal:{x:W*.09,y:H*.85,align:'left',color:'#eafff2',face:font}
-  }[templateStyle]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
+  }[template]||{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font};
   font=cfg.face;cfg.align=$('align').value;
-  const maxWidth=(templateStyle==='interview'||templateStyle==='splitdesk')?W*.49:W*.84;
+  const maxWidth=(template==='interview'||template==='splitdesk')?W*.49:W*.84;
   const safeTop=H*.655,safeBottom=H*.955,availableHeight=safeBottom-safeTop;
   const requestedSize=size,spacing=Math.max(1.04,Math.min(1.18,Number($('lineSpacing')?.value??118)/100));
   let lineHeight=0,lh=0;
@@ -1207,7 +1207,7 @@ function draw(){
   if(cfg.y+(lines.length-1)*lh>safeBottom)cfg.y=safeBottom-(lines.length-1)*lh;
   cfg.y=Math.max(safeTop+size,Math.min(safeBottom-(lines.length-1)*lh,cfg.y+headlineShiftY));
   ctx.save();ctx.font=weight+' '+size+'px '+font;ctx.textBaseline='alphabetic';ctx.textAlign='left';
-  const shadowEnabled=$('textShadow')?.checked??true;ctx.shadowColor=templateStyle==='editorial'?'rgba(255,255,255,.10)':'rgba(0,0,0,.88)';ctx.shadowBlur=shadowEnabled&&templateStyle!=='editorial'?15:0;ctx.shadowOffsetY=shadowEnabled?3:0;
+  const shadowEnabled=$('textShadow')?.checked??true;ctx.shadowColor=template==='editorial'?'rgba(255,255,255,.10)':'rgba(0,0,0,.88)';ctx.shadowBlur=shadowEnabled&&template!=='editorial'?15:0;ctx.shadowOffsetY=shadowEnabled?3:0;
   let widest=0,minX=W,maxX=0;
 
   lines.forEach((line,i)=>{
