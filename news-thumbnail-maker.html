@@ -985,6 +985,33 @@ body{background:radial-gradient(ellipse at 82% -8%,#7d182433,transparent 38%),li
 </style>
 <link rel="stylesheet" href="assets/creative-advanced-ui.css?v=1">
 <link rel="stylesheet" href="assets/unified-tool-visual-system.css?v=1">
+
+<style id="photo-studio-text-visibility-hotfix">
+/* Explicit readable foregrounds for every Photo Studio interface surface. */
+#snapTemplateHome,#snapTemplateHome *{visibility:visible}
+#snapTemplateHome{color:#f3f6fb!important}
+#snapTemplateHome h1,#snapTemplateHome p,#snapTemplateHome span,
+#snapTemplateHome strong,#snapTemplateHome small,#snapTemplateHome label,
+#snapTemplateHome button{color:inherit}
+#snapTemplateHome .snap-kicker,#snapTemplateHome .snap-template-cat,
+#snapTemplateHome .snap-home-stat span{color:#b9cadd!important}
+#snapTemplateHome .snap-template-name{color:#f7f9fc!important}
+#snapTemplateHome .snap-template-card{color:#f7f9fc!important}
+.studio,.studio *{visibility:visible}
+.studio{color:#f3f6fb!important}
+.studio h1,.studio h2,.studio h3,.studio h4,
+.studio p,.studio label,.studio strong,.studio small,
+.studio .group-title,.studio .field label,.studio .tool-note,
+.studio .panel-head,.studio .panel-head strong{color:#eaf1f8}
+.studio .note,.studio .help,.studio .meta,.studio .status{color:#b9cadd!important}
+#canvaToolPanel,#canvaToolPanel .tool-content,
+#canvaToolPanel .tool-section,#canvaToolPanel .tool-section *{color:#eaf1f8}
+#canvaToolPanel input,#canvaToolPanel textarea,
+#canvaToolPanel select{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#canvaToolPanel input::placeholder,#canvaToolPanel textarea::placeholder{color:#9fb2c7!important;-webkit-text-fill-color:#9fb2c7!important}
+#postCanvas,.canvas-shell canvas{opacity:1!important;visibility:visible!important}
+</style>
+
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creative-studio.html">✦ Creative Studio</a><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
@@ -1108,7 +1135,7 @@ function draw(){
    world:{x:W*.085,y:H*.84,align:'left',color:'#fff',face:font},
    splitdesk:{x:W*.40,y:H*.80,align:'left',color:'#fff',face:font},
    nightalert:{x:W*.10,y:H*.86,align:'left',color:'#e8f5ff',face:font},
-   editorial:{x:W*.09,y:H*.80,align:'left',color:'#101923',face:"Georgia,serif"},
+   editorial:{x:W*.09,y:H*.80,align:'left',color:'#ffffff',face:"Georgia,serif"},
    globaldesk:{x:W*.075,y:H*.86,align:'left',color:'#fff',face:font},
    urgentstrip:{x:W*.075,y:H*.91,align:'left',color:'#fff',face:font},
    midnightdesk:{x:W*.09,y:H*.85,align:'center',color:'#fff',face:"Georgia,serif"},
@@ -1582,7 +1609,7 @@ if(snapHome&&snapTop&&snapWorkspace){
  const snapGrid=$('snapTemplateGrid'),snapCats=$('snapTemplateCategories'),snapSearch=$('snapTemplateSearch');
  const paintSnap=()=>{
   const q=(snapSearch.value||'').trim().toLowerCase();
-  const list=snapItems.filter(t=>(activeSnapCat?t[2]===activeSnapCat:!!q)&&(!q||t.slice(1).join(' ').toLowerCase().includes(q)));
+  const list=snapItems.filter(t=>(!activeSnapCat||t[2]===activeSnapCat)&&(!q||t.slice(1).join(' ').toLowerCase().includes(q)));
   snapCats.innerHTML='<div class="snap-all-row"><span>मुख्य Category · ४ वटा</span></div><div class="snap-main-folders">'+mainCats.map((c,i)=>'<button type="button" class="snap-folder snap-category'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'"><span class="snap-folder-icon">'+(['🇳🇵','🏛','⚡','🏆'][i])+'</span><strong>'+c+'</strong><small>'+snapItems.filter(t=>t[2]===c).length+' डिजाइन</small></button>').join('')+'</div><button type="button" class="snap-folder-toggle" id="snapFolderToggle" aria-expanded="'+foldersExpanded+'"><span>▤</span><strong>अन्य Category Folders</strong><small>'+folderCats.length+' वटा</small><b>'+(foldersExpanded?'−':'＋')+'</b></button><div class="snap-extra-folders" '+(foldersExpanded?'':'hidden')+'>'+folderCats.map((c,i)=>'<button type="button" class="snap-folder snap-extra-folder'+(c===activeSnapCat?' active':'')+'" data-snap-cat="'+c+'"><span class="snap-folder-icon">'+folderIcons[i]+'</span><strong>'+c+'</strong><small>'+snapItems.filter(t=>t[2]===c).length+' डिजाइन</small></button>').join('')+'</div>';
   snapGrid.innerHTML=list.map(t=>'<button type="button" class="snap-template-card" data-snap-pick="'+t[0]+'"><span class="snap-template-art snap-art-'+t[3]+'"><i></i><b></b></span><span class="snap-template-name">'+t[1]+'</span><span class="snap-template-cat">'+t[2]+' · Editable</span></button>').join('')||'<div class="snap-empty">'+(q?'यो खोजसँग मिल्ने डिजाइन भेटिएन। अर्को शब्द खोज्नुहोस्।':'पहिले माथिको ४ मुख्य Category वा अन्य Category Folder खोल्नुहोस्। डिजाइनहरू Folder भित्र मात्र देखिन्छन्।')+'</div>';
   updateTemplatePhotoPreviews();
