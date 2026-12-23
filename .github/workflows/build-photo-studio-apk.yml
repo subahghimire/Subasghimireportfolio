@@ -10,7 +10,7 @@ on:
       - '.github/workflows/build-photo-studio-apk.yml'
 permissions:
   contents: read
-actions: read
+  actions: read
 jobs:
   build:
     runs-on: ubuntu-latest
