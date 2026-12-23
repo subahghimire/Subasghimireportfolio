@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b1f">
+<meta name="description" content="नेपाली पात्रो — विक्रम संवत् मिति, नेपाली महिना र दैनिक पात्रो।">
+<title>नेपाली पात्रो | Subas Ghimire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080b1f;--panel:rgba(19,24,49,.78);--line:rgba(190,205,255,.15);--ink:#f4f5ff;--muted:#aeb8d7;--a:#6ee7d0;--b:#8b79ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#5b52c933,transparent 40%),radial-gradient(ellipse at 90% 18%,#24c5b322,transparent 36%),linear-gradient(160deg,#080b1f,#080914 72%);color:var(--ink);font-family:'Noto Sans Devanagari','DM Sans',sans-serif}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{height:72px;border-bottom:1px solid var(--line);background:#090d20b8;backdrop-filter:blur(18px);display:flex;align-items:center}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:#fff;text-decoration:none;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.12em}.back{color:var(--muted);text-decoration:none;font-size:12px}
+main{padding:48px 0 70px}.intro{text-align:center;margin:0 auto 28px}.eyebrow{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--a)}h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.04em}.intro p{color:var(--muted);font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.75fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 24px 80px #0005;backdrop-filter:blur(18px);overflow:hidden}.cal-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.month-title{font-size:clamp(20px,3vw,28px);font-weight:800}.month-sub{font:500 11px 'Space Grotesk',sans-serif;color:var(--muted);margin-top:4px}.nav{display:flex;gap:8px}.nav button{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:#fff;font-size:21px;cursor:pointer}.nav button:hover{background:#8b79ff2b;border-color:#8b79ff88}
+.grid{padding:14px 18px 20px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekday{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:7px 0}.day{min-height:68px;border:1px solid transparent;border-radius:13px;background:#ffffff06;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:600 17px 'Noto Sans Devanagari',sans-serif}.day small{font:400 9px 'DM Sans',sans-serif;color:#8290b5}.day:hover{border-color:#8b79ff99;background:#8b79ff18}.day.outside{opacity:.24;cursor:default}.day.today{border-color:var(--a);background:#6ee7d018;box-shadow:inset 0 0 0 1px #6ee7d022}.day.selected{background:linear-gradient(135deg,#6c62dc,#278e9b);border-color:#b7fff2;color:white}.day.weekend:not(.selected){color:#ff9d9d}.legend{padding:0 22px 18px;color:var(--muted);font-size:11px;display:flex;gap:16px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--a)}
+.today-panel{padding:24px}.today-label{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.16em;color:var(--a)}.today-date{font-size:36px;font-weight:800;line-height:1.25;margin:12px 0 4px}.today-month{color:var(--muted);font-size:13px}.today-divider{height:1px;background:var(--line);margin:20px 0}.selected-label{font-size:11px;color:var(--muted)}.selected-date{font-size:21px;font-weight:700;margin-top:8px}.gregorian{color:var(--muted);font:500 12px 'DM Sans',sans-serif;margin-top:5px}.note{font-size:11px;color:#8d99ba;line-height:1.7;margin-top:18px}
+@media(max-width:760px){main{padding:32px 0 48px}.layout{grid-template-columns:1fr}.today-panel{order:-1}.today-date{font-size:30px}.cal-head{padding:16px}.grid{padding:10px;gap:5px}.day{min-height:56px;border-radius:10px;font-size:15px}.weekday{font-size:10px}}
+@media(max-width:390px){.day{min-height:48px;font-size:14px}.grid{gap:3px;padding:8px}.weekday{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">SG · SUBAS GHIMIRE</a><a class="back" href="index.html#creative-studio">← वेबसाइटमा फर्कनुहोस्</a></div></header>
+<main class="wrap">
+<section class="intro"><div class="eyebrow">BIKRAM SAMBAT · NEPAL</div><h1>नेपाली पात्रो</h1><p>आजको मिति र महिनाभरिका दिनहरू — विक्रम संवत् अनुसार</p></section>
+<div class="layout">
+<section class="panel" aria-label="नेपाली महिनाको पात्रो">
+<div class="cal-head"><div><div class="month-title" id="monthTitle">पात्रो खुल्दैछ…</div><div class="month-sub" id="monthSub">BIKRAM SAMBAT</div></div><div class="nav"><button id="prev" type="button" aria-label="अघिल्लो महिना">‹</button><button id="next" type="button" aria-label="अर्को महिना">›</button></div></div>
+<div class="grid" id="calendarGrid"></div><div class="legend"><span><i class="dot"></i>आजको मिति</span><span>रातो = शनिबार / आइतबार</span></div>
+</section>
+<aside class="panel today-panel"><div class="today-label">TODAY IN NEPAL</div><div class="today-date" id="todayDate">—</div><div class="today-month" id="todayMonth">—</div><div class="today-divider"></div><div class="selected-label">छानिएको मिति</div><div class="selected-date" id="selectedDate">—</div><div class="gregorian" id="selectedAd">—</div><p class="note">मिति रूपान्तरण र महिनाको दिन संख्या विक्रम संवत् पात्रोको मिति तालिकाबाट देखाइन्छ। सरकारी बिदा तथा चाडपर्वका सूचना आवश्यकताअनुसार छुट्टै पुष्टि गर्नुहोस्।</p></aside>
+</div>
+</main>
+<script type="module">
+import {todayBs, getBsMonthCalendar, getWeekdayLabels, formatBs, toNepaliDigits} from 'https://esm.sh/@inicrea/bikram-sambat-core@1.0.0';
+const $=id=>document.getElementById(id);
+const today=todayBs();let year=today.year,month=today.month,selected={...today};
+const fmt=bs=>formatBs(bs,'YYYY MMMM DD, dddd',{locale:'ne'});
+function render(){
+ const cal=getBsMonthCalendar(year,month,{locale:'ne',weekStartsOn:0,weekend:'nepal'});
+ $('monthTitle').textContent=cal.monthName+' '+toNepaliDigits(year);
+ $('monthSub').textContent='विक्रम संवत् '+toNepaliDigits(year)+' · '+toNepaliDigits(cal.daysInMonth)+' दिन';
+ const grid=$('calendarGrid');grid.replaceChildren();
+ getWeekdayLabels('ne').forEach(name=>{const el=document.createElement('div');el.className='weekday';el.textContent=name;grid.append(el)});
+ cal.weeks.flat().forEach(d=>{
+  const b=document.createElement('button');b.type='button';b.className='day'+(d.outside?' outside':'')+(d.today?' today':'')+(d.weekend?' weekend':'')+(!d.outside&&d.year===selected.year&&d.month===selected.month&&d.day===selected.day?' selected':'');
+  b.disabled=!!d.outside;b.innerHTML='<span>'+toNepaliDigits(d.day)+'</span><small>'+String(d.ad||'').slice(8,10)+'</small>';
+  b.setAttribute('aria-label',fmt({year:d.year,month:d.month,day:d.day}));
+  if(!d.outside)b.addEventListener('click',()=>{selected={year:d.year,month:d.month,day:d.day};updateSelected();render()});
+  grid.append(b);
+ });
+}
+function updateSelected(){
+ $('selectedDate').textContent=fmt(selected);
+ try{$('selectedAd').textContent='ईस्वी: '+new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kathmandu'}).format(new Date(getBsMonthCalendar(selected.year,selected.month).days.find(d=>d.day===selected.day).ad+'T00:00:00+05:45'))}catch(e){$('selectedAd').textContent=''}
+}
+$('todayDate').textContent=toNepaliDigits(today.day);
+$('todayMonth').textContent=fmt(today);
+$('prev').addEventListener('click',()=>{month--;if(month<1){month=12;year--}render()});
+$('next').addEventListener('click',()=>{month++;if(month>12){month=1;year++}render()});
+updateSelected();render();
+</script>
+</body>
+</html>
