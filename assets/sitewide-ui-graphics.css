@@ -214,3 +214,17 @@ html:after {
 @media (prefers-reduced-motion:reduce) {
   html:before,html:after { animation:none!important; opacity:0!important; visibility:hidden!important; }
 }
+
+/* Bring the actual page in beneath the opening title. */
+body > header, body > main, body > footer,
+body > .wrap, body > .studio, body > .tool-wrap, body > .page {
+  animation:sgPageArrive .82s cubic-bezier(.2,.72,.2,1) both;
+}
+body > main { animation-delay:.12s; }
+body > footer { animation-delay:.22s; }
+@media(prefers-reduced-motion:reduce) {
+  body > header, body > main, body > footer,
+  body > .wrap, body > .studio, body > .tool-wrap, body > .page {
+    animation:none!important;
+  }
+}
