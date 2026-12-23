@@ -1262,9 +1262,9 @@ $('template').addEventListener('change',()=>{document.querySelectorAll('.templat
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
 canvas.addEventListener('click',()=>{
  if(photo||video)return;
- // Open the upload panel only. Let the user tap its visible native file input;
- // mobile browsers often block programmatic clicks on dynamically-created file inputs.
  showTool('uploads');
+ const picker=document.getElementById('toolMediaFile');
+ if(picker)picker.click();
 });
 const activePointers=new Map();let pinchStart=null;
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -1407,7 +1407,7 @@ $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headline
 
 $('year').textContent=new Date().getFullYear();
 
-document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');const picker=document.getElementById('toolMediaFile');if(picker)picker.click();else document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
 document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
 document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
