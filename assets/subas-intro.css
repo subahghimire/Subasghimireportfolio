@@ -15,7 +15,7 @@
   to { opacity:1; transform:translateY(0); }
 }
 html:before {
-  content:"SUBAS\\A VIDEO EDITOR  /  VISUAL EDITOR";
+  content:"SUBAS\A VIDEO EDITOR  /  VISUAL EDITOR";
   white-space:pre;
   position:fixed; inset:0; z-index:999999;
   display:flex; align-items:center; justify-content:center;
@@ -28,7 +28,7 @@ html:before {
     #050812;
   text-shadow:0 0 28px rgba(115,207,255,.45),0 0 72px rgba(126,91,255,.24);
   pointer-events:none;
-  animation:sgIntroReveal 2.15s ease forwards;
+  animation:sgIntroReveal 2.15s ease forwards, sgIntroWord 2.15s ease both;
 }
 html:after {
   content:""; position:fixed; inset:0; z-index:1000000; pointer-events:none;
@@ -53,3 +53,5 @@ body > footer { animation-delay:.22s; }
     animation:none!important;
   }
 }
+
+@media print { html:before, html:after { display:none!important; content:none!important; } body > * { animation:none!important; } }
