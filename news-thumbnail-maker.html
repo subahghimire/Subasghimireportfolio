@@ -1012,14 +1012,34 @@ body{background:radial-gradient(ellipse at 82% -8%,#7d182433,transparent 38%),li
 #postCanvas,.canvas-shell canvas{opacity:1!important;visibility:visible!important}
 </style>
 
-</head>
+<style id="photo-studio-readable-text-final">
+#snapTemplateHome,#snapTemplateHome *,.canva-topbar,.canva-topbar *,#newCanvaRail,#newCanvaRail *,#canvaToolPanel,#canvaToolPanel *,#legacyCanvaTools,#legacyCanvaTools *,#postCanvas,.preview-panel,.preview-panel *{visibility:visible!important;opacity:1}
+#snapTemplateHome,#snapTemplateHome *{color:#f4f7fb!important;-webkit-text-fill-color:currentColor!important}
+#snapTemplateHome .snap-template-cat,#snapTemplateHome .snap-home-head p,#snapTemplateHome .snap-browser-bar{color:#c3d1df!important}
+.canva-topbar,.canva-topbar *,#newCanvaRail,#newCanvaRail *,#canvaToolPanel,#canvaToolPanel *,#legacyCanvaTools,#legacyCanvaTools *,#postCanvas,.preview-panel,.preview-panel *{color:#f0f5fa!important;-webkit-text-fill-color:currentColor!important}
+#canvaToolPanel input,#canvaToolPanel textarea,#canvaToolPanel select,#legacyCanvaTools input,#legacyCanvaTools textarea,#legacyCanvaTools select{color:#fff!important;-webkit-text-fill-color:#fff!important;background-color:#08111b!important}
+#canvaToolPanel input::placeholder,#canvaToolPanel textarea::placeholder{color:#aebfd0!important;-webkit-text-fill-color:#aebfd0!important}
+#canvaToolPanel .tool-note,#canvaToolPanel .tool-upload-status,#canvaToolPanel .tool-section p{color:#c2cfdd!important;-webkit-text-fill-color:#c2cfdd!important}
+#postCanvas{visibility:visible!important;opacity:1!important}
+</style></head>
 <body>
 <header><nav class="wrap"><a class="brand" href="index.html">SUBAS GHIMIRE<small>24 HOUR · PHOTO STUDIO</small></a><div class="navlinks"><a href="creative-studio.html">✦ Creative Studio</a><a href="creator-tools.html">Creator Tools</a><a href="media-library.html">Sound Library</a><a href="index.html">Portfolio ↗</a></div></nav></header>
 <section id="snapTemplateHome" class="snap-home">
   <div class="snap-home-head"><div><span class="snap-kicker">24 HOUR · CREATIVE DESK</span><h1>Photo Studio</h1><p>आफ्नो समाचारका लागि डिजाइन छान्नुहोस्, फोटो र शीर्षक राख्नुहोस् अनि PNG डाउनलोड गर्नुहोस्।</p></div><div class="snap-home-stat"><strong>10</strong><span>EDITABLE DESIGNS</span></div></div>
   <div class="snap-browser-bar"><label class="snap-search"><span>⌕</span><input id="snapTemplateSearch" type="search" placeholder="डिजाइन खोज्नुहोस् — Breaking, Politics, World..."></label><span id="snapTemplateCount">10 templates</span></div>
   <div class="snap-category-row" id="snapTemplateCategories"></div>
-  <div class="snap-template-grid" id="snapTemplateGrid"></div>
+  <div class="snap-template-grid" id="snapTemplateGrid">
+<button type="button" class="snap-template-card" data-snap-pick="classic"><span class="snap-template-art snap-art-editorial"><i></i><b></b></span><span class="snap-template-name">Classic 24 HOUR</span><span class="snap-template-cat">Editorial · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="breaking"><span class="snap-template-art snap-art-breaking"><i></i><b></b></span><span class="snap-template-name">Breaking News</span><span class="snap-template-cat">Breaking · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="political"><span class="snap-template-art snap-art-politics"><i></i><b></b></span><span class="snap-template-name">Political Desk</span><span class="snap-template-cat">Politics · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="interview"><span class="snap-template-art snap-art-interview"><i></i><b></b></span><span class="snap-template-name">Interview</span><span class="snap-template-cat">Interview · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="documentary"><span class="snap-template-art snap-art-documentary"><i></i><b></b></span><span class="snap-template-name">Documentary</span><span class="snap-template-cat">Documentary · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="world"><span class="snap-template-art snap-art-world"><i></i><b></b></span><span class="snap-template-name">World News</span><span class="snap-template-cat">World · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="splitdesk"><span class="snap-template-art snap-art-politics"><i></i><b></b></span><span class="snap-template-name">Split Desk</span><span class="snap-template-cat">Politics · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="nightalert"><span class="snap-template-art snap-art-breaking"><i></i><b></b></span><span class="snap-template-name">Night Alert</span><span class="snap-template-cat">Breaking · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="editorial"><span class="snap-template-art snap-art-editorial"><i></i><b></b></span><span class="snap-template-name">Editorial Header</span><span class="snap-template-cat">Editorial · Editable</span></button>
+<button type="button" class="snap-template-card" data-snap-pick="globaldesk"><span class="snap-template-art snap-art-world"><i></i><b></b></span><span class="snap-template-name">Global Desk</span><span class="snap-template-cat">World · Editable</span></button>
+</div>
 </section>
 
 <main class="studio">
@@ -1064,7 +1084,7 @@ let photo=null,photoUrl='',video=null,videoUrl='',offsetX=0,offsetY=0,headlinePo
 const sizes={portrait:[1080,1350],square:[1080,1080],landscape:[1200,628]};
 function dims(){return sizes[$('format').value]||sizes.portrait}
 function status(s){$('status').textContent=s;const visible=$('photoStatus');if(visible)visible.textContent=s}
-function wrapText(text,max,font){ctx.font=font;const words=String(text||'').trim().split(/\s+/).filter(Boolean),lines=[];let line='';for(const raw of words){let word=raw;const pieces=[];if(ctx.measureText(word).width>max){let part='';for(const ch of Array.from(word)){if(part&&ctx.measureText(part+ch).width>max){pieces.push(part);part=ch}else part+=ch}if(part)pieces.push(part)}else pieces.push(word);for(const piece of pieces){const next=line?line+' '+piece:piece;if(line&&ctx.measureText(next).width>max){lines.push(line);line=piece}else line=next}}if(line)lines.push(line);return lines}
+function wrapText(text,max,font){ctx.font=font;const words=String(text||'').trim().split(/\s+/).filter(Boolean),lines=[];let line='';for(const raw of words){let word=raw;const pieces=[];if(ctx.measureText(word).width>max){let part='';const chars=typeof Intl!=='undefined'&&Intl.Segmenter?[...new Intl.Segmenter('ne',{granularity:'grapheme'}).segment(word)].map(x=>x.segment):Array.from(word);for(const ch of chars){if(part&&ctx.measureText(part+ch).width>max){pieces.push(part);part=ch}else part+=ch}if(part)pieces.push(part)}else pieces.push(word);for(const piece of pieces){const next=line?line+' '+piece:piece;if(line&&ctx.measureText(next).width>max){lines.push(line);line=piece}else line=next}}if(line)lines.push(line);return lines}
 function rounded(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 let textBox=null;
 function draw(){
@@ -1101,7 +1121,6 @@ function draw(){
   ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=6;
   if(editorial){
    ctx.textAlign='left';ctx.fillStyle='#cbd5e1';ctx.fillText(label,x,labelY);
-   ctx.shadowBlur=0;ctx.fillStyle='#cbd5e1';ctx.fillRect(x,labelY+bh*.55,Math.min(bw*.72,W*.22),Math.max(3,H*.003));
   }else if(global){
    ctx.textAlign='left';ctx.fillStyle='#287eae';rounded(x,labelY-bh/2,bw,bh,Math.max(3,W*.004));ctx.fill();
    ctx.fillStyle='#fff';ctx.fillText(label,x+pad,labelY);
@@ -1123,7 +1142,7 @@ function draw(){
  // Overlay is already applied inside the photo clip above.
  // Never paint a second gradient across the full canvas.
  if($('showHeadline').checked&&$('headline').value.trim()){
-  let size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.84,lines=[];
+  let size=Number($('fontSize').value),font=$('font').value,weight='900',maxW=W*.84,lines=[];if(font.includes('Noto Sans Devanagari'))font='Nirmala UI, "Noto Sans Devanagari", Mangal, Arial, sans-serif';
   const cfg={
    classic:{x:W*.105,y:H*.805,align:$('align').value,color:$('textColor').value,face:font},
    breaking:{x:W*.075,y:H*.80,align:'left',color:'#fff',face:font},
@@ -1225,7 +1244,7 @@ function updateTemplatePhotoPreviews(){
  // listener would load the same file twice and revoke the first Blob URL.
 function loadImage(file){
  const ext=String(file&&file.name||'').toLowerCase().split('.').pop();
- const supported=['jpg','jpeg','png','webp','gif','avif','heic','heif'];
+ const supported=['jpg','jpeg','png','webp','gif','avif'];
  const uploadStatus=$('toolUploadStatus');
  if(!file||(!(String(file.type||'').startsWith('image/'))&&!supported.includes(ext))){
   status('कृपया JPG, PNG वा WEBP फोटो छान्नुहोस्।');
@@ -1278,11 +1297,11 @@ let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
 function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Video file छान्नुहोस्।');return}if(file.size>200*1024*1024){status('२०० MB भन्दा सानो भिडियो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url;v.addEventListener('loadedmetadata',()=>{videoUrl=url;video=v;$('zoom').value=100;draw();status('भिडियो Template मा राखियो। Preview कम frame-rate मा चल्छ ताकि मोबाइलमा lag कम होस्।');v.play().then(()=>requestAnimationFrame(renderVideoFrame)).catch(()=>status('Preview चलाउन Play थिच्नुहोस्; download का लागि फेरि प्रयास गर्नुहोस्।'))},{once:true});v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('ended',draw);v.addEventListener('error',()=>{URL.revokeObjectURL(url);status('भिडियो खुल्न सकेन। MP4 वा WebM प्रयास गर्नुहोस्।')},{once:true})}
 // Keep the native file input visible and inside its upload panel. Mobile browsers can reject picker activation from hidden or off-screen inputs.
- $('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;loadImage(f)});
+ $('mediaFile').addEventListener('change',e=>{const input=e.currentTarget,f=input.files&&input.files[0];if(!f)return;loadImage(f);input.value=''});
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{clearMedia();$('mediaFile').value='';draw();status('Media हटाइयो।')});
-['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','lineSpacing','textShadow','highlight','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id)?.addEventListener('input',()=>{if(id==='format')headlinePos=null;if(id==='overlay'&&$('overlayValue'))$('overlayValue').textContent=$('overlay').value+'%';draw()}));
+['format','fit','zoom','template','headline','fontSize','textColor','align','font','overlay','accent','showHeadline','lineSpacing','textShadow','highlight','brightness','contrast','flipPhoto','hourLabel','breakingText'].forEach(id=>$(id)?.addEventListener('input',()=>{if(id==='format')headlinePos=null;if(id==='overlay'){if($('overlayValue'))$('overlayValue').textContent=$('overlay').value+'%';setGradientStrength($('overlay').value)}else draw()}));
  ['show24Hour','showBreakingText'].forEach(id=>$(id).addEventListener('change',draw));
 document.querySelectorAll('.template-preview').forEach(btn=>btn.addEventListener('click',()=>{$('template').value=btn.dataset.template;document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));draw();const preview=document.querySelector('.preview-panel');if(preview&&window.matchMedia('(max-width:900px)').matches)preview.scrollIntoView({behavior:'smooth',block:'start'});}));
 $('template').addEventListener('change',()=>{document.querySelectorAll('.template-preview').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.template===$('template').value)));draw()});
@@ -1430,7 +1449,7 @@ async function exportVideo(){
  }
 }
 $('download').addEventListener('click',downloadDesign);$('downloadPreview').addEventListener('click',downloadDesign);
-$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;$('accent').value='#cbd5e1';$('showHeadline').checked=true;if($('lineSpacing'))$('lineSpacing').value=124;if($('textShadow'))$('textShadow').checked=true;draw();status('Design reset भयो।')});
+$('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headlinePos=null;$('mediaFile').value='';$('format').value='portrait';$('template').value='classic';$('fit').value='cover';$('zoom').value=100;$('brightness').value=100;$('contrast').value=100;$('flipPhoto').checked=false;$('headline').value='नेपालको राजनीतिमा ठूलो हलचल';$('highlight').value='';$('fontSize').value=76;$('textColor').value='#ffffff';$('align').value='left';$('font').selectedIndex=0;$('overlay').value=20;studioObjects=[{type:'gradient',opacity:20,hidden:false}];selectedObject=-1;$('accent').value='#cbd5e1';$('showHeadline').checked=true;if($('lineSpacing'))$('lineSpacing').value=124;if($('textShadow'))$('textShadow').checked=true;draw();status('Design reset भयो।')});
 
 $('year').textContent=new Date().getFullYear();
 
@@ -1446,13 +1465,14 @@ document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEve
 
 /* Functional Canva-like tool set layered over the existing HD renderer. */
 const toolPanel=$('toolPanelContent'),toolTitle=$('toolPanelTitle');
-let studioObjects=[{type:'gradient',opacity:100,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#cbd5e1',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
+let studioObjects=[{type:'gradient',opacity:20,hidden:false}],selectedObject=-1,drawMode=false,drawColor='#cbd5e1',drawWidth=8,objectOpacity=100,history=[],historyAt=-1,objectDrag=null;
 const toolNames={design:'STYLE / डिजाइन',text:'HEADLINE / शीर्षक',uploads:'PHOTO / फोटो',adjust:'FINISH / अन्तिम मिलान',elements:'Elements',background:'Background',draw:'Draw',layers:'Layers',position:'Position',crop:'Crop',effects:'Effects',transparency:'Transparency'};
 function snapshot(){return JSON.stringify({studioObjects,backgroundColor,extraFilter,objectOpacity});}
 function saveHistory(){const s=snapshot();if(history[historyAt]===s)return;history=history.slice(0,historyAt+1);history.push(s);if(history.length>40)history.shift();historyAt=history.length-1;}
 function applySnapshot(s){try{const x=JSON.parse(s);studioObjects=x.studioObjects||[];backgroundColor=x.backgroundColor||'#101722';extraFilter=x.extraFilter||'none';objectOpacity=x.objectOpacity??100;selectedObject=-1;draw()}catch(e){}}
-function addObject(o){if(!o||o.type!=='gradient'||studioObjects.some(x=>x.type==='gradient'))return;studioObjects=[{type:'gradient',opacity:100,hidden:false}];selectedObject=-1;saveHistory();draw();}
-function renderStudioObjects(){/* All template artwork is rendered by the design itself. The only editable overlay is the single black gradient, rendered in baseDraw. */}
+function setGradientStrength(value){let layer=studioObjects.find(o=>o.type==='gradient');if(!layer){layer={type:'gradient',opacity:20,hidden:false};studioObjects.unshift(layer)}layer.opacity=Math.max(0,Math.min(100,Number(value)||0));layer.hidden=false;draw()}
+function addObject(o){if(!o||typeof o!=='object')return;if(o.type==='gradient'){setGradientStrength(o.opacity??20);saveHistory();return}if(!['text','rect','circle','line','sticker','draw'].includes(o.type))return;studioObjects.push({...o,hidden:false,opacity:o.opacity??100});selectedObject=studioObjects.length-1;saveHistory();draw()}
+function renderStudioObjects(){const [W,H]=dims();studioObjects.forEach(o=>{if(!o||o.hidden||o.type==='gradient')return;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(100,Number(o.opacity??100)))/100;ctx.fillStyle=o.color||'#ffffff';ctx.strokeStyle=o.color||'#ffffff';if(o.type==='text'||o.type==='sticker'){const size=Math.max(12,Number(o.size)||64),font=o.font||'Nirmala UI, "Noto Sans Devanagari", Mangal, Arial, sans-serif';ctx.font='900 '+size+'px '+font;ctx.textAlign=o.align||'center';ctx.textBaseline='middle';const lines=String(o.text||'Text').split(/\n/),lh=size*1.18;lines.forEach((line,i)=>ctx.fillText(line,Number(o.x??W/2),Number(o.y??H/2)+(i-(lines.length-1)/2)*lh,W*.88))}else if(o.type==='rect'){ctx.fillRect(Number(o.x)||0,Number(o.y)||0,Math.max(1,Number(o.w)||120),Math.max(1,Number(o.h)||70))}else if(o.type==='circle'){ctx.beginPath();ctx.arc(Number(o.x)||W/2,Number(o.y)||H/2,Math.max(2,Number(o.r)||40),0,Math.PI*2);ctx.fill()}else if(o.type==='line'){ctx.lineWidth=Math.max(1,Number(o.w)||6);ctx.beginPath();ctx.moveTo(Number(o.x)||0,Number(o.y)||0);ctx.lineTo(Number(o.x2)||W,Number(o.y2)||H);ctx.stroke()}else if(o.type==='draw'&&Array.isArray(o.points)&&o.points.length){ctx.lineWidth=Math.max(1,Number(o.width)||8);ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(o.points[0].x,o.points[0].y);o.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke()}ctx.restore()})}
 const baseDraw=draw;
 draw=function(){baseDraw();renderStudioObjects();};
 function showTool(name){
@@ -1469,10 +1489,10 @@ function showTool(name){
  if(name==='uploads')html='<div class="tool-section photo-step"><h4>फोटो खोज्नुहोस्</h4><p class="tool-note">Wikimedia Commons मा फोटो खोज्नुहोस् र छानेर Canvas मा राख्नुहोस्।</p><label>Search photo<input id="commonsPhotoQuery" type="search" placeholder="जस्तै: Nepal parliament"></label>'+btn('commonsPhotoSearch','Search photos',true)+'<div id="commonsPhotoResults" class="commons-photo-results"></div></div><div class="tool-section photo-step"><h4>फोटो राख्नुहोस्</h4><p class="tool-note">मोबाइल ग्यालरीबाट JPG, PNG वा WEBP फोटो छान्नुहोस्। फोटो छानेपछि preview तुरुन्तै क्यानभासमा देखिन्छ।</p><label class="tool-upload-picker" for="toolMediaFile"><span>＋ फोटो छान्नुहोस्</span><small>JPG · PNG · WEBP · २० MB सम्म</small></label><input id="toolMediaFile" class="tool-media-input" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.avif,.heic,.heif">'+btn('pasteMedia','Paste फोटो')+btn('removePhotoStep','फोटो हटाउनुहोस्')+'<p class="tool-upload-status" id="toolUploadStatus" aria-live="polite">अहिलेसम्म फोटो छानिएको छैन।</p></div>';
  if(name==='background')html='<div class="tool-section"><h4>Canvas background</h4>'+color('backgroundColor','Background colour',backgroundColor)+btn('applyBackground','Apply background',true)+'</div><p class="tool-note">This colour appears behind your photo and design elements.</p>';
  if(name==='draw')html='<div class="tool-section"><h4>Freehand drawing</h4><p class="tool-note">Choose a colour and brush size, then draw directly on the canvas.</p>'+color('drawColor','Brush colour',drawColor)+range('drawWidth','Brush size',1,50,drawWidth)+btn('toggleDraw','Enable drawing',true)+btn('clearDraw','Clear drawings')+'</div>';
- if(name==='layers')html='<div class="tool-section"><h4>Black overlay</h4><p class="tool-note">डिजाइनमा एउटै कालो gradient overlay मात्र राखिएको छ। अन्य overlay, shape वा sticker थपिँदैन।</p>'+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??100)+'</div>';
+ if(name==='layers')html='<div class="tool-section"><h4>Black overlay</h4><p class="tool-note">डिजाइनमा एउटै कालो gradient overlay मात्र राखिएको छ। अन्य overlay, shape वा sticker थपिँदैन।</p>'+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??20)+'</div>';
  if(name==='position')html='<div class="tool-section"><h4>Position selected layer</h4><div class="tool-grid">'+btn('alignLeft','Left')+btn('alignCenter','Center')+btn('alignRight','Right')+btn('alignTop','Top')+btn('alignMiddle','Middle')+btn('alignBottom','Bottom')+'</div></div><div class="tool-section"><h4>Layer order</h4>'+btn('layerUp','Bring forward')+btn('layerDown','Send backward')+'</div>';
  if(name==='crop')html='<div class="tool-section"><h4>Photo crop & zoom</h4><select id="cropFit"><option value="contain" selected>Fit full photo · No crop</option><option value="cover">Fill frame · Crop edges</option></select>'+range('cropZoom','Zoom',50,300,Number($('zoom').value))+'</div><div class="tool-grid">'+btn('centerPhoto','Center photo')+btn('flipPhotoTool','Flip horizontally')+'</div><p class="tool-note">Drag the photo on the canvas to reposition it.</p>';
- if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??100)+'</div>';
+ if(name==='adjust')html='<div class="tool-section"><h4>अन्तिम मिलान</h4>'+range('toolBrightness','Brightness',40,160,Number($('brightness').value))+range('toolContrast','Contrast',50,170,Number($('contrast').value))+range('toolOverlay','Black overlay strength',0,100,studioObjects.find(o=>o.type==="gradient")?.opacity??20)+'</div>';
  if(name==='effects')html='<div class="tool-section"><h4>Photo filters</h4><select id="photoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(.75)">Warm vintage</option><option value="saturate(1.7)">Vibrant</option><option value="contrast(1.35) saturate(1.2)">High contrast</option><option value="hue-rotate(25deg) saturate(1.25)">Cool tone</option></select>'+btn('applyFilter','Apply filter',true)+btn('clearFilter','Remove filter')+'</div>';
  if(name==='transparency')html='<div class="tool-section"><h4>Selected layer opacity</h4>'+range('layerOpacity','Transparency',0,100,selectedObject>=0?(studioObjects[selectedObject]?.opacity??100):100)+'</div><p class="tool-note">0% is transparent; 100% is fully visible.</p>';
  toolPanel.innerHTML=html;
@@ -1528,7 +1548,7 @@ function showTool(name){
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
  if(name==='layers'){
- bindRange('toolOverlay',v=>{studioObjects=[{type:'gradient',opacity:v,hidden:false}];saveHistory();draw()});
+ bindRange('toolOverlay',v=>{setGradientStrength(v);saveHistory()});
  const list=$('layerList');
  const base=[['Canvas background','BACKGROUND'],['Photo / image',photo||video?'PHOTO ADDED':'EMPTY PHOTO'],['Template graphics','TEMPLATE'],['Main headline','HEADLINE']];
  list.innerHTML='<div class="layer-base-list">'+base.map((x,i)=>'<div class="layer-row base-layer"><span>'+x[0]+'</span><small>'+x[1]+'</small></div>').join('')+'</div>'+
@@ -1614,7 +1634,7 @@ if(snapHome&&snapTop&&snapWorkspace){
   snapGrid.innerHTML=list.map(t=>'<button type="button" class="snap-template-card" data-snap-pick="'+t[0]+'"><span class="snap-template-art snap-art-'+t[3]+'"><i></i><b></b></span><span class="snap-template-name">'+t[1]+'</span><span class="snap-template-cat">'+t[2]+' · Editable</span></button>').join('')||'<div class="snap-empty">'+(q?'यो खोजसँग मिल्ने डिजाइन भेटिएन। अर्को शब्द खोज्नुहोस्।':'पहिले माथिको ४ मुख्य Category वा अन्य Category Folder खोल्नुहोस्। डिजाइनहरू Folder भित्र मात्र देखिन्छन्।')+'</div>';
   updateTemplatePhotoPreviews();
   $('snapTemplateCount').textContent=list.length+' templates';
-  snapCats.querySelectorAll('[data-snap-cat]').forEach(b=>b.onclick=()=>{activeSnapCat=b.dataset.snapCat;paintSnap()});
+  snapCats.insertAdjacentHTML('afterbegin','<button type="button" class="snap-category snap-all-button active" data-snap-all>सबै डिजाइन · १०</button>');snapCats.querySelector('[data-snap-all]').onclick=()=>{activeSnapCat='';paintSnap()};snapCats.querySelectorAll('[data-snap-cat]').forEach(b=>b.onclick=()=>{activeSnapCat=b.dataset.snapCat;paintSnap()});
   const toggle=$('snapFolderToggle');if(toggle)toggle.onclick=()=>{foldersExpanded=!foldersExpanded;paintSnap()};
   snapGrid.querySelectorAll('[data-snap-pick]').forEach(b=>b.onclick=()=>{
    const id=b.dataset.snapPick;
@@ -1627,8 +1647,7 @@ if(snapHome&&snapTop&&snapWorkspace){
  };
  snapSearch.addEventListener('input',paintSnap);paintSnap();
  // Open the editor directly: users should see the photo upload control and live canvas immediately.
- snapHome.hidden=true;snapTop.hidden=false;snapWorkspace.hidden=false;
- requestAnimationFrame(()=>{draw();const preview=document.querySelector('.preview-panel');if(preview)preview.setAttribute('aria-label','Live photo preview and PNG download');});
+ snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;requestAnimationFrame(()=>draw());
  const back=document.createElement('button');back.type='button';back.className='snap-back-button';back.textContent='← सबै डिजाइन';
  back.addEventListener('click',()=>{snapHome.hidden=false;snapTop.hidden=true;snapWorkspace.hidden=true;window.scrollTo({top:0,behavior:'smooth'})});
  snapTop.querySelector('.doc-title')?.parentElement?.append(back);
