@@ -1449,6 +1449,17 @@ function showTool(name){
  if(name==='effects')html='<div class="tool-section"><h4>Photo filters</h4><select id="photoFilter"><option value="none">Original</option><option value="grayscale(1)">Black & white</option><option value="sepia(.75)">Warm vintage</option><option value="saturate(1.7)">Vibrant</option><option value="contrast(1.35) saturate(1.2)">High contrast</option><option value="hue-rotate(25deg) saturate(1.25)">Cool tone</option></select>'+btn('applyFilter','Apply filter',true)+btn('clearFilter','Remove filter')+'</div>';
  if(name==='transparency')html='<div class="tool-section"><h4>Selected layer opacity</h4>'+range('layerOpacity','Transparency',0,100,selectedObject>=0?(studioObjects[selectedObject]?.opacity??100):100)+'</div><p class="tool-note">0% is transparent; 100% is fully visible.</p>';
  toolPanel.innerHTML=html;
+ // Bind the newly-created native file input directly. The panel is rebuilt on every tool switch,
+ // so this listener must be attached after each render rather than relying on a stale input.
+ if(name==='uploads'){
+  const picker=$('toolMediaFile');
+  if(picker) picker.addEventListener('change',e=>{
+   const chosen=e.currentTarget.files&&e.currentTarget.files[0];
+   if(!chosen)return;
+   loadImage(chosen);
+   e.currentTarget.value='';
+  });
+ }
  const on=(id,fn)=>$(id)?.addEventListener('click',fn);
  const val=id=>$(id)?.value;
  const bindRange=(id,fn)=>$(id)?.addEventListener('input',()=>fn(Number(val(id))));
@@ -1515,14 +1526,6 @@ function moveLayer(delta){if(selectedObject<0)return;const next=selectedObject+d
 // Keep photo selection handling on the permanent tool-panel container.
  // The upload input is recreated whenever the user switches tools, so a
  // delegated change listener survives every panel re-render.
-toolPanel.addEventListener('change',e=>{
- const picker=e.target;
- if(!picker||picker.id!=='toolMediaFile')return;
- const chosen=picker.files&&picker.files[0];
- if(!chosen)return;
- picker.value='';
- loadImage(chosen);
-});
 
 /* Background and filter values are applied by the original raster renderer. */
 canvas.addEventListener('pointerdown',e=>{
