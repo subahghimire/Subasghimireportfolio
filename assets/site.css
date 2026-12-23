@@ -662,3 +662,64 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+
+/* NEWSROOM MOTION SYSTEM — shared visual layer for every page using site.css */
+:root{--news-red:#ff304f;--news-cyan:#53d8f4;--news-amber:#ffca70}
+body{isolation:isolate}
+body::after{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.32;
+ background:
+  radial-gradient(ellipse at 50% 50%,transparent 43%,rgba(255,48,79,.07) 44%,transparent 45%),
+  radial-gradient(ellipse at 50% 50%,transparent 57%,rgba(83,216,244,.055) 57.2%,transparent 57.8%),
+  linear-gradient(90deg,transparent 49.92%,rgba(83,216,244,.045) 50%,transparent 50.08%),
+  linear-gradient(0deg,transparent 49.92%,rgba(255,48,79,.04) 50%,transparent 50.08%),
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.018) 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.018) 40px);
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 40px,40px 100%;
+ animation:newsroomRadar 34s linear infinite;
+}
+@keyframes newsroomRadar{
+  0%{background-position:center,center,center,center,0 0,0 0}
+  100%{background-position:center,center,center,center,0 160px,160px 0}
+}
+:where(header,.site-header,.topbar,.navbar){
+ border-bottom-color:rgba(255,48,79,.2)!important;
+}
+:where(.section-top .kicker,.eyebrow,.section-kicker,.tool-kicker){
+ text-shadow:0 0 18px rgba(255,48,79,.18);
+}
+:where(.work,.tool,.svc,.job,.card,.feature-card,.service-card,.toolcard,.tool-panel,.panel){
+ position:relative;
+}
+:where(.work,.tool,.svc,.job,.card,.feature-card,.service-card,.toolcard,.tool-panel,.panel)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(115deg,transparent 0%,rgba(83,216,244,.045) 48%,transparent 72%);
+ background-size:220% 100%;background-position:120% 0;opacity:0;
+ transition:opacity .35s ease,background-position .8s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ :where(.work,.tool,.svc,.job,.card,.feature-card,.service-card,.toolcard,.tool-panel,.panel):hover::after{
+  opacity:1;background-position:-120% 0;
+ }
+}
+:where(.btn.primary,.nav-cta){
+ position:relative;overflow:hidden;
+}
+:where(.btn.primary,.nav-cta)::after{
+ content:"";position:absolute;inset:-30% auto -30% -45%;width:28%;
+ transform:skewX(-22deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);
+ animation:newsButtonSweep 6s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes newsButtonSweep{
+ 0%,65%{left:-45%}100%{left:130%}
+}
+@media(max-width:700px){
+ body::after{opacity:.17;animation-duration:60s}
+ :where(.btn.primary,.nav-cta)::after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body::after,:where(.btn.primary,.nav-cta)::after{animation:none!important}
+}
