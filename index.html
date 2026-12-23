@@ -103,52 +103,6 @@
       "publisher": {
         "@id": "https://subas-ghimire.com.np/#person"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://subas-ghimire.com.np/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What kind of video work do you take on?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Broadcast news and talk-show editing, motion and broadcast graphics in After Effects, colour and audio finishing, and vertical short-form edits for social media."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Do you work remotely?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. I edit in-house at Kantipur Television in Kathmandu and take on remote projects — footage can arrive as a Drive, WeTransfer or FTP link."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which software do you use?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Adobe Premiere Pro for editing, After Effects for motion graphics and titles, and Photoshop for thumbnails and image work."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does an edit take?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "News segments can move the same day. Longer pieces depend on footage volume, graphics and revisions — send the deadline with the brief and I will tell you what is realistic."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I start a project?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the contact form below or email ghimiresubas347@gmail.com with the footage link, target length, deadline and any references."
-          }
-        }
-      ]
     }
   ]
 }
@@ -183,13 +137,6 @@ header{background:rgba(8,11,31,.62)!important;border-bottom:1px solid var(--plin
 .process,.contact,.nav-more-menu{background:rgba(255,255,255,.055)!important;backdrop-filter:blur(14px)}
 .marquee{background:linear-gradient(90deg,color-mix(in srgb,var(--pb) 13%,transparent),rgba(255,255,255,.025),color-mix(in srgb,var(--pa) 10%,transparent))!important}
 .scroll-progress{background:linear-gradient(90deg,var(--pa),var(--pb),var(--pc))!important}
-.portfolio-themes{display:flex;align-items:center;gap:7px;margin-right:4px}
-.portfolio-themes button{width:17px;height:17px;min-height:17px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
-.portfolio-themes button[aria-pressed="true"]{outline:2px solid var(--pa);outline-offset:3px}
-.portfolio-themes [data-portfolio-theme="aurora"]{background:linear-gradient(135deg,#5cf2c8,#8b6cff,#ff6ad5)}
-.portfolio-themes [data-portfolio-theme="sunset"]{background:linear-gradient(135deg,#ffc857,#ff5d73,#a344d6)}
-.portfolio-themes [data-portfolio-theme="ocean"]{background:linear-gradient(135deg,#6ee7ff,#2f7bff,#19d3a2)}
-.portfolio-themes [data-portfolio-theme="light"]{background:linear-gradient(135deg,#fff,#dce2f5)}
 body.light-mode{background:var(--pbg)!important;color:var(--pink)!important}
 body.light-mode::before{opacity:1!important}
 body.light-mode header{background:rgba(243,244,252,.78)!important}
@@ -243,13 +190,6 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
     </details>
   </div>
   <div class="nav-actions">
-    <div class="portfolio-themes" role="group" aria-label="Choose colour theme">
-      <button type="button" data-portfolio-theme="aurora" aria-label="Aurora theme" aria-pressed="true"></button>
-      <button type="button" data-portfolio-theme="sunset" aria-label="Sunset theme" aria-pressed="false"></button>
-      <button type="button" data-portfolio-theme="ocean" aria-label="Ocean theme" aria-pressed="false"></button>
-      <button type="button" data-portfolio-theme="light" aria-label="Light theme" aria-pressed="false"></button>
-    </div>
-    
     <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">☼</button>
     <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteLinks">☰</button>
     <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
@@ -268,6 +208,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
     <div class="actions">
       <a class="btn primary" href="#work">EXPLORE MY WORK ↘</a>
       <a class="btn secondary" href="about.html">MORE ABOUT ME ↗</a>
+      <a class="btn secondary" href="./CV/Subas-Ghimire-CV.pdf" download>DOWNLOAD CV ↓</a>
     </div>
     <div class="meta"><span>BASED IN NEPAL</span><span>NEWS · TALK SHOWS · POST-PRODUCTION</span></div>
   </div>
@@ -288,25 +229,6 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
   </div>
 </div>
 
-
-<section class="block wrap" id="creative-studio">
-  <div class="section-top"><span class="num">04</span><span class="kicker">CREATIVE TOOLS</span><span class="section-note">Focused newsroom tools · responsive and lightweight</span></div>
-  <div class="section-body">
-    <div class="about-grid">
-      <h2>Tools for the <em>newsroom.</em></h2>
-      <div class="about-copy">
-        <p class="large">Four focused tools, without the oversized embedded workspace.</p>
-        <p>Open the exact tool you need for a news photo, voiceover, image cutout or production sound and short stock footage.</p>
-      </div>
-    </div>
-    <div class="work-grid" style="margin-top:24px">
-      <article class="work"><div class="work-art"><b>01</b><span class="work-tag">PHOTO</span></div><div class="work-text"><small>NEWSROOM DESIGN</small><h3>Photo Studio</h3><p>Create news thumbnails and social photo posts with editable headlines and HD export.</p><a class="btn secondary" href="news-thumbnail-maker.html">OPEN PHOTO STUDIO ↗</a></div></article>
-      <article class="work"><div class="work-art"><b>02</b><span class="work-tag">AUDIO</span></div><div class="work-text"><small>VOICE GENERATION</small><h3>AI Voice Studio</h3><p>Generate Nepali, Hindi and English voiceovers, then preview and download audio.</p><a class="btn secondary" href="creator-tools.html#audio-generator">OPEN AI VOICE ↗</a></div></article>
-      <article class="work"><div class="work-art"><b>03</b><span class="work-tag">IMAGE</span></div><div class="work-text"><small>IMAGE PROCESSING</small><h3>Background Remover</h3><p>Remove photo backgrounds and export transparent images.</p><a class="btn secondary" href="background-remover.html">OPEN BACKGROUND REMOVER ↗</a></div></article>
-      <article class="work"><div class="work-art"><b>04</b><span class="work-tag">MEDIA</span></div><div class="work-text"><small>PRODUCTION ASSETS</small><h3>Sound &amp; Stock Library</h3><p>Search, preview and download production sounds and short stock footage.</p><a class="btn secondary" href="media-library.html">OPEN MEDIA LIBRARY ↗</a></div></article>
-    </div>
-  </div>
-</section>
 
 <div class="credits wrap" aria-label="Channels I have worked with">
   <span class="kicker">WORKED WITH</span>
@@ -410,15 +332,21 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
   </div>
 </section>
 
-<section class="block wrap" id="faq">
-  <div class="section-top"><span class="num">06</span><span class="kicker">FAQ</span><span class="section-note">Before you write</span></div>
+<section class="block wrap" id="creative-studio">
+  <div class="section-top"><span class="num">06</span><span class="kicker">CREATIVE TOOLS</span><span class="section-note">Focused newsroom tools · responsive and lightweight</span></div>
   <div class="section-body">
-    <div class="faq">
-      <details><summary>What kind of video work do you take on?</summary><p>Broadcast news and talk-show editing, motion and broadcast graphics in After Effects, colour and audio finishing, and vertical short-form edits for social media.</p></details>
-      <details><summary>Do you work remotely?</summary><p>Yes. I edit in-house at Kantipur Television in Kathmandu and take on remote projects — footage can arrive as a Drive, WeTransfer or FTP link.</p></details>
-      <details><summary>Which software do you use?</summary><p>Adobe Premiere Pro for editing, After Effects for motion graphics and titles, and Photoshop for thumbnails and image work.</p></details>
-      <details><summary>How long does an edit take?</summary><p>News segments can move the same day. Longer pieces depend on footage volume, graphics and revisions — send the deadline with the brief and I will tell you what is realistic.</p></details>
-      <details><summary>How do I start a project?</summary><p>Use the contact form below or email ghimiresubas347@gmail.com with the footage link, target length, deadline and any references.</p></details>
+    <div class="about-grid">
+      <h2>Tools for the <em>newsroom.</em></h2>
+      <div class="about-copy">
+        <p class="large">Four focused tools, without the oversized embedded workspace.</p>
+        <p>Open the exact tool you need for a news photo, voiceover, image cutout or production sound and short stock footage.</p>
+      </div>
+    </div>
+    <div class="work-grid" style="margin-top:24px">
+      <article class="work"><div class="work-art"><b>01</b><span class="work-tag">PHOTO</span></div><div class="work-text"><small>NEWSROOM DESIGN</small><h3>Photo Studio</h3><p>Create news thumbnails and social photo posts with editable headlines and HD export.</p><a class="btn secondary" href="news-thumbnail-maker.html">OPEN PHOTO STUDIO ↗</a></div></article>
+      <article class="work"><div class="work-art"><b>02</b><span class="work-tag">AUDIO</span></div><div class="work-text"><small>VOICE GENERATION</small><h3>AI Voice Studio</h3><p>Generate Nepali, Hindi and English voiceovers, then preview and download audio.</p><a class="btn secondary" href="creator-tools.html#audio-generator">OPEN AI VOICE ↗</a></div></article>
+      <article class="work"><div class="work-art"><b>03</b><span class="work-tag">IMAGE</span></div><div class="work-text"><small>IMAGE PROCESSING</small><h3>Background Remover</h3><p>Remove photo backgrounds and export transparent images.</p><a class="btn secondary" href="background-remover.html">OPEN BACKGROUND REMOVER ↗</a></div></article>
+      <article class="work"><div class="work-art"><b>04</b><span class="work-tag">MEDIA</span></div><div class="work-text"><small>PRODUCTION ASSETS</small><h3>Sound &amp; Stock Library</h3><p>Search, preview and download production sounds and short stock footage.</p><a class="btn secondary" href="media-library.html">OPEN MEDIA LIBRARY ↗</a></div></article>
     </div>
   </div>
 </section>
@@ -505,7 +433,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('op
 
 (function(){
  const root=document.documentElement,buttons=document.querySelectorAll('[data-portfolio-theme]');
- const valid=['aurora','sunset','ocean','light'];
+ const valid=['aurora','light'];
  let current='aurora';try{const saved=localStorage.getItem('portfolio-theme');if(valid.includes(saved))current=saved;}catch(e){}
  function apply(name,save){
   if(!valid.includes(name))name='aurora';
