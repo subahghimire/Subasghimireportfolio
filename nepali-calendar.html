@@ -3,62 +3,85 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b1f">
-<meta name="description" content="नेपाली पात्रो — विक्रम संवत् मिति, नेपाली महिना र दैनिक पात्रो।">
+<meta name="description" content="नेपाली पात्रो — विक्रम संवत् मिति र महिनाभरिका दिनहरू।">
 <title>नेपाली पात्रो | Subas Ghimire</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080b1f;--panel:rgba(19,24,49,.78);--line:rgba(190,205,255,.15);--ink:#f4f5ff;--muted:#aeb8d7;--a:#6ee7d0;--b:#8b79ff}
+:root{color-scheme:dark;--bg:#080b1b;--panel:#111831;--line:#293653;--ink:#f4f6ff;--muted:#9eabc8;--mint:#69e4cb;--violet:#8274ff;--red:#ff858b}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#5b52c933,transparent 40%),radial-gradient(ellipse at 90% 18%,#24c5b322,transparent 36%),linear-gradient(160deg,#080b1f,#080914 72%);color:var(--ink);font-family:'Noto Sans Devanagari','DM Sans',sans-serif}
-.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{height:72px;border-bottom:1px solid var(--line);background:#090d20b8;backdrop-filter:blur(18px);display:flex;align-items:center}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{color:#fff;text-decoration:none;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.12em}.back{color:var(--muted);text-decoration:none;font-size:12px}
-main{padding:48px 0 70px}.intro{text-align:center;margin:0 auto 28px}.eyebrow{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--a)}h1{font-size:clamp(32px,6vw,54px);line-height:1.15;margin:12px 0 8px;letter-spacing:-.04em}.intro p{color:var(--muted);font-size:14px;margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.75fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 24px 80px #0005;backdrop-filter:blur(18px);overflow:hidden}.cal-head{padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.month-title{font-size:clamp(20px,3vw,28px);font-weight:800}.month-sub{font:500 11px 'Space Grotesk',sans-serif;color:var(--muted);margin-top:4px}.nav{display:flex;gap:8px}.nav button{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#ffffff08;color:#fff;font-size:21px;cursor:pointer}.nav button:hover{background:#8b79ff2b;border-color:#8b79ff88}
-.grid{padding:14px 18px 20px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekday{text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:7px 0}.day{min-height:68px;border:1px solid transparent;border-radius:13px;background:#ffffff06;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font:600 17px 'Noto Sans Devanagari',sans-serif}.day small{font:400 9px 'DM Sans',sans-serif;color:#8290b5}.day:hover{border-color:#8b79ff99;background:#8b79ff18}.day.outside{opacity:.24;cursor:default}.day.today{border-color:var(--a);background:#6ee7d018;box-shadow:inset 0 0 0 1px #6ee7d022}.day.selected{background:linear-gradient(135deg,#6c62dc,#278e9b);border-color:#b7fff2;color:white}.day.weekend:not(.selected){color:#ff9d9d}.legend{padding:0 22px 18px;color:var(--muted);font-size:11px;display:flex;gap:16px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--a)}
-.today-panel{padding:24px}.today-label{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.16em;color:var(--a)}.today-date{font-size:36px;font-weight:800;line-height:1.25;margin:12px 0 4px}.today-month{color:var(--muted);font-size:13px}.today-divider{height:1px;background:var(--line);margin:20px 0}.selected-label{font-size:11px;color:var(--muted)}.selected-date{font-size:21px;font-weight:700;margin-top:8px}.gregorian{color:var(--muted);font:500 12px 'DM Sans',sans-serif;margin-top:5px}.note{font-size:11px;color:#8d99ba;line-height:1.7;margin-top:18px}
-@media(max-width:760px){main{padding:32px 0 48px}.layout{grid-template-columns:1fr}.today-panel{order:-1}.today-date{font-size:30px}.cal-head{padding:16px}.grid{padding:10px;gap:5px}.day{min-height:56px;border-radius:10px;font-size:15px}.weekday{font-size:10px}}
-@media(max-width:390px){.day{min-height:48px;font-size:14px}.grid{gap:3px;padding:8px}.weekday{font-size:9px}}
+.wrap{width:min(1120px,calc(100% - 28px));margin:auto}header{height:68px;border-bottom:1px solid #ffffff16;background:#090d20cc;backdrop-filter:blur(18px);display:flex;align-items:center}header .wrap{display:flex;align-items:center;justify-content:space-between}.brand{color:#fff;text-decoration:none;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.12em}.back{color:var(--muted);text-decoration:none;font-size:12px}
+main{padding:36px 0 64px}.intro{margin:0 0 22px}.eyebrow{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:var(--mint)}h1{font-size:clamp(28px,5vw,42px);line-height:1.2;margin:8px 0 5px}.intro p{color:var(--muted);font-size:13px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.72fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#151e3b,#0e152b);box-shadow:0 22px 70px #0005;overflow:hidden}
+.toolbar{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.month-info{min-width:0}.month-title{font-size:clamp(21px,3vw,29px);font-weight:800}.month-sub{font:500 10px 'Space Grotesk',sans-serif;color:var(--muted);margin-top:4px;letter-spacing:.05em}.controls{display:flex;align-items:center;gap:7px}.controls button,.controls select{height:39px;border:1px solid #ffffff22;border-radius:11px;background:#ffffff0b;color:var(--ink);padding:0 11px;font:600 12px 'Noto Sans Devanagari',sans-serif}.controls button{cursor:pointer}.controls button:hover{border-color:var(--mint);background:#69e4cb18}.controls .arrow{width:39px;padding:0;font-size:21px}.controls select{max-width:115px;outline:none}.controls option{background:#111831;color:white}.today-btn{color:var(--mint)!important;border-color:#69e4cb55!important}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:0 15px}.weekdays{padding-top:14px;padding-bottom:7px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:700;padding:7px 0}.weekday.weekend{color:var(--red)}
+.days{padding-bottom:17px}.day{position:relative;min-height:76px;border:1px solid transparent;border-radius:12px;background:#ffffff07;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-family:'Noto Sans Devanagari',sans-serif;transition:background .15s,border-color .15s}.day .bs{font-size:18px;font-weight:700;line-height:1.3}.day .ad{font:500 10px 'DM Sans',sans-serif;color:#8290ad}.day:hover{background:#8274ff20;border-color:#8274ff88}.day.outside{opacity:.22;cursor:default}.day.weekend:not(.outside) .bs{color:var(--red)}.day.today{border-color:var(--mint);background:#69e4cb16}.day.today:after{content:'आज';position:absolute;top:4px;right:5px;font-size:8px;color:var(--mint)}.day.selected{background:linear-gradient(145deg,#655be0,#247f89);border-color:#a9fff0;box-shadow:0 5px 18px #3bd6c422}.day.selected .bs,.day.selected .ad{color:white}
+.legend{padding:0 20px 17px;display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10px}.legend span{display:flex;align-items:center;gap:6px}.key{width:8px;height:8px;border-radius:50%;background:var(--mint)}.key.red{background:var(--red)}
+.details{padding:22px}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.detail-label{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:.15em;color:var(--mint)}.today-chip{font-size:9px;color:var(--mint);border:1px solid #69e4cb55;padding:5px 8px;border-radius:20px}.big-date{font-size:42px;font-weight:800;line-height:1.2;margin:15px 0 2px}.full-date{font-size:15px;font-weight:700}.ad-date{font:500 12px 'DM Sans',sans-serif;color:var(--muted);margin-top:6px}.rule{height:1px;background:var(--line);margin:20px 0}.detail-hint{font-size:11px;line-height:1.8;color:var(--muted)}.today-link{display:inline-flex;margin-top:14px;color:var(--mint);font-size:11px;text-decoration:none}
+.status{display:none;margin:12px 18px 0;padding:10px 12px;border-radius:10px;background:#ff858b16;color:#ffb6ba;font-size:11px}
+@media(max-width:760px){main{padding:27px 0 48px}.layout{grid-template-columns:1fr}.details{order:-1;padding:17px}.big-date{font-size:32px}.toolbar{padding:15px}.weekdays,.days{padding-left:8px;padding-right:8px;gap:4px}.day{min-height:62px;border-radius:9px}.day .bs{font-size:16px}.day .ad{font-size:9px}.weekday{font-size:10px}.legend{padding-left:12px}}
+@media(max-width:390px){.controls{gap:4px}.controls button,.controls select{height:36px;padding:0 8px;font-size:11px}.controls .arrow{width:34px;padding:0}.day{min-height:54px}.day .bs{font-size:14px}.day .ad{font-size:8px}.weekday{font-size:9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">SG · SUBAS GHIMIRE</a><a class="back" href="index.html#creative-studio">← वेबसाइटमा फर्कनुहोस्</a></div></header>
 <main class="wrap">
-<section class="intro"><div class="eyebrow">BIKRAM SAMBAT · NEPAL</div><h1>नेपाली पात्रो</h1><p>आजको मिति र महिनाभरिका दिनहरू — विक्रम संवत् अनुसार</p></section>
+<section class="intro"><div class="eyebrow">BIKRAM SAMBAT · NEPAL</div><h1>नेपाली पात्रो</h1><p>महिना छान्नुहोस् वा अघिल्लो/अर्को महिना हेर्नुहोस्। मिति थिचेर विस्तृत जानकारी हेर्न सक्नुहुन्छ।</p></section>
 <div class="layout">
-<section class="panel" aria-label="नेपाली महिनाको पात्रो">
-<div class="cal-head"><div><div class="month-title" id="monthTitle">पात्रो खुल्दैछ…</div><div class="month-sub" id="monthSub">BIKRAM SAMBAT</div></div><div class="nav"><button id="prev" type="button" aria-label="अघिल्लो महिना">‹</button><button id="next" type="button" aria-label="अर्को महिना">›</button></div></div>
-<div class="grid" id="calendarGrid"></div><div class="legend"><span><i class="dot"></i>आजको मिति</span><span>रातो = शनिबार / आइतबार</span></div>
+<section class="panel" aria-label="नेपाली पात्रो">
+<div class="toolbar"><div class="month-info"><div class="month-title" id="monthTitle">पात्रो खुल्दैछ…</div><div class="month-sub" id="monthSub">BIKRAM SAMBAT</div></div><div class="controls"><button class="arrow" id="prev" type="button" aria-label="अघिल्लो महिना">‹</button><select id="monthSelect" aria-label="महिना छान्नुहोस्"></select><select id="yearSelect" aria-label="वर्ष छान्नुहोस्"></select><button class="arrow" id="next" type="button" aria-label="अर्को महिना">›</button><button class="today-btn" id="todayBtn" type="button">आज</button></div></div>
+<div class="weekdays" id="weekdays"></div><div class="days" id="days"></div>
+<div class="legend"><span><i class="key"></i>आजको मिति</span><span><i class="key red"></i>शनिबार / आइतबार</span><span>माथि ठूलो अंक = विक्रम संवत् · तल सानो = ईस्वी</span></div>
+<div class="status" id="status" role="alert"></div>
 </section>
-<aside class="panel today-panel"><div class="today-label">TODAY IN NEPAL</div><div class="today-date" id="todayDate">—</div><div class="today-month" id="todayMonth">—</div><div class="today-divider"></div><div class="selected-label">छानिएको मिति</div><div class="selected-date" id="selectedDate">—</div><div class="gregorian" id="selectedAd">—</div><p class="note">मिति रूपान्तरण र महिनाको दिन संख्या विक्रम संवत् पात्रोको मिति तालिकाबाट देखाइन्छ। सरकारी बिदा तथा चाडपर्वका सूचना आवश्यकताअनुसार छुट्टै पुष्टि गर्नुहोस्।</p></aside>
+<aside class="panel details"><div class="detail-top"><div class="detail-label">DATE DETAILS</div><div class="today-chip" id="todayChip">आजको मिति</div></div><div class="big-date" id="bigDate">—</div><div class="full-date" id="fullDate">—</div><div class="ad-date" id="adDate">—</div><div class="rule"></div><div class="detail-hint">कुनै पनि मितिमा थिचेर त्यस दिनको विक्रम संवत् र ईस्वी मिति हेर्नुहोस्। आज बटन थिच्दा हालको महिनामा फर्किन्छ।</div><a href="#" class="today-link" id="resetToday">आजको मितिमा फर्कनुहोस् ↗</a></aside>
 </div>
 </main>
 <script type="module">
-import {todayBs, getBsMonthCalendar, getWeekdayLabels, formatBs, toNepaliDigits} from 'https://esm.sh/@inicrea/bikram-sambat-core@1.0.0';
+import {todayBs,getBsMonthCalendar,getWeekdayLabels,formatBs,toNepaliDigits,bsToAdIso} from 'https://esm.sh/@inicrea/bikram-sambat-core@0.1.3';
 const $=id=>document.getElementById(id);
-const today=todayBs();let year=today.year,month=today.month,selected={...today};
+const today=todayBs();let viewYear=today.year,viewMonth=today.month,selected={...today};
+const monthNames=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फागुन','चैत'];
 const fmt=bs=>formatBs(bs,'YYYY MMMM DD, dddd',{locale:'ne'});
+function showError(e){$('status').style.display='block';$('status').textContent='पात्रो लोड हुन सकेन। इन्टरनेट जडान जाँचेर पेज फेरि खोल्नुहोस्।';console.error(e)}
+function fillSelectors(){
+ $('monthSelect').replaceChildren(...monthNames.map((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=n;o.style.background='#111831';return o}));
+ $('yearSelect').replaceChildren(...Array.from({length:31},(_,i)=>{const y=today.year-15+i,o=document.createElement('option');o.value=String(y);o.textContent=toNepaliDigits(y);o.style.background='#111831';return o}));
+}
+function updateDetails(){
+ $('bigDate').textContent=toNepaliDigits(selected.day);
+ $('fullDate').textContent=fmt(selected);
+ $('adDate').textContent='ईस्वी मिति: '+bsToAdIso(selected);
+ $('todayChip').textContent=selected.year===today.year&&selected.month===today.month&&selected.day===today.day?'आजको मिति':'छानिएको मिति';
+}
 function render(){
- const cal=getBsMonthCalendar(year,month,{locale:'ne',weekStartsOn:0,weekend:'nepal'});
- $('monthTitle').textContent=cal.monthName+' '+toNepaliDigits(year);
- $('monthSub').textContent='विक्रम संवत् '+toNepaliDigits(year)+' · '+toNepaliDigits(cal.daysInMonth)+' दिन';
- const grid=$('calendarGrid');grid.replaceChildren();
- getWeekdayLabels('ne').forEach(name=>{const el=document.createElement('div');el.className='weekday';el.textContent=name;grid.append(el)});
- cal.weeks.flat().forEach(d=>{
-  const b=document.createElement('button');b.type='button';b.className='day'+(d.outside?' outside':'')+(d.today?' today':'')+(d.weekend?' weekend':'')+(!d.outside&&d.year===selected.year&&d.month===selected.month&&d.day===selected.day?' selected':'');
-  b.disabled=!!d.outside;b.innerHTML='<span>'+toNepaliDigits(d.day)+'</span><small>'+String(d.ad||'').slice(8,10)+'</small>';
-  b.setAttribute('aria-label',fmt({year:d.year,month:d.month,day:d.day}));
-  if(!d.outside)b.addEventListener('click',()=>{selected={year:d.year,month:d.month,day:d.day};updateSelected();render()});
-  grid.append(b);
- });
+ try{
+  const cal=getBsMonthCalendar(viewYear,viewMonth,{locale:'ne',weekStartsOn:0,weekend:'nepal'});
+  $('monthTitle').textContent=cal.monthName+' '+toNepaliDigits(viewYear);
+  $('monthSub').textContent='विक्रम संवत् '+toNepaliDigits(viewYear)+' · '+toNepaliDigits(cal.daysInMonth)+' दिन';
+  $('monthSelect').value=String(viewMonth);$('yearSelect').value=String(viewYear);
+  const w=$('weekdays');w.replaceChildren();
+  getWeekdayLabels('ne').forEach((name,i)=>{const el=document.createElement('div');el.className='weekday'+(i===0||i===6?' weekend':'');el.textContent=name;w.append(el)});
+  const days=$('days');days.replaceChildren();
+  cal.weeks.flat().forEach(d=>{
+   const b=document.createElement('button');b.type='button';b.className='day'+(d.outside?' outside':'')+(d.today?' today':'')+(d.weekend?' weekend':'')+(!d.outside&&d.year===selected.year&&d.month===selected.month&&d.day===selected.day?' selected':'');
+   b.disabled=!!d.outside;b.setAttribute('aria-label',fmt({year:d.year,month:d.month,day:d.day}));
+   const bs=document.createElement('span');bs.className='bs';bs.textContent=toNepaliDigits(d.day);
+   const ad=document.createElement('small');ad.className='ad';ad.textContent=d.ad?String(Number(d.ad.slice(8,10))):'';
+   b.append(bs,ad);
+   if(!d.outside)b.addEventListener('click',()=>{selected={year:d.year,month:d.month,day:d.day};updateDetails();render()});
+   days.append(b);
+  });
+  $('status').style.display='none';
+ }catch(e){showError(e)}
 }
-function updateSelected(){
- $('selectedDate').textContent=fmt(selected);
- try{$('selectedAd').textContent='ईस्वी: '+new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'Asia/Kathmandu'}).format(new Date(getBsMonthCalendar(selected.year,selected.month).days.find(d=>d.day===selected.day).ad+'T00:00:00+05:45'))}catch(e){$('selectedAd').textContent=''}
-}
-$('todayDate').textContent=toNepaliDigits(today.day);
-$('todayMonth').textContent=fmt(today);
-$('prev').addEventListener('click',()=>{month--;if(month<1){month=12;year--}render()});
-$('next').addEventListener('click',()=>{month++;if(month>12){month=1;year++}render()});
-updateSelected();render();
+function moveMonth(delta){viewMonth+=delta;if(viewMonth<1){viewMonth=12;viewYear--}if(viewMonth>12){viewMonth=1;viewYear++}render()}
+function goToday(){viewYear=today.year;viewMonth=today.month;selected={...today};updateDetails();render()}
+$('prev').addEventListener('click',()=>moveMonth(-1));$('next').addEventListener('click',()=>moveMonth(1));
+$('monthSelect').addEventListener('change',e=>{viewMonth=Number(e.target.value);render()});
+$('yearSelect').addEventListener('change',e=>{viewYear=Number(e.target.value);render()});
+$('todayBtn').addEventListener('click',goToday);$('resetToday').addEventListener('click',e=>{e.preventDefault();goToday()});
+fillSelectors();updateDetails();render();
 </script>
 </body>
 </html>
