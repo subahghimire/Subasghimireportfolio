@@ -1262,9 +1262,9 @@ $('template').addEventListener('change',()=>{document.querySelectorAll('.templat
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
 canvas.addEventListener('click',()=>{
  if(photo||video)return;
+ // Open the upload panel only. Let the user tap its visible native file input;
+ // mobile browsers often block programmatic clicks on dynamically-created file inputs.
  showTool('uploads');
- const picker=document.getElementById('toolMediaFile');
- if(picker)picker.click();
 });
 const activePointers=new Map();let pinchStart=null;
 function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -1407,7 +1407,7 @@ $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headline
 
 $('year').textContent=new Date().getFullYear();
 
-document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');const picker=document.getElementById('toolMediaFile');if(picker){picker.click()}else{document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
 document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
 document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1485,7 +1485,7 @@ function showTool(name){
  if(name==='uploads'){
  on('commonsPhotoSearch',async()=>{const q=val('commonsPhotoQuery').trim(),host=$('commonsPhotoResults');if(!q)return;host.textContent='Searching…';try{const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|thumburl&iiurlwidth=360&format=json&origin=*';const res=await fetch(url);if(!res.ok)throw new Error('Search failed');const data=await res.json();const pages=Object.values(data.query?.pages||{});host.innerHTML=pages.map(p=>{const info=p.imageinfo?.[0];if(!info?.thumburl)return '';return '<button type="button" class="commons-photo-result" data-image="'+info.thumburl+'" title="'+String(p.title||'').replace(/"/g,'&quot;')+'"><img src="'+info.thumburl+'" alt=""><span>'+String(p.title||'').replace(/^File:/,'').slice(0,70)+'</span></button>'}).join('')||'No photos found';host.querySelectorAll('[data-image]').forEach(b=>b.onclick=()=>{fetch(b.dataset.image).then(x=>x.blob()).then(blob=>loadImage(new File([blob],'commons-photo.jpg',{type:blob.type||'image/jpeg'}))).catch(()=>status('यो फोटो लोड भएन। अर्को फोटो छान्नुहोस्।'))})}catch(e){host.textContent='Photo search unavailable. Please try again.'}});
  on('pasteMedia',()=>$('pastePhoto').click());
- on('removePhotoStep',()=>{$('removePhoto').click();if(picker)picker.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
+ on('removePhotoStep',()=>{$('removePhoto').click();const input=$('toolMediaFile');if(input)input.value='';const info=$('toolUploadStatus');if(info)info.textContent='फोटो हटाइयो।'});
 }
  if(name==='background'){on('applyBackground',()=>{backgroundColor=val('backgroundColor');saveHistory();draw()})}
  if(name==='draw'){drawMode=false;bindRange('drawWidth',v=>drawWidth=v);$('drawColor').oninput=()=>drawColor=val('drawColor');on('toggleDraw',()=>{drawMode=!drawMode;$('toggleDraw').textContent=drawMode?'Drawing enabled · tap to stop':'Enable drawing'});on('clearDraw',()=>{studioObjects=studioObjects.filter(o=>o.type!=='draw');selectedObject=-1;saveHistory();draw()})}
