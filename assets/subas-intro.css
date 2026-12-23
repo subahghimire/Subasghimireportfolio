@@ -1,0 +1,55 @@
+/* SUBAS cinematic page entrance — shared across portfolio, newsroom and studio pages. */
+@keyframes sgIntroReveal {
+  0% { opacity:1; visibility:visible; }
+  76% { opacity:1; visibility:visible; }
+  100% { opacity:0; visibility:hidden; }
+}
+@keyframes sgIntroWord {
+  0% { opacity:0; transform:translateY(24px) scale(.94); letter-spacing:.34em; filter:blur(12px); }
+  22% { opacity:1; transform:translateY(0) scale(1); letter-spacing:.18em; filter:blur(0); }
+  72% { opacity:1; transform:translateY(0) scale(1); letter-spacing:.18em; filter:blur(0); }
+  100% { opacity:0; transform:translateY(-10px) scale(1.025); letter-spacing:.24em; filter:blur(7px); }
+}
+@keyframes sgPageArrive {
+  from { opacity:0; transform:translateY(15px); }
+  to { opacity:1; transform:translateY(0); }
+}
+html:before {
+  content:"SUBAS\\A VIDEO EDITOR  /  VISUAL EDITOR";
+  white-space:pre;
+  position:fixed; inset:0; z-index:999999;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px; text-align:center;
+  color:#effaff; font:800 clamp(27px,7vw,66px)/1.55 "Space Grotesk",system-ui,sans-serif;
+  letter-spacing:.18em;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(67,157,255,.22),transparent 38%),
+    radial-gradient(ellipse at 50% 52%,rgba(126,91,255,.16),transparent 58%),
+    #050812;
+  text-shadow:0 0 28px rgba(115,207,255,.45),0 0 72px rgba(126,91,255,.24);
+  pointer-events:none;
+  animation:sgIntroReveal 2.15s ease forwards;
+}
+html:after {
+  content:""; position:fixed; inset:0; z-index:1000000; pointer-events:none;
+  background:linear-gradient(110deg,transparent 35%,rgba(156,226,255,.12) 50%,transparent 65%);
+  transform:translateX(-120%); animation:sgIntroSweep 1.45s .18s ease-out forwards;
+}
+@keyframes sgIntroSweep { to { transform:translateX(120%); opacity:0; } }
+@media (prefers-reduced-motion:reduce) {
+  html:before,html:after { animation:none!important; opacity:0!important; visibility:hidden!important; }
+}
+
+/* Bring the actual page in beneath the opening title. */
+body > header, body > main, body > footer,
+body > .wrap, body > .studio, body > .tool-wrap, body > .page {
+  animation:sgPageArrive .82s cubic-bezier(.2,.72,.2,1) both;
+}
+body > main { animation-delay:.12s; }
+body > footer { animation-delay:.22s; }
+@media(prefers-reduced-motion:reduce) {
+  body > header, body > main, body > footer,
+  body > .wrap, body > .studio, body > .tool-wrap, body > .page {
+    animation:none!important;
+  }
+}
