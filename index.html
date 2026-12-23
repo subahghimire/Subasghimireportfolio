@@ -153,7 +153,54 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/independent-editorial-redesign.css?v=6"></head>
+<link rel="stylesheet" href="assets/independent-editorial-redesign.css?v=6">
+<style id="aurora-portfolio-theme">
+/* Aurora portfolio theme adapted from the supplied portfolio template */
+:root{--pa:#5cf2c8;--pb:#8b6cff;--pc:#ff6ad5;--pbg:#080b1f;--pink:#f1f3ff;--pmuted:#aab2d5;--pline:rgba(255,255,255,.15)}
+:root[data-portfolio-theme="sunset"]{--pa:#ffc857;--pb:#ff5d73;--pc:#a344d6;--pbg:#1d0b1c;--pink:#fff2f4;--pmuted:#d7b8c8;--pline:rgba(255,255,255,.16)}
+:root[data-portfolio-theme="ocean"]{--pa:#6ee7ff;--pb:#2f7bff;--pc:#19d3a2;--pbg:#031824;--pink:#eafaff;--pmuted:#a8c9d8;--pline:rgba(180,230,255,.16)}
+:root[data-portfolio-theme="light"]{--pa:#4b2fe0;--pb:#8b6cff;--pc:#ff6ad5;--pbg:#f3f4fc;--pink:#14162e;--pmuted:#4c5274;--pline:rgba(20,22,46,.14)}
+body{--accent:var(--pa)!important;--accent-soft:var(--pa)!important;--ink:var(--pink)!important;--muted:var(--pmuted)!important;background:var(--pbg)!important;color:var(--pink)!important}
+body::before{background:radial-gradient(ellipse 65% 55% at 5% 0%,color-mix(in srgb,var(--pb) 28%,transparent),transparent 72%),radial-gradient(ellipse 55% 60% at 100% 25%,color-mix(in srgb,var(--pc) 20%,transparent),transparent 70%),radial-gradient(ellipse 65% 55% at 50% 100%,color-mix(in srgb,var(--pa) 16%,transparent),transparent 72%)!important;opacity:1!important}
+header{background:rgba(8,11,31,.62)!important;border-bottom:1px solid var(--pline)!important;backdrop-filter:blur(18px) saturate(1.25)!important;-webkit-backdrop-filter:blur(18px) saturate(1.25)!important}
+.nav{background:rgba(255,255,255,.045);border:1px solid var(--pline);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mark{background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 30%,transparent),color-mix(in srgb,var(--pb) 20%,transparent))!important;box-shadow:0 0 28px color-mix(in srgb,var(--pa) 18%,transparent)!important}
+.nav-cta,.btn.primary{background:linear-gradient(110deg,var(--pa),var(--pb),var(--pc))!important;color:var(--pbg)!important;border:0!important;box-shadow:0 10px 32px color-mix(in srgb,var(--pb) 24%,transparent)!important}
+.hero h1{background:linear-gradient(100deg,var(--pa),var(--pb),var(--pc),var(--pa));background-size:250% 100%;animation:portfolioShine 12s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.hero h1 .h1-intro{display:block;color:var(--pmuted)!important;-webkit-text-fill-color:var(--pmuted)!important}
+.hero h1 em{color:transparent!important;-webkit-text-fill-color:transparent!important}
+@keyframes portfolioShine{to{background-position:250% 0}}
+.hero-status,.meta span,.float-tag,.chip,.nav-more>summary{border-color:var(--pline)!important}
+.work,.process,.contact,.tool,.svc,.job,.faq details{border-color:var(--pline)!important}
+.work{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;backdrop-filter:blur(12px);box-shadow:inset 0 1px rgba(255,255,255,.08)!important}
+.work:hover{border-color:color-mix(in srgb,var(--pa) 55%,transparent)!important;box-shadow:0 20px 55px rgba(0,0,0,.25),0 0 30px color-mix(in srgb,var(--pb) 13%,transparent)!important}
+.work-art{background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--pa) 55%,transparent),transparent 48%),radial-gradient(ellipse at 85% 80%,color-mix(in srgb,var(--pc) 40%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--pb) 34%,var(--pbg)),var(--pbg))!important}
+.work-art:before{border-color:color-mix(in srgb,var(--pa) 22%,transparent)!important}
+.work-tag,.chip{background:rgba(255,255,255,.07)!important}
+.section-top .num{color:color-mix(in srgb,var(--pa) 38%,transparent)!important}
+.section-top .kicker,.eyebrow,.work-text small{color:var(--pa)!important}
+.about-copy strong,.stats strong,.job time,.tool h3{color:var(--pa)!important}
+.process,.contact,.nav-more-menu{background:rgba(255,255,255,.055)!important;backdrop-filter:blur(14px)}
+.marquee{background:linear-gradient(90deg,color-mix(in srgb,var(--pb) 13%,transparent),rgba(255,255,255,.025),color-mix(in srgb,var(--pa) 10%,transparent))!important}
+.scroll-progress{background:linear-gradient(90deg,var(--pa),var(--pb),var(--pc))!important}
+.portfolio-themes{display:flex;align-items:center;gap:7px;margin-right:4px}
+.portfolio-themes button{width:17px;height:17px;min-height:17px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.portfolio-themes button[aria-pressed="true"]{outline:2px solid var(--pa);outline-offset:3px}
+.portfolio-themes [data-portfolio-theme="aurora"]{background:linear-gradient(135deg,#5cf2c8,#8b6cff,#ff6ad5)}
+.portfolio-themes [data-portfolio-theme="sunset"]{background:linear-gradient(135deg,#ffc857,#ff5d73,#a344d6)}
+.portfolio-themes [data-portfolio-theme="ocean"]{background:linear-gradient(135deg,#6ee7ff,#2f7bff,#19d3a2)}
+.portfolio-themes [data-portfolio-theme="light"]{background:linear-gradient(135deg,#fff,#dce2f5)}
+body.light-mode{background:var(--pbg)!important;color:var(--pink)!important}
+body.light-mode::before{opacity:1!important}
+body.light-mode header{background:rgba(243,244,252,.78)!important}
+body.light-mode .nav,body.light-mode .work,body.light-mode .process,body.light-mode .contact,body.light-mode .nav-more-menu{background:rgba(255,255,255,.62)!important}
+body.light-mode .hero h1 .h1-intro{color:var(--pmuted)!important;-webkit-text-fill-color:var(--pmuted)!important}
+body.light-mode .work-text p,body.light-mode .about-copy p,body.light-mode .svc p,body.light-mode .faq p,body.light-mode .contact-lead,body.light-mode .step p{color:var(--pmuted)!important}
+body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255,.72)!important;color:var(--pink)!important}
+@media(max-width:700px){.portfolio-themes{gap:6px;margin-right:0}.portfolio-themes button{width:15px;height:15px;min-height:15px}.nav-actions{gap:7px}.nav{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:none!important}}
+</style>
+</head>
 
 <body>
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||(!t&&matchMedia("(prefers-color-scheme: light)").matches)){document.body.classList.add("light-mode")}}catch(e){}</script>
@@ -195,6 +242,13 @@
     </details>
   </div>
   <div class="nav-actions">
+    <div class="portfolio-themes" role="group" aria-label="Choose colour theme">
+      <button type="button" data-portfolio-theme="aurora" aria-label="Aurora theme" aria-pressed="true"></button>
+      <button type="button" data-portfolio-theme="sunset" aria-label="Sunset theme" aria-pressed="false"></button>
+      <button type="button" data-portfolio-theme="ocean" aria-label="Ocean theme" aria-pressed="false"></button>
+      <button type="button" data-portfolio-theme="light" aria-label="Light theme" aria-pressed="false"></button>
+    </div>
+    
     <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Switch to light theme" aria-pressed="false">☼</button>
     <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteLinks">☰</button>
     <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
@@ -448,10 +502,28 @@ const closeMenu=()=>{links.classList.remove('open');menu.setAttribute('aria-expa
 document.addEventListener('click',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!menu.contains(e.target))closeMenu();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();menu.focus();}});
 
+<script>
+(function(){
+ const root=document.documentElement,buttons=document.querySelectorAll('[data-portfolio-theme]');
+ const valid=['aurora','sunset','ocean','light'];
+ let current='aurora';try{const saved=localStorage.getItem('portfolio-theme');if(valid.includes(saved))current=saved;}catch(e){}
+ function apply(name,save){
+  if(!valid.includes(name))name='aurora';
+  root.dataset.portfolioTheme=name;
+  document.body.classList.toggle('light-mode',name==='light');
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.portfolioTheme===name)));
+  if(save){try{localStorage.setItem('portfolio-theme',name);}catch(e){}}
+ }
+ apply(current,false);
+ buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.portfolioTheme,true)));
+ window.__setPortfolioTheme=apply;
+})();
+</script>
+
 const themeBtn=document.getElementById('themeToggle'),themeMeta=document.querySelector('meta[name="theme-color"]');
 const syncTheme=persist=>{const light=document.body.classList.contains('light-mode');themeBtn.textContent=light?'☾':'☼';themeBtn.setAttribute('aria-pressed',String(light));themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');if(themeMeta)themeMeta.setAttribute('content',light?'#f7f3fc':'#08060f');if(persist){try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}}};
 syncTheme(false);
-themeBtn.addEventListener('click',()=>{document.body.classList.toggle('light-mode');syncTheme(true);});
+themeBtn.addEventListener('click',()=>{const light=!document.body.classList.contains('light-mode');if(window.__setPortfolioTheme)window.__setPortfolioTheme(light?'light':'aurora',true);else document.body.classList.toggle('light-mode',light);syncTheme(true);});
 
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.1});
 document.querySelectorAll('section.block,.work,.svc,.step,.tool,.job,.stats,.contact,.credits').forEach((el,i)=>{el.classList.add('reveal');if(el.matches('.work,.svc,.step,.tool,.job'))el.style.setProperty('--d',(i%4)*60+'ms');revealObserver.observe(el);});
