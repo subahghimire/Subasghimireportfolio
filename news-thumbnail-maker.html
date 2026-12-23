@@ -1331,42 +1331,38 @@ canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel',e=>{if(!photo&&!video)return;e.preventDefault();$('zoom').value=Math.max(50,Math.min(300,Number($('zoom').value)+(e.deltaY<0?5:-5)));draw()},{passive:false});
 function downloadDesign(){
  if(video){exportVideo();return}
- if(!photo){status('पहिले Gallery बाट फोटो छान्नुहोस्।');return}
  const buttons=[$('download'),$('downloadPreview')];
  try{
   draw();
   buttons.forEach(b=>b.disabled=true);
-  status('HD PNG तयार हुँदैछ…');
+  status('PNG तयार हुँदैछ…');
   const filename='24-hour-photo-design-'+dims().join('x')+'.png';
-  const showDownloadLink=(href)=>{
-   let link=$('downloadFallbackLink');
-   if(!link){
-    link=document.createElement('a');link.id='downloadFallbackLink';link.className='mobile-download-fallback';
-    link.textContent='फोटो डाउनलोड गर्न यहाँ थिच्नुहोस् ↓';
-    const host=document.querySelector('.preview-download');
-    (host||$('download').parentElement).appendChild(link);
-   }
-   link.href=href;link.download=filename;link.hidden=false;
-   link.setAttribute('aria-label','PNG फोटो डाउनलोड गर्नुहोस्');
-   link.style.cssText='display:block;margin:12px auto 4px;padding:14px 16px;max-width:100%;text-align:center;border-radius:10px;background:#cbd5e1;color:#fff;font-weight:800;text-decoration:none;touch-action:manipulation';
-   return link;
-  };
-  const saveFallback=()=>{
-   try{const data=canvas.toDataURL('image/png');const link=showDownloadLink(data);link.click();status('PNG तयार भयो। डाउनलोड नभए रातो “फोटो डाउनलोड गर्न यहाँ थिच्नुहोस्” लिंक थिच्नुहोस्।')}
-   catch(err){status('PNG बनाउन सकिएन: '+(err&&err.message?err.message:'Canvas error'))}
-   finally{buttons.forEach(b=>b.disabled=!photo&&!video)}
-  };
-  if(typeof canvas.toBlob!=='function'){saveFallback();return}
-  canvas.toBlob(blob=>{
-   if(!blob||!blob.size){saveFallback();return}
-   if(exportUrl)URL.revokeObjectURL(exportUrl);
-   exportUrl=URL.createObjectURL(blob);
-   const link=showDownloadLink(exportUrl);
-   try{link.click()}catch(err){}
-   buttons.forEach(b=>b.disabled=!photo&&!video);
-   status('HD PNG तयार भयो · '+dims().join(' × ')+' px। डाउनलोड नभए तल देखिएको रातो लिंक थिच्नुहोस्।');
-  },'image/png');
- }catch(e){buttons.forEach(b=>b.disabled=!photo&&!video);status('Download error: '+(e&&e.message?e.message:'अज्ञात त्रुटि'))}
+  // Create the PNG synchronously inside the user's tap. Android browsers can
+  // block a delayed download started from the asynchronous toBlob callback.
+  const dataUrl=canvas.toDataURL('image/png');
+  if(!dataUrl||dataUrl==='data:,')throw new Error('Canvas खाली छ।');
+  let link=$('downloadFallbackLink');
+  if(!link){
+   link=document.createElement('a');
+   link.id='downloadFallbackLink';
+   link.className='mobile-download-fallback';
+   link.textContent='फोटो डाउनलोड गर्न यहाँ थिच्नुहोस् ↓';
+   (document.querySelector('.preview-download')||$('download').parentElement).appendChild(link);
+  }
+  link.href=dataUrl;
+  link.download=filename;
+  link.hidden=false;
+  link.setAttribute('aria-label','PNG फोटो डाउनलोड गर्नुहोस्');
+  link.style.cssText='display:block!important;visibility:visible!important;position:relative!important;margin:12px auto 4px;padding:14px 16px;max-width:100%;text-align:center;border-radius:10px;background:#245fb5;color:#fff;font-weight:800;text-decoration:none;touch-action:manipulation;z-index:20';
+  // First attempt starts immediately; the visible link remains for browsers
+  // that require a second, explicit tap (common on mobile).
+  link.click();
+  status('PNG तयार भयो · '+dims().join(' × ')+' px। डाउनलोड नभए तलको निलो “फोटो डाउनलोड” लिंक फेरि थिच्नुहोस्।');
+ }catch(e){
+  status('डाउनलोड हुन सकेन: '+(e&&e.message?e.message:'अज्ञात त्रुटि'));
+ }finally{
+  buttons.forEach(b=>b.disabled=false);
+ }
 }
 async function ensureWebmDurationFix(){
  if(window.ysFixWebmDuration)return;
