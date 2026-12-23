@@ -81,10 +81,7 @@ function render(){
 }
 function moveMonth(delta){viewMonth+=delta;if(viewMonth<1){viewMonth=12;viewYear--}if(viewMonth>12){viewMonth=1;viewYear++}render()}
 function goToday(){viewYear=today.year;viewMonth=today.month;selected={...today};updateDetails();render()}
-$('prev').addEventListener('click',()=>moveMonth(-1));$('next').addEventListener('click',()=>moveMonth(1));
-$('monthSelect').addEventListener('change',e=>{viewMonth=Number(e.target.value);render()});
-$('yearSelect').addEventListener('change',e=>{viewYear=Number(e.target.value);render()});
-$('todayBtn').addEventListener('click',goToday);$('resetToday').addEventListener('click',e=>{e.preventDefault();goToday()});
+$('todayBtn').addEventListener('click',()=>{goToday();loadMonth().then(()=>{updateDetails();render()})});$('resetToday').addEventListener('click',e=>{e.preventDefault();goToday();loadMonth().then(()=>{updateDetails();render()})});
 async function loadData(){try{const todayRes=await fetch('https://trisambat.com/api/v1/today.json',{cache:'no-store'});if(todayRes.ok){const td=await todayRes.json();if(td.bs){today={year:td.bs.year,month:td.bs.month,day:td.bs.day};viewYear=today.year;viewMonth=today.month;selected={...today}}}await loadMonth();}catch(e){console.warn('Calendar data API unavailable',e)}updateDetails();render()}
 async function loadMonth(){try{const url=`https://trisambat.com/api/v1/bs/${viewYear}/${String(viewMonth).padStart(2,'0')}.json`;const r=await fetch(url);if(!r.ok)throw new Error('Calendar API '+r.status);const data=await r.json();monthData=Array.isArray(data.days)?data.days:Object.values(data.days||{});}catch(e){monthData=[];console.warn(e)}}
 function changeMonth(delta){moveMonth(delta);loadMonth().then(()=>{updateDetails();render()})}
