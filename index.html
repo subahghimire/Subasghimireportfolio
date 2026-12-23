@@ -502,7 +502,6 @@ const closeMenu=()=>{links.classList.remove('open');menu.setAttribute('aria-expa
 document.addEventListener('click',e=>{if(links.classList.contains('open')&&!links.contains(e.target)&&!menu.contains(e.target))closeMenu();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){closeMenu();menu.focus();}});
 
-<script>
 (function(){
  const root=document.documentElement,buttons=document.querySelectorAll('[data-portfolio-theme]');
  const valid=['aurora','sunset','ocean','light'];
@@ -518,7 +517,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('op
  buttons.forEach(b=>b.addEventListener('click',()=>apply(b.dataset.portfolioTheme,true)));
  window.__setPortfolioTheme=apply;
 })();
-</script>
 
 const themeBtn=document.getElementById('themeToggle'),themeMeta=document.querySelector('meta[name="theme-color"]');
 const syncTheme=persist=>{const light=document.body.classList.contains('light-mode');themeBtn.textContent=light?'☾':'☼';themeBtn.setAttribute('aria-pressed',String(light));themeBtn.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');if(themeMeta)themeMeta.setAttribute('content',light?'#f7f3fc':'#08060f');if(persist){try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}}};
