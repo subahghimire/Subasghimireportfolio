@@ -1294,11 +1294,20 @@ function loadImage(file){
  };
  img.src=url;
 }
+// A single delegated handler survives tool-panel re-renders and supports both upload controls.
+document.addEventListener('change',e=>{
+ const input=e.target;
+ if(!input||!['mediaFile','toolMediaFile'].includes(input.id))return;
+ const file=input.files&&input.files[0];
+ if(!file)return;
+ loadImage(file);
+ input.value='';
+},true);
 let previewFrameAt=0,exportingVideo=false;
 function renderVideoFrame(now=0){if(!video||video.paused||video.ended)return;if(exportingVideo||now-previewFrameAt>=1000/15){draw();previewFrameAt=now}requestAnimationFrame(renderVideoFrame)}
 function loadVideo(file){if(!file||!file.type.startsWith('video/')){status('Video file छान्नुहोस्।');return}if(file.size>200*1024*1024){status('२०० MB भन्दा सानो भिडियो छान्नुहोस्।');return}clearMedia();const url=URL.createObjectURL(file),v=document.createElement('video');v.playsInline=true;v.preload='auto';v.muted=false;v.src=url;v.addEventListener('loadedmetadata',()=>{videoUrl=url;video=v;$('zoom').value=100;draw();status('भिडियो Template मा राखियो। Preview कम frame-rate मा चल्छ ताकि मोबाइलमा lag कम होस्।');v.play().then(()=>requestAnimationFrame(renderVideoFrame)).catch(()=>status('Preview चलाउन Play थिच्नुहोस्; download का लागि फेरि प्रयास गर्नुहोस्।'))},{once:true});v.addEventListener('timeupdate',draw);v.addEventListener('seeked',draw);v.addEventListener('ended',draw);v.addEventListener('error',()=>{URL.revokeObjectURL(url);status('भिडियो खुल्न सकेन। MP4 वा WebM प्रयास गर्नुहोस्।')},{once:true})}
 // Keep the native file input visible and inside its upload panel. Mobile browsers can reject picker activation from hidden or off-screen inputs.
- $('mediaFile').addEventListener('change',e=>{const input=e.currentTarget,f=input.files&&input.files[0];if(!f)return;loadImage(f);input.value=''});
+
 $('pastePhoto').addEventListener('click',async()=>{try{if(!navigator.clipboard||!navigator.clipboard.read)throw new Error('यो browser मा clipboard image read उपलब्ध छैन। Photo copy गरेर Ctrl+V पनि प्रयास गर्नुहोस्।');const items=await navigator.clipboard.read();for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){loadImage(await item.getType(type));return}}throw new Error('Clipboard मा image भेटिएन।') }catch(e){status(e.message)}});
 window.addEventListener('paste',e=>{const item=Array.from(e.clipboardData?.items||[]).find(i=>i.type.startsWith('image/'));if(item){e.preventDefault();loadImage(item.getAsFile())}});
 $('removePhoto').addEventListener('click',()=>{clearMedia();$('mediaFile').value='';draw();status('Media हटाइयो।')});
@@ -1450,7 +1459,15 @@ $('reset').addEventListener('click',()=>{clearMedia();offsetX=offsetY=0;headline
 
 $('year').textContent=new Date().getFullYear();
 
-document.getElementById('topUpload')?.addEventListener('click',()=>{showTool('uploads');const picker=document.getElementById('toolMediaFile');if(picker)picker.click();else document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.getElementById('topUpload')?.addEventListener('click',()=>{
+ showTool('uploads');
+ const picker=document.getElementById('toolMediaFile');
+ if(!picker){document.getElementById('toolPanelContent')?.scrollIntoView({behavior:'smooth',block:'nearest'});status('PHOTO panel खोलियो। त्यहाँ Choose Photo बाट फाइल छान्नुहोस्।');return;}
+ try{
+  if(typeof picker.showPicker==='function')picker.showPicker();
+  else picker.click();
+ }catch(error){picker.focus();picker.click();}
+});
 document.getElementById('topReset')?.addEventListener('click',()=>document.getElementById('reset')?.click());
 document.getElementById('topDownload')?.addEventListener('click',()=>document.getElementById('download')?.click());
 document.querySelectorAll('.canva-toolrail [data-jump]').forEach(btn=>btn.addEventListener('click',()=>{
@@ -1497,12 +1514,7 @@ function showTool(name){
  // so this listener must be attached after each render rather than relying on a stale input.
  if(name==='uploads'){
   const picker=$('toolMediaFile');
-  if(picker) picker.addEventListener('change',e=>{
-   const chosen=e.currentTarget.files&&e.currentTarget.files[0];
-   if(!chosen)return;
-   loadImage(chosen);
-   e.currentTarget.value='';
-  });
+  // File selection is handled by one document-level listener below.
  }
  const on=(id,fn)=>$(id)?.addEventListener('click',fn);
  const val=id=>$(id)?.value;
