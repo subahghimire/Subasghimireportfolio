@@ -46,7 +46,7 @@ const fmt=bs=>formatBs(bs,'YYYY MMMM DD, dddd',{locale:'ne'});
 function showError(e){$('status').style.display='block';$('status').textContent='पात्रो लोड हुन सकेन। इन्टरनेट जडान जाँचेर पेज फेरि खोल्नुहोस्।';console.error(e)}
 function fillSelectors(){
  $('monthSelect').replaceChildren(...monthNames.map((n,i)=>{const o=document.createElement('option');o.value=String(i+1);o.textContent=n;o.style.background='#111831';return o}));
- $('yearSelect').replaceChildren(...Array.from({length:31},(_,i)=>{const y=today.year-15+i,o=document.createElement('option');o.value=String(y);o.textContent=toNepaliDigits(y);o.style.background='#111831';return o}));
+ $('yearSelect').replaceChildren(...Array.from({length:126},(_,i)=>{const y=1975+i,o=document.createElement('option');o.value=String(y);o.textContent=toNepaliDigits(y);o.style.background='#111831';return o}));
 }
 function updateDetails(){
  $('bigDate').textContent=toNepaliDigits(selected.day);
