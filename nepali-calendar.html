@@ -38,9 +38,15 @@ main{padding:36px 0 64px}.intro{margin:0 0 22px}.eyebrow{font:700 10px 'Space Gr
 </div>
 </main>
 <script type="module">
-import {todayBs,getBsMonthCalendar,getWeekdayLabels,formatBs,toNepaliDigits,bsToAdIso} from 'https://esm.sh/@inicrea/bikram-sambat-core@0.1.3';
+import {adToBs,getBsMonthCalendar,getWeekdayLabels,formatBs,toNepaliDigits,bsToAdIso,isValidBsDate} from 'https://esm.sh/@inicrea/bikram-sambat-core@0.1.3';
 const $=id=>document.getElementById(id);
-let today=todayBs();let viewYear=today.year,viewMonth=today.month,selected={...today};let monthData=[];
+function nepalIsoToday(){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kathmandu',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));
+ return p.year+'-'+p.month+'-'+p.day;
+}
+function getNepalToday(){return adToBs(nepalIsoToday())}
+let today=getNepalToday();let viewYear=today.year,viewMonth=today.month,selected={...today};let monthData=[];
 const monthNames=['बैशाख','जेठ','असार','साउन','भदौ','असोज','कार्तिक','मंसिर','पुष','माघ','फागुन','चैत'];
 const fmt=bs=>formatBs(bs,'YYYY MMMM DD, dddd',{locale:'ne'});
 function showError(e){$('status').style.display='block';$('status').textContent='पात्रो लोड हुन सकेन। इन्टरनेट जडान जाँचेर पेज फेरि खोल्नुहोस्।';console.error(e)}
@@ -87,18 +93,13 @@ let lastForegroundRefresh=0;
 async function refreshToday(force=false){
  const now=Date.now();if(!force&&now-lastForegroundRefresh<30000)return;lastForegroundRefresh=now;
  try{
-  const todayRes=await fetch('https://trisambat.com/api/v1/today.json',{cache:'no-store'});
-  if(todayRes.ok){
-   const td=await todayRes.json();
-   if(td.bs&&Number(td.bs.year)&&Number(td.bs.month)&&Number(td.bs.day)){
-    const next={year:Number(td.bs.year),month:Number(td.bs.month),day:Number(td.bs.day)};
-    const wasShowingToday=selected.year===today.year&&selected.month===today.month&&selected.day===today.day;
-    today=next;
-    if(wasShowingToday||force){viewYear=today.year;viewMonth=today.month;selected={...today}}
-   }
-  }
+  const next=getNepalToday();
+  if(!isValidBsDate(next))throw new Error('Invalid Nepal calendar date');
+  const wasShowingToday=selected.year===today.year&&selected.month===today.month&&selected.day===today.day;
+  today=next;
+  if(wasShowingToday||force){viewYear=today.year;viewMonth=today.month;selected={...today}}
   await loadMonth();
- }catch(e){console.warn('Calendar data API unavailable',e)}
+ }catch(e){console.error('Nepal date conversion failed',e);showError(e)}
  updateDetails();render();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshToday()});
