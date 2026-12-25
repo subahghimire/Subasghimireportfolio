@@ -75,8 +75,14 @@ export default async function handler(req, res) {
       calm: "calm and soothing",
       serious: "serious and authoritative"
     };
-    const voiceCharacter = "Use the exact selected Gemini prebuilt voice. Do not imitate or substitute another voice. Use clear pronunciation";
-    const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryByStyle[style] || "natural conversational"} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
+    const referenceFlash = body?.voiceProfile === "reference-flash";
+    const voiceCharacter = referenceFlash
+      ? "Use the exact selected Gemini prebuilt voice as an original voice identity. Create a fresh performance in a high-energy television breaking-news presentation style; do not imitate, clone, or reproduce any real presenter's identity or distinctive voice."
+      : "Use the exact selected Gemini prebuilt voice. Do not imitate or substitute another voice. Use clear pronunciation";
+    const deliveryInstruction = referenceFlash
+      ? "fast, high-impact TV breaking-news anchor delivery: brisk but intelligible pacing, crisp consonants, firm forward projection, energetic pitch movement, punchy emphasis on names, numbers and key facts, short purposeful pauses between clauses, and a confident newsroom finish; never shout, rush words into unintelligibility, or sound robotic"
+      : (deliveryByStyle[style] || "natural conversational");
+    const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryInstruction} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
     // Gemini is the only TTS engine. Fail clearly when no Gemini key is configured.
     if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
