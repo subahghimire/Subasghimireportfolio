@@ -152,6 +152,72 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 @media(prefers-reduced-motion:reduce){.hero h1{animation:none!important}}
 </style>
 <link rel="stylesheet" href="/assets/subas-intro.css?v=2">
+<style id="supplied-cinematic-design"> 
+/* Supplied cinematic editor template — adapted to the existing Subas Ghimire site */
+:root{--cine-orange:#ff5e3a;--cine-amber:#ff8a4c;--cine-cyan:#00e5ff;--cine-bg:#070709;--cine-panel:rgba(15,16,23,.84)}
+body.home-page{background:#070709!important;color:#f5f7fb!important;font-family:Inter,"DM Sans",system-ui,sans-serif}
+body.home-page::before{background:radial-gradient(ellipse 65% 55% at 5% 0%,rgba(255,94,58,.15),transparent 72%),radial-gradient(ellipse 55% 60% at 100% 25%,rgba(0,229,255,.12),transparent 70%),linear-gradient(145deg,#070709,#0b0d15 58%,#070709)!important}
+body.home-page::after{opacity:.035!important}
+body.home-page header{background:rgba(9,10,15,.78)!important;border-bottom:1px solid rgba(255,255,255,.10)!important;backdrop-filter:blur(18px) saturate(1.25)!important}
+body.home-page .nav{height:78px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:0 18px;backdrop-filter:blur(16px)}
+body.home-page .mark{background:linear-gradient(135deg,var(--cine-orange),var(--cine-cyan))!important;color:#08090d!important;border:0!important;box-shadow:0 0 26px rgba(255,94,58,.2)}
+body.home-page .brand-text{color:#f7f8fb!important;letter-spacing:.13em}
+body.home-page .brand-text small{color:#9ca7b7!important}
+body.home-page .links{color:#c0c8d4!important}
+body.home-page .links a:hover,body.home-page .links a[aria-current=true]{color:var(--cine-cyan)!important}
+body.home-page .nav-cta,body.home-page .btn.primary{background:linear-gradient(105deg,var(--cine-orange),var(--cine-amber))!important;color:white!important;border:0!important;box-shadow:0 12px 32px rgba(255,94,58,.2)!important}
+body.home-page .btn.secondary,body.home-page .icon-btn{border-color:rgba(255,255,255,.16)!important;background:rgba(255,255,255,.045)!important;color:#eaf0f7!important}
+body.home-page .hero{min-height:690px}
+body.home-page .hero h1{font-size:clamp(66px,9vw,124px)!important;letter-spacing:-.075em!important;color:#f6f7fa!important;-webkit-text-fill-color:#f6f7fa!important;text-shadow:0 12px 48px rgba(0,0,0,.35)!important}
+body.home-page .hero h1 em{color:var(--cine-cyan)!important;-webkit-text-fill-color:var(--cine-cyan)!important}
+body.home-page .hero h1 .h1-intro{color:#9ba7b7!important;-webkit-text-fill-color:#9ba7b7!important}
+body.home-page .hero-status,.home-page .meta span{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.13)!important}
+body.home-page .eyebrow,body.home-page .kicker,body.home-page .section-top .kicker{color:var(--cine-cyan)!important}
+body.home-page .dot{background:var(--cine-orange)!important;box-shadow:0 0 12px rgba(255,94,58,.8)!important}
+body.home-page .photo{border:1px solid rgba(0,229,255,.32)!important;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 8px rgba(0,229,255,.035)!important}
+body.home-page .orbit,body.home-page .orbit::before,body.home-page .orbit::after{border-color:rgba(0,229,255,.18)!important}
+body.home-page .orbit i{background:var(--cine-cyan)!important;box-shadow:0 0 16px var(--cine-cyan)!important}
+body.home-page .credits,body.home-page .block{border-color:rgba(255,255,255,.10)!important}
+body.home-page .work,body.home-page .tool,body.home-page .svc,body.home-page .job,body.home-page .process,body.home-page .contact{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.022))!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:inset 0 1px rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.16)!important;backdrop-filter:blur(12px)}
+body.home-page .work:hover,body.home-page .tool:hover{border-color:rgba(0,229,255,.42)!important;box-shadow:0 22px 60px rgba(0,0,0,.28),0 0 28px rgba(0,229,255,.08)!important}
+body.home-page .work-art{background:radial-gradient(ellipse at 18% 18%,rgba(255,94,58,.35),transparent 48%),radial-gradient(ellipse at 85% 80%,rgba(0,229,255,.22),transparent 55%),linear-gradient(135deg,#171b27,#080a10)!important}
+body.home-page .work-tag,body.home-page .chip{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.13)!important}
+body.home-page .about-copy strong,body.home-page .stats strong,body.home-page .job time,body.home-page .tool h3{color:var(--cine-cyan)!important}
+body.home-page .scroll-progress{height:4px!important;background:linear-gradient(90deg,var(--cine-orange),var(--cine-amber),var(--cine-cyan))!important;box-shadow:0 0 14px rgba(0,229,255,.25)!important}
+body.home-page .cinema-feature{padding:72px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+.cinema-feature-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;font:700 10px ui-monospace,monospace;letter-spacing:.15em}
+.cinema-timecode{display:inline-flex;align-items:center;gap:9px;color:#8d9aaa;font-size:9px}
+.cinema-timecode i{width:7px;height:7px;border-radius:50%;background:var(--cine-orange);box-shadow:0 0 10px var(--cine-orange);animation:cinePulse 1.8s infinite}
+@keyframes cinePulse{50%{opacity:.35;transform:scale(.8)}}
+.cinema-showcase,.grading-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(22px,5vw,70px);align-items:center;padding:clamp(22px,4vw,48px);border:1px solid rgba(255,255,255,.11);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));box-shadow:0 26px 80px rgba(0,0,0,.25)}
+.showcase-copy h2,.grading-copy h2{font:800 clamp(34px,5vw,60px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:14px 0}
+.showcase-copy h2 em,.grading-copy h2 em{color:var(--cine-cyan)!important}
+.showcase-copy>p:not(.kicker),.grading-copy>p:not(.kicker){max-width:42ch;color:#aab5c3;font-size:14px;line-height:1.8;margin:0 0 24px}
+.showcase-screen{overflow:hidden;border:1px solid rgba(0,229,255,.22);border-radius:16px;background:#080a10;box-shadow:0 18px 50px #0008}
+.screen-top,.screen-bottom{display:flex;justify-content:space-between;gap:10px;padding:12px 15px;color:#8996a7;font:700 8px ui-monospace,monospace;letter-spacing:.1em}
+.screen-visual{height:clamp(210px,30vw,330px);position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(0,229,255,.17),transparent 35%),radial-gradient(ellipse at 20% 85%,rgba(255,94,58,.2),transparent 42%),linear-gradient(135deg,#101522,#05070c)}
+.screen-visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(transparent,#000)}
+.screen-orbit{position:absolute;border:1px solid rgba(0,229,255,.25);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+.orbit-one{width:65%;height:75%;animation:orbitSpin 26s linear infinite}.orbit-two{width:85%;height:44%;border-color:rgba(255,94,58,.25);animation:orbitSpin 34s linear infinite reverse}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(335deg)}}
+.screen-crosshair{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:900 clamp(42px,8vw,76px) "Space Grotesk";letter-spacing:-.1em;color:rgba(230,249,255,.85);text-shadow:0 0 28px rgba(0,229,255,.55)}
+.screen-caption{position:absolute;left:7%;bottom:9%;display:grid;gap:7px}.screen-caption small{color:var(--cine-cyan);font:700 8px ui-monospace,monospace;letter-spacing:.2em}.screen-caption strong{font:900 clamp(22px,3vw,34px)/.98 "Space Grotesk";letter-spacing:-.04em}
+.screen-bars{display:flex;gap:3px;align-items:end;height:14px}.screen-bars i{width:3px;background:linear-gradient(var(--cine-cyan),var(--cine-orange));border-radius:3px;animation:audioBars .8s ease-in-out infinite alternate}.screen-bars i:nth-child(2n){animation-delay:.2s}.screen-bars i:nth-child(3n){animation-delay:.4s}@keyframes audioBars{to{height:4px}}
+.grading-panel{grid-template-columns:.7fr 1.3fr}
+.grading-labels{display:flex;justify-content:space-between;color:#8f9cac;font:700 8px ui-monospace,monospace;letter-spacing:.12em;margin:18px 0 9px}
+#grading-range{width:100%;accent-color:var(--cine-cyan)}
+.grading-compare{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:#080a10;isolation:isolate}
+.grading-compare>img,.grading-after img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.grading-compare>img{position:absolute;inset:0;filter:saturate(.35) contrast(.78) brightness(1.05)}
+.grading-after{position:absolute;inset:0 auto 0 0;width:50%;overflow:hidden;border-right:2px solid white;filter:saturate(1.28) contrast(1.15) brightness(.92)}
+.grading-after img{width:calc(100% / .5);max-width:none}
+.grading-divider{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#f7fbff;color:#080a10;font-size:20px;box-shadow:0 0 22px #0009;pointer-events:none}
+.grading-tag{position:absolute;bottom:12px;padding:6px 9px;border-radius:5px;background:rgba(0,0,0,.65);font:700 8px ui-monospace,monospace;letter-spacing:.12em}.raw-tag{left:12px}.final-tag{right:12px}
+body.light-mode .cinema-showcase,body.light-mode .grading-panel{background:rgba(255,255,255,.75)!important;border-color:rgba(20,22,46,.14)!important}
+body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:not(.kicker){color:#4c5274}
+@media(max-width:760px){body.home-page .nav{height:auto;min-height:68px;padding:10px 12px}.cinema-showcase,.grading-panel{grid-template-columns:1fr;padding:20px}.cinema-feature{padding:48px 0!important}.cinema-feature-head{align-items:flex-start;flex-direction:column}.showcase-screen{order:-1}.screen-visual{height:230px}}
+@media(prefers-reduced-motion:reduce){.screen-orbit,.screen-bars i,.cinema-timecode i{animation:none!important}}
+</style>
 </head>
 
 <body class="home-page">
@@ -163,7 +229,10 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
   <a class="brand" href="#home"><span class="mark">SG</span><span class="brand-text">SUBAS GHIMIRE<small>VIDEO EDITOR / VISUAL EDITOR</small></span></a>
   <div class="links" id="siteLinks">
     <a href="#home" aria-current="page">Home</a>
-    <a href="#work">Work</a>
+    <a href="#showreel">Showreel</a>
+    <a href="#grading">Color Lab</a>
+    <a href="#work">Edits</a>
+    <a href="#tools">Arsenal</a>
     <a href="about.html">About</a>
     <a href="#creative-studio">Newsroom Tools</a>
     <a href="#contact">Contact</a>
@@ -195,6 +264,52 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
     <div class="photo">
       <picture><source type="image/webp" srcset="IMG-20260718-WA0001.webp"><img src="IMG-20260718-WA0001.jpg" alt="Subas Ghimire, video editor at Kantipur Television, Nepal" width="1400" height="933" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='SUBASH_GHIMIRE_13407010099907_profile_pic.jpg'"></picture>
       <div class="photo-label"><small>VISUAL EDITOR</small><strong>SUBAS GHIMIRE</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="cinema-feature wrap" id="showreel" aria-labelledby="showreel-title">
+  <div class="cinema-feature-head">
+    <span class="kicker">01 // DIRECTOR'S REEL</span>
+    <span class="cinema-timecode"><i></i> REC · KATHMANDU, NEPAL</span>
+  </div>
+  <div class="cinema-showcase">
+    <div class="showcase-copy">
+      <p class="kicker">SELECTED BROADCAST WORK</p>
+      <h2 id="showreel-title">Stories shaped<br><em>frame by frame.</em></h2>
+      <p>News packages, talk-show edits and broadcast graphics — built around clarity, pace and the story that matters.</p>
+      <a class="btn primary" href="work.html">EXPLORE SELECTED EDITS ↗</a>
+    </div>
+    <div class="showcase-screen" aria-label="Selected editing disciplines">
+      <div class="screen-top"><span>SUBAS GHIMIRE / EDIT SUITE</span><span>4K · 25 FPS</span></div>
+      <div class="screen-visual">
+        <div class="screen-orbit orbit-one"></div><div class="screen-orbit orbit-two"></div>
+        <div class="screen-crosshair">SG</div>
+        <div class="screen-caption"><small>VISUAL STORYTELLING</small><strong>THE CUT<br>IS THE STORY.</strong></div>
+      </div>
+      <div class="screen-bottom"><span>NEWS / STUDIO / MOTION</span><span class="screen-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>READY</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cinema-feature wrap" id="grading" aria-labelledby="grading-title">
+  <div class="cinema-feature-head">
+    <span class="kicker">02 // COLOR GRADING LAB</span>
+    <span class="cinema-timecode">BEFORE / AFTER COMPARISON</span>
+  </div>
+  <div class="grading-panel">
+    <div class="grading-copy">
+      <p class="kicker">IMAGE TREATMENT</p>
+      <h2 id="grading-title">From raw to<br><em>broadcast-ready.</em></h2>
+      <p>Move the slider to compare a muted source image with a richer, finished visual treatment.</p>
+      <div class="grading-labels"><span>RAW / SOURCE</span><span>FINISHED LOOK</span></div>
+      <input id="grading-range" type="range" min="0" max="100" value="50" aria-label="Compare raw and graded image">
+    </div>
+    <div class="grading-compare" id="grading-compare">
+      <img class="grading-base" src="IMG-20260718-WA0001.webp" alt="Subas Ghimire portrait, original image" loading="lazy">
+      <div class="grading-after" id="grading-after"><img src="IMG-20260718-WA0001.webp" alt="" loading="lazy"></div>
+      <div class="grading-divider" id="grading-divider"><span>↔</span></div>
+      <span class="grading-tag raw-tag">RAW</span><span class="grading-tag final-tag">GRADE</span>
     </div>
   </div>
 </section>
@@ -484,6 +599,9 @@ document.querySelectorAll('section.block,.work,.svc,.step,.tool,.job,.stats,.con
   panel.hidden=true;toggle.setAttribute('aria-expanded','false');if(label)label.textContent='BUILD A BRIEF ＋';
  });
 })();
+
+// Supplied-template Color Lab interaction
+(()=>{const r=document.getElementById('grading-range'),after=document.getElementById('grading-after'),divider=document.getElementById('grading-divider');if(!r||!after||!divider)return;const draw=()=>{const v=Number(r.value);after.style.width=v+'%';divider.style.left=v+'%';};r.addEventListener('input',draw,{passive:true});draw();})();
 </script>
 <script>(function(){var h=location.hostname;if(/(^|\.)vercel\.app$|\.com\.np$/.test(h)){window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)};['/_vercel/speed-insights/script.js','/_vercel/insights/script.js'].forEach(function(s){var e=document.createElement("script");e.defer=true;e.src=s;document.head.appendChild(e)})}})();</script>
 <script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
