@@ -165,7 +165,7 @@ def audit(root: Path):
     api_names = {p.stem for p in api_dir.glob("*.js")} if api_dir.exists() else set()
     for page in html_files:
         source = page.read_text(encoding="utf-8", errors="replace")
-        for route in re.findall(r"[/]api/([a-z0-9-]+)", source, flags=re.I):
+        for route in re.findall(r"(?<![A-Za-z0-9.-])/(?:api)/([a-z0-9-]+)", source, flags=re.I):
             if route not in api_names:
                 errors.append(f"{page.relative_to(root)}: referenced API route has no handler: /api/{route}")
     # Guard against accidental committed Google API credentials.
