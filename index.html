@@ -218,6 +218,25 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
 @media(max-width:760px){body.home-page .nav{height:auto;min-height:68px;padding:10px 12px}.cinema-showcase,.grading-panel{grid-template-columns:1fr;padding:20px}.cinema-feature{padding:48px 0!important}.cinema-feature-head{align-items:flex-start;flex-direction:column}.showcase-screen{order:-1}.screen-visual{height:230px}}
 @media(prefers-reduced-motion:reduce){.screen-orbit,.screen-bars i,.cinema-timecode i{animation:none!important}}
 </style>
+<style id="cosmic-home-override">
+:root{--cine-orange:#9b8cff;--cine-amber:#61ddff;--cine-cyan:#79f2d0}
+body.home-page{background:radial-gradient(ellipse at 8% 0%,rgba(118,98,255,.18),transparent 65%),radial-gradient(ellipse at 100% 25%,rgba(65,194,239,.12),transparent 60%),linear-gradient(150deg,#0b1022,#101a31 58%,#080d1c)!important;color:#f3f6ff!important}
+body.home-page::before{background:radial-gradient(ellipse 70% 50% at 8% 0%,rgba(118,98,255,.18),transparent 72%),radial-gradient(ellipse 55% 55% at 100% 20%,rgba(64,194,239,.13),transparent 70%),radial-gradient(ellipse 70% 55% at 50% 100%,rgba(80,215,190,.08),transparent 72%)!important;animation:none!important}
+body.home-page::after{opacity:.18!important;animation:none!important}
+body.home-page .nav-cta,body.home-page .btn.primary{background:linear-gradient(110deg,#8d83ff,#5edbff 58%,#79f2d0)!important;color:#071326!important;box-shadow:0 10px 30px rgba(97,173,255,.18)!important}
+body.home-page .mark{background:linear-gradient(135deg,#9b8cff,#61ddff)!important;color:#071326!important}
+body.home-page .dot{background:#79f2d0!important;box-shadow:0 0 12px rgba(121,242,208,.7)!important}
+body.home-page .eyebrow,body.home-page .kicker,body.home-page .section-top .kicker{color:#61ddff!important}
+body.home-page .photo{border-color:rgba(128,210,255,.36)!important;box-shadow:0 36px 100px rgba(0,0,0,.48),0 0 50px rgba(97,221,255,.10)!important}
+body.home-page .orbit,body.home-page .orbit::before,body.home-page .orbit::after{border-color:rgba(155,140,255,.24)!important}
+body.home-page .orbit i{background:#79f2d0!important;box-shadow:0 0 16px #79f2d0!important}
+body.home-page .work,body.home-page .tool,body.home-page .svc,body.home-page .job,body.home-page .process,body.home-page .contact{background:linear-gradient(145deg,rgba(24,39,70,.82),rgba(10,18,38,.88))!important;border-color:rgba(130,164,255,.19)!important}
+body.home-page .work-art{background:radial-gradient(ellipse at 20% 20%,rgba(155,140,255,.34),transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(97,221,255,.22),transparent 55%),linear-gradient(140deg,#192544,#0a1125)!important}
+body.home-page .about-copy strong,body.home-page .stats strong,body.home-page .job time,body.home-page .tool h3{color:#61ddff!important}
+body.home-page .scroll-progress{background:linear-gradient(90deg,#8d83ff,#5edbff,#79f2d0)!important}
+@media(max-width:700px){body.home-page::after{opacity:.12!important}}
+@media(prefers-reduced-motion:reduce){body.home-page *,body.home-page *::before,body.home-page *::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 
 <body class="home-page">
