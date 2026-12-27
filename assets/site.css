@@ -723,3 +723,70 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  body::after,:where(.btn.primary,.nav-cta)::after{animation:none!important}
 }
+
+
+/* 2026-12-27 COSMIC SYSTEM OVERRIDE — one lightweight palette across portfolio and tools */
+:root{
+ --bg:#080d1c;--bg-2:#101a31;--panel:rgba(15,25,48,.82);--panel-2:rgba(19,32,58,.9);
+ --line:rgba(130,164,255,.19);--line-2:rgba(145,205,255,.38);
+ --ink:#f3f6ff;--muted:#aebbd4;--accent:#9b8cff;--accent-soft:#a8e8ff;--accent-deep:#6554d8;
+ --space-cyan:#61ddff;--space-violet:#a78bfa;--space-mint:#79f2d0;
+}
+html{background:#080d1c}
+body{
+ color:var(--ink);
+ background:radial-gradient(ellipse at 15% 0%,rgba(105,91,220,.16),transparent 42%),
+ radial-gradient(ellipse at 90% 18%,rgba(44,172,220,.12),transparent 38%),
+ linear-gradient(155deg,#0b1022 0%,#101a31 52%,#080d1c 100%);
+}
+body::before{
+ background:radial-gradient(ellipse 70% 50% at 8% 0%,rgba(118,98,255,.17),transparent 72%),
+ radial-gradient(ellipse 55% 55% at 100% 20%,rgba(64,194,239,.12),transparent 70%),
+ radial-gradient(ellipse 70% 55% at 50% 100%,rgba(80,215,190,.08),transparent 72%)!important;
+ animation:none!important;filter:none!important;
+}
+body::after{
+ opacity:.22!important;animation:none!important;
+ background-image:radial-gradient(1px 1px at 12% 18%,rgba(210,230,255,.7) 50%,transparent 100%),
+ radial-gradient(1px 1px at 72% 32%,rgba(210,230,255,.55) 50%,transparent 100%),
+ radial-gradient(1px 1px at 42% 76%,rgba(210,230,255,.5) 50%,transparent 100%),
+ radial-gradient(1px 1px at 88% 84%,rgba(210,230,255,.6) 50%,transparent 100%);
+ background-size:260px 220px,310px 280px,360px 300px,420px 360px;
+}
+header,.site-header,.topbar,.navbar{
+ background:rgba(8,14,31,.78)!important;border-bottom:1px solid var(--line)!important;
+ box-shadow:0 12px 42px rgba(0,0,0,.24);
+}
+.nav-more>summary,.nav-more-menu,.panel,.tool-panel,.workspace,.contact,.process,.work,.tool,.svc,.job,.card,.feature-card,.service-card,.toolcard{
+ border-color:var(--line)!important;
+}
+.work,.tool,.svc,.job,.panel,.tool-panel,.workspace,.contact,.process,.card,.feature-card,.service-card,.toolcard{
+ background:linear-gradient(145deg,rgba(24,39,70,.82),rgba(10,18,38,.88))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 18px 52px rgba(0,0,0,.18);
+}
+.nav-cta,.btn.primary,.button-primary,.primary-button{
+ color:#071326!important;background:linear-gradient(110deg,#8d83ff,#5edbff 58%,#7af0d0)!important;
+ border:0!important;box-shadow:0 10px 30px rgba(97,173,255,.18)!important;
+}
+.nav-cta:hover,.btn.primary:hover,.button-primary:hover,.primary-button:hover{
+ box-shadow:0 14px 36px rgba(97,173,255,.25)!important;
+}
+.btn.secondary,.icon-btn,.chip,.filter-btn,.nav-more>summary{
+ background:rgba(255,255,255,.045)!important;color:var(--ink)!important;border-color:var(--line-2)!important;
+}
+a:hover,.section-top .kicker,.eyebrow,.tool-kicker,.work-text small,.job time,.tool h3{
+ color:var(--space-cyan);
+}
+.mark{background:linear-gradient(135deg,rgba(155,140,255,.95),rgba(97,221,255,.88))!important;color:#071326!important}
+.scroll-progress{background:linear-gradient(90deg,#8d83ff,#5edbff,#79f2d0)!important;box-shadow:0 0 16px rgba(97,221,255,.24)!important}
+.work-art{background:radial-gradient(ellipse at 20% 20%,rgba(155,140,255,.34),transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(97,221,255,.22),transparent 55%),linear-gradient(140deg,#192544,#0a1125)!important}
+.photo{border-color:rgba(128,210,255,.36)!important;box-shadow:0 36px 100px rgba(0,0,0,.48),0 0 50px rgba(97,221,255,.10)!important}
+::selection{background:rgba(97,221,255,.35);color:#fff}
+:where(button,a,.btn,[role="button"],input,select,textarea):focus-visible{outline:2px solid var(--space-cyan)!important;outline-offset:3px}
+@media(max-width:700px){
+ body::after{opacity:.12!important}
+ :where(header,.nav,.nav-more-menu){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
