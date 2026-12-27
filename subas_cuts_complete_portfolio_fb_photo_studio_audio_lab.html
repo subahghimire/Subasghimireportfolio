@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUBAS.CUTS | Video Editor, Colorist, FB Photo Studio & Audio Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070709',
+                        cinema: {
+                            orange: '#ff5e3a',
+                            amber: '#ff8a4c',
+                            cyan: '#00e5ff',
+                        }
+                    },
+                    animation: {
+                        'cursor-blink': 'cursorBlink 0.75s step-end infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        cursorBlink: {
+                            '0%, 100%': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#00e5ff' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff5e3a, #00e5ff);
+            border-radius: 9999px;
+        }
+
+        /* Subtle Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.035;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+            background-size: 4px 4px;
+        }
+        html:not(.dark) .film-grain {
+            opacity: 0.02;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.8) 1px, transparent 0);
+        }
+
+        /* Custom Magnetic Cursor (Desktop Only) */
+        @media (pointer: fine) {
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active .video-card,
+            body.custom-cursor-active .slider-handle {
+                cursor: none;
+            }
+        }
+        #cursor-dot {
+            transition: opacity 0.2s ease, transform 0.05s linear;
+        }
+        #cursor-ring {
+            transition: width 0.22s ease, height 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, opacity 0.2s ease;
+        }
+
+        /* 3D Tilt Card & Glare */
+        .tilt-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .tilt-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 20;
+        }
+        .tilt-card:hover .tilt-glare { opacity: 1; }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Before / After Color Grading Visuals */
+        .raw-log-filter {
+            filter: saturate(0.28) contrast(0.76) brightness(1.08) sepia(0.08);
+        }
+        .graded-cinema-filter {
+            filter: saturate(1.32) contrast(1.22) brightness(0.95);
+        }
+
+        /* Simulated Video Progress Animation */
+        @keyframes fakePlay {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .playing-bar {
+            animation: fakePlay 12s linear infinite;
+        }
+
+        /* Studio Range Sliders */
+        input[type="range"].studio-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        input[type="range"].studio-range::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.28);
+        }
+        input[type="range"].studio-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            background: #00e5ff;
+            border: 2px solid #070709;
+            margin-top: -5px;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+        }
+
+        /* Hardware DAW Rack Accents */
+        .daw-rack {
+            background-image:
+                radial-gradient(circle at 14px 14px, rgba(255,255,255,0.16) 1.5px, transparent 1.6px),
+                radial-gradient(circle at calc(100% - 14px) 14px, rgba(255,255,255,0.16) 1.5px, transparent 1.6px);
+        }
+        @keyframes padFlash {
+            0% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.7); transform: scale(0.96); }
+            100% { box-shadow: 0 0 24px 2px rgba(255, 94, 58, 0); transform: scale(1); }
+        }
+        .pad-flash {
+            animation: padFlash 0.35s ease-out;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 transition-colors duration-300 selection:bg-[#ff5e3a] selection:text-white overflow-x-hidden">
+
+    <!-- Subtle Film Grain Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Top Video Timeline Scrubber Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 z-[80] h-1.5 bg-slate-200/50 dark:bg-white/10 backdrop-blur-sm">
+        <div id="timeline-progress" class="h-full bg-gradient-to-r from-[#ff5e3a] via-[#ff8a4c] to-[#00e5ff] w-0 relative shadow-[0_0_12px_rgba(255,94,58,0.8)]">
+            <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow ring-2 ring-[#00e5ff]"></span>
+        </div>
+    </div>
+
+    <!-- Live Floating Timecode Indicator (Desktop) -->
+    <div id="timecode-badge" class="hidden sm:flex fixed bottom-5 left-5 z-50 items-center gap-2 px-3.5 py-2 rounded-xl bg-white/80 dark:bg-[#0d0d12]/85 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-xl font-mono text-xs">
+        <span class="w-2 h-2 rounded-full bg-[#ff5e3a] animate-pulse"></span>
+        <span class="text-slate-500 dark:text-slate-400">TC</span>
+        <span id="timecode-text" class="font-bold tracking-wider text-slate-900 dark:text-[#00e5ff]">00:00:00:00</span>
+    </div>
+
+    <!-- Custom Magnetic Cursor (Desktop Only) -->
+    <div id="cursor-dot" class="hidden md:block fixed top-0 left-0 w-2 h-2 rounded-full bg-[#00e5ff] pointer-events-none z-[100] -translate-x-1/2 -translate-y-1/2 opacity-0"></div>
+    <div id="cursor-ring" class="hidden md:flex items-center justify-center fixed top-0 left-0 w-9 h-9 rounded-full border border-[#00e5ff]/70 pointer-events-none z-[99] -translate-x-1/2 -translate-y-1/2 opacity-0 text-white">
+        <i id="cursor-play-icon" data-lucide="play" class="w-5 h-5 fill-white hidden translate-x-[1px]"></i>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-1.5 left-0 right-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="navbar-inner" class="flex items-center justify-between h-16 sm:h-20 mt-2 px-4 sm:px-6 rounded-2xl bg-white/75 dark:bg-[#0d0d12]/70 backdrop-blur-xl border border-slate-200/70 dark:border-white/10 shadow-lg transition-all duration-300">
+                <!-- Brand Logo -->
+                <a href="#home" class="interactive flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff5e3a] to-[#00e5ff] p-[2px] shadow-md shadow-[#ff5e3a]/25 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center">
+                            <i data-lucide="scissors" class="w-4 h-4 text-[#00e5ff]"></i>
+                        </div>
+                    </div>
+                    <span class="text-lg sm:text-xl font-black tracking-tighter">
+                        SUBAS<span class="text-[#ff5e3a]">.</span><span class="text-[#00e5ff]">CUTS</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden xl:flex items-center gap-1">
+                    <a href="#showreel" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Showreel</a>
+                    <a href="#grading" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Color Lab</a>
+                    <a href="#projects" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Edits</a>
+                    <a href="#arsenal" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Arsenal</a>
+                    <a href="#fb-studio" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">FB Studio</a>
+                    <a href="#audio-lab" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Audio Lab</a>
+                    <a href="#contact" class="interactive px-3 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-[#ff5e3a] dark:hover:text-[#00e5ff] hover:bg-slate-100/80 dark:hover:bg-white/5 transition-colors">Book</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <button id="cmd-trigger" aria-label="Command Palette" class="interactive flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-xs font-medium transition-colors">
+                        <i data-lucide="search" class="w-4 h-4 text-[#00e5ff]"></i>
+                        <span class="hidden sm:inline font-mono text-[11px]">⌘K</span>
+                    </button>
+
+                    <button id="theme-toggle" aria-label="Toggle Light/Dark Mode" class="interactive p-2.5 rounded-xl bg-slate-100/90 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 transition-colors">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+                    </button>
+
+                    <a href="#contact" class="interactive hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] hover:brightness-110 text-white shadow-lg shadow-[#ff5e3a]/25 transition-all hover:-translate-y-0.5">
+                        Book a Cut
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <button id="mobile-menu-btn" aria-label="Open Mobile Menu" class="xl:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                        <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+                        <i data-lucide="x" class="w-5 h-5 hidden" id="close-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile / Tablet Dropdown -->
+            <div id="mobile-menu" class="hidden xl:hidden mt-2 p-4 rounded-2xl bg-white/95 dark:bg-[#0d0d12]/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-2xl">
+                <nav class="grid grid-cols-2 sm:grid-cols-3 gap-1">
+                    <a href="#showreel" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Showreel</a>
+                    <a href="#grading" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Color Lab</a>
+                    <a href="#projects" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Selected Edits</a>
+                    <a href="#arsenal" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Editing Arsenal</a>
+                    <a href="#fb-studio" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">FB Photo Studio</a>
+                    <a href="#audio-lab" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Audio Lab</a>
+                    <a href="#workflow" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Workflow</a>
+                    <a href="#contact" class="mobile-link px-4 py-3 rounded-xl font-medium hover:bg-slate-100 dark:hover:bg-white/5">Book a Project</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+            <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+            <div class="absolute top-1/4 -left-32 w-96 h-96 bg-[#ff5e3a]/15 dark:bg-[#ff5e3a]/20 rounded-full blur-[120px] pointer-events-none"></div>
+            <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-[#00e5ff]/15 dark:bg-[#00e5ff]/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="max-w-4xl mx-auto text-center space-y-6 reveal">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/80 dark:bg-white/5 backdrop-blur-md border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-mono">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff5e3a] opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#ff5e3a]"></span>
+                        </span>
+                        <span class="text-slate-700 dark:text-slate-300">REC • KATHMANDU, NEPAL • 4K / 8K + FB STUDIO + AUDIO LAB</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.06]">
+                        Crafting Stories<br>
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-[#ff5e3a] via-[#ff8a4c] to-[#00e5ff]">
+                            Frame by Frame
+                        </span>
+                    </h1>
+
+                    <div class="text-xl sm:text-3xl font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-2 h-11">
+                        <span>Subas —</span>
+                        <span id="typing-text" class="font-mono text-[#00e5ff] border-r-4 border-[#00e5ff] pr-1 animate-cursor-blink"></span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                        Transforming raw footage into high-retention commercials, hypnotic music videos, cinema-grade color grades, Facebook photo campaigns, and synthesized soundscapes.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                        <button id="hero-watch-reel" class="interactive inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] hover:brightness-110 text-white font-bold shadow-xl shadow-[#ff5e3a]/30 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+                            Watch Showreel
+                        </button>
+                        <a href="#fb-studio" class="interactive inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 backdrop-blur-md border border-slate-200 dark:border-white/10 font-bold transition-all hover:-translate-y-0.5">
+                            <i data-lucide="layout-template" class="w-5 h-5 text-[#ff5e3a]"></i>
+                            FB Photo Studio
+                        </a>
+                        <a href="#audio-lab" class="interactive inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/80 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 backdrop-blur-md border border-slate-200 dark:border-white/10 font-bold transition-all hover:-translate-y-0.5">
+                            <i data-lucide="audio-waveform" class="w-5 h-5 text-[#00e5ff]"></i>
+                            Audio Lab
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Animated Stat Counters -->
+                <div class="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal" style="transition-delay: 120ms;">
+                    <div class="p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 text-center shadow-lg">
+                        <p class="text-3xl sm:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c]">
+                            <span class="stat-counter" data-target="150">0</span>+
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Projects Delivered</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 text-center shadow-lg">
+                        <p class="text-3xl sm:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-[#00e5ff] to-indigo-400">
+                            <span class="stat-counter" data-target="50">0</span>M+
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Views Generated</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 text-center shadow-lg">
+                        <p class="text-3xl sm:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-[#ff8a4c] to-[#00e5ff]">
+                            <span class="stat-counter" data-target="5">0</span>+
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Years Experience</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/80 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 text-center shadow-lg">
+                        <p class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white font-mono tracking-tight">
+                            4K/8K
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Cinema Workflow</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showreel Showcase Section -->
+        <section id="showreel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#ff5e3a]">01 // Director's Reel</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">2026 Official Showreel</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-400">A 90-second highlight reel featuring commercial spots, music video cuts, and DaVinci Resolve color grades.</p>
+            </div>
+
+            <div class="relative reveal">
+                <div class="absolute -inset-2 bg-gradient-to-r from-[#ff5e3a]/30 via-transparent to-[#00e5ff]/30 rounded-[2rem] blur-2xl opacity-70 pointer-events-none"></div>
+
+                <div id="showreel-frame" class="video-card interactive relative aspect-video w-full rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/30 dark:border-white/15 shadow-2xl group">
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_35%,#ff5e3a44,transparent_48%),radial-gradient(circle_at_78%_65%,#00e5ff38,transparent_48%),linear-gradient(135deg,#09090d_0%,#14141d_55%,#09090d_100%)] group-hover:scale-105 transition-transform duration-700"></div>
+
+                    <div class="absolute top-0 left-0 right-0 h-8 sm:h-12 bg-black/55 backdrop-blur-[2px] flex items-center justify-between px-5 text-[11px] font-mono text-white/75">
+                        <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff5e3a] animate-pulse"></span> SUBAS_SHOWREEL_2026_MASTER.MOV</span>
+                        <span class="hidden sm:inline">24 FPS • 16:9</span>
+                    </div>
+
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 backdrop-blur-xl border border-white/25 flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#ff5e3a] transition-all duration-300">
+                            <i data-lucide="play" class="w-8 h-8 sm:w-10 sm:h-10 text-white fill-white translate-x-0.5"></i>
+                        </div>
+                        <p class="mt-5 font-black text-xl sm:text-3xl tracking-tight text-white">PLAY 2026 REEL</p>
+                        <div class="mt-4 flex flex-wrap justify-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-black/50 text-[#00e5ff] border border-[#00e5ff]/30">4K RAW</span>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-black/50 text-[#ff8a4c] border border-[#ff5e3a]/30">DaVinci Color</span>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-mono bg-black/50 text-white/85 border border-white/20">Sound Design</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute bottom-0 left-0 right-0 px-5 py-4 bg-gradient-to-t from-black/80 to-transparent">
+                        <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                            <div class="w-1/3 h-full bg-gradient-to-r from-[#ff5e3a] to-[#00e5ff] rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-[11px] font-mono text-white/70">
+                            <span>00:28</span>
+                            <span>01:30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before / After Color Grading Comparison Slider -->
+        <section id="grading" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#00e5ff]">02 // Color Grading Lab</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">RAW Log vs. Cinema Grade</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-xl">Drag the slider left or right to compare flat camera LOG footage against the final DaVinci Resolve Studio film look.</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-mono">
+                    <span class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300">S-Log3 / C-Log</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-[#ff5e3a]"></i>
+                    <span class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#ff5e3a]/20 to-[#00e5ff]/20 border border-[#00e5ff]/30 text-[#00e5ff]">Rec.709 Teal & Orange</span>
+                </div>
+            </div>
+
+            <div class="reveal relative w-full max-w-5xl mx-auto aspect-[16/9] rounded-3xl overflow-hidden border border-slate-200 dark:border-white/15 shadow-2xl select-none touch-none" id="compare-container">
+                <div class="absolute inset-0 graded-cinema-filter">
+                    <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0a1f36"/>
+                                <stop offset="48%" stop-color="#194d66"/>
+                                <stop offset="78%" stop-color="#e06a38"/>
+                                <stop offset="100%" stop-color="#ffb067"/>
+                            </linearGradient>
+                            <radialGradient id="sunGlow" cx="62%" cy="56%" r="35%">
+                                <stop offset="0%" stop-color="#fff2cc" stop-opacity="0.95"/>
+                                <stop offset="35%" stop-color="#ff8a3d" stop-opacity="0.6"/>
+                                <stop offset="100%" stop-color="#ff5e3a" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="1200" height="675" fill="url(#skyGrad)"/>
+                        <circle cx="744" cy="378" r="260" fill="url(#sunGlow)"/>
+                        <circle cx="744" cy="378" r="56" fill="#fff6d9"/>
+                        <path d="M0,450 L180,310 L350,410 L540,260 L740,390 L940,285 L1200,420 L1200,675 L0,675 Z" fill="#10293d"/>
+                        <path d="M0,490 L210,360 L410,470 L640,350 L860,465 L1070,370 L1200,455 L1200,675 L0,675 Z" fill="#0b1e2e"/>
+                        <path d="M0,535 Q300,460 580,545 T1200,515 L1200,675 L0,675 Z" fill="#050c14"/>
+                        <path d="M580,675 L730,540 L765,540 L900,675 Z" fill="#ff7b3a" opacity="0.22"/>
+                    </svg>
+                </div>
+                <span class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-xs font-mono font-bold text-[#00e5ff] border border-[#00e5ff]/40 pointer-events-none">
+                    GRADED • CINEMA LOOK
+                </span>
+
+                <div id="before-layer" class="absolute inset-0 raw-log-filter" style="clip-path: inset(0 50% 0 0);">
+                    <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+                        <rect width="1200" height="675" fill="url(#skyGrad)"/>
+                        <circle cx="744" cy="378" r="260" fill="url(#sunGlow)"/>
+                        <circle cx="744" cy="378" r="56" fill="#fff6d9"/>
+                        <path d="M0,450 L180,310 L350,410 L540,260 L740,390 L940,285 L1200,420 L1200,675 L0,675 Z" fill="#10293d"/>
+                        <path d="M0,490 L210,360 L410,470 L640,350 L860,465 L1070,370 L1200,455 L1200,675 L0,675 Z" fill="#0b1e2e"/>
+                        <path d="M0,535 Q300,460 580,545 T1200,515 L1200,675 L0,675 Z" fill="#050c14"/>
+                        <path d="M580,675 L730,540 L765,540 L900,675 Z" fill="#ff7b3a" opacity="0.22"/>
+                    </svg>
+                </div>
+                <span class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-xs font-mono font-bold text-slate-200 border border-white/25 pointer-events-none">
+                    RAW • LOG FOOTAGE
+                </span>
+
+                <div id="slider-line" class="slider-handle absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-white shadow-[0_0_15px_rgba(0,0,0,0.8)] z-20 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-slate-950/90 border-2 border-[#00e5ff] shadow-xl flex items-center justify-center text-white">
+                        <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editing Arsenal / Skills Section -->
+        <section id="arsenal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#ff5e3a]">03 // Editing Arsenal</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Tools of the Craft</h2>
+                <p class="mt-3 text-slate-600 dark:text-slate-400">Industry-standard post-production software tuned for rapid turnarounds and theatrical quality.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-purple-600/15 text-purple-500 border border-purple-500/30 font-mono font-black flex items-center justify-center text-sm">Pr</span>
+                        <span class="font-mono text-sm font-bold text-[#00e5ff]">98%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Adobe Premiere Pro</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Narrative cuts, multicam sync, dynamic pacing & proxy workflows.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-purple-500 to-[#00e5ff] transition-all duration-1000" data-width="98%" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-[#ff5e3a]/15 text-[#ff5e3a] border border-[#ff5e3a]/30 font-mono font-black flex items-center justify-center text-sm">Dv</span>
+                        <span class="font-mono text-sm font-bold text-[#ff5e3a]">95%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">DaVinci Resolve Studio</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Node-based color grading, LUT crafting & film emulation.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-[#ff5e3a] to-amber-400 transition-all duration-1000" data-width="95%" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 border border-indigo-500/30 font-mono font-black flex items-center justify-center text-sm">Ae</span>
+                        <span class="font-mono text-sm font-bold text-[#00e5ff]">92%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Adobe After Effects</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Kinetic typography, VFX compositing, speed ramps & transitions.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-indigo-500 to-[#00e5ff] transition-all duration-1000" data-width="92%" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-cyan-500/15 text-[#00e5ff] border border-[#00e5ff]/30 font-mono font-black flex items-center justify-center text-sm">Fc</span>
+                        <span class="font-mono text-sm font-bold text-[#00e5ff]">88%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Final Cut Pro</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Magnetic timeline speed editing & Apple Silicon optimization.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-1000" data-width="88%" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-mono font-black flex items-center justify-center text-sm">Au</span>
+                        <span class="font-mono text-sm font-bold text-emerald-400">90%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Adobe Audition</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">SFX layering, dialogue cleanup, risers & broadcast mixing.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-emerald-400 to-[#00e5ff] transition-all duration-1000" data-width="90%" style="width:0%"></div>
+                    </div>
+                </div>
+
+                <div class="tilt-card relative p-6 rounded-2xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg overflow-hidden">
+                    <div class="tilt-glare"></div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 font-mono font-black flex items-center justify-center text-sm">MG</span>
+                        <span class="font-mono text-sm font-bold text-amber-400">93%</span>
+                    </div>
+                    <h3 class="font-bold text-lg mb-1">Motion Graphics</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Animated titles, brand intros, lower thirds & visual storytelling.</p>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+                        <div class="skill-bar h-full rounded-full bg-gradient-to-r from-amber-400 to-[#ff5e3a] transition-all duration-1000" data-width="93%" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filterable & Searchable Video Projects Showcase -->
+        <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#00e5ff]">04 // Selected Cuts</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Featured Video Projects</h2>
+                    <p class="mt-2 text-slate-600 dark:text-slate-400">Filter by format or search live. Click any card to inspect the editing breakdown.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="project-search" type="text" placeholder="Search edits..." class="w-full sm:w-52 pl-10 pr-4 py-2 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                    </div>
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button data-filter="all" class="filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] text-white shadow-md shadow-[#ff5e3a]/25 transition-all">All</button>
+                        <button data-filter="commercial" class="filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff]/50 transition-all">Commercial</button>
+                        <button data-filter="music" class="filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff]/50 transition-all">Music Videos</button>
+                        <button data-filter="youtube" class="filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff]/50 transition-all">YouTube/Docu</button>
+                        <button data-filter="reels" class="filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff]/50 transition-all">Reels/Shorts</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- Audited Facebook Photo Studio (#fb-studio) -->
+        <section id="fb-studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#ff5e3a]">05 // Social Campaign Suite</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Facebook Photo Studio</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl">
+                        Upload or drag-and-drop your own photo, pan/zoom/flip, apply LUTs & color grades, use ready-to-post Facebook templates, copy EN/Nepali captions, and export PNGs.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="fb-copy-caption" type="button" class="interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff] text-xs font-mono font-bold transition-all">
+                        <i data-lucide="copy" class="w-4 h-4 text-[#00e5ff]"></i> Copy FB Caption
+                    </button>
+                    <button id="fb-export-all" type="button" class="interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white/10 text-white border border-white/15 hover:border-[#ff5e3a] text-xs font-mono font-bold transition-all">
+                        <i data-lucide="layers" class="w-4 h-4 text-[#ff8a4c]"></i> Download All 3 Frames
+                    </button>
+                    <button id="fb-export-png" type="button" class="interactive inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] hover:brightness-110 text-white text-xs font-mono font-bold shadow-lg shadow-[#ff5e3a]/25 transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i> Export PNG
+                    </button>
+                </div>
+            </div>
+
+            <!-- 1-Click Ready-to-Post Preset Gallery -->
+            <div class="mb-7 reveal">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">1-Click Editorial Facebook Templates</span>
+                    <span class="text-[11px] font-mono text-[#00e5ff]">6 TEMPLATES • PHOTO + TEXT</span>
+                </div>
+                <div id="fb-preset-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+                <!-- Left Controls Panel -->
+                <div class="lg:col-span-5 p-6 rounded-3xl bg-white/80 dark:bg-[#101016]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-xl space-y-5">
+                    <!-- Format Selector -->
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">1. Facebook Post Format</label>
+                        <div class="grid grid-cols-2 gap-2" id="fb-format-group">
+                            <button type="button" data-format="square" class="fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] text-white text-left">
+                                1:1 Square Feed
+                                <span class="block text-[10px] font-mono opacity-80">1080×1080 Poster</span>
+                            </button>
+                            <button type="button" data-format="portrait" class="fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left">
+                                4:5 Portrait Feed
+                                <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">1080×1350 Split/Stats</span>
+                            </button>
+                            <button type="button" data-format="cover" class="fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left">
+                                16:9 Cover / Link
+                                <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">1200×630 Ad Key Art</span>
+                            </button>
+                            <button type="button" data-format="collage" class="fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left">
+                                3-Frame Carousel
+                                <span class="block text-[10px] font-mono text-slate-500 dark:text-slate-400">Reel Filmstrip Deck</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Style Theme -->
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">2. Editorial Color Theme</label>
+                        <div class="grid grid-cols-2 gap-2" id="fb-style-group">
+                            <button type="button" data-style="obsidian" class="fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold ring-2 ring-[#00e5ff] bg-slate-900 text-white">Obsidian Cinema</button>
+                            <button type="button" data-style="golden" class="fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">Golden Hour Film</button>
+                            <button type="button" data-style="cyan" class="fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">Cyan Neon LUT</button>
+                            <button type="button" data-style="paper" class="fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">Editorial Paper</button>
+                        </div>
+                    </div>
+
+                    <!-- Backdrop & Card Polarity -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="fb-art" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Photo Backdrop</label>
+                            <select id="fb-art" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#16161f] border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                                <option value="himalaya">Himalayan Dusk</option>
+                                <option value="neon">Kathmandu Neon</option>
+                                <option value="waves">Waveform Pulse</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Card Polarity</label>
+                            <button type="button" id="fb-card-theme" class="interactive w-full px-3 py-2 rounded-xl bg-slate-900 text-white border border-white/15 text-xs font-mono font-bold flex items-center justify-center gap-2">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#00e5ff]"></i>
+                                <span id="fb-theme-label">Dark Card</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Full User Photo Upload & Live Color/Transform Controls -->
+                    <div id="fb-dropzone" role="region" aria-label="Photo upload and transform studio" class="p-4 rounded-2xl border-2 border-dashed border-[#00e5ff]/40 bg-slate-950/80 text-white space-y-3 transition-colors">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-mono font-bold text-[#00e5ff]">CUSTOM PHOTO UPLOAD</p>
+                                <p id="fb-photo-name" class="text-[11px] font-mono text-slate-400 truncate max-w-[200px]">No custom photo (using AI scene)</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <label for="fb-photo-input" class="interactive cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ff5e3a] hover:brightness-110 text-white text-xs font-mono font-bold">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload
+                                </label>
+                                <button type="button" id="fb-transform-reset" aria-label="Reset photo transform" class="interactive px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-amber-500/30 text-[11px] font-mono">Reset Fit</button>
+                                <button type="button" id="fb-photo-clear" aria-label="Clear uploaded photo and reset defaults" class="interactive px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/30 text-[11px] font-mono">Reset All</button>
+                            </div>
+                            <input id="fb-photo-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-[11px] font-mono">
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-zoom">ZOOM</label><span id="fb-zoom-val">100%</span></div>
+                                <input id="fb-zoom" type="range" min="50" max="250" value="100" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-rot">ROTATE</label><span id="fb-rot-val">0°</span></div>
+                                <input id="fb-rot" type="range" min="-45" max="45" value="0" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-exp">EXPOSURE</label><span id="fb-exp-val">100%</span></div>
+                                <input id="fb-exp" type="range" min="50" max="150" value="100" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-con">CONTRAST</label><span id="fb-con-val">105%</span></div>
+                                <input id="fb-con" type="range" min="50" max="170" value="105" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-sat">SATURATION</label><span id="fb-sat-val">110%</span></div>
+                                <input id="fb-sat" type="range" min="0" max="200" value="110" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-temp">TEMP / HUE</label><span id="fb-temp-val">0°</span></div>
+                                <input id="fb-temp" type="range" min="-35" max="35" value="0" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-fade">MATTE FADE</label><span id="fb-fade-val">0%</span></div>
+                                <input id="fb-fade" type="range" min="0" max="45" value="0" class="studio-range w-full interactive">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-slate-400 mb-1"><label for="fb-vig">VIGNETTE</label><span id="fb-vig-val">45%</span></div>
+                                <input id="fb-vig" type="range" min="0" max="90" value="45" class="studio-range w-full interactive">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <div class="flex flex-wrap gap-1.5" id="fb-lut-group" role="group" aria-label="LUT presets">
+                                <button type="button" data-lut="none" class="fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#00e5ff] text-slate-950">Clean</button>
+                                <button type="button" data-lut="tealorange" class="fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 text-slate-200">Teal/Orange</button>
+                                <button type="button" data-lut="kodak" class="fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 text-slate-200">Kodak 2383</button>
+                                <button type="button" data-lut="bw" class="fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 text-slate-200">Noir B&W</button>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button type="button" id="fb-flip-x" aria-label="Flip photo horizontally" class="interactive px-2 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 hover:bg-white/20">Flip X</button>
+                                <button type="button" id="fb-flip-y" aria-label="Flip photo vertically" class="interactive px-2 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 hover:bg-white/20">Flip Y</button>
+                                <button type="button" id="fb-grade-reset" aria-label="Reset color grade" class="interactive px-2 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 hover:bg-white/20">Reset Grade</button>
+                                <button type="button" id="fb-overlay-toggle" aria-pressed="true" class="interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#ff5e3a]/25 text-[#ff8a4c] border border-[#ff5e3a]/40">Text Card: ON</button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <span class="text-[10px] font-mono text-slate-400">Text Position:</span>
+                            <div class="flex gap-1" id="fb-pos-group" role="group" aria-label="Text overlay position">
+                                <button type="button" data-pos="auto" class="fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#00e5ff] text-slate-950">Auto</button>
+                                <button type="button" data-pos="top" class="fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10">Top</button>
+                                <button type="button" data-pos="center" class="fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10">Center</button>
+                                <button type="button" data-pos="bottom" class="fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10">Bottom</button>
+                            </div>
+                        </div>
+                        <p class="text-[10px] font-mono text-slate-400">Tip: Drag directly on the canvas preview to pan your uploaded photo (bounded safely).</p>
+                    </div>
+
+                    <!-- Editable Copy -->
+                    <div class="space-y-3">
+                        <div>
+                            <label for="fb-headline" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Headline / Kicker</label>
+                            <input id="fb-headline" type="text" value="DIRECTOR'S QUOTE" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                        </div>
+                        <div>
+                            <label for="fb-quote" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Quote / Body Copy (Photo Text)</label>
+                            <textarea id="fb-quote" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#00e5ff] resize-none">“Every cut is a heartbeat. Color sets the memory, sound makes it unforgettable.”</textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="fb-cta" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Subtext / CTA Pill</label>
+                                <input id="fb-cta" type="text" value="TC 01:24:08:12" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                            </div>
+                            <div>
+                                <label for="fb-handle" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Handle / Author</label>
+                                <input id="fb-handle" type="text" value="— SUBAS.CUTS" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="fb-caption" class="block text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Facebook Caption & Hashtags</label>
+                                <div class="flex gap-1.5">
+                                    <button type="button" id="fb-cap-en" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-[10px] font-mono font-bold">EN</button>
+                                    <button type="button" id="fb-cap-ne" class="px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-[10px] font-mono font-bold">नेपाली</button>
+                                </div>
+                            </div>
+                            <textarea id="fb-caption" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs focus:outline-none focus:ring-2 focus:ring-[#00e5ff] resize-none">A frame from the timeline. Great pacing doesn’t announce itself—it pulls you in. #SubasCuts #FilmQuotes #VideoEditor #Colorist</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Canvas Preview + Miniature Facebook Feed Frame -->
+                <div class="lg:col-span-7 flex flex-col items-center">
+                    <div class="w-full max-w-2xl rounded-3xl bg-white/85 dark:bg-[#101016]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-2xl p-4 sm:p-6">
+                        <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-200/70 dark:border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#ff5e3a] to-[#00e5ff] flex items-center justify-center text-white font-black text-xs">SC</div>
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <p class="text-sm font-bold leading-none">SUBAS.CUTS Studio</p>
+                                        <span class="px-1.5 py-0.5 rounded bg-[#00e5ff]/15 text-[#00e5ff] text-[9px] font-mono font-bold">VERIFIED</span>
+                                    </div>
+                                    <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1">Sponsored • Kathmandu • Public</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="fb-ratio-pill" class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/30">1080×1080</span>
+                                <div id="fb-carousel-nav" class="hidden items-center gap-1">
+                                    <button type="button" id="fb-prev-frame" class="interactive p-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-[#ff5e3a] hover:text-white transition-colors" aria-label="Previous Frame">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <span id="fb-frame-indicator" class="px-2 font-mono text-[11px] font-bold">1/3</span>
+                                    <button type="button" id="fb-next-frame" class="interactive p-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-[#ff5e3a] hover:text-white transition-colors" aria-label="Next Frame">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="fb-caption-preview" class="mb-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+
+                        <div class="w-full flex items-center justify-center bg-slate-950/60 dark:bg-black/70 rounded-2xl p-3 sm:p-5 border border-white/10">
+                            <canvas id="fb-canvas" role="img" aria-label="Facebook post live preview canvas" class="max-w-full max-h-[540px] rounded-xl shadow-2xl transition-all duration-300 cursor-grab active:cursor-grabbing touch-none"></canvas>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1.5"><span class="inline-block w-2 h-2 rounded-full bg-[#ff5e3a]"></span> 1.4K Likes • 128 Shares</span>
+                            <div class="flex items-center gap-4">
+                                <span>Like</span><span>Comment</span><span>Share</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Audio Studio & UI (#audio-lab) -->
+        <section id="audio-lab" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#00e5ff]">06 // Hardware DAW Console</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">Advance Audio Studio & UI</h2>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 max-w-2xl">
+                        Rack-mounted Web Audio stem mixer with Solo/Mute/Gain faders, 60fps dual-channel FFT spectrum + scrolling waveform, velocity-flash SFX pads, and mastering bus DSP.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                    <span class="px-3 py-1.5 rounded-xl bg-slate-950 text-[#00e5ff] border border-[#00e5ff]/30" id="audio-bpm-readout">128 BPM • A MINOR • 48kHz</span>
+                    <span class="px-3 py-1.5 rounded-xl bg-slate-950 text-[#ff8a4c] border border-[#ff5e3a]/30" id="audio-lufs-readout">-14.0 LUFS</span>
+                </div>
+            </div>
+
+            <div class="daw-rack rounded-3xl bg-white/90 dark:bg-[#0b0b12]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/15 shadow-2xl p-5 sm:p-8 space-y-7 reveal">
+                <!-- DAW Transport Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-slate-200/80 dark:border-white/10">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="audio-play-btn" type="button" class="interactive inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] text-white font-bold shadow-lg shadow-[#ff5e3a]/30 transition-all hover:-translate-y-0.5">
+                            <i data-lucide="play" class="w-4 h-4 fill-white" id="audio-play-icon"></i>
+                            <span id="audio-play-label">Play Stem Loop</span>
+                        </button>
+                        <button id="audio-stop-btn" type="button" class="interactive inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl bg-slate-200/80 dark:bg-white/10 hover:bg-rose-500/20 text-xs font-mono font-bold transition-colors">
+                            <i data-lucide="square" class="w-4 h-4"></i> STOP
+                        </button>
+                        <button id="audio-loop-btn" type="button" class="interactive inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/40 text-xs font-mono font-bold transition-all">
+                            <i data-lucide="repeat" class="w-4 h-4"></i>
+                            <span id="audio-loop-label">LOOP: ON</span>
+                        </button>
+                        <div class="px-4 py-2.5 rounded-2xl bg-slate-950 text-emerald-400 border border-white/10 font-mono text-xs flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span id="audio-clock">00:00.0</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-5">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="volume-2" class="w-4 h-4 text-[#00e5ff]"></i>
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">MASTER</span>
+                            <input id="master-volume" type="range" min="0" max="100" value="75" class="studio-range w-24 interactive">
+                            <span id="master-vol-val" class="text-xs font-mono font-bold w-9">75%</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">BPM</span>
+                            <input id="bpm-slider" type="range" min="90" max="160" value="128" class="studio-range w-24 interactive">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dual-Channel Spectrum + Scrolling Waveform + Peak Meters -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                    <div class="lg:col-span-9 relative rounded-2xl bg-slate-950 border border-white/10 overflow-hidden min-h-[220px]">
+                        <canvas id="audio-spectrum-canvas" class="w-full h-full block"></canvas>
+                        <div class="absolute top-3 left-4 flex items-center gap-3 text-[11px] font-mono text-white/75 pointer-events-none">
+                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#00e5ff] animate-pulse"></span> FFT SPECTRUM</span>
+                            <span class="text-[#ff8a4c]">• SCROLLING WAVEFORM</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-3 rounded-2xl bg-slate-950 border border-white/10 p-4 flex flex-col justify-between">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                            <span>L / R METERS</span>
+                            <span class="text-emerald-400" id="peak-db">-inf dB</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 h-40 items-end pt-3">
+                            <div class="h-full bg-white/5 rounded-lg p-1 flex flex-col justify-end overflow-hidden">
+                                <div id="meter-l" class="w-full rounded bg-gradient-to-t from-emerald-400 via-[#00e5ff] to-[#ff5e3a] transition-all duration-75" style="height: 8%"></div>
+                            </div>
+                            <div class="h-full bg-white/5 rounded-lg p-1 flex flex-col justify-end overflow-hidden">
+                                <div id="meter-r" class="w-full rounded bg-gradient-to-t from-emerald-400 via-[#00e5ff] to-[#ff5e3a] transition-all duration-75" style="height: 8%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-2">
+                            <span>CH-L</span><span>CH-R</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Stem DAW Mixer + SFX Pads & Mastering Bus -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 space-y-3">
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">4-Stem Channel Strip Mixer (M / S / Gain)</p>
+                        <div id="daw-stem-list" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-4">
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Tactile SFX & Foley Pads</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-sfx="subdrop" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-[#ff5e3a] text-left transition-all">
+                                <i data-lucide="arrow-down-circle" class="w-4 h-4 text-[#ff5e3a] mb-1.5"></i>
+                                <span class="block text-xs font-bold">Sub Drop</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 127</span>
+                            </button>
+                            <button type="button" data-sfx="whoosh" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-[#00e5ff] text-left transition-all">
+                                <i data-lucide="wind" class="w-4 h-4 text-[#00e5ff] mb-1.5"></i>
+                                <span class="block text-xs font-bold">Whoosh Rise</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 112</span>
+                            </button>
+                            <button type="button" data-sfx="tapestop" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-amber-400 text-left transition-all">
+                                <i data-lucide="disc" class="w-4 h-4 text-amber-400 mb-1.5"></i>
+                                <span class="block text-xs font-bold">Tape Stop</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 104</span>
+                            </button>
+                            <button type="button" data-sfx="shutter" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-emerald-400 text-left transition-all">
+                                <i data-lucide="camera" class="w-4 h-4 text-emerald-400 mb-1.5"></i>
+                                <span class="block text-xs font-bold">Shutter Click</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 96</span>
+                            </button>
+                            <button type="button" data-sfx="boom" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-rose-400 text-left transition-all">
+                                <i data-lucide="zap" class="w-4 h-4 text-rose-400 mb-1.5"></i>
+                                <span class="block text-xs font-bold">Cinema Boom</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 127</span>
+                            </button>
+                            <button type="button" data-sfx="hihat" class="sfx-pad interactive p-3.5 rounded-2xl bg-slate-950 text-white border border-white/10 hover:border-purple-400 text-left transition-all">
+                                <i data-lucide="activity" class="w-4 h-4 text-purple-400 mb-1.5"></i>
+                                <span class="block text-xs font-bold">Riser Hit</span>
+                                <span class="block text-[10px] font-mono text-slate-400">VEL 108</span>
+                            </button>
+                        </div>
+
+                        <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 pt-1">Mastering Bus DSP</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-eq="tape" class="eq-toggle interactive px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-[#ff5e3a]/15 text-[#ff8a4c] border border-[#ff5e3a]/40">Tape Sat: ON</button>
+                            <button type="button" data-eq="width" class="eq-toggle interactive px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-[#00e5ff]/15 text-[#00e5ff] border border-[#00e5ff]/40">Stereo Width: ON</button>
+                            <button type="button" data-eq="limiter" class="eq-toggle interactive px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/40">Limiter -1dB: ON</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-Step Cinematic Workflow -->
+        <section id="workflow" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-xs font-mono font-bold tracking-widest uppercase text-[#ff5e3a]">07 // Post-Production Pipeline</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight">How Every Cut Comes Alive</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <div class="p-6 rounded-3xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg">
+                    <span class="font-mono text-2xl font-black text-[#ff5e3a]">01</span>
+                    <h3 class="mt-3 text-lg font-bold">Ingest & Assembly</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Organizing raw drives, generating 4K proxies, syncing multi-cam audio, and selecting golden takes.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg">
+                    <span class="font-mono text-2xl font-black text-[#00e5ff]">02</span>
+                    <h3 class="mt-3 text-lg font-bold">Narrative Cut</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Sculpting rhythm, emotional beats, retention hooks, and seamless transitions that hold attention.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg">
+                    <span class="font-mono text-2xl font-black text-amber-400">03</span>
+                    <h3 class="mt-3 text-lg font-bold">Color & VFX</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Node-based DaVinci grading, custom halation/grain, speed ramps, and kinetic motion graphics.</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-white/75 dark:bg-[#101016]/85 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg">
+                    <span class="font-mono text-2xl font-black text-emerald-400">04</span>
+                    <h3 class="mt-3 text-lg font-bold">Sound & Final Master</h3>
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Crisp vocal EQ, risers/hits SFX layering, and delivery in cinema 4K/8K & vertical social formats.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact / Booking Section -->
+        <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+            <div class="rounded-3xl bg-white/80 dark:bg-[#101016]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-2xl overflow-hidden reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 p-8 sm:p-12 bg-gradient-to-br from-[#ff5e3a] via-[#e04826] to-[#0a192f] text-white flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-mono uppercase tracking-widest text-amber-200">08 // Book a Session</span>
+                            <h2 class="text-3xl font-black tracking-tight mt-2 mb-4">Let's cut your next viral masterpiece.</h2>
+                            <p class="text-white/85 leading-relaxed mb-8 text-sm sm:text-base">
+                                Available for freelance commercial edits, music videos, YouTube retainer packages, and remote post-production worldwide.
+                            </p>
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-4">
+                                    <div class="p-3 rounded-xl bg-white/15 backdrop-blur-md">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-white/70">Direct Email</p>
+                                        <p class="font-mono font-semibold text-sm">hello@subascuts.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="p-3 rounded-xl bg-white/15 backdrop-blur-md">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-white/70">Studio Base</p>
+                                        <p class="font-semibold text-sm">Kathmandu, Nepal (Remote Worldwide)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-10 pt-6 border-t border-white/20 flex items-center gap-3">
+                            <button id="copy-email-btn" type="button" class="interactive inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-mono font-semibold transition-colors">
+                                <i data-lucide="copy" class="w-4 h-4"></i> Copy Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 p-8 sm:p-12">
+                        <form id="contact-form" novalidate class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Your Name</label>
+                                    <input id="name" type="text" placeholder="Alex / Brand Name" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                                    <p id="name-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Email Address</label>
+                                    <input id="email" type="email" placeholder="you@brand.com" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                                    <p id="email-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="projectType" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Project Type</label>
+                                    <select id="projectType" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-[#16161f] border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                                        <option value="Commercial / Brand Ad">Commercial / Brand Ad</option>
+                                        <option value="Music Video">Music Video</option>
+                                        <option value="YouTube / Documentary">YouTube / Documentary</option>
+                                        <option value="Reels / Shorts Package">Reels / Shorts Package</option>
+                                        <option value="Color Grading Only">Color Grading Only</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="budget" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Budget / Timeline</label>
+                                    <input id="budget" type="text" placeholder="e.g. $500 • 1 Week" class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#00e5ff]">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider mb-2 text-slate-600 dark:text-slate-300">Project Details</label>
+                                <textarea id="message" rows="4" placeholder="Share footage link, reference style, duration, and goals..." class="w-full px-4 py-3 rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-[#00e5ff] resize-none"></textarea>
+                                <p id="message-error" class="hidden text-xs text-rose-500 mt-1 font-medium"></p>
+                            </div>
+
+                            <button type="submit" class="interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] hover:brightness-110 text-white font-bold shadow-lg shadow-[#ff5e3a]/30 transition-all hover:-translate-y-0.5">
+                                Send Inquiry
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-[#070709]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-black text-lg tracking-tighter">SUBAS<span class="text-[#ff5e3a]">.</span><span class="text-[#00e5ff]">CUTS</span></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">&copy; <span id="year">2026</span> Subas. All rights reserved.</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#showreel" aria-label="YouTube" class="interactive p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-[#ff5e3a] hover:text-white transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                <a href="#fb-studio" aria-label="Instagram" class="interactive p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-[#ff5e3a] hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#projects" aria-label="Vimeo / Film" class="interactive p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-[#00e5ff] hover:text-slate-950 transition-colors"><i data-lucide="film" class="w-5 h-5"></i></a>
+                <a href="#contact" aria-label="LinkedIn" class="interactive p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-[#00e5ff] hover:text-slate-950 transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <button id="back-to-top" type="button" aria-label="Back to Top" class="interactive ml-2 p-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 hover:scale-105 transition-transform">
+                    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div id="cmd-palette" class="fixed inset-0 z-[90] hidden items-start justify-center pt-[12vh] px-4">
+        <div id="cmd-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-xl rounded-2xl bg-white/95 dark:bg-[#0f0f16]/95 backdrop-blur-xl border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/10">
+                <i data-lucide="search" class="w-5 h-5 text-[#00e5ff]"></i>
+                <input id="cmd-input" type="text" placeholder="Jump to section, open showreel, or search edits..." class="w-full bg-transparent text-sm sm:text-base focus:outline-none">
+                <button id="cmd-close" type="button" class="text-[11px] font-mono px-2 py-1 rounded bg-slate-100 dark:bg-white/10">ESC</button>
+            </div>
+            <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+        </div>
+    </div>
+
+    <!-- Showreel & Project Detail Modal Player (with Docked Audio Bar) -->
+    <div id="video-modal" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 sm:p-6">
+        <div id="modal-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md"></div>
+        <div class="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-[#0e0e14] border border-slate-200 dark:border-white/15 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <button id="close-modal" type="button" aria-label="Close modal" class="interactive absolute top-4 right-4 z-20 p-2 rounded-full bg-black/70 hover:bg-[#ff5e3a] text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="relative aspect-video bg-black shrink-0 overflow-hidden flex flex-col justify-between p-5">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,#ff5e3a38,transparent_50%),radial-gradient(circle_at_70%_70%,#00e5ff30,transparent_50%)]"></div>
+                <div class="relative z-10 flex items-center justify-between text-[11px] font-mono text-white/80">
+                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ff5e3a] animate-pulse"></span> NOW PLAYING PREVIEW</span>
+                    <span id="modal-duration">01:30</span>
+                </div>
+                <div class="relative z-10 flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md border border-white/25 flex items-center justify-center animate-pulse-slow">
+                        <i data-lucide="play" class="w-7 h-7 text-white fill-white translate-x-0.5"></i>
+                    </div>
+                    <p id="modal-player-label" class="mt-3 text-xs font-mono text-[#00e5ff] tracking-widest uppercase">4K MASTER STREAM SIMULATION</p>
+                </div>
+                <div class="relative z-10">
+                    <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+                        <div class="playing-bar h-full bg-gradient-to-r from-[#ff5e3a] to-[#00e5ff]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Docked Mini Audio Bar -->
+            <div class="px-6 py-3 bg-slate-950 border-y border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-white">
+                <div class="flex items-center gap-3">
+                    <button id="modal-audio-toggle" type="button" class="interactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#00e5ff]/20 text-[#00e5ff] border border-[#00e5ff]/40 font-bold">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                        <span id="modal-audio-label">Score: OFF</span>
+                    </button>
+                    <span class="text-slate-400 hidden sm:inline">Docked Audio Lab Bus</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" data-sfx="whoosh" class="sfx-pad interactive px-2.5 py-1 rounded bg-white/10 hover:bg-[#ff5e3a] transition-colors">Whoosh</button>
+                    <button type="button" data-sfx="subdrop" class="sfx-pad interactive px-2.5 py-1 rounded bg-white/10 hover:bg-[#ff5e3a] transition-colors">Sub Drop</button>
+                    <button type="button" data-sfx="shutter" class="sfx-pad interactive px-2.5 py-1 rounded bg-white/10 hover:bg-[#00e5ff] hover:text-slate-950 transition-colors">Shutter</button>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#ff5e3a]/15 text-[#ff5e3a]"></span>
+                    <span id="modal-views" class="px-3 py-1 rounded-full text-xs font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300"></span>
+                </div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-black mb-2"></h3>
+                <p id="modal-client" class="text-xs font-mono text-[#00e5ff] mb-4"></p>
+                <p id="modal-desc" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5"></p>
+                <div id="modal-software" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[95] flex flex-col gap-3 pointer-events-none"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            const yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // -------------------------------------------------------------
+            // 1. Toast Notification & Clipboard Helpers
+            // -------------------------------------------------------------
+            function showToast(msg, type = 'success') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const toast = document.createElement('div');
+                const palette = {
+                    success: 'bg-emerald-500/95 border-emerald-400/50 text-white',
+                    error: 'bg-rose-500/95 border-rose-400/50 text-white',
+                    info: 'bg-[#0f0f18]/95 border-[#00e5ff]/50 text-white'
+                };
+                const icon = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'clapperboard';
+                toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl shadow-2xl border backdrop-blur-xl text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0 ${palette[type] || palette.info}`;
+                toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0 text-[#00e5ff]"></i><span>${msg}</span>`;
+                container.appendChild(toast);
+                if (window.lucide) lucide.createIcons();
+                requestAnimationFrame(() => toast.classList.remove('translate-y-4', 'opacity-0'));
+                setTimeout(() => {
+                    toast.classList.add('translate-y-4', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3400);
+            }
+
+            function copyText(text, label = 'Text') {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`${label} copied to clipboard.`, 'success');
+                } catch {
+                    showToast(`Could not copy ${label.toLowerCase()}.`, 'error');
+                }
+                document.body.removeChild(ta);
+            }
+
+            document.getElementById('copy-email-btn').addEventListener('click', () => copyText('hello@subascuts.com', 'Email'));
+
+            // -------------------------------------------------------------
+            // 2. Theme Toggle, Mobile Menu & Back to Top
+            // -------------------------------------------------------------
+            const htmlEl = document.documentElement;
+            const themeBtn = document.getElementById('theme-toggle');
+            function applyTheme(dark) {
+                htmlEl.classList.toggle('dark', dark);
+                try { localStorage.setItem('subas-cuts-theme', dark ? 'dark' : 'light'); } catch {}
+            }
+            let savedTheme = 'dark';
+            try { savedTheme = localStorage.getItem('subas-cuts-theme') || 'dark'; } catch {}
+            applyTheme(savedTheme !== 'light');
+
+            themeBtn.addEventListener('click', () => {
+                const next = !htmlEl.classList.contains('dark');
+                applyTheme(next);
+                showToast(`Switched to ${next ? 'Cinema Dark' : 'Light'} mode`, 'info');
+            });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                const hidden = mobileMenu.classList.toggle('hidden');
+                document.getElementById('menu-icon').classList.toggle('hidden', !hidden);
+                document.getElementById('close-icon').classList.toggle('hidden', hidden);
+            });
+            document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('menu-icon').classList.remove('hidden');
+                document.getElementById('close-icon').classList.add('hidden');
+            }));
+            document.getElementById('back-to-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // -------------------------------------------------------------
+            // 3. Top Timeline Scrubber + Live Timecode
+            // -------------------------------------------------------------
+            const progressBar = document.getElementById('timeline-progress');
+            const timecodeText = document.getElementById('timecode-text');
+            function formatTC(ratio) {
+                const totalFrames = Math.floor(ratio * 90 * 24);
+                const ff = String(totalFrames % 24).padStart(2, '0');
+                const totalSec = Math.floor(totalFrames / 24);
+                const ss = String(totalSec % 60).padStart(2, '0');
+                const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+                return `00:${mm}:${ss}:${ff}`;
+            }
+            window.addEventListener('scroll', () => {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                progressBar.style.width = `${ratio * 100}%`;
+                timecodeText.textContent = formatTC(ratio);
+            }, { passive: true });
+
+            // -------------------------------------------------------------
+            // 4. Custom Magnetic Cursor (Morphs to Play Icon on .video-card)
+            // -------------------------------------------------------------
+            const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+            const cDot = document.getElementById('cursor-dot');
+            const cRing = document.getElementById('cursor-ring');
+            const cPlay = document.getElementById('cursor-play-icon');
+            if (isFinePointer) {
+                document.body.classList.add('custom-cursor-active');
+                let rx = 0, ry = 0, tx = 0, ty = 0;
+                document.addEventListener('mousemove', (e) => {
+                    tx = e.clientX; ty = e.clientY;
+                    cDot.style.opacity = '1'; cRing.style.opacity = '1';
+                    cDot.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+                });
+                (function loop() {
+                    rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
+                    cRing.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+                    requestAnimationFrame(loop);
+                })();
+                document.addEventListener('mouseover', (e) => {
+                    if (e.target.closest('.video-card')) {
+                        cRing.style.width = '68px'; cRing.style.height = '68px';
+                        cRing.style.borderColor = '#ff5e3a'; cRing.style.backgroundColor = 'rgba(255, 94, 58, 0.9)';
+                        cPlay.classList.remove('hidden'); cDot.style.opacity = '0';
+                    } else if (e.target.closest('a, button, .interactive, input, select, textarea')) {
+                        cRing.style.width = '48px'; cRing.style.height = '48px';
+                        cRing.style.borderColor = '#00e5ff'; cRing.style.backgroundColor = 'rgba(0, 229, 255, 0.1)';
+                        cPlay.classList.add('hidden');
+                    }
+                });
+                document.addEventListener('mouseout', (e) => {
+                    if (e.target.closest('.video-card, a, button, .interactive, input, select, textarea')) {
+                        cRing.style.width = '36px'; cRing.style.height = '36px';
+                        cRing.style.borderColor = 'rgba(0, 229, 255, 0.7)'; cRing.style.backgroundColor = 'transparent';
+                        cPlay.classList.add('hidden'); cDot.style.opacity = '1';
+                    }
+                });
+            }
+
+            // -------------------------------------------------------------
+            // 5. Hero Particle Canvas & Typing Effect
+            // -------------------------------------------------------------
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let dots = [];
+            function resizeCanvas() {
+                const hero = document.getElementById('home');
+                if (!hero) return;
+                canvas.width = hero.offsetWidth; canvas.height = hero.offsetHeight;
+                dots = Array.from({ length: Math.min(60, Math.floor((canvas.width * canvas.height) / 18000)) }, () => ({
+                    x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+                    r: Math.random() * 1.8 + 0.6, c: Math.random() > 0.5 ? 'rgba(0,229,255,' : 'rgba(255,94,58,'
+                }));
+            }
+            function renderDots() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const alpha = htmlEl.classList.contains('dark') ? 0.5 : 0.3;
+                dots.forEach(d => {
+                    d.x += d.vx; d.y += d.vy;
+                    if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+                    if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+                    ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `${d.c}${alpha})`; ctx.fill();
+                });
+                requestAnimationFrame(renderDots);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas(); renderDots();
+
+            const typingEl = document.getElementById('typing-text');
+            const roles = ['Video Editor', 'Colorist', 'Motion Designer', 'Visual Storyteller'];
+            let ri = 0, ci = 0, del = false;
+            (function typeTick() {
+                const word = roles[ri];
+                typingEl.textContent = del ? word.slice(0, --ci) : word.slice(0, ++ci);
+                let ms = del ? 50 : 95;
+                if (!del && ci === word.length) { ms = 1600; del = true; }
+                else if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; ms = 300; }
+                setTimeout(typeTick, ms);
+            })();
+
+            // -------------------------------------------------------------
+            // 6. Color Grading Before/After Slider
+            // -------------------------------------------------------------
+            const compareBox = document.getElementById('compare-container');
+            const beforeLayer = document.getElementById('before-layer');
+            const sliderLine = document.getElementById('slider-line');
+            let dragging = false;
+            function setSlider(clientX) {
+                const rect = compareBox.getBoundingClientRect();
+                const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+                beforeLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+                sliderLine.style.left = `${pct}%`;
+            }
+            compareBox.addEventListener('mousedown', (e) => { dragging = true; setSlider(e.clientX); });
+            window.addEventListener('mousemove', (e) => { if (dragging) setSlider(e.clientX); });
+            window.addEventListener('mouseup', () => dragging = false);
+            compareBox.addEventListener('touchstart', (e) => { dragging = true; setSlider(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchmove', (e) => { if (dragging && e.touches[0]) setSlider(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => dragging = false);
+
+            // -------------------------------------------------------------
+            // 7. 3D Tilt, Reveal, Counters & Skill Bars
+            // -------------------------------------------------------------
+            function bindTilt() {
+                document.querySelectorAll('.tilt-card').forEach(card => {
+                    if (card.dataset.tiltReady) return;
+                    card.dataset.tiltReady = '1';
+                    const glare = card.querySelector('.tilt-glare');
+                    card.addEventListener('mousemove', (e) => {
+                        const r = card.getBoundingClientRect();
+                        const x = e.clientX - r.left, y = e.clientY - r.top;
+                        const rx = ((y - r.height / 2) / (r.height / 2)) * -5;
+                        const ry = ((x - r.width / 2) / (r.width / 2)) * 5;
+                        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.015,1.015,1.015)`;
+                        if (glare) glare.style.background = `radial-gradient(circle at ${(x/r.width)*100}% ${(y/r.height)*100}%, rgba(255,255,255,0.16), transparent 60%)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)';
+                    });
+                });
+            }
+            bindTilt();
+
+            function runCounter(el) {
+                const target = Number(el.dataset.target);
+                const start = performance.now();
+                (function step(now) {
+                    const p = Math.min((now - start) / 1400, 1);
+                    el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+                    if (p < 1) requestAnimationFrame(step); else el.textContent = target;
+                })(start);
+            }
+            const obs = new IntersectionObserver((entries, o) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.querySelectorAll('.skill-bar').forEach(b => b.style.width = b.dataset.width);
+                        entry.target.querySelectorAll('.stat-counter').forEach(c => {
+                            if (!c.dataset.done) { c.dataset.done = '1'; runCounter(c); }
+                        });
+                        o.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+            // -------------------------------------------------------------
+            // 8. Audited Facebook Photo Studio Engine (#fb-studio)
+            // -------------------------------------------------------------
+            const fbCanvas = document.getElementById('fb-canvas');
+            const fbCtx = fbCanvas.getContext('2d');
+            const FB_STORAGE_KEY = 'subas_cuts_fb_studio_v3';
+            let activePhotoObjectUrl = null;
+
+            const fbPresets = [
+                {
+                    id: 'quote', name: 'Quote Poster', tag: 'Editorial Quote', template: 'quote', format: 'square', style: 'obsidian', art: 'himalaya', darkCard: true,
+                    headline: "DIRECTOR'S QUOTE", quote: '“Every cut is a heartbeat. Color sets the memory, sound makes it unforgettable.”', cta: 'TC 01:24:08:12', handle: '— SUBAS.CUTS',
+                    captionEn: 'A frame from the timeline. Great pacing doesn’t announce itself—it pulls you in. #SubasCuts #FilmQuotes #VideoEditor #Colorist',
+                    captionNe: 'सही कट र कलरले भिडियोलाई जीवन्त बनाउँछ। नयाँ प्रोजेक्टको लागि DM गर्नुहोस्! #SubasCuts #NepalCreators #VideoEditing'
+                },
+                {
+                    id: 'split', name: 'LOG vs Grade', tag: 'Before / After', template: 'split', format: 'portrait', style: 'golden', art: 'himalaya', darkCard: true,
+                    headline: 'RAW LOG VS. REC.709', quote: 'Node 04 Halation • Skin Lock • Teal-Orange LUT.', cta: 'DAVINCI STUDIO', handle: '@SUBAS.CUTS',
+                    captionEn: 'Flat camera LOG transformed into a theatrical finish. Swipe/zoom to inspect the highlight roll-off. #DaVinciResolve #ColorGrading #BeforeAfter',
+                    captionNe: 'RAW LOG बाट Cinema Color Grade सम्मको यात्रा। तपाईंलाई कुन लुक मन पर्यो? #ColorGrading #SubasCuts'
+                },
+                {
+                    id: 'promo', name: 'Ad Key Art', tag: 'Commercial Drop', template: 'promo', format: 'cover', style: 'obsidian', art: 'waves', darkCard: true,
+                    headline: '4K COMMERCIAL CUTS', quote: 'High-retention product films, speed ramps & broadcast SFX mixing.', cta: 'BOOK 48H CUT', handle: '@SUBAS.CUTS',
+                    captionEn: 'Launching a product or campaign in Nepal or worldwide? Let’s cut a scroll-stopping spot. #CommercialEditing #BrandFilm #SubasCuts',
+                    captionNe: 'तपाईंको ब्रान्डको लागि 4K Commercial Video र Promo तयार छ। बुकिङ खुला छ! #CommercialAd #SubasCuts'
+                },
+                {
+                    id: 'stats', name: 'Retention Stats', tag: 'Case Study', template: 'stats', format: 'portrait', style: 'paper', art: 'waves', darkCard: false,
+                    headline: '68% AVG RETENTION', quote: '50M+ views • 3.4x CTR lift across Meta & YouTube.', cta: '+312% WATCH TIME', handle: '@SUBAS.CUTS',
+                    captionEn: 'Hooks in the first 1.5 seconds + tighter audio transitions = measurable retention. #CreatorEconomy #YouTubeGrowth #SubasCuts',
+                    captionNe: 'सही हुक र साउन्ड डिजाइनले Watch Time ह्वात्तै बढाउँछ। #RetentionEdit #SubasCuts'
+                },
+                {
+                    id: 'music', name: 'MV Premiere', tag: 'Vinyl & Neon', template: 'music', format: 'square', style: 'cyan', art: 'neon', darkCard: true,
+                    headline: 'MIDNIGHT ECHO — MV', quote: 'Beat-synced whip pans, double exposure & mastered stereo bus.', cta: 'OUT NOW • 4K HDR', handle: '@SUBAS.CUTS',
+                    captionEn: 'Official music video cut & grade now live. Turn up the sub-bass and watch full screen. #MusicVideo #KathmanduNeon #SubasCuts',
+                    captionNe: 'नयाँ Music Video को कलर र एडिट सार्वजनिक! हेडफोन लगाएर हेर्नुहोस्। #MusicVideoNepal #SubasCuts'
+                },
+                {
+                    id: 'reelpack', name: 'Reel Deck (x3)', tag: '3-Frame Carousel', template: 'collage', format: 'collage', style: 'obsidian', art: 'neon', darkCard: true,
+                    headline: 'CREATOR REEL PACK', quote: '30 vertical edits/month with captions, SFX risers & LUT presets.', cta: 'DM "REELS"', handle: '@SUBAS.CUTS',
+                    captionEn: 'Consistent Facebook Reels & Shorts without burning out. Monthly retainer slots open. #ReelsEditing #SocialMediaAgency #SubasCuts',
+                    captionNe: 'हरेक महिना Facebook Reels र Shorts को प्याकेज उपलब्ध छ। DM गर्नुहोस्! #ReelsNepal #SubasCuts'
+                }
+            ];
+
+            const fbState = {
+                presetId: 'quote', template: 'quote', format: 'square', style: 'obsidian', art: 'himalaya', darkCard: true,
+                carouselFrame: 0, showOverlay: true, textPos: 'auto',
+                photoImg: null, photoName: '',
+                zoom: 1, rotate: 0, flipX: 1, flipY: 1, panX: 0, panY: 0,
+                exposure: 100, contrast: 105, saturation: 110, temp: 0, fade: 0, vignette: 45, lut: 'none',
+                headline: fbPresets[0].headline, quote: fbPresets[0].quote, cta: fbPresets[0].cta, handle: fbPresets[0].handle,
+                caption: fbPresets[0].captionEn, captionEn: fbPresets[0].captionEn, captionNe: fbPresets[0].captionNe
+            };
+
+            const formatDims = {
+                square: { w: 1080, h: 1080, label: '1080×1080' },
+                portrait: { w: 1080, h: 1350, label: '1080×1350' },
+                cover: { w: 1200, h: 630, label: '1200×630' },
+                collage: { w: 1080, h: 1080, label: 'CAROUSEL 1080×1080' }
+            };
+
+            function sanitizeFileName(name) {
+                return (name || 'post').toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-|-$/g, '') || 'post';
+            }
+
+            function saveFBState() {
+                try {
+                    const payload = {
+                        presetId: fbState.presetId, template: fbState.template, format: fbState.format,
+                        style: fbState.style, art: fbState.art, darkCard: fbState.darkCard,
+                        showOverlay: fbState.showOverlay, textPos: fbState.textPos,
+                        zoom: fbState.zoom, rotate: fbState.rotate, flipX: fbState.flipX, flipY: fbState.flipY,
+                        panX: fbState.panX, panY: fbState.panY, exposure: fbState.exposure, contrast: fbState.contrast,
+                        saturation: fbState.saturation, temp: fbState.temp, fade: fbState.fade, vignette: fbState.vignette,
+                        lut: fbState.lut, headline: fbState.headline, quote: fbState.quote, cta: fbState.cta,
+                        handle: fbState.handle, caption: fbState.caption
+                    };
+                    localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(payload));
+                } catch {}
+            }
+
+            function syncFBControlsFromState() {
+                document.getElementById('fb-headline').value = fbState.headline;
+                document.getElementById('fb-quote').value = fbState.quote;
+                document.getElementById('fb-cta').value = fbState.cta;
+                document.getElementById('fb-handle').value = fbState.handle;
+                document.getElementById('fb-caption').value = fbState.caption;
+                document.getElementById('fb-art').value = fbState.art;
+                document.getElementById('fb-theme-label').textContent = fbState.darkCard ? 'Dark Card' : 'Light Card';
+
+                document.getElementById('fb-zoom').value = Math.round(fbState.zoom * 100);
+                document.getElementById('fb-zoom-val').textContent = `${Math.round(fbState.zoom * 100)}%`;
+                document.getElementById('fb-rot').value = fbState.rotate;
+                document.getElementById('fb-rot-val').textContent = `${fbState.rotate}°`;
+                document.getElementById('fb-exp').value = fbState.exposure;
+                document.getElementById('fb-exp-val').textContent = `${fbState.exposure}%`;
+                document.getElementById('fb-con').value = fbState.contrast;
+                document.getElementById('fb-con-val').textContent = `${fbState.contrast}%`;
+                document.getElementById('fb-sat').value = fbState.saturation;
+                document.getElementById('fb-sat-val').textContent = `${fbState.saturation}%`;
+                document.getElementById('fb-temp').value = fbState.temp;
+                document.getElementById('fb-temp-val').textContent = `${fbState.temp}°`;
+                document.getElementById('fb-fade').value = fbState.fade;
+                document.getElementById('fb-fade-val').textContent = `${fbState.fade}%`;
+                document.getElementById('fb-vig').value = fbState.vignette;
+                document.getElementById('fb-vig-val').textContent = `${fbState.vignette}%`;
+
+                const overlayBtn = document.getElementById('fb-overlay-toggle');
+                overlayBtn.textContent = `Text Card: ${fbState.showOverlay ? 'ON' : 'OFF'}`;
+                overlayBtn.setAttribute('aria-pressed', String(fbState.showOverlay));
+
+                document.querySelectorAll('.fb-fmt-btn').forEach(b => {
+                    const active = b.dataset.format === fbState.format;
+                    b.className = active
+                        ? 'fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] text-white text-left'
+                        : 'fb-fmt-btn interactive px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-left';
+                });
+
+                document.querySelectorAll('.fb-style-btn').forEach(b => {
+                    const active = b.dataset.style === fbState.style;
+                    b.className = active
+                        ? 'fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold ring-2 ring-[#00e5ff] bg-slate-900 text-white'
+                        : 'fb-style-btn interactive px-3 py-2 rounded-xl text-xs font-mono font-bold bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10';
+                });
+
+                document.querySelectorAll('.fb-lut-btn').forEach(b => {
+                    const active = b.dataset.lut === fbState.lut;
+                    b.className = active
+                        ? 'fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-[#00e5ff] text-slate-950'
+                        : 'fb-lut-btn interactive px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold bg-white/10 text-slate-200';
+                });
+
+                document.querySelectorAll('.fb-pos-btn').forEach(b => {
+                    const active = b.dataset.pos === fbState.textPos;
+                    b.className = active
+                        ? 'fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#00e5ff] text-slate-950'
+                        : 'fb-pos-btn interactive px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white/10';
+                });
+            }
+
+            function loadFBState() {
+                try {
+                    const raw = localStorage.getItem(FB_STORAGE_KEY);
+                    if (!raw) return;
+                    Object.assign(fbState, JSON.parse(raw));
+                } catch {}
+            }
+
+            function renderPresetGallery() {
+                const gallery = document.getElementById('fb-preset-gallery');
+                gallery.innerHTML = fbPresets.map(p => {
+                    const active = fbState.presetId === p.id;
+                    return `
+                        <button type="button" data-preset="${p.id}" class="fb-preset-btn interactive p-3 rounded-2xl text-left border transition-all ${active ? 'bg-slate-900 text-white border-[#00e5ff] ring-2 ring-[#00e5ff]/50' : 'bg-white/80 dark:bg-[#101016]/85 border-slate-200 dark:border-white/10 hover:border-[#ff5e3a]'}">
+                            <span class="block text-[10px] font-mono uppercase text-[#00e5ff]">${p.tag}</span>
+                            <span class="block text-xs font-bold mt-0.5">${p.name}</span>
+                        </button>
+                    `;
+                }).join('');
+                gallery.querySelectorAll('.fb-preset-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const p = fbPresets.find(x => x.id === btn.dataset.preset);
+                        if (!p) return;
+                        fbState.presetId = p.id; fbState.template = p.template; fbState.format = p.format;
+                        fbState.style = p.style; fbState.art = p.art; fbState.darkCard = p.darkCard;
+                        fbState.headline = p.headline; fbState.quote = p.quote; fbState.cta = p.cta;
+                        fbState.handle = p.handle; fbState.captionEn = p.captionEn; fbState.captionNe = p.captionNe;
+                        fbState.caption = p.captionEn; fbState.carouselFrame = 0;
+                        syncFBControlsFromState();
+                        renderPresetGallery();
+                        renderFBStudio();
+                        showToast(`Applied "${p.name}" Facebook template.`, 'info');
+                    });
+                });
+            }
+
+            function clampPan(w, h) {
+                const maxPanX = w * 0.45 * fbState.zoom;
+                const maxPanY = h * 0.45 * fbState.zoom;
+                fbState.panX = Math.max(-maxPanX, Math.min(maxPanX, fbState.panX));
+                fbState.panY = Math.max(-maxPanY, Math.min(maxPanY, fbState.panY));
+            }
+
+            function buildFilterString(mode = 'graded') {
+                if (mode === 'raw') return 'saturate(0.3) contrast(0.76) brightness(1.08)';
+                let sat = fbState.saturation, con = fbState.contrast, bri = fbState.exposure, hue = fbState.temp, sepia = 0;
+                if (fbState.lut === 'tealorange') { sat *= 1.25; con *= 1.15; hue -= 8; }
+                else if (fbState.lut === 'kodak') { sat *= 1.15; con *= 1.12; sepia = 18; }
+                else if (fbState.lut === 'bw') { sat = 0; con *= 1.28; }
+                return `brightness(${bri}%) contrast(${con}%) saturate(${sat}%) hue-rotate(${hue}deg) sepia(${sepia}%)`;
+            }
+
+            function drawCropMarks(ctx, x, y, w, h, color) {
+                const len = 28;
+                ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+                ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+                ctx.moveTo(x, y + h - len); ctx.lineTo(x, y + h); ctx.lineTo(x + len, y + h);
+                ctx.moveTo(x + w - len, y + h); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w, y + h - len);
+                ctx.stroke(); ctx.restore();
+            }
+
+            function drawPhotoScene(ctx, x, y, w, h, art, mode = 'graded', style = 'obsidian') {
+                ctx.save();
+                ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+                ctx.filter = buildFilterString(mode);
+
+                if (fbState.photoImg) {
+                    clampPan(w, h);
+                    const img = fbState.photoImg;
+                    const coverScale = Math.max(w / img.width, h / img.height);
+                    const drawW = img.width * coverScale * fbState.zoom;
+                    const drawH = img.height * coverScale * fbState.zoom;
+                    ctx.translate(x + w * 0.5 + fbState.panX, y + h * 0.5 + fbState.panY);
+                    ctx.rotate((fbState.rotate * Math.PI) / 180);
+                    ctx.scale(fbState.flipX, fbState.flipY);
+                    ctx.drawImage(img, -drawW * 0.5, -drawH * 0.5, drawW, drawH);
+                    ctx.restore();
+                    return;
+                }
+
+                const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+                if (mode === 'raw') { grad.addColorStop(0, '#5a636a'); grad.addColorStop(0.55, '#7e868c'); grad.addColorStop(1, '#9d988e'); }
+                else if (style === 'golden') { grad.addColorStop(0, '#2a120a'); grad.addColorStop(0.5, '#8a3b18'); grad.addColorStop(1, '#ffb067'); }
+                else if (style === 'cyan' || art === 'neon') { grad.addColorStop(0, '#050816'); grad.addColorStop(0.5, '#193b6b'); grad.addColorStop(1, '#00e5ff'); }
+                else if (art === 'waves') { grad.addColorStop(0, '#090d16'); grad.addColorStop(0.55, '#172947'); grad.addColorStop(1, '#ff5e3a'); }
+                else { grad.addColorStop(0, '#071324'); grad.addColorStop(0.55, '#163d5c'); grad.addColorStop(1, '#ff5e3a'); }
+                ctx.fillStyle = grad; ctx.fillRect(x, y, w, h);
+
+                const rim = ctx.createRadialGradient(x + w * 0.72, y + h * 0.3, 12, x + w * 0.72, y + h * 0.3, Math.max(w, h) * 0.52);
+                rim.addColorStop(0, mode === 'raw' ? 'rgba(255,255,255,0.35)' : 'rgba(255, 185, 100, 0.58)');
+                rim.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = rim; ctx.fillRect(x, y, w, h);
+
+                ctx.beginPath();
+                ctx.moveTo(x, y + h); ctx.lineTo(x, y + h * 0.68);
+                ctx.lineTo(x + w * 0.22, y + h * 0.45); ctx.lineTo(x + w * 0.46, y + h * 0.62);
+                ctx.lineTo(x + w * 0.71, y + h * 0.39); ctx.lineTo(x + w, y + h * 0.59);
+                ctx.lineTo(x + w, y + h); ctx.closePath();
+                ctx.fillStyle = mode === 'raw' ? 'rgba(85,92,98,0.75)' : 'rgba(5, 9, 17, 0.82)';
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function renderFBStudio(frameOverride = null) {
+                const dim = formatDims[fbState.format] || formatDims.square;
+                fbCanvas.width = dim.w; fbCanvas.height = dim.h;
+                const isCarousel = fbState.format === 'collage';
+                const navEl = document.getElementById('fb-carousel-nav');
+                navEl.classList.toggle('hidden', !isCarousel);
+                navEl.classList.toggle('flex', isCarousel);
+
+                const frameIdx = frameOverride !== null ? frameOverride : fbState.carouselFrame;
+                document.getElementById('fb-frame-indicator').textContent = `${frameIdx + 1}/3`;
+                document.getElementById('fb-ratio-pill').textContent = isCarousel ? `FRAME ${frameIdx + 1}/3 • 1080×1080` : dim.label;
+                document.getElementById('fb-caption-preview').textContent = fbState.caption;
+
+                const w = dim.w, h = dim.h;
+                const pad = Math.round(w * 0.06);
+                const isPaper = fbState.style === 'paper' || !fbState.darkCard;
+                const accent = fbState.style === 'cyan' ? '#00e5ff' : (fbState.style === 'golden' ? '#ff9e44' : '#ff5e3a');
+
+                drawPhotoScene(fbCtx, 0, 0, w, h, fbState.art, isCarousel && frameIdx === 0 ? 'raw' : 'graded', fbState.style);
+
+                if (fbState.fade > 0) {
+                    fbCtx.fillStyle = `rgba(226, 232, 240, ${(fbState.fade / 100) * 0.35})`;
+                    fbCtx.fillRect(0, 0, w, h);
+                }
+                const vigAlpha = (fbState.vignette / 100) * 0.85;
+                const scrim = fbCtx.createLinearGradient(0, 0, 0, h);
+                scrim.addColorStop(0, `rgba(7,9,15,${vigAlpha * 0.45})`);
+                scrim.addColorStop(0.55, `rgba(7,9,15,${vigAlpha * 0.18})`);
+                scrim.addColorStop(1, `rgba(7,9,15,${Math.min(0.92, vigAlpha + 0.1)})`);
+                fbCtx.fillStyle = scrim; fbCtx.fillRect(0, 0, w, h);
+
+                if (fbState.template === 'split') {
+                    drawPhotoScene(fbCtx, 0, 0, w * 0.5, h, fbState.art, 'raw', fbState.style);
+                    fbCtx.fillStyle = '#ffffff'; fbCtx.fillRect(w * 0.5 - 3, 0, 6, h);
+                    fbCtx.fillStyle = 'rgba(0,0,0,0.75)';
+                    fbCtx.fillRect(pad, pad, 190, 44); fbCtx.fillRect(w - pad - 225, pad, 225, 44);
+                    fbCtx.font = 'bold 20px "JetBrains Mono", monospace';
+                    fbCtx.fillStyle = '#e2e8f0'; fbCtx.fillText('RAW • LOG', pad + 18, pad + 29);
+                    fbCtx.fillStyle = '#00e5ff'; fbCtx.fillText('REC.709 • LUT', w - pad - 207, pad + 29);
+                }
+
+                drawCropMarks(fbCtx, pad * 0.65, pad * 0.65, w - pad * 1.3, h - pad * 1.3, isPaper ? 'rgba(15,23,42,0.45)' : 'rgba(255,255,255,0.45)');
+
+                if (!fbState.showOverlay) { saveFBState(); return; }
+
+                const cardH = Math.max(220, Math.min(h * 0.44, h - pad * 3));
+                let cardY = fbState.template === 'quote' ? h * 0.24 : h - cardH - pad * 1.1;
+                if (fbState.textPos === 'top') cardY = pad * 1.1;
+                else if (fbState.textPos === 'center') cardY = (h - cardH) * 0.5;
+                else if (fbState.textPos === 'bottom') cardY = h - cardH - pad * 1.1;
+
+                fbCtx.fillStyle = isPaper ? 'rgba(248,250,252,0.94)' : 'rgba(9,11,18,0.84)';
+                fbCtx.fillRect(pad, cardY, w - pad * 2, cardH);
+                fbCtx.strokeStyle = accent; fbCtx.lineWidth = 3;
+                fbCtx.strokeRect(pad, cardY, w - pad * 2, cardH);
+
+                fbCtx.fillStyle = accent;
+                fbCtx.font = '900 96px Georgia, serif';
+                fbCtx.fillText('“', pad + 24, cardY + 86);
+
+                const carouselTitles = ['01 // HOOK & RAW LOG', '02 // COLOR & PACE', '03 // FINAL MASTER'];
+                const kicker = isCarousel ? carouselTitles[frameIdx] : (fbState.headline || 'SUBAS.CUTS').toUpperCase();
+                fbCtx.font = 'bold 22px "JetBrains Mono", monospace';
+                fbCtx.fillText(kicker, pad + 86, cardY + 54);
+
+                fbCtx.fillStyle = isPaper ? '#0f172a' : '#ffffff';
+                const quoteSize = Math.max(24, Math.min(44, Math.round(w * 0.038)));
+                fbCtx.font = `800 ${quoteSize}px Inter, sans-serif`;
+                const textToDraw = isCarousel
+                    ? (frameIdx === 0 ? 'Stop the scroll in 1.5s with high-contrast framing.' : frameIdx === 1 ? fbState.quote : 'Exported in 4K HDR with -14 LUFS broadcast audio.')
+                    : fbState.quote;
+                const words = (textToDraw || '').split(' ');
+                let line = '', lines = [];
+                const maxW = w - pad * 2 - 72;
+                for (const word of words) {
+                    const test = line ? `${line} ${word}` : word;
+                    if (fbCtx.measureText(test).width > maxW && line) { lines.push(line); line = word; }
+                    else line = test;
+                }
+                if (line) lines.push(line);
+                lines.slice(0, 3).forEach((ln, i) => fbCtx.fillText(ln, pad + 32, cardY + 134 + i * (quoteSize + 10)));
+
+                const footY = cardY + cardH - 64;
+                fbCtx.fillStyle = isPaper ? '#334155' : '#cbd5e1';
+                fbCtx.font = 'bold 22px "JetBrains Mono", monospace';
+                fbCtx.fillText(fbState.handle || '— SUBAS.CUTS', pad + 32, footY + 30);
+
+                const ctaLabel = (fbState.cta || 'WATCH 4K').toUpperCase();
+                fbCtx.font = 'bold 19px "JetBrains Mono", monospace';
+                const ctaW = Math.max(200, fbCtx.measureText(ctaLabel).width + 48);
+                fbCtx.fillStyle = accent;
+                fbCtx.fillRect(w - pad - ctaW - 28, footY - 2, ctaW, 46);
+                fbCtx.fillStyle = fbState.style === 'cyan' ? '#070709' : '#ffffff';
+                fbCtx.fillText(ctaLabel, w - pad - ctaW - 4, footY + 28);
+                saveFBState();
+            }
+
+            function loadUploadedPhoto(file) {
+                if (!file || !file.type.startsWith('image/')) { showToast('Please select a PNG, JPG, WEBP, or GIF image.', 'error'); return; }
+                if (file.size > 20 * 1024 * 1024) { showToast('Image exceeds 20MB limit.', 'error'); return; }
+                if (activePhotoObjectUrl) URL.revokeObjectURL(activePhotoObjectUrl);
+                activePhotoObjectUrl = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    fbState.photoImg = img; fbState.photoName = file.name;
+                    fbState.panX = 0; fbState.panY = 0; fbState.zoom = 1; fbState.rotate = 0; fbState.flipX = 1; fbState.flipY = 1;
+                    document.getElementById('fb-photo-name').textContent = file.name;
+                    syncFBControlsFromState();
+                    renderFBStudio();
+                    showToast(`Loaded "${file.name}" into FB Photo Studio.`, 'success');
+                };
+                img.onerror = () => { showToast('Could not decode that image file.', 'error'); };
+                img.src = activePhotoObjectUrl;
+            }
+
+            document.querySelectorAll('.fb-fmt-btn').forEach(btn => {
+                btn.addEventListener('click', () => { fbState.format = btn.dataset.format; fbState.carouselFrame = 0; syncFBControlsFromState(); renderFBStudio(); });
+            });
+            document.querySelectorAll('.fb-style-btn').forEach(btn => {
+                btn.addEventListener('click', () => { fbState.style = btn.dataset.style; syncFBControlsFromState(); renderFBStudio(); });
+            });
+            document.getElementById('fb-prev-frame').addEventListener('click', () => { fbState.carouselFrame = (fbState.carouselFrame + 2) % 3; renderFBStudio(); });
+            document.getElementById('fb-next-frame').addEventListener('click', () => { fbState.carouselFrame = (fbState.carouselFrame + 1) % 3; renderFBStudio(); });
+            document.getElementById('fb-art').addEventListener('change', (e) => { fbState.art = e.target.value; renderFBStudio(); });
+            document.getElementById('fb-card-theme').addEventListener('click', () => { fbState.darkCard = !fbState.darkCard; syncFBControlsFromState(); renderFBStudio(); });
+
+            ['fb-headline', 'fb-quote', 'fb-cta', 'fb-handle', 'fb-caption'].forEach(id => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    fbState[id.replace('fb-', '')] = e.target.value;
+                    renderFBStudio();
+                });
+            });
+            document.getElementById('fb-cap-en').addEventListener('click', () => { fbState.caption = fbState.captionEn; document.getElementById('fb-caption').value = fbState.caption; renderFBStudio(); });
+            document.getElementById('fb-cap-ne').addEventListener('click', () => { fbState.caption = fbState.captionNe; document.getElementById('fb-caption').value = fbState.caption; renderFBStudio(); });
+            document.getElementById('fb-copy-caption').addEventListener('click', () => copyText(fbState.caption, 'Facebook caption'));
+
+            document.getElementById('fb-photo-input').addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) loadUploadedPhoto(e.target.files[0]); });
+            const dropzone = document.getElementById('fb-dropzone');
+            ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('border-[#ff5e3a]'); }));
+            ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('border-[#ff5e3a]'); }));
+            dropzone.addEventListener('drop', (e) => { if (e.dataTransfer.files && e.dataTransfer.files[0]) loadUploadedPhoto(e.dataTransfer.files[0]); });
+
+            document.getElementById('fb-transform-reset').addEventListener('click', () => {
+                fbState.zoom = 1; fbState.rotate = 0; fbState.flipX = 1; fbState.flipY = 1; fbState.panX = 0; fbState.panY = 0;
+                syncFBControlsFromState(); renderFBStudio(); showToast('Photo transform reset.', 'info');
+            });
+            document.getElementById('fb-grade-reset').addEventListener('click', () => {
+                fbState.exposure = 100; fbState.contrast = 105; fbState.saturation = 110; fbState.temp = 0; fbState.fade = 0; fbState.vignette = 45; fbState.lut = 'none';
+                syncFBControlsFromState(); renderFBStudio(); showToast('Color grade reset.', 'info');
+            });
+            document.getElementById('fb-photo-clear').addEventListener('click', () => {
+                if (activePhotoObjectUrl) { URL.revokeObjectURL(activePhotoObjectUrl); activePhotoObjectUrl = null; }
+                try { localStorage.removeItem(FB_STORAGE_KEY); } catch {}
+                fbState.photoImg = null; fbState.photoName = ''; fbState.textPos = 'auto';
+                fbState.zoom = 1; fbState.rotate = 0; fbState.flipX = 1; fbState.flipY = 1; fbState.panX = 0; fbState.panY = 0;
+                fbState.exposure = 100; fbState.contrast = 105; fbState.saturation = 110; fbState.temp = 0; fbState.fade = 0; fbState.vignette = 45; fbState.lut = 'none';
+                document.getElementById('fb-photo-name').textContent = 'No custom photo (using AI scene)';
+                syncFBControlsFromState(); renderFBStudio(); showToast('Reset FB Photo Studio to defaults.', 'info');
+            });
+
+            document.getElementById('fb-flip-x').addEventListener('click', () => { fbState.flipX *= -1; renderFBStudio(); });
+            document.getElementById('fb-flip-y').addEventListener('click', () => { fbState.flipY *= -1; renderFBStudio(); });
+            document.querySelectorAll('.fb-lut-btn').forEach(btn => {
+                btn.addEventListener('click', () => { fbState.lut = btn.dataset.lut; syncFBControlsFromState(); renderFBStudio(); });
+            });
+            document.querySelectorAll('.fb-pos-btn').forEach(btn => {
+                btn.addEventListener('click', () => { fbState.textPos = btn.dataset.pos; syncFBControlsFromState(); renderFBStudio(); });
+            });
+            document.getElementById('fb-overlay-toggle').addEventListener('click', () => {
+                fbState.showOverlay = !fbState.showOverlay; syncFBControlsFromState(); renderFBStudio();
+            });
+
+            const sliderMap = [
+                ['fb-zoom', 'fb-zoom-val', v => { fbState.zoom = v / 100; return `${v}%`; }],
+                ['fb-rot', 'fb-rot-val', v => { fbState.rotate = v; return `${v}°`; }],
+                ['fb-exp', 'fb-exp-val', v => { fbState.exposure = v; return `${v}%`; }],
+                ['fb-con', 'fb-con-val', v => { fbState.contrast = v; return `${v}%`; }],
+                ['fb-sat', 'fb-sat-val', v => { fbState.saturation = v; return `${v}%`; }],
+                ['fb-temp', 'fb-temp-val', v => { fbState.temp = v; return `${v}°`; }],
+                ['fb-fade', 'fb-fade-val', v => { fbState.fade = v; return `${v}%`; }],
+                ['fb-vig', 'fb-vig-val', v => { fbState.vignette = v; return `${v}%`; }]
+            ];
+            sliderMap.forEach(([id, valId, fn]) => {
+                document.getElementById(id).addEventListener('input', (e) => {
+                    document.getElementById(valId).textContent = fn(Number(e.target.value));
+                    renderFBStudio();
+                });
+            });
+
+            let isPanning = false, lastPanX = 0, lastPanY = 0;
+            fbCanvas.addEventListener('pointerdown', (e) => {
+                if (!fbState.photoImg) return;
+                isPanning = true; lastPanX = e.clientX; lastPanY = e.clientY;
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!isPanning || !fbState.photoImg) return;
+                const scale = fbCanvas.width / (fbCanvas.getBoundingClientRect().width || 1);
+                fbState.panX += (e.clientX - lastPanX) * scale;
+                fbState.panY += (e.clientY - lastPanY) * scale;
+                lastPanX = e.clientX; lastPanY = e.clientY;
+                renderFBStudio();
+            });
+            window.addEventListener('pointerup', () => { isPanning = false; });
+
+            document.getElementById('fb-export-png').addEventListener('click', () => {
+                try {
+                    const link = document.createElement('a');
+                    link.download = `subas-cuts-${sanitizeFileName(fbState.presetId)}-${sanitizeFileName(fbState.format)}.png`;
+                    link.href = fbCanvas.toDataURL('image/png');
+                    link.click();
+                    showToast('Exported Facebook post PNG!', 'success');
+                } catch { showToast('PNG export blocked in this context.', 'error'); }
+            });
+            document.getElementById('fb-export-all').addEventListener('click', () => {
+                try {
+                    const prevFormat = fbState.format;
+                    fbState.format = 'collage';
+                    for (let i = 0; i < 3; i++) {
+                        renderFBStudio(i);
+                        const link = document.createElement('a');
+                        link.download = `subas-cuts-carousel-frame-${i + 1}.png`;
+                        link.href = fbCanvas.toDataURL('image/png');
+                        link.click();
+                    }
+                    fbState.format = prevFormat;
+                    renderFBStudio();
+                    showToast('Downloaded all 3 Carousel frames!', 'success');
+                } catch { showToast('Batch export blocked in this context.', 'error'); }
+            });
+
+            loadFBState();
+            syncFBControlsFromState();
+            renderPresetGallery();
+            renderFBStudio();
+
+            // -------------------------------------------------------------
+            // 9. Hardware DAW Audio Studio & Web Audio API Engine (#audio-lab)
+            // -------------------------------------------------------------
+            let audioCtx = null, masterGain = null, analyser = null, limiterNode = null, widthFilter = null, tapeFilter = null;
+            let isPlaying = false, loopEnabled = true, bpm = 128, step = 0, seqTimer = null, clockStart = 0;
+            const stems = [
+                { id: 'drums', name: '01 // Drums & Sub', desc: 'Kick + Low-End Pulse', gain: 0.82, mute: false, solo: false },
+                { id: 'bass', name: '02 // Analog Bass', desc: 'Sidechained Saw Sub', gain: 0.72, mute: false, solo: false },
+                { id: 'pad', name: '03 // Cinema Pad', desc: 'Warm Chord Texture', gain: 0.65, mute: false, solo: false },
+                { id: 'vox', name: '04 // Vox & Risers', desc: 'Transient FX Clock', gain: 0.58, mute: false, solo: false }
+            ];
+            const eqState = { tape: true, width: true, limiter: true };
+            const waveHistory = new Array(96).fill(0.05);
+
+            const stemListEl = document.getElementById('daw-stem-list');
+            function renderStems() {
+                const anySolo = stems.some(s => s.solo);
+                stemListEl.innerHTML = stems.map((s, idx) => {
+                    const audible = !s.mute && (!anySolo || s.solo);
+                    return `
+                        <div class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 ${audible ? '' : 'opacity-55'}">
+                            <div>
+                                <p class="text-sm font-bold">${s.name}</p>
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${s.desc}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="range" min="0" max="100" value="${Math.round(s.gain * 100)}" data-idx="${idx}" class="daw-gain studio-range w-24 interactive">
+                                <button type="button" data-idx="${idx}" class="daw-mute interactive px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold ${s.mute ? 'bg-rose-500/25 text-rose-400 border border-rose-500/40' : 'bg-white/10 text-slate-300'}">M</button>
+                                <button type="button" data-idx="${idx}" class="daw-solo interactive px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold ${s.solo ? 'bg-amber-400/25 text-amber-300 border border-amber-400/50' : 'bg-white/10 text-slate-300'}">S</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+                stemListEl.querySelectorAll('.daw-gain').forEach(el => el.addEventListener('input', (e) => { stems[Number(e.target.dataset.idx)].gain = Number(e.target.value) / 100; }));
+                stemListEl.querySelectorAll('.daw-mute').forEach(el => el.addEventListener('click', (e) => { const s = stems[Number(e.target.dataset.idx)]; s.mute = !s.mute; renderStems(); }));
+                stemListEl.querySelectorAll('.daw-solo').forEach(el => el.addEventListener('click', (e) => { const s = stems[Number(e.target.dataset.idx)]; s.solo = !s.solo; renderStems(); }));
+            }
+            renderStems();
+
+            function ensureAudio() {
+                if (audioCtx) return;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AC();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.value = (Number(document.getElementById('master-volume').value) / 100) * 0.6;
+
+                widthFilter = audioCtx.createBiquadFilter();
+                widthFilter.type = 'highshelf'; widthFilter.frequency.value = 3200; widthFilter.gain.value = eqState.width ? 4.5 : 0;
+
+                tapeFilter = audioCtx.createBiquadFilter();
+                tapeFilter.type = 'lowshelf'; tapeFilter.frequency.value = 180; tapeFilter.gain.value = eqState.tape ? 4.5 : 0;
+
+                limiterNode = audioCtx.createDynamicsCompressor();
+                limiterNode.threshold.value = eqState.limiter ? -3 : 0; limiterNode.ratio.value = eqState.limiter ? 12 : 1;
+
+                analyser = audioCtx.createAnalyser(); analyser.fftSize = 256;
+
+                tapeFilter.connect(widthFilter); widthFilter.connect(limiterNode); limiterNode.connect(masterGain);
+                masterGain.connect(analyser); analyser.connect(audioCtx.destination);
+            }
+
+            function playSFX(type, btnEl = null) {
+                if (btnEl) { btnEl.classList.remove('pad-flash'); void btnEl.offsetWidth; btnEl.classList.add('pad-flash'); }
+                try {
+                    ensureAudio();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const now = audioCtx.currentTime;
+                    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    osc.connect(g); g.connect(tapeFilter);
+                    if (type === 'subdrop') { osc.type = 'sine'; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(32, now + 0.65); g.gain.setValueAtTime(0.75, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.7); osc.start(now); osc.stop(now + 0.72); }
+                    else if (type === 'whoosh') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(180, now); osc.frequency.exponentialRampToValueAtTime(1400, now + 0.45); g.gain.setValueAtTime(0.01, now); g.gain.linearRampToValueAtTime(0.25, now + 0.25); g.gain.exponentialRampToValueAtTime(0.001, now + 0.5); osc.start(now); osc.stop(now + 0.52); }
+                    else if (type === 'tapestop') { osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(55, now + 0.35); g.gain.setValueAtTime(0.4, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.38); osc.start(now); osc.stop(now + 0.4); }
+                    else if (type === 'shutter') { osc.type = 'square'; osc.frequency.setValueAtTime(2200, now); osc.frequency.exponentialRampToValueAtTime(420, now + 0.045); g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.05); osc.start(now); osc.stop(now + 0.06); }
+                    else if (type === 'boom') { osc.type = 'triangle'; osc.frequency.setValueAtTime(95, now); osc.frequency.exponentialRampToValueAtTime(28, now + 0.9); g.gain.setValueAtTime(0.85, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.95); osc.start(now); osc.stop(now + 1); }
+                    else { osc.type = 'square'; osc.frequency.setValueAtTime(5200, now); g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.06); osc.start(now); osc.stop(now + 0.07); }
+                    showToast(`SFX Pad: ${type.toUpperCase()}`, 'info');
+                } catch {}
+            }
+
+            function triggerStemStep(s) {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const anySolo = stems.some(x => x.solo);
+                const audible = (i) => !stems[i].mute && (!anySolo || stems[i].solo);
+                const chords = [110, 110, 130.81, 98];
+                const root = chords[Math.floor(s / 4) % chords.length];
+
+                if (audible(0) && s % 4 === 0) {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'sine'; o.frequency.setValueAtTime(125, now); o.frequency.exponentialRampToValueAtTime(40, now + 0.18);
+                    g.gain.setValueAtTime(stems[0].gain * 0.55, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    o.connect(g); g.connect(tapeFilter); o.start(now); o.stop(now + 0.24);
+                }
+                if (audible(1) && s % 2 === 0) {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'sawtooth'; o.frequency.setValueAtTime(root * 0.5, now);
+                    g.gain.setValueAtTime(stems[1].gain * 0.16, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    o.connect(g); g.connect(tapeFilter); o.start(now); o.stop(now + 0.22);
+                }
+                if (audible(2) && s % 4 === 0) {
+                    [root, root * 1.25, root * 1.5].forEach(freq => {
+                        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                        o.type = 'triangle'; o.frequency.setValueAtTime(freq, now);
+                        g.gain.setValueAtTime(stems[2].gain * 0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+                        o.connect(g); g.connect(tapeFilter); o.start(now); o.stop(now + 0.9);
+                    });
+                }
+                if (audible(3) && (s % 2 === 1 || s % 8 === 0)) {
+                    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                    o.type = 'square'; o.frequency.setValueAtTime(4800, now);
+                    g.gain.setValueAtTime(stems[3].gain * 0.055, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+                    o.connect(g); g.connect(tapeFilter); o.start(now); o.stop(now + 0.05);
+                }
+            }
+
+            function syncAudioButtons() {
+                document.getElementById('audio-play-label').textContent = isPlaying ? 'Pause Stem Loop' : 'Play Stem Loop';
+                const mLabel = document.getElementById('modal-audio-label');
+                if (mLabel) mLabel.textContent = isPlaying ? 'Score: ON' : 'Score: OFF';
+            }
+            function stopAudioLoop() { isPlaying = false; clearTimeout(seqTimer); step = 0; syncAudioButtons(); }
+            function toggleAudioLoop() {
+                ensureAudio();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                isPlaying = !isPlaying; syncAudioButtons();
+                if (isPlaying) {
+                    clockStart = performance.now();
+                    const tick = () => {
+                        if (!isPlaying) return;
+                        triggerStemStep(step); step = (step + 1) % 16;
+                        if (!loopEnabled && step === 0) { stopAudioLoop(); return; }
+                        seqTimer = setTimeout(tick, (60 / bpm / 2) * 1000);
+                    };
+                    tick();
+                } else clearTimeout(seqTimer);
+            }
+
+            document.getElementById('audio-play-btn').addEventListener('click', toggleAudioLoop);
+            document.getElementById('audio-stop-btn').addEventListener('click', stopAudioLoop);
+            document.getElementById('modal-audio-toggle').addEventListener('click', toggleAudioLoop);
+            document.getElementById('audio-loop-btn').addEventListener('click', () => { loopEnabled = !loopEnabled; document.getElementById('audio-loop-label').textContent = `LOOP: ${loopEnabled ? 'ON' : 'OFF'}`; });
+            document.getElementById('master-volume').addEventListener('input', (e) => {
+                const v = Number(e.target.value); document.getElementById('master-vol-val').textContent = `${v}%`;
+                if (masterGain && audioCtx) masterGain.gain.setTargetAtTime((v / 100) * 0.6, audioCtx.currentTime, 0.02);
+            });
+            document.getElementById('bpm-slider').addEventListener('input', (e) => {
+                bpm = Number(e.target.value);
+                document.getElementById('audio-bpm-readout').textContent = `${bpm} BPM • A MINOR • 48kHz`;
+            });
+            document.querySelectorAll('.eq-toggle').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const k = btn.dataset.eq; eqState[k] = !eqState[k];
+                    const name = k === 'tape' ? 'Tape Sat' : k === 'width' ? 'Stereo Width' : 'Limiter -1dB';
+                    btn.textContent = `${name}: ${eqState[k] ? 'ON' : 'OFF'}`;
+                    btn.classList.toggle('opacity-50', !eqState[k]);
+                    if (audioCtx) {
+                        widthFilter.gain.value = eqState.width ? 4.5 : 0;
+                        tapeFilter.gain.value = eqState.tape ? 4.5 : 0;
+                        limiterNode.ratio.value = eqState.limiter ? 12 : 1;
+                    }
+                });
+            });
+            document.addEventListener('click', (e) => { const pad = e.target.closest('.sfx-pad'); if (pad) playSFX(pad.dataset.sfx, pad); });
+
+            const specCanvas = document.getElementById('audio-spectrum-canvas');
+            const specCtx = specCanvas.getContext('2d');
+            const meterL = document.getElementById('meter-l'), meterR = document.getElementById('meter-r');
+            const clockEl = document.getElementById('audio-clock'), peakDbEl = document.getElementById('peak-db');
+            function resizeSpec() {
+                if (!specCanvas.parentElement) return;
+                specCanvas.width = specCanvas.parentElement.clientWidth;
+                specCanvas.height = specCanvas.parentElement.clientHeight;
+            }
+            window.addEventListener('resize', resizeSpec); resizeSpec();
+
+            const freqData = new Uint8Array(128);
+            (function drawSpec() {
+                const w = specCanvas.width, h = specCanvas.height;
+                specCtx.clearRect(0, 0, w, h);
+                if (analyser && isPlaying) analyser.getByteFrequencyData(freqData);
+                else {
+                    const t = performance.now() * 0.003;
+                    for (let i = 0; i < freqData.length; i++) freqData[i] = Math.abs(Math.sin(t * 0.4 + i * 0.1)) * 18;
+                }
+                const bars = 56, barW = w / bars;
+                let sum = 0;
+                for (let i = 0; i < bars; i++) {
+                    const v = freqData[i * 2] / 255; sum += v;
+                    const bh = Math.max(4, v * (h * 0.66));
+                    const grad = specCtx.createLinearGradient(0, h, 0, h - bh);
+                    grad.addColorStop(0, '#00e5ff'); grad.addColorStop(1, '#ff5e3a');
+                    specCtx.fillStyle = grad;
+                    specCtx.fillRect(i * barW + 2, h - bh, Math.max(3, barW - 5), bh);
+                }
+                const avg = sum / bars;
+                waveHistory.push(isPlaying ? Math.min(1, avg * 2.2 + 0.08) : 0.04);
+                waveHistory.shift();
+
+                specCtx.strokeStyle = '#ff8a4c'; specCtx.lineWidth = 2; specCtx.beginPath();
+                waveHistory.forEach((amp, i) => {
+                    const x = (i / (waveHistory.length - 1)) * w;
+                    const y = h * 0.34 + Math.sin(i * 0.8 + performance.now() * 0.01) * amp * (h * 0.22);
+                    if (i === 0) specCtx.moveTo(x, y); else specCtx.lineTo(x, y);
+                });
+                specCtx.stroke();
+
+                const pct = Math.min(100, Math.round(avg * 160));
+                meterL.style.height = `${Math.max(8, pct)}%`;
+                meterR.style.height = `${Math.max(8, Math.min(100, pct + (isPlaying ? 7 : 0)))}%`;
+                peakDbEl.textContent = isPlaying ? `${(-18 + (pct / 100) * 16).toFixed(1)} dB` : '-inf dB';
+                if (isPlaying) clockEl.textContent = `00:${((performance.now() - clockStart) / 1000).toFixed(1).padStart(4, '0')}`;
+                requestAnimationFrame(drawSpec);
+            })();
+
+            // -------------------------------------------------------------
+            // 10. Projects Showcase, Search, Filter & Modal
+            // -------------------------------------------------------------
+            const projects = [
+                { id: 1, title: 'Apex Sneaker Launch Film', category: 'commercial', label: 'Commercial', duration: '00:45', views: '4.2M Views', client: 'Client: Apex Footwear Global', gradient: 'from-[#ff5e3a]/50 via-slate-900 to-black', desc: 'High-octane 45-second product launch film combining macro speed-ramps, punchy match cuts, sound risers, and a bold commercial teal-and-orange grade.', software: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition'] },
+                { id: 2, title: 'Midnight Echo — Official MV', category: 'music', label: 'Music Videos', duration: '03:24', views: '11.8M Views', client: 'Artist: Rohan & The Echoes', gradient: 'from-[#00e5ff]/45 via-indigo-950 to-black', desc: 'An atmospheric neon-drenched music video featuring beat-synced whip pans, custom halation film emulation, and hypnotic double-exposure overlays.', software: ['DaVinci Resolve', 'After Effects', 'Premiere Pro'] },
+                { id: 3, title: 'Chasing Everest Base Camp', category: 'youtube', label: 'YouTube/Docu', duration: '18:40', views: '6.5M Views', client: 'Creator: Summit Chronicles', gradient: 'from-amber-500/45 via-slate-900 to-black', desc: 'Feature-length YouTube documentary cut designed for 68% average view duration with custom animated maps, drone color matching, and immersive wind SFX.', software: ['Premiere Pro', 'DaVinci Resolve', 'Motion Graphics'] },
+                { id: 4, title: 'Viral Creator Hook Pack (x30)', category: 'reels', label: 'Reels/Shorts', duration: '00:58', views: '18.4M Views', client: 'Client: TechPulse Daily', gradient: 'from-purple-500/50 via-slate-900 to-black', desc: 'A high-retention vertical editing system engineered with kinetic captions, subtle zoom keyframes, and crisp audio hits for Instagram Reels & YouTube Shorts.', software: ['Premiere Pro', 'After Effects', 'Audition'] },
+                { id: 5, title: 'Kathmandu Streetwear Campaign', category: 'commercial', label: 'Commercial', duration: '01:05', views: '2.1M Views', client: 'Client: UrbanYak Apparel', gradient: 'from-rose-500/45 via-slate-900 to-black', desc: 'Dynamic urban lookbook film shot in 4K RAW. Edited with aggressive rhythmic pacing, film-burn transitions, and punchy contrast grading.', software: ['DaVinci Resolve', 'Final Cut Pro', 'After Effects'] },
+                { id: 6, title: 'Neon Nights — Tour Aftermovie', category: 'music', label: 'Music Videos', duration: '02:15', views: '5.3M Views', client: 'Client: Pulse Festival NP', gradient: 'from-emerald-500/45 via-slate-900 to-black', desc: 'Explosive festival aftermovie blending crowd energy, laser light flares, custom crowd-roar audio mixing, and seamless hyperlapse transitions.', software: ['Premiere Pro', 'After Effects', 'Audition'] }
+            ];
+
+            let activeFilter = 'all', query = '';
+            const grid = document.getElementById('projects-grid');
+            const modal = document.getElementById('video-modal');
+
+            function openVideoModal(data) {
+                document.getElementById('modal-category').textContent = data.label;
+                document.getElementById('modal-views').textContent = data.views || 'Official Reel';
+                document.getElementById('modal-title').textContent = data.title;
+                document.getElementById('modal-client').textContent = data.client;
+                document.getElementById('modal-desc').textContent = data.desc;
+                document.getElementById('modal-duration').textContent = data.duration;
+                document.getElementById('modal-player-label').textContent = `${data.title.toUpperCase()} • PREVIEW`;
+                document.getElementById('modal-software').innerHTML = data.software.map(s => `<span class="px-3 py-1 rounded-xl text-xs font-mono font-semibold bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200">${s}</span>`).join('');
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeModal() {
+                modal.classList.add('hidden'); modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+            const showreelData = { title: 'Subas — 2026 Official Showreel', label: 'Showreel', duration: '01:30', views: '4K Master', client: 'Commercials • Music Videos • Color Grading', desc: 'A fast-paced showcase of Subas’s finest post-production work across global brands, artists, and high-retention creators.', software: ['Premiere Pro', 'DaVinci Resolve Studio', 'After Effects', 'Audition'] };
+            document.getElementById('hero-watch-reel').addEventListener('click', () => openVideoModal(showreelData));
+            document.getElementById('showreel-frame').addEventListener('click', () => openVideoModal(showreelData));
+            document.getElementById('close-modal').addEventListener('click', closeModal);
+            document.getElementById('modal-backdrop').addEventListener('click', closeModal);
+
+            function renderGrid() {
+                const list = projects.filter(p => {
+                    const okCat = activeFilter === 'all' || p.category === activeFilter;
+                    const q = query.toLowerCase();
+                    const okQ = !q || p.title.toLowerCase().includes(q) || p.label.toLowerCase().includes(q) || p.software.some(s => s.toLowerCase().includes(q));
+                    return okCat && okQ;
+                });
+                grid.innerHTML = list.map(p => `
+                    <article class="video-card tilt-card relative group rounded-3xl bg-white/80 dark:bg-[#101016]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 overflow-hidden shadow-xl flex flex-col" data-id="${p.id}">
+                        <div class="tilt-glare"></div>
+                        <div class="relative aspect-video bg-gradient-to-br ${p.gradient} p-4 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between text-[11px] font-mono">
+                                <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md text-[#00e5ff] border border-white/10">${p.label}</span>
+                                <span class="px-2 py-0.5 rounded bg-black/70 text-white">${p.duration}</span>
+                            </div>
+                            <div class="flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                                <div class="w-12 h-12 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center">
+                                    <i data-lucide="play" class="w-5 h-5 text-white fill-white translate-x-0.5"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-mono text-white/85">
+                                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3.5 h-3.5"></i> ${p.views}</span>
+                                <span>4K MASTER</span>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="text-lg font-bold mb-1.5 group-hover:text-[#ff5e3a] dark:group-hover:text-[#00e5ff] transition-colors">${p.title}</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 flex-1">${p.desc}</p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.software.slice(0, 3).map(s => `<span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `).join('') || `<div class="col-span-full py-12 text-center font-mono text-sm text-slate-400">No video edits matched "${query}".</div>`;
+                if (window.lucide) lucide.createIcons();
+                bindTilt();
+                grid.querySelectorAll('.video-card').forEach(el => {
+                    el.addEventListener('click', () => {
+                        const found = projects.find(x => x.id === Number(el.dataset.id));
+                        if (found) openVideoModal(found);
+                    });
+                });
+            }
+            renderGrid();
+            document.getElementById('project-search').addEventListener('input', (e) => { query = e.target.value; renderGrid(); });
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeFilter = btn.dataset.filter;
+                    document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-[#00e5ff]/50 transition-all');
+                    btn.className = 'filter-btn interactive px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#ff5e3a] to-[#ff8a4c] text-white shadow-md shadow-[#ff5e3a]/25 transition-all';
+                    renderGrid();
+                });
+            });
+
+            // -------------------------------------------------------------
+            // 11. Command Palette (Ctrl+K / Cmd+K)
+            // -------------------------------------------------------------
+            const cmdModal = document.getElementById('cmd-palette');
+            const cmdInput = document.getElementById('cmd-input');
+            const cmdList = document.getElementById('cmd-list');
+            const actions = [
+                { label: 'Watch 2026 Showreel', hint: 'Player', icon: 'play', run: () => openVideoModal(showreelData) },
+                { label: 'Jump to FB Photo Studio', hint: 'Section', icon: 'layout-template', run: () => location.hash = '#fb-studio' },
+                { label: 'Jump to Advance Audio Lab', hint: 'Section', icon: 'audio-waveform', run: () => location.hash = '#audio-lab' },
+                { label: 'Jump to Color Lab (Before/After)', hint: 'Section', icon: 'sliders-horizontal', run: () => location.hash = '#grading' },
+                { label: 'Jump to Selected Edits', hint: 'Section', icon: 'film', run: () => location.hash = '#projects' },
+                { label: 'Toggle Dark / Light Mode', hint: 'Theme', icon: 'sun-moon', run: () => themeBtn.click() },
+                { label: 'Copy Email (hello@subascuts.com)', hint: 'Clipboard', icon: 'copy', run: () => copyText('hello@subascuts.com', 'Email') },
+                ...projects.map(p => ({ label: `Preview: ${p.title}`, hint: p.label, icon: 'clapperboard', run: () => openVideoModal(p) }))
+            ];
+            function renderCmd(q = '') {
+                const items = actions.filter(a => a.label.toLowerCase().includes(q.toLowerCase()) || a.hint.toLowerCase().includes(q.toLowerCase()));
+                cmdList.innerHTML = items.map((it, i) => `
+                    <button type="button" data-i="${i}" class="cmd-row interactive w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-[#00e5ff]/10 text-left transition-colors">
+                        <span class="flex items-center gap-3 text-sm font-medium"><i data-lucide="${it.icon}" class="w-4 h-4 text-[#00e5ff]"></i>${it.label}</span>
+                        <span class="text-[11px] font-mono text-slate-400">${it.hint}</span>
+                    </button>
+                `).join('') || `<p class="p-6 text-center text-sm text-slate-400">No commands found.</p>`;
+                if (window.lucide) lucide.createIcons();
+                cmdList.querySelectorAll('.cmd-row').forEach(row => row.addEventListener('click', () => { closeCmd(); items[Number(row.dataset.i)].run(); }));
+            }
+            function openCmd() { cmdModal.classList.remove('hidden'); cmdModal.classList.add('flex'); cmdInput.value = ''; renderCmd(''); setTimeout(() => cmdInput.focus(), 40); document.body.style.overflow = 'hidden'; }
+            function closeCmd() { cmdModal.classList.add('hidden'); cmdModal.classList.remove('flex'); document.body.style.overflow = ''; }
+            document.getElementById('cmd-trigger').addEventListener('click', openCmd);
+            document.getElementById('cmd-close').addEventListener('click', closeCmd);
+            document.getElementById('cmd-backdrop').addEventListener('click', closeCmd);
+            cmdInput.addEventListener('input', (e) => renderCmd(e.target.value));
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmdModal.classList.contains('hidden') ? openCmd() : closeCmd(); }
+                else if (e.key === 'Escape') { closeCmd(); closeModal(); }
+            });
+
+            // -------------------------------------------------------------
+            // 12. Booking Form Validation & Toast
+            // -------------------------------------------------------------
+            const form = document.getElementById('contact-form');
+            function err(id, msg) {
+                const p = document.getElementById(`${id}-error`);
+                p.textContent = msg; p.classList.toggle('hidden', !msg);
+                document.getElementById(id).classList.toggle('border-rose-500', !!msg);
+            }
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const msg = document.getElementById('message').value.trim();
+                let ok = true;
+                if (name.length < 2) { err('name', 'Please enter your name.'); ok = false; } else err('name', '');
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err('email', 'Please enter a valid email.'); ok = false; } else err('email', '');
+                if (msg.length < 10) { err('message', 'Please include at least 10 characters about your project.'); ok = false; } else err('message', '');
+                if (!ok) { showToast('Please check the highlighted fields.', 'error'); return; }
+                showToast(`Inquiry received! Subas will get back to you, ${name}.`, 'success');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
