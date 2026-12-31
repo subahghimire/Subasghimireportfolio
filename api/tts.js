@@ -30,9 +30,7 @@ export default async function handler(req, res) {
     }
     const text = typeof body?.text === "string" ? body.text.trim() : "";
     const language = typeof body?.language === "string" ? body.language : "ne";
-    const style = typeof body?.style === "string" ? body.style : "bulletin";
     const languages = ["ne", "hi", "en"];
-    const styles = ["bulletin", "breaking", "headline", "detailed", "documentary"];
     const voices = ["Charon", "Fenrir", "Orus", "Puck", "Kore", "Aoede", "Zephyr"];
     const selectedVoice = typeof body?.voiceName === "string" ? body.voiceName : "";
     if (!voices.includes(selectedVoice)) return res.status(400).json({ error: "कृपया उपलब्ध Gemini voice मध्येबाट एउटा voice छान्नुहोस्।", code: "GEMINI_VOICE_REQUIRED", requestId });
@@ -43,7 +41,6 @@ export default async function handler(req, res) {
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
     if (text.length > 8000) return res.status(413).json({ error: "एक पटकमा ८,००० characters सम्मको text मात्र राख्नुहोस्।" });
     if (!languages.includes(language)) return res.status(400).json({ error: "नेपाली, हिन्दी वा English भाषा छान्नुहोस्।" });
-    if (!styles.includes(style)) return res.status(400).json({ error: "समाचारको शैली छान्नुहोस्।" });
 
     // Send only the exact script supplied by the user. No narration instructions
     // or helper phrases are prepended, so the generated speech stays verbatim.
@@ -52,13 +49,6 @@ export default async function handler(req, res) {
     // Use turn-level speech metadata for accent, newsroom delivery and emotion;
     // keep the transcript itself verbatim so no instructions are spoken aloud.
     const languageLabel = { ne: "Nepali (Nepal)", hi: "Hindi", en: "English" }[language];
-    const deliveryByStyle = {
-      bulletin: "professional broadcast news bulletin, clear diction and steady pacing",
-      breaking: "urgent breaking-news bulletin, firm projection and crisp pacing",
-      headline: "concise headline delivery, confident and direct",
-      detailed: "measured news report, articulate and informative",
-      documentary: "calm documentary narration, expressive but restrained"
-    };
     const emotionByStyle = {
       neutral: "natural and neutral",
       sad: "sad and subdued",
@@ -75,14 +65,8 @@ export default async function handler(req, res) {
       calm: "calm and soothing",
       serious: "serious and authoritative"
     };
-    const referenceFlash = body?.voiceProfile === "reference-flash";
-    const voiceCharacter = referenceFlash
-      ? "Use the exact selected Gemini prebuilt voice as an original voice identity. Create a fresh performance in a high-energy television breaking-news presentation style; do not imitate, clone, or reproduce any real presenter's identity or distinctive voice."
-      : "Use the exact selected Gemini prebuilt voice. Do not imitate or substitute another voice. Use clear pronunciation";
-    const deliveryInstruction = referenceFlash
-      ? "male television breaking-news anchor delivery with a naturally masculine, resonant lower-mid register and confident chest-supported projection; brisk but fully intelligible pacing, crisp Nepali consonants and clean word endings, controlled vocal grit, energetic but disciplined pitch movement, strong emphasis on names, numbers and key facts, short purposeful newsroom pauses, and a decisive authoritative finish; sound like a polished professional male newsreader, never shout, swallow syllables, exaggerate the bass, or become robotic"
-      : (deliveryByStyle[style] || "natural conversational");
-    const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryInstruction} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
+    const voiceCharacter = "Use the exact selected Gemini prebuilt voice. Do not imitate, clone, or substitute another voice. Keep the selected voice identity natural and consistent; use clear pronunciation, balanced pacing, smooth phrasing and a confident, conversational delivery.";
+    const speechStyle = voiceCharacter + " Speak in " + languageLabel + ". Vocal mood: " + (emotionByStyle[emotion] || "natural and neutral") + ". Keep the supplied text verbatim; do not translate, paraphrase, add, or omit any words.";
 
     // Gemini is the only TTS engine. Fail clearly when no Gemini key is configured.
     if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
