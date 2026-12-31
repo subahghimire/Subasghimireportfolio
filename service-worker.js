@@ -1,28 +1,16 @@
-const CACHE_NAME = "sg-portfolio-v43";
+const CACHE_NAME = "sg-portfolio-v44";
 const CORE = [
   "./",
   "./index.html",
-  "./more.html",
-  "./subas-ghimire.html",
-  "./hi.html",
-  "./pro-workspace.html",
-  "./launchpad.html",
-  "./studio.html",
   "./creator-tools.html",
-  "./creative-workspace.html",
   "./news-thumbnail-maker.html",
   "./media-library.html",
-  "./background-remover.html",
-  "./24-hour-studio.html",
   "./cv.html",
-  "./work.html",
   "./site.webmanifest",
   "./assets/site.css",
   "./assets/studio.css",
   "./assets/newsroom-design.css",
-  "./assets/ui-feedback.js",
-  "./assets/sitewide-ui-graphics.css",
-  "./assets/creative-advanced-ui.css"
+  "./assets/ui-feedback.js"
 ];
 
 self.addEventListener("install", event => {
