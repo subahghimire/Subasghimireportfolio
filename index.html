@@ -422,7 +422,8 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
       <article class="work"><div class="work-art"><b>03</b><span class="work-tag">IMAGE</span></div><div class="work-text"><small>IMAGE PROCESSING</small><h3>Background Remover</h3><p>Remove photo backgrounds and export transparent images.</p><a class="btn secondary" href="background-remover.html">OPEN BACKGROUND REMOVER ↗</a></div></article>
       <article class="work"><div class="work-art"><b>04</b><span class="work-tag">MEDIA</span></div><div class="work-text"><small>PRODUCTION ASSETS</small><h3>Sound &amp; Stock Library</h3><p>Search, preview and download production sounds and short stock footage.</p><a class="btn secondary" href="media-library.html">OPEN MEDIA LIBRARY ↗</a></div></article>
       <article class="work"><div class="work-art"><b>05</b><span class="work-tag">PATRO</span></div><div class="work-text"><small>BIKRAM SAMBAT</small><h3>नेपाली पात्रो</h3><p>आजको विक्रम संवत् मिति र नेपाली महिनाको पूरा पात्रो हेर्नुहोस्।</p><a class="btn secondary" href="nepali-calendar.html">नेपाली पात्रो खोल्नुहोस् ↗</a></div></article>
-    </div>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -433,7 +434,9 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
       <h2 id="all-pages-title">One home.<br><em>Every workspace.</em></h2>
       <div class="about-copy"><p class="large">All public portfolio pages and production tools are organised below. Open any workspace without searching through separate links.</p></div>
     </div>
-    <div class="unified-directory">
+    <details class="directory-disclosure">
+      <summary><span>EXPLORE ALL TOOLS &amp; PAGES</span><small>19 destinations · tap to expand</small><b aria-hidden="true">＋</b></summary>
+      <div class="unified-directory">
       <section class="directory-group"><h3>NEWSROOM &amp; CREATIVE TOOLS</h3><div class="directory-grid">
         <a class="directory-card" href="news-thumbnail-maker.html"><span>01 · PHOTO</span><b>Photo Studio</b><small>News thumbnails and social photo designs</small></a>
         <a class="directory-card" href="creator-tools.html#audio-generator"><span>02 · VOICE</span><b>AI Voice Studio</b><small>Nepali, Hindi and English voice generation</small></a>
@@ -463,7 +466,15 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
   </div>
 </section>
 <style id="unified-website-directory">
-.unified-directory{display:grid;gap:25px;margin-top:28px}
+.unified-directory{display:grid;gap:25px;margin-top:22px}
+.directory-disclosure{margin-top:22px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden}
+.directory-disclosure>summary{display:flex;align-items:center;gap:14px;min-height:64px;padding:16px 20px;cursor:pointer;list-style:none}
+.directory-disclosure>summary::-webkit-details-marker{display:none}
+.directory-disclosure>summary span{font:700 11px ui-monospace,monospace;letter-spacing:.12em;color:var(--cine-cyan,#72dfff)}
+.directory-disclosure>summary small{margin-left:auto;color:#9ca7b7;font-size:11px}
+.directory-disclosure>summary b{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.18);border-radius:50%;font-size:17px;color:#f4f7fb}
+.directory-disclosure[open]>summary b{transform:rotate(45deg)}
+.directory-disclosure[open]>.unified-directory{padding:0 18px 20px}
 .directory-group h3{font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--cine-cyan,#72dfff);margin:0 0 12px}
 .directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .directory-card{display:flex;min-width:0;min-height:142px;flex-direction:column;gap:9px;padding:17px;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));transition:transform .2s ease,border-color .2s ease,background .2s ease}
@@ -472,7 +483,7 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
 .directory-card b{font:700 17px/1.2 "Space Grotesk",sans-serif;color:#f4f7fb}
 .directory-card small{font:12px/1.55 "DM Sans",sans-serif;color:#aab5c3}
 @media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.directory-grid{grid-template-columns:1fr}.directory-card{min-height:0;padding:15px}.directory-card:hover{transform:none}}
+@media(max-width:560px){.directory-disclosure>summary{gap:8px;padding:14px}.directory-disclosure>summary small{font-size:10px}.directory-grid{grid-template-columns:1fr}.directory-card{min-height:0;padding:15px}.directory-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.directory-card{transition:none}.directory-card:hover{transform:none}}
 </style>
 
