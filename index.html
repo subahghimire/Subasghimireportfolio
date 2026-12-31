@@ -235,6 +235,7 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
     <a href="#tools">Arsenal</a>
     <a href="about.html">About</a>
     <a href="#creative-studio">All Tools</a>
+    <a href="#all-pages">All Pages</a>
     <a href="#contact">Contact</a>
     <a href="cv.html">CV</a>
   </div>
@@ -424,6 +425,56 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
     </div>
   </div>
 </section>
+
+<section class="block wrap" id="all-pages" aria-labelledby="all-pages-title">
+  <div class="section-top"><span class="num">07</span><span class="kicker">UNIFIED WEBSITE</span><span class="section-note">Every public destination, in one place</span></div>
+  <div class="section-body">
+    <div class="about-grid">
+      <h2 id="all-pages-title">One home.<br><em>Every workspace.</em></h2>
+      <div class="about-copy"><p class="large">All public portfolio pages and production tools are organised below. Open any workspace without searching through separate links.</p></div>
+    </div>
+    <div class="unified-directory">
+      <section class="directory-group"><h3>NEWSROOM &amp; CREATIVE TOOLS</h3><div class="directory-grid">
+        <a class="directory-card" href="news-thumbnail-maker.html"><span>01 · PHOTO</span><b>Photo Studio</b><small>News thumbnails and social photo designs</small></a>
+        <a class="directory-card" href="creator-tools.html#audio-generator"><span>02 · VOICE</span><b>AI Voice Studio</b><small>Nepali, Hindi and English voice generation</small></a>
+        <a class="directory-card" href="background-remover.html"><span>03 · IMAGE</span><b>Background Remover</b><small>Remove image backgrounds and export</small></a>
+        <a class="directory-card" href="media-library.html"><span>04 · MEDIA</span><b>Sound &amp; Stock Library</b><small>Production sounds and short stock footage</small></a>
+        <a class="directory-card" href="nepali-calendar.html"><span>05 · CALENDAR</span><b>नेपाली पात्रो</b><small>नेपाली मिति र महिनाको पात्रो</small></a>
+        <a class="directory-card" href="24-hour-studio.html"><span>06 · NEWSROOM</span><b>24 Hour Studio</b><small>Newsroom assistant and creative workflow</small></a>
+        <a class="directory-card" href="newsroom-graphics-studio.html"><span>07 · BROADCAST</span><b>Newsroom Graphics</b><small>Lower thirds, tickers and broadcast graphics</small></a>
+        <a class="directory-card" href="news-graphics-studio.html"><span>08 · GRAPHICS</span><b>News Graphics Studio</b><small>News visual and graphic production</small></a>
+      </div></section>
+      <section class="directory-group"><h3>WORKSPACES &amp; PLANNING</h3><div class="directory-grid">
+        <a class="directory-card" href="creative-studio.html"><span>09 · CREATIVE</span><b>Creative Studio</b><small>Creative production workspace</small></a>
+        <a class="directory-card" href="creative-workspace.html"><span>10 · WORKSPACE</span><b>Creative Workspace</b><small>News and media production tools</small></a>
+        <a class="directory-card" href="launchpad.html"><span>11 · LAUNCHPAD</span><b>SG Launchpad</b><small>Central command and quick access</small></a>
+        <a class="directory-card" href="studio.html"><span>12 · STUDIO</span><b>SG Creator Studio</b><small>Writing and creative assistant</small></a>
+        <a class="directory-card" href="pro-workspace.html"><span>13 · PRO</span><b>Pro Workspace</b><small>Project planning and editing resources</small></a>
+        <a class="directory-card" href="social-media-studio.html"><span>14 · SOCIAL</span><b>Social Media Studio</b><small>Social visual production</small></a>
+        <a class="directory-card" href="social-planner.html"><span>15 · PLANNING</span><b>Social Planner</b><small>Plan social publishing content</small></a>
+      </div></section>
+      <section class="directory-group"><h3>PORTFOLIO &amp; PROFILE</h3><div class="directory-grid">
+        <a class="directory-card" href="about.html"><span>16 · PROFILE</span><b>About Subas</b><small>Profile and professional background</small></a>
+        <a class="directory-card" href="work.html"><span>17 · SELECTED WORK</span><b>Portfolio Work</b><small>Selected editing and broadcast projects</small></a>
+        <a class="directory-card" href="cv.html"><span>18 · CV</span><b>CV &amp; Profile</b><small>Experience, skills and downloadable CV</small></a>
+        <a class="directory-card" href="subas-ghimire.html"><span>19 · नेपाली</span><b>नेपाली पोर्टफोलियो</b><small>नेपाली भाषामा परिचय र काम</small></a>
+      </div></section>
+    </div>
+  </div>
+</section>
+<style id="unified-website-directory">
+.unified-directory{display:grid;gap:25px;margin-top:28px}
+.directory-group h3{font:700 10px ui-monospace,monospace;letter-spacing:.16em;color:var(--cine-cyan,#72dfff);margin:0 0 12px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.directory-card{display:flex;min-width:0;min-height:142px;flex-direction:column;gap:9px;padding:17px;border:1px solid rgba(255,255,255,.11);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.directory-card:hover,.directory-card:focus-visible{transform:translateY(-3px);border-color:rgba(0,229,255,.42);background:rgba(255,255,255,.075);outline:none}
+.directory-card span{font:700 9px ui-monospace,monospace;letter-spacing:.12em;color:var(--cine-cyan,#72dfff)}
+.directory-card b{font:700 17px/1.2 "Space Grotesk",sans-serif;color:#f4f7fb}
+.directory-card small{font:12px/1.55 "DM Sans",sans-serif;color:#aab5c3}
+@media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.directory-grid{grid-template-columns:1fr}.directory-card{min-height:0;padding:15px}.directory-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.directory-card{transition:none}.directory-card:hover{transform:none}}
+</style>
 
 <section class="block wrap faq" id="faq" aria-labelledby="faq-title">
   <div class="section-top"><span class="num">08</span><span class="kicker">COMMON QUESTIONS</span><span class="section-note">A clear start for every project</span></div>
