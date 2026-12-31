@@ -56,8 +56,19 @@ export default async function handler(req, res) {
       sad: "sad, subdued and gently expressive",
       documentary: "deep, composed, authoritative documentary narration with measured pacing"
     };
-    const voiceCharacter = "Use the exact selected Gemini prebuilt voice. Do not imitate, clone, or substitute another voice. Keep the selected voice identity natural and consistent; use clear pronunciation, balanced pacing, smooth phrasing and a confident, conversational delivery.";
-    const speechStyle = voiceCharacter + " Speak in " + languageLabel + ". Vocal mood: " + (emotionByStyle[emotion] || "natural and neutral") + ". Keep the supplied text verbatim; do not translate, paraphrase, add, or omit any words.";
+    const voiceCharacterByName = {
+      Charon: "Keep a rich, low-mid, warm and steady vocal presence; articulate consonants cleanly without sounding stern.",
+      Fenrir: "Keep a grounded, full-bodied and confident vocal presence; use natural conversational energy, not an exaggerated announcer tone.",
+      Orus: "Keep a calm, rounded and composed vocal presence; make phrasing fluid and reassuring.",
+      Puck: "Keep a light, lively and flexible vocal presence; avoid childish or cartoon-like delivery.",
+      Kore: "Keep a clear, smooth and expressive vocal presence; maintain warmth without becoming overly bright.",
+      Aoede: "Keep a gentle, warm and melodic vocal presence; use subtle emotional nuance and clean articulation.",
+      Zephyr: "Keep a fresh, clear and airy vocal presence; maintain natural warmth and avoid a thin or synthetic-sounding delivery."
+    };
+    const voiceCharacter = "Use the exact selected Gemini prebuilt voice, " + voiceName + ". Never imitate, clone, or substitute another voice. " +
+      (voiceCharacterByName[voiceName] || "Keep the selected voice identity natural and consistent.") +
+      " Aim for premium human studio narration: intimate close-mic presence, balanced resonance, smooth breath-sized phrases, natural sentence-level intonation, precise consonants and vowels, and comfortable pauses at punctuation. Avoid robotic rhythm, flat monotone, excessive theatricality, shouting, whispering, vocal fry, artificial accent changes, and clipped word endings. Keep volume and tone consistent throughout.";
+    const speechStyle = voiceCharacter + " Speak in " + languageLabel + " with native-sounding pronunciation and natural local-language rhythm. Vocal mood: " + (emotionByStyle[emotion] || "natural and neutral") + ". Adjust pacing to the meaning: slightly brisk but fully intelligible for long informational sentences, slower for important points, and brief pauses between ideas. Read numbers, names and punctuation clearly. Keep the supplied text verbatim; do not translate, paraphrase, add, or omit any words.";
 
     // Gemini is the only TTS engine. Fail clearly when no Gemini key is configured.
     if (!apiKeys.length) return res.status(503).json({ error: "Gemini TTS API key उपलब्ध छैन। कृपया configuration जाँच गर्नुहोस्।", code: "GEMINI_API_KEY_MISSING", requestId });
