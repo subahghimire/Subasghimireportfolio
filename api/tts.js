@@ -80,7 +80,7 @@ export default async function handler(req, res) {
       ? "Use the exact selected Gemini prebuilt voice as an original voice identity. Create a fresh performance in a high-energy television breaking-news presentation style; do not imitate, clone, or reproduce any real presenter's identity or distinctive voice."
       : "Use the exact selected Gemini prebuilt voice. Do not imitate or substitute another voice. Use clear pronunciation";
     const deliveryInstruction = referenceFlash
-      ? "fast, high-impact TV breaking-news anchor delivery: brisk but intelligible pacing, crisp consonants, firm forward projection, energetic pitch movement, punchy emphasis on names, numbers and key facts, short purposeful pauses between clauses, and a confident newsroom finish; never shout, rush words into unintelligibility, or sound robotic"
+      ? "male television breaking-news anchor delivery with a naturally masculine, resonant lower-mid register and confident chest-supported projection; brisk but fully intelligible pacing, crisp Nepali consonants and clean word endings, controlled vocal grit, energetic but disciplined pitch movement, strong emphasis on names, numbers and key facts, short purposeful newsroom pauses, and a decisive authoritative finish; sound like a polished professional male newsreader, never shout, swallow syllables, exaggerate the bass, or become robotic"
       : (deliveryByStyle[style] || "natural conversational");
     const speechStyle = `${voiceCharacter}. Speak in ${languageLabel}. Use a ${deliveryInstruction} delivery; vocal mood: ${emotionByStyle[emotion] || "natural and neutral"}. Do not translate, paraphrase, add, or omit any words.`;
 
