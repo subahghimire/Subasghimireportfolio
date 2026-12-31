@@ -36,7 +36,7 @@ export default async function handler(req, res) {
     if (!voices.includes(selectedVoice)) return res.status(400).json({ error: "कृपया उपलब्ध Gemini voice मध्येबाट एउटा voice छान्नुहोस्।", code: "GEMINI_VOICE_REQUIRED", requestId });
     // Never substitute another voice: the Gemini voice ID sent by the UI is used unchanged.
     const voiceName = selectedVoice;
-    const emotions = ["neutral", "sad", "emotional", "crying", "comedy", "happy", "angry", "romantic", "motivational", "suspense", "whisper", "energetic", "calm", "serious"];
+    const emotions = ["neutral", "emotional", "happy", "sad", "documentary"];
     const emotion = typeof body?.emotion === "string" && emotions.includes(body.emotion) ? body.emotion : "neutral";
     if (!text) return res.status(400).json({ error: "कृपया पढाउनुपर्ने नेपाली वा अंग्रेजी text लेख्नुहोस्।" });
     if (text.length > 8000) return res.status(413).json({ error: "एक पटकमा ८,००० characters सम्मको text मात्र राख्नुहोस्।" });
@@ -50,20 +50,11 @@ export default async function handler(req, res) {
     // keep the transcript itself verbatim so no instructions are spoken aloud.
     const languageLabel = { ne: "Nepali (Nepal)", hi: "Hindi", en: "English" }[language];
     const emotionByStyle = {
-      neutral: "natural and neutral",
-      sad: "sad and subdued",
-      emotional: "warm and emotional",
-      crying: "tearful and trembling",
-      comedy: "light and comedic",
-      happy: "bright and happy",
-      angry: "angry and forceful",
-      romantic: "gentle and affectionate",
-      motivational: "inspiring and motivational",
-      suspense: "tense and suspenseful",
-      whisper: "soft whisper",
-      energetic: "energetic and lively",
-      calm: "calm and soothing",
-      serious: "serious and authoritative"
+      neutral: "natural, clear and conversational",
+      emotional: "warm, expressive and emotionally engaging",
+      happy: "bright, cheerful and upbeat",
+      sad: "sad, subdued and gently expressive",
+      documentary: "deep, composed, authoritative documentary narration with measured pacing"
     };
     const voiceCharacter = "Use the exact selected Gemini prebuilt voice. Do not imitate, clone, or substitute another voice. Keep the selected voice identity natural and consistent; use clear pronunciation, balanced pacing, smooth phrasing and a confident, conversational delivery.";
     const speechStyle = voiceCharacter + " Speak in " + languageLabel + ". Vocal mood: " + (emotionByStyle[emotion] || "natural and neutral") + ". Keep the supplied text verbatim; do not translate, paraphrase, add, or omit any words.";
