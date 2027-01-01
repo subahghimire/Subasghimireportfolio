@@ -111,48 +111,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/independent-editorial-redesign.css?v=6">
-<style id="aurora-portfolio-theme">
-/* Aurora portfolio theme adapted from the supplied portfolio template */
-:root{--pa:#5cf2c8;--pb:#8b6cff;--pc:#ff6ad5;--pbg:#080b1f;--pink:#f1f3ff;--pmuted:#aab2d5;--pline:rgba(255,255,255,.15)}
-:root[data-portfolio-theme="sunset"]{--pa:#ffc857;--pb:#ff5d73;--pc:#a344d6;--pbg:#1d0b1c;--pink:#fff2f4;--pmuted:#d7b8c8;--pline:rgba(255,255,255,.16)}
-:root[data-portfolio-theme="ocean"]{--pa:#6ee7ff;--pb:#2f7bff;--pc:#19d3a2;--pbg:#031824;--pink:#eafaff;--pmuted:#a8c9d8;--pline:rgba(180,230,255,.16)}
-:root[data-portfolio-theme="light"]{--pa:#4b2fe0;--pb:#8b6cff;--pc:#ff6ad5;--pbg:#f3f4fc;--pink:#14162e;--pmuted:#4c5274;--pline:rgba(20,22,46,.14)}
-body{--accent:var(--pa)!important;--accent-soft:var(--pa)!important;--ink:var(--pink)!important;--muted:var(--pmuted)!important;background:var(--pbg)!important;color:var(--pink)!important}
-body::before{background:radial-gradient(ellipse 65% 55% at 5% 0%,color-mix(in srgb,var(--pb) 28%,transparent),transparent 72%),radial-gradient(ellipse 55% 60% at 100% 25%,color-mix(in srgb,var(--pc) 20%,transparent),transparent 70%),radial-gradient(ellipse 65% 55% at 50% 100%,color-mix(in srgb,var(--pa) 16%,transparent),transparent 72%)!important;opacity:1!important}
-header{background:rgba(8,11,31,.62)!important;border-bottom:1px solid var(--pline)!important;backdrop-filter:blur(18px) saturate(1.25)!important;-webkit-backdrop-filter:blur(18px) saturate(1.25)!important}
-.nav{background:rgba(255,255,255,.045);border:1px solid var(--pline);border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.mark{background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 30%,transparent),color-mix(in srgb,var(--pb) 20%,transparent))!important;box-shadow:0 0 28px color-mix(in srgb,var(--pa) 18%,transparent)!important}
-.nav-cta,.btn.primary{background:linear-gradient(110deg,var(--pa),var(--pb),var(--pc))!important;color:var(--pbg)!important;border:0!important;box-shadow:0 10px 32px color-mix(in srgb,var(--pb) 24%,transparent)!important}
-.hero h1{background:linear-gradient(100deg,var(--pa),var(--pb),var(--pc),var(--pa));background-size:250% 100%;animation:portfolioShine 12s linear infinite;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
-.hero h1 .h1-intro{display:block;color:var(--pmuted)!important;-webkit-text-fill-color:var(--pmuted)!important}
-.hero h1 em{color:transparent!important;-webkit-text-fill-color:transparent!important}
-@keyframes portfolioShine{to{background-position:250% 0}}
-.hero-status,.meta span,.float-tag,.chip,.nav-more>summary{border-color:var(--pline)!important}
-.work,.process,.contact,.tool,.svc,.job,.faq details{border-color:var(--pline)!important}
-.work{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025))!important;backdrop-filter:blur(12px);box-shadow:inset 0 1px rgba(255,255,255,.08)!important}
-.work:hover{border-color:color-mix(in srgb,var(--pa) 55%,transparent)!important;box-shadow:0 20px 55px rgba(0,0,0,.25),0 0 30px color-mix(in srgb,var(--pb) 13%,transparent)!important}
-.work-art{background:radial-gradient(ellipse at 18% 18%,color-mix(in srgb,var(--pa) 55%,transparent),transparent 48%),radial-gradient(ellipse at 85% 80%,color-mix(in srgb,var(--pc) 40%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--pb) 34%,var(--pbg)),var(--pbg))!important}
-.work-art:before{border-color:color-mix(in srgb,var(--pa) 22%,transparent)!important}
-.work-tag,.chip{background:rgba(255,255,255,.07)!important}
-.section-top .num{color:color-mix(in srgb,var(--pa) 38%,transparent)!important}
-.section-top .kicker,.eyebrow,.work-text small{color:var(--pa)!important}
-.about-copy strong,.stats strong,.job time,.tool h3{color:var(--pa)!important}
-.process,.contact,.nav-more-menu{background:rgba(255,255,255,.055)!important;backdrop-filter:blur(14px)}
-.marquee{background:linear-gradient(90deg,color-mix(in srgb,var(--pb) 13%,transparent),rgba(255,255,255,.025),color-mix(in srgb,var(--pa) 10%,transparent))!important}
-.scroll-progress{background:linear-gradient(90deg,var(--pa),var(--pb),var(--pc))!important}
-body.light-mode{background:var(--pbg)!important;color:var(--pink)!important}
-body.light-mode::before{opacity:1!important}
-body.light-mode header{background:rgba(243,244,252,.78)!important}
-body.light-mode .nav,body.light-mode .work,body.light-mode .process,body.light-mode .contact,body.light-mode .nav-more-menu{background:rgba(255,255,255,.62)!important}
-body.light-mode .hero h1 .h1-intro{color:var(--pmuted)!important;-webkit-text-fill-color:var(--pmuted)!important}
-body.light-mode .work-text p,body.light-mode .about-copy p,body.light-mode .svc p,body.light-mode .faq p,body.light-mode .contact-lead,body.light-mode .step p{color:var(--pmuted)!important}
-body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255,.72)!important;color:var(--pink)!important}
-@media(max-width:700px){.portfolio-themes{gap:6px;margin-right:0}.portfolio-themes button{width:15px;height:15px;min-height:15px}.nav-actions{gap:7px}.nav{backdrop-filter:none;-webkit-backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){.hero h1{animation:none!important}}
-</style>
-<link rel="stylesheet" href="/assets/subas-intro.css?v=2">
-<link rel="stylesheet" href="assets/editorial-landing.css?v=1">
+<link rel="stylesheet" href="assets/growth-inspired-dark.css?v=1">
 </head>
 
 <body class="home-page">
@@ -209,7 +168,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 
 
 <section class="block wrap" id="about">
-  <div class="section-top"><span class="num">01</span><span class="kicker">ABOUT</span><span class="section-note">The editor behind the frame</span></div>
+  <div class="section-top"><span class="num">01</span><span class="kicker">ABOUT</span><span class="section-note">Behind the edit</span></div>
   <div class="section-body">
     <div class="about-grid">
       <h2>Editing is where the story finds <em>its rhythm.</em></h2>
@@ -222,19 +181,19 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="work">
-  <div class="section-top"><span class="num">02</span><span class="kicker">SELECTED WORK</span><span class="section-note">Formats &amp; disciplines</span></div>
+  <div class="section-top"><span class="num">02</span><span class="kicker">SELECTED WORK</span><span class="section-note">Selected projects &amp; formats</span></div>
   <div class="section-body">
     <div class="work-grid">
       <article class="work">
-        <div class="work-art"><b>01</b><span class="work-tag">News</span></div>
+        <div class="work-art work-photo"><img src="og-image.jpg" alt="News editing and visual storytelling portfolio preview" loading="lazy"><b>01</b><span class="work-tag">News</span></div>
         <div class="work-text"><small>BROADCAST EDITING</small><h3>News Packages</h3><p>Clear, accurate and engaging visual storytelling for news.</p><ul class="work-specs"><li>Daily turnaround</li><li>Broadcast delivery</li></ul></div>
       </article>
       <article class="work">
-        <div class="work-art"><b>02</b><span class="work-tag">Studio</span></div>
+        <div class="work-art work-photo"><img src="SUBASH_GHIMIRE_13407010099907_profile_pic.webp" alt="Studio and television editing portfolio image" loading="lazy"><b>02</b><span class="work-tag">Studio</span></div>
         <div class="work-text"><small>STUDIO &amp; PROGRAMME</small><h3>Talk Shows</h3><p>Thoughtful pacing, clean cuts and a consistent programme look.</p><ul class="work-specs"><li>Studio format</li><li>Programme look</li></ul></div>
       </article>
       <article class="work">
-        <div class="work-art"><b>03</b><span class="work-tag">Motion</span></div>
+        <div class="work-art work-photo"><img src="IMG-20260718-WA0001.webp" alt="Motion graphics and post-production portfolio image" loading="lazy"><b>03</b><span class="work-tag">Motion</span></div>
         <div class="work-text"><small>POST-PRODUCTION</small><h3>Motion &amp; Graphics</h3><p>Titles, visual elements and supporting graphics for the screen.</p><ul class="work-specs"><li>After Effects</li><li>Titles &amp; lower-thirds</li></ul></div>
       </article>
     </div>
@@ -243,7 +202,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="services">
-  <div class="section-top"><span class="num">03</span><span class="kicker">SERVICES</span><span class="section-note">What I can take off your plate</span></div>
+  <div class="section-top"><span class="num">03</span><span class="kicker">SERVICES</span><span class="section-note">Editing workflows</span></div>
   <div class="section-body">
     <div class="svc-list">
       <article class="svc"><span class="svc-num">01</span><div><h3>News &amp; talk-show editing</h3><p>Daily broadcast segments cut for pace and clarity — from rushes to a ready-to-air piece.</p></div><small>Edit</small><span class="svc-arrow" aria-hidden="true">↗</span></article>
@@ -264,7 +223,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="tools">
-  <div class="section-top"><span class="num">04</span><span class="kicker">TOOLKIT</span><span class="section-note">Craft meets technology</span></div>
+  <div class="section-top"><span class="num">04</span><span class="kicker">TOOLKIT</span><span class="section-note">Software &amp; workflow</span></div>
   <div class="section-body">
     <div class="tools-grid">
       <div>
@@ -281,7 +240,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="experience">
-  <div class="section-top"><span class="num">05</span><span class="kicker">EXPERIENCE</span><span class="section-note">Television &amp; post-production</span></div>
+  <div class="section-top"><span class="num">05</span><span class="kicker">EXPERIENCE</span><span class="section-note">Broadcast experience</span></div>
   <div class="section-body">
     <div class="timeline">
       <div class="job"><time>CURRENT</time><div><h3>Kantipur Television</h3><p>Video Editor · Television news and talk-show workflows</p></div><span>TELEVISION</span></div>
@@ -292,7 +251,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="creative-studio">
-  <div class="section-top"><span class="num">06</span><span class="kicker">CREATIVE TOOLS</span><span class="section-note">Focused newsroom tools · responsive and lightweight</span></div>
+  <div class="section-top"><span class="num">06</span><span class="kicker">STUDIO TOOLS</span><span class="section-note">A practical production workspace</span></div>
   <div class="section-body">
     <div class="about-grid">
       <h2>Tools for the <em>newsroom.</em></h2>
@@ -312,7 +271,7 @@ body.light-mode .btn.secondary,body.light-mode .chip{background:rgba(255,255,255
 </section>
 
 <section class="block wrap" id="contact">
-  <div class="section-top"><span class="num">07</span><span class="kicker">CONTACT</span><span class="section-note">Have a story to tell?</span></div>
+  <div class="section-top"><span class="num">07</span><span class="kicker">CONTACT</span><span class="section-note">Let’s work together</span></div>
   <div class="section-body">
     <div class="contact">
       <div class="contact-copy">
