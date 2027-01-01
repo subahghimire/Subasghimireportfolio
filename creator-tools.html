@@ -20,12 +20,12 @@
 <div class="tool-grid">
 <section class="tool-panel" id="audio-generator"><header><h2>AI Audio Generator</h2><span class="eyebrow">AI VOICE · NEPALI / HINDI / ENGLISH</span></header><div class="tool-content">
 <label>TEXT TO SPEAK<textarea id="voiceText" rows="7" maxlength="8000" placeholder="यहाँ नेपाली वा अंग्रेजी स्क्रिप्ट राख्नुहोस्…"></textarea></label>
-<div class="two"><label>AI VOICE · NEPALI / HINDI / ENGLISH<select id="aiVoice"><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Fenrir" selected>Fenrir</option><option value="Kore">Kore</option><option value="Aoede">Aoede</option><option value="Zephyr">Zephyr</option><option value="Puck">Puck</option></select></label><label>VOICE STYLE<select id="voiceEmotion"><option value="neutral" selected>Natural</option><option value="emotional">Emotional</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="documentary">Documentary</option><option value="bloxu">BLOXU · Newsroom Voice Style</option></select></label><label>AI AUDIO LANGUAGE<select id="voiceLanguage"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option></select></label></div>
+<div class="two"><label>AI VOICE · NEPALI / HINDI / ENGLISH<select id="aiVoice"><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Fenrir" selected>Fenrir</option><option value="Kore">Kore</option><option value="Aoede">Aoede</option><option value="Zephyr">Zephyr</option><option value="Puck">Puck</option></select></label><label>VOICE STYLE<select id="voiceEmotion"><option value="neutral" selected>Natural</option><option value="emotional">Emotional</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="documentary">Documentary</option></select></label><label>AI AUDIO LANGUAGE<select id="voiceLanguage"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option></select></label></div>
 <div class="actions"><button class="btn" id="generateVoice" type="button">✦ GENERATE AI AUDIO</button><button class="btn secondary" id="playVoice" type="button" disabled>▶ PLAY AUDIO</button><a class="btn secondary" id="downloadVoice" hidden download="subas-ai-voice.wav">DOWNLOAD AUDIO</a></div>
 <audio id="generatedAudio" controls style="width:100%;display:none"></audio>
 <div class="result" id="voiceStatus" role="status" aria-live="polite">स्क्रिप्ट लेख्नुहोस् र Generate AI Audio थिच्नुहोस्। Gemini AI voice प्रयोग हुन्छ।</div>
 </div></section>
-
+<section class="tool-panel" id="bloxu-generator" style="margin:18px 0"><header><h2>BLOXU</h2><span class="eyebrow">EMOTIONAL VOICE</span></header><div class="tool-content"><p class="small-note">स्क्रिप्ट लेख्नुहोस् र BLOXU शैलीमा भावनात्मक आवाज तयार गर्नुहोस्। हरेक पटक एउटै चयन गरिएको voice identity प्रयोग हुन्छ।</p><label>BLOXU SCRIPT<textarea id="bloxuText" rows="7" maxlength="8000" placeholder="यहाँ आफ्नो स्क्रिप्ट लेख्नुहोस्…"></textarea></label><div class="actions"><button class="btn" id="generateBloxu" type="button">✦ GENERATE BLOXU</button><button class="btn secondary" id="playBloxu" type="button" disabled>▶ PLAY</button><a class="btn secondary" id="downloadBloxu" hidden download="bloxu-audio.wav">DOWNLOAD AUDIO</a></div><audio id="bloxuAudio" controls style="width:100%;display:none"></audio><div class="result" id="bloxuStatus" role="status" aria-live="polite">स्क्रिप्ट लेखेर Generate BLOXU थिच्नुहोस्।</div></div></section>
 
 </div></main><footer class="wrap"><span>© <span id="year"></span> SUBAS GHIMIRE</span><span><a href="index.html">Portfolio</a> · <a href="studio.html">AI Studio</a></span></footer>
 <script>
@@ -37,16 +37,16 @@ audio.addEventListener("error",()=>{if(audio.src)setVoiceStatus("Audio file प�
 const setVoiceStatus=s=>voiceStatus.textContent=s;
 generateVoice.onclick=async()=>{
  const text=voiceText.value.trim(),language=document.getElementById("voiceLanguage").value,selectedVoice=document.getElementById("aiVoice").value;
- const voiceName=selectedVoice,voiceStyle=document.getElementById("voiceEmotion").value;
+ const voiceName=selectedVoice;
  if(!text){setVoiceStatus("पहिले पढाउनुपर्ने script लेख्नुहोस्।");voiceText.focus();return}
  if(text.length>8000){setVoiceStatus("८,००० characters भन्दा छोटो script राख्नुहोस्।");return}
  generateVoice.disabled=true;playVoice.disabled=true;document.getElementById("aiVoice").disabled=true;
  downloadVoice.hidden=true;audio.pause();audio.removeAttribute("src");audio.load();
  if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=""}
- setVoiceStatus((voiceStyle==="bloxu"?"BLOXU newsroom style · ":"छानिएको "+voiceName+" voice बाट ")+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language]||"नेपाली")+" audio तयार हुँदैछ…");
+ setVoiceStatus(("छानिएको "+voiceName+" voice बाट ")+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language]||"नेपाली")+" audio तयार हुँदैछ…");
  try{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
-  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName,emotion:document.getElementById("voiceEmotion").value,style:document.getElementById("voiceEmotion").value==="bloxu"?"bloxu":"standard"}),signal:AbortSignal.timeout(55000)});
+  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName,emotion:document.getElementById("voiceEmotion").value,style:"standard"}),signal:AbortSignal.timeout(55000)});
   if(!response.ok){
    let data={};try{data=await response.json()}catch{}
    const err=new Error(data.error||"AI audio बनाउन सकिएन।");
@@ -91,6 +91,27 @@ generateVoice.onclick=async()=>{
   setVoiceStatus("त्रुटि: "+diagnostic);
  }finally{document.getElementById("aiVoice").disabled=false;if(!quotaCooldownActive)generateVoice.disabled=false}
 };playVoice.onclick=async()=>{try{await audio.play()}catch(e){setVoiceStatus("Audio play गर्न फेरि Play थिच्नुहोस्।")}};
+
+const bxText=document.getElementById("bloxuText"),bxGenerate=document.getElementById("generateBloxu"),bxPlay=document.getElementById("playBloxu"),bxDownload=document.getElementById("downloadBloxu"),bxAudio=document.getElementById("bloxuAudio"),bxStatus=document.getElementById("bloxuStatus");
+let bxUrl="";
+bxGenerate.onclick=async()=>{
+ const script=bxText.value.trim();
+ if(!script){bxStatus.textContent="पहिले स्क्रिप्ट लेख्नुहोस्।";bxText.focus();return}
+ bxGenerate.disabled=true;bxPlay.disabled=true;bxDownload.hidden=true;bxAudio.pause();bxAudio.removeAttribute("src");bxAudio.load();
+ if(bxUrl){URL.revokeObjectURL(bxUrl);bxUrl=""}
+ bxStatus.textContent="BLOXU emotional voice तयार हुँदैछ…";
+ try{
+  const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
+  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script,language:"ne",voiceName:"Fenrir",emotion:"emotional",style:"bloxu"}),signal:AbortSignal.timeout(55000)});
+  if(!response.ok){let data={};try{data=await response.json()}catch{};throw new Error(data.error||"BLOXU audio बनाउन सकिएन।")}
+  const blob=await response.blob();if(blob.size<46)throw new Error("अपूर्ण audio आयो। फेरि प्रयास गर्नुहोस्।");
+  bxUrl=URL.createObjectURL(blob);bxAudio.src=bxUrl;bxAudio.style.display="block";bxAudio.load();
+  await new Promise((resolve,reject)=>{if(bxAudio.readyState>=1&&bxAudio.duration>0)return resolve();const timer=setTimeout(()=>reject(new Error("Audio पढ्न सकिएन। फेरि प्रयास गर्नुहोस्।")),15000);bxAudio.addEventListener("loadedmetadata",()=>{clearTimeout(timer);resolve()},{once:true});bxAudio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("Browser ले audio पढ्न सकेन।"))},{once:true})});
+  bxDownload.href=bxUrl;bxDownload.download="bloxu-audio.wav";bxDownload.hidden=false;bxPlay.disabled=false;bxStatus.textContent="✓ BLOXU audio तयार भयो। Play वा Download गर्नुहोस्।";
+ }catch(e){bxStatus.textContent="त्रुटि: "+(e.message||"Network समस्या भयो।")}
+ finally{bxGenerate.disabled=false}
+};
+bxPlay.onclick=async()=>{try{await bxAudio.play()}catch(e){bxStatus.textContent="Audio play गर्न फेरि Play थिच्नुहोस्।"}};
 })();
 </script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});</script>
 <script src="/assets/ui-feedback.js?v=1"></script>
