@@ -219,6 +219,21 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
 @media(max-width:760px){body.home-page .nav{height:auto;min-height:68px;padding:10px 12px}.cinema-showcase,.grading-panel{grid-template-columns:1fr;padding:20px}.cinema-feature{padding:48px 0!important}.cinema-feature-head{align-items:flex-start;flex-direction:column}.showcase-screen{order:-1}.screen-visual{height:230px}}
 @media(prefers-reduced-motion:reduce){.screen-orbit,.screen-bars i,.cinema-timecode i{animation:none!important}}
 </style>
+
+<style id="professional-home-sections">
+#services .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#services .work{min-height:100%;display:flex;flex-direction:column}
+#services .work-text{flex:1}
+#workflow .about-grid{align-items:start}
+#workflow .about-copy p{line-height:1.8}
+#contact .contact{padding:clamp(28px,5vw,64px);border-radius:24px}
+#contact .contact h2{font:800 clamp(38px,6vw,72px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.06em;margin:16px 0}
+#contact .contact h2 em{color:var(--cine-cyan,#00e5ff)}
+#contact .contact-lead{max-width:54ch;line-height:1.8}
+@media(max-width:760px){#services .work-grid{grid-template-columns:1fr}#contact .contact{padding:24px}}
+@media(prefers-reduced-motion:reduce){#services *,#workflow *,#contact *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+
 </head>
 
 <body class="home-page">
@@ -233,7 +248,9 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
     <a href="news-thumbnail-maker.html">Photo Studio</a>
     <a href="creator-tools.html#audio-generator">AI Voice Studio</a>
     <a href="media-library.html">Sound</a>
-    <a href="#about">About Me</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
     <a href="cv.html">CV</a>
   </div>
   <div class="nav-actions">
@@ -283,6 +300,47 @@ body.light-mode .showcase-copy>p:not(.kicker),body.light-mode .grading-copy>p:no
       <a class="btn secondary" href="cv.html">SEE EXPERIENCE & CV ↗</a>
     </div>
   </div></div>
+
+<section class="block wrap" id="services">
+  <div class="section-top"><span class="num">03</span><span class="kicker">WHAT I DO</span><span class="section-note">Editing &amp; post-production</span></div>
+  <div class="section-body">
+    <div class="work-grid">
+      <article class="work"><div class="work-art"><b>01</b><span class="work-tag">BROADCAST</span></div><div class="work-text"><small>NEWS &amp; CURRENT AFFAIRS</small><h3>News Editing</h3><p>Clear, accurate and engaging edits for news packages, reports and studio-led programmes.</p></div></article>
+      <article class="work"><div class="work-art"><b>02</b><span class="work-tag">POST</span></div><div class="work-text"><small>PROGRAMME PRODUCTION</small><h3>Talk-show Editing</h3><p>Structured programme edits with clean pacing, sound balance and broadcast-ready finishing.</p></div></article>
+      <article class="work"><div class="work-art"><b>03</b><span class="work-tag">VISUALS</span></div><div class="work-text"><small>DESIGN &amp; FINISHING</small><h3>Motion &amp; Colour</h3><p>Motion graphics, visual design, colour correction and grading for polished storytelling.</p></div></article>
+    </div>
+  </div>
+</section>
+<section class="block wrap" id="workflow">
+  <div class="section-top"><span class="num">04</span><span class="kicker">HOW I WORK</span><span class="section-note">A focused post-production workflow</span></div>
+  <div class="section-body">
+    <div class="about-grid">
+      <h2>From raw footage to a <em>finished story.</em></h2>
+      <div class="about-copy">
+        <p class="large">Every edit starts with understanding the story, the audience and the delivery platform.</p>
+        <p><strong>01 · Understand</strong> — Review the brief, footage and editorial requirements.</p>
+        <p><strong>02 · Shape</strong> — Build the narrative through precise cuts, pacing, graphics and sound.</p>
+        <p><strong>03 · Finish</strong> — Check picture, colour, audio and export settings before delivery.</p>
+        <a class="btn secondary" href="cv.html">EXPLORE MY EXPERIENCE ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block wrap" id="contact">
+  <div class="section-top"><span class="num">05</span><span class="kicker">GET IN TOUCH</span><span class="section-note">Project enquiries &amp; collaboration</span></div>
+  <div class="section-body">
+    <div class="contact">
+      <p class="kicker">HAVE A PROJECT IN MIND?</p>
+      <h2>Let's make the story <em>work.</em></h2>
+      <p class="contact-lead">For video editing, visual post-production or professional enquiries, get in touch by email.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ghimiresubas347@gmail.com?subject=Project%20Enquiry">EMAIL ME ↗</a>
+        <a class="btn secondary" href="cv.html">DOWNLOAD / VIEW CV ↗</a>
+      </div>
+      <p class="section-note">Kathmandu, Nepal · Video Editor / Visual Editor</p>
+    </div>
+  </div>
+</section>
 </section>
 </main>
 <footer class="wrap">
