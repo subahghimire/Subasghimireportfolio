@@ -23,6 +23,7 @@ main{padding:36px 0 64px}.intro{margin:0 0 22px}.eyebrow{font:700 10px 'Space Gr
 @media(max-width:390px){.controls{gap:4px}.controls button,.controls select{height:36px;padding:0 8px;font-size:11px}.controls .arrow{width:34px;padding:0}.day{min-height:54px}.day .bs{font-size:14px}.day .ad{font-size:8px}.day .tithi{font-size:7px}.weekday{font-size:9px}}
 </style>
 <link rel="stylesheet" href="/assets/sitewide-refresh.css?v=1">
+<link rel="stylesheet" href="/assets/advanced-workspace.css?v=1">
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="index.html">SG · SUBAS GHIMIRE</a><a class="back" href="index.html#creative-studio">← वेबसाइटमा फर्कनुहोस्</a></div></header>
@@ -111,5 +112,6 @@ function changeMonth(delta){moveMonth(delta);selected={year:viewYear,month:viewM
 $('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('monthSelect').onchange=e=>{viewMonth=Number(e.target.value);selected={year:viewYear,month:viewMonth,day:1};loadMonth().then(()=>{updateDetails();render()})};$('yearSelect').onchange=e=>{viewYear=Number(e.target.value);selected={year:viewYear,month:viewMonth,day:1};loadMonth().then(()=>{updateDetails();render()})};
 fillSelectors();updateDetails();render();loadData();
 </script>
+<script src="/assets/advanced-workspace.js?v=1" defer></script>
 </body>
 </html>
