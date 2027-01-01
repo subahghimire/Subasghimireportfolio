@@ -102,7 +102,7 @@ bxGenerate.onclick=async()=>{
  bxStatus.textContent="BLOXU emotional voice तयार हुँदैछ…";
  try{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
-  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script,language:"ne",voiceName:"Fenrir",emotion:"emotional",style:"bloxu"}),signal:AbortSignal.timeout(55000)});
+  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script,language:"ne",voiceName:"Aoede",emotion:"emotional",style:"bloxu"}),signal:AbortSignal.timeout(55000)});
   if(!response.ok){let data={};try{data=await response.json()}catch{};throw new Error(data.error||"BLOXU audio बनाउन सकिएन।")}
   const blob=await response.blob();if(blob.size<46)throw new Error("अपूर्ण audio आयो। फेरि प्रयास गर्नुहोस्।");
   bxUrl=URL.createObjectURL(blob);bxAudio.src=bxUrl;bxAudio.style.display="block";bxAudio.load();
