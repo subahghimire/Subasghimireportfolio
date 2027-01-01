@@ -56,3 +56,30 @@ body.light-mode:not(.home-page) :is(.panel,.card,.tool-card,.studio-card,.featur
 body.light-mode:not(.home-page) :is(.navlinks a,.links a,.nav a:not(.brand),.brand){color:#202a21!important}
 body.light-mode:not(.home-page) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){background:#fff!important;color:#172017!important;border-color:rgba(20,35,20,.2)!important}
 @media(max-width:680px){body.home-page #creative-studio .workspace-feature{grid-template-columns:1fr;gap:16px}body.home-page #creative-studio .workspace-feature .btn{width:100%}}
+
+body:not(.home-page) .card .icon{background:rgba(200,241,105,.1)!important;color:var(--sg-accent)!important}
+body:not(.home-page) .card:hover{border-color:rgba(200,241,105,.58)!important;box-shadow:0 20px 52px rgba(0,0,0,.34)!important}
+body:not(.home-page) .card .go{color:var(--sg-accent)!important}
+body:not(.home-page) .card.feature{border-color:rgba(200,241,105,.28)!important}
+body:not(.home-page) .workflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+body:not(.home-page) .workflow-card{padding:18px;border:1px solid var(--sg-line);border-radius:16px;background:linear-gradient(145deg,#172023,#101619)}
+body:not(.home-page) .workflow-card small{color:var(--sg-accent);font:700 9px ui-monospace,monospace;letter-spacing:.13em}
+body:not(.home-page) .workflow-card h3{margin:9px 0 6px;font:700 17px "Space Grotesk",sans-serif}
+body:not(.home-page) .workflow-card p{margin:0;color:var(--sg-muted);font-size:12px;line-height:1.7}
+body:not(.home-page) .brief-builder{margin:28px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--sg-line);border-radius:20px;background:linear-gradient(145deg,#172023,#101619)}
+body:not(.home-page) .brief-builder h2{margin:0 0 7px;font:700 22px "Space Grotesk",sans-serif}
+body:not(.home-page) .brief-builder>p{margin:0 0 20px;color:var(--sg-muted);font-size:12px}
+body:not(.home-page) .brief-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+body:not(.home-page) .brief-fields label{display:grid;gap:6px;color:#c8d2c9;font:700 9px ui-monospace,monospace;letter-spacing:.1em}
+body:not(.home-page) .brief-fields .wide{grid-column:1/-1}
+body:not(.home-page) .brief-fields input,body:not(.home-page) .brief-fields select,body:not(.home-page) .brief-fields textarea{width:100%;padding:11px 12px}
+body:not(.home-page) .brief-fields textarea{min-height:92px}
+body:not(.home-page) .brief-output{display:none;margin-top:16px;padding:16px;border:1px solid rgba(200,241,105,.25);border-radius:12px;background:#0a1011;color:#e8eee5;white-space:pre-wrap;font:12px/1.75 ui-monospace,monospace}
+body:not(.home-page) .brief-output.visible{display:block}
+body:not(.home-page) .brief-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+body:not(.home-page) .module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+body:not(.home-page) .module-list details{padding:14px 16px;border:1px solid var(--sg-line);border-radius:13px;background:rgba(255,255,255,.025)}
+body:not(.home-page) .module-list summary{cursor:pointer;color:var(--sg-ink);font-weight:700;font-size:12px}
+body:not(.home-page) .module-list p{margin:10px 0 0;font-size:11px;line-height:1.7}
+@media(max-width:800px){body:not(.home-page) .workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){body:not(.home-page) .workflow-grid,body:not(.home-page) .module-list,body:not(.home-page) .brief-fields{grid-template-columns:1fr}body:not(.home-page) .brief-fields .wide{grid-column:auto}}
