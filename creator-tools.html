@@ -20,7 +20,7 @@
 <div class="tool-grid">
 <section class="tool-panel" id="audio-generator"><header><h2>AI Audio Generator</h2><span class="eyebrow">AI VOICE · NEPALI / HINDI / ENGLISH</span></header><div class="tool-content">
 <label>TEXT TO SPEAK<textarea id="voiceText" rows="7" maxlength="8000" placeholder="यहाँ नेपाली वा अंग्रेजी स्क्रिप्ट राख्नुहोस्…"></textarea></label>
-<div class="two"><label>AI VOICE · NEPALI / HINDI / ENGLISH<select id="aiVoice"><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Fenrir" selected>Fenrir</option><option value="Kore">Kore</option><option value="Aoede">Aoede</option><option value="Zephyr">Zephyr</option><option value="Puck">Puck</option></select></label><label>VOICE STYLE<select id="voiceEmotion"><option value="neutral" selected>Natural</option><option value="emotional">Emotional</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="documentary">Documentary</option></select></label><label>AI AUDIO LANGUAGE<select id="voiceLanguage"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option></select></label></div>
+<div class="two"><label>AI VOICE · NEPALI / HINDI / ENGLISH<select id="aiVoice"><option value="Charon">Charon</option><option value="Orus">Orus</option><option value="Fenrir" selected>Fenrir</option><option value="Kore">Kore</option><option value="Aoede">Aoede</option><option value="Zephyr">Zephyr</option><option value="Puck">Puck</option></select></label><label>VOICE STYLE<select id="voiceEmotion"><option value="neutral" selected>Natural</option><option value="emotional">Emotional</option><option value="happy">Happy</option><option value="sad">Sad</option><option value="documentary">Documentary</option><option value="bloxu">BLOXU · Newsroom Voice Style</option></select></label><label>AI AUDIO LANGUAGE<select id="voiceLanguage"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option></select></label></div>
 <div class="actions"><button class="btn" id="generateVoice" type="button">✦ GENERATE AI AUDIO</button><button class="btn secondary" id="playVoice" type="button" disabled>▶ PLAY AUDIO</button><a class="btn secondary" id="downloadVoice" hidden download="subas-ai-voice.wav">DOWNLOAD AUDIO</a></div>
 <audio id="generatedAudio" controls style="width:100%;display:none"></audio>
 <div class="result" id="voiceStatus" role="status" aria-live="polite">स्क्रिप्ट लेख्नुहोस् र Generate AI Audio थिच्नुहोस्। Gemini AI voice प्रयोग हुन्छ।</div>
@@ -37,16 +37,16 @@ audio.addEventListener("error",()=>{if(audio.src)setVoiceStatus("Audio file प�
 const setVoiceStatus=s=>voiceStatus.textContent=s;
 generateVoice.onclick=async()=>{
  const text=voiceText.value.trim(),language=document.getElementById("voiceLanguage").value,selectedVoice=document.getElementById("aiVoice").value;
- const voiceName=selectedVoice;
+ const voiceName=selectedVoice,voiceStyle=document.getElementById("voiceEmotion").value;
  if(!text){setVoiceStatus("पहिले पढाउनुपर्ने script लेख्नुहोस्।");voiceText.focus();return}
  if(text.length>8000){setVoiceStatus("८,००० characters भन्दा छोटो script राख्नुहोस्।");return}
  generateVoice.disabled=true;playVoice.disabled=true;document.getElementById("aiVoice").disabled=true;
  downloadVoice.hidden=true;audio.pause();audio.removeAttribute("src");audio.load();
  if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl=""}
- setVoiceStatus("छानिएको "+voiceName+" voice बाट "+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language]||"नेपाली")+" audio तयार हुँदैछ…");
+ setVoiceStatus((voiceStyle==="bloxu"?"BLOXU newsroom style · ":"छानिएको "+voiceName+" voice बाट ")+({ne:"नेपाली",hi:"हिन्दी",en:"English"}[language]||"नेपाली")+" audio तयार हुँदैछ…");
  try{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
-  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName,emotion:document.getElementById("voiceEmotion").value}),signal:AbortSignal.timeout(55000)});
+  const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,language,voiceName,emotion:document.getElementById("voiceEmotion").value,style:document.getElementById("voiceEmotion").value==="bloxu"?"bloxu":"standard"}),signal:AbortSignal.timeout(55000)});
   if(!response.ok){
    let data={};try{data=await response.json()}catch{}
    const err=new Error(data.error||"AI audio बनाउन सकिएन।");
