@@ -94,7 +94,7 @@ generateVoice.onclick=async()=>{
 
 const bxText=document.getElementById("bloxuText"),bxGenerate=document.getElementById("generateBloxu"),bxPlay=document.getElementById("playBloxu"),bxDownload=document.getElementById("downloadBloxu"),bxAudio=document.getElementById("bloxuAudio"),bxStatus=document.getElementById("bloxuStatus");
 let bxUrl="";
-const bloxuMusicUrl="/WhatsApp%20Audio%202027-01-01%20at%2018.26.52.mpeg";
+const bloxuMusicUrl="/public/WhatsApp%20Audio%202027-01-01%20at%2018.26.52.mpeg";
 function bloxuWav(buffer){
  const channels=buffer.numberOfChannels,rate=buffer.sampleRate,frames=buffer.length;
  const pcm=new ArrayBuffer(44+frames*channels*2),view=new DataView(pcm);
