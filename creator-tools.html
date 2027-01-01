@@ -94,6 +94,39 @@ generateVoice.onclick=async()=>{
 
 const bxText=document.getElementById("bloxuText"),bxGenerate=document.getElementById("generateBloxu"),bxPlay=document.getElementById("playBloxu"),bxDownload=document.getElementById("downloadBloxu"),bxAudio=document.getElementById("bloxuAudio"),bxStatus=document.getElementById("bloxuStatus");
 let bxUrl="";
+const bloxuMusicUrl="/WhatsApp%20Audio%202027-01-01%20at%2018.26.52.mpeg";
+function bloxuWav(buffer){
+ const channels=buffer.numberOfChannels,rate=buffer.sampleRate,frames=buffer.length;
+ const pcm=new ArrayBuffer(44+frames*channels*2),view=new DataView(pcm);
+ const write=(offset,str)=>{for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i))};
+ write(0,"RIFF");view.setUint32(4,36+frames*channels*2,true);write(8,"WAVE");write(12,"fmt ");view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);view.setUint32(24,rate,true);view.setUint32(28,rate*channels*2,true);view.setUint16(32,channels*2,true);view.setUint16(34,16,true);write(36,"data");view.setUint32(40,frames*channels*2,true);
+ let offset=44;
+ for(let i=0;i<frames;i++)for(let ch=0;ch<channels;ch++){const s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));view.setInt16(offset,s<0?s*32768:s*32767,true);offset+=2}
+ return new Blob([pcm],{type:"audio/wav"});
+}
+async function mixBloxuWithMusic(voiceBlob){
+ const Ctx=window.AudioContext||window.webkitAudioContext;
+ if(!Ctx)throw new Error("यो browser मा audio mixing support छैन।");
+ const ctx=new Ctx();
+ try{
+  const [voiceBytes,musicResponse]=await Promise.all([voiceBlob.arrayBuffer(),fetch(bloxuMusicUrl,{cache:"no-store"})]);
+  if(!musicResponse.ok)throw new Error("BLOXU original background music load भएन ("+musicResponse.status+")।");
+  const musicBytes=await musicResponse.arrayBuffer();
+  const [voiceBuffer,musicBuffer]=await Promise.all([ctx.decodeAudioData(voiceBytes),ctx.decodeAudioData(musicBytes)]);
+  const rate=voiceBuffer.sampleRate,frames=voiceBuffer.length;
+  const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const out=new Offline(2,frames,rate);
+  const voice=out.createBufferSource();voice.buffer=voiceBuffer;
+  const voiceGain=out.createGain();voiceGain.gain.value=1;
+  voice.connect(voiceGain).connect(out.destination);
+  const music=out.createBufferSource();music.buffer=musicBuffer;music.loop=true;
+  const musicGain=out.createGain();musicGain.gain.value=0.14;
+  music.connect(musicGain).connect(out.destination);
+  voice.start(0);music.start(0);
+  const rendered=await out.startRendering();
+  return bloxuWav(rendered);
+ }finally{ctx.close().catch(()=>{})}
+}
 bxGenerate.onclick=async()=>{
  const script=bxText.value.trim();
  if(!script){bxStatus.textContent="पहिले स्क्रिप्ट लेख्नुहोस्।";bxText.focus();return}
@@ -104,7 +137,9 @@ bxGenerate.onclick=async()=>{
   const apiUrl=location.hostname.endsWith("github.io")?"https://subas-ghimire.vercel.app/api/tts":new URL("/api/tts",location.origin).href;
   const response=await fetch(apiUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:script,language:"ne",voiceName:"Aoede",emotion:"emotional",style:"bloxu"}),signal:AbortSignal.timeout(55000)});
   if(!response.ok){let data={};try{data=await response.json()}catch{};throw new Error(data.error||"BLOXU audio बनाउन सकिएन।")}
-  const blob=await response.blob();if(blob.size<46)throw new Error("अपूर्ण audio आयो। फेरि प्रयास गर्नुहोस्।");
+  const voiceBlob=await response.blob();if(voiceBlob.size<46)throw new Error("अपूर्ण female voice audio आयो। फेरि प्रयास गर्नुहोस्।");
+  bxStatus.textContent="Female voice र original background music mix हुँदैछ…";
+  const blob=await mixBloxuWithMusic(voiceBlob);
   bxUrl=URL.createObjectURL(blob);bxAudio.src=bxUrl;bxAudio.style.display="block";bxAudio.load();
   await new Promise((resolve,reject)=>{if(bxAudio.readyState>=1&&bxAudio.duration>0)return resolve();const timer=setTimeout(()=>reject(new Error("Audio पढ्न सकिएन। फेरि प्रयास गर्नुहोस्।")),15000);bxAudio.addEventListener("loadedmetadata",()=>{clearTimeout(timer);resolve()},{once:true});bxAudio.addEventListener("error",()=>{clearTimeout(timer);reject(new Error("Browser ले audio पढ्न सकेन।"))},{once:true})});
   bxDownload.href=bxUrl;bxDownload.download="bloxu-audio.wav";bxDownload.hidden=false;bxPlay.disabled=false;bxStatus.textContent="✓ BLOXU audio तयार भयो। Play वा Download गर्नुहोस्।";
