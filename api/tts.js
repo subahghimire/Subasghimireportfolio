@@ -47,7 +47,7 @@ export default async function handler(req, res) {
     // or helper phrases are prepended, so the generated speech stays verbatim.
     const spokenScript = text;
     // Gemini TTS detects the spoken language from the supplied transcript.
-    // Use turn-level speech metadata for accent, newsroom delivery and emotion;
+    // Use turn-level speech metadata for accent, delivery and emotion;
     // keep the transcript itself verbatim so no instructions are spoken aloud.
     const languageLabel = { ne: "Nepali (Nepal)", hi: "Hindi", en: "English" }[language];
     const emotionByStyle = {
@@ -69,7 +69,7 @@ export default async function handler(req, res) {
     const voiceCharacter = "Use the exact selected Gemini prebuilt voice, " + voiceName + ". Never imitate, clone, or substitute another voice. " +
       (voiceCharacterByName[voiceName] || "Keep the selected voice identity natural and consistent.") +
       " Aim for premium human studio narration: intimate close-mic presence, balanced resonance, smooth breath-sized phrases, natural sentence-level intonation, precise consonants and vowels, and comfortable pauses at punctuation. Avoid robotic rhythm, flat monotone, excessive theatricality, shouting, whispering, vocal fry, artificial accent changes, and clipped word endings. Keep volume and tone consistent throughout.";
-    const bloxuDirection = " BLOXU newsroom delivery: confident Nepali television newsreader energy, firm and resonant mid-low register, crisp consonants, forward projection without shouting, brisk broadcast pacing with clear phrase breaks, decisive emphasis on key facts and names, controlled falling cadence at sentence endings, natural Nepali newsroom pronunciation. Keep it credible, composed and human; avoid theatrical drama, robotic monotone and exaggerated urgency. Output voice only: absolutely no background music, bed, ambience, sound effects, intro or outro.";
+    const bloxuDirection = " BLOXU emotional storytelling delivery: expressive, heartfelt and deeply engaging, with natural emotional rises and falls, warm resonant tone, intimate human presence, meaningful pauses, gentle intensity, varied pacing, and emphasis that follows the feeling of each sentence. Let emotional moments feel sincere and moving, not melodramatic; avoid newsroom or announcer delivery, hard-sell projection, robotic monotone, and exaggerated crying. Keep the exact same selected voice identity on every generation. Output voice only: absolutely no background music, bed, ambience, sound effects, intro or outro.";
     const speechStyle = voiceCharacter + " Speak in " + languageLabel + " with native-sounding pronunciation and natural local-language rhythm. Vocal mood: " + (emotionByStyle[emotion] || "natural and neutral") + ". Adjust pacing to the meaning: slightly brisk but fully intelligible for long informational sentences, slower for important points, and brief pauses between ideas. Read numbers, names and punctuation clearly. Keep the supplied text verbatim; do not translate, paraphrase, add, or omit any words." + (voiceStyle === "bloxu" ? bloxuDirection : " Keep the recording dry and voice-only, without background music or sound effects.");
 
     // Gemini is the only TTS engine. Fail clearly when no Gemini key is configured.
