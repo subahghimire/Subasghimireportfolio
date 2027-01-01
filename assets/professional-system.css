@@ -42,3 +42,17 @@ html.sg-light .sg-more-pop a{color:#263126!important}
 html.sg-light .sg-theme-switch{background:#fff!important;color:#425b22!important;border-color:rgba(20,35,20,.18)!important}
 @media(max-width:720px){.sg-more-menu{width:100%;justify-content:flex-start}.sg-more-menu>summary{width:100%;justify-content:space-between}.sg-more-pop{position:static;width:100%;max-height:55vh;margin-top:8px;box-shadow:none}.sg-theme-switch{margin:6px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sg-more-menu[open] .sg-more-pop{animation:none}}
+
+body.home-page #creative-studio .workspace-feature{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;padding:clamp(24px,4vw,42px);border:1px solid var(--g-line);border-radius:var(--g-radius);background:radial-gradient(ellipse at 90% 10%,rgba(200,241,105,.12),transparent 38%),linear-gradient(145deg,#151e22,#10151a)!important}
+body.home-page #creative-studio .workspace-feature h3{margin:10px 0 8px!important;font-size:clamp(24px,3.2vw,38px)!important;letter-spacing:-.05em!important}
+body.home-page #creative-studio .workspace-feature p{max-width:600px;color:var(--g-muted)!important;font-size:13px;line-height:1.8}
+body.home-page #creative-studio .workspace-feature .feature-kicker{color:var(--g-accent)!important;font:700 9px ui-monospace,monospace;letter-spacing:.16em}
+body.home-page #creative-studio .workspace-feature .btn{white-space:nowrap}
+body.light-mode:not(.home-page){background:radial-gradient(ellipse at 82% 0%,rgba(125,163,64,.11),transparent 34%),linear-gradient(180deg,#f4f5ef,#ecefe8)!important;color:#192019!important}
+body.light-mode:not(.home-page) :is(h1,h2,h3,h4,.title,.heading){color:#192019!important}
+body.light-mode:not(.home-page) :is(p,.muted,.hint,.description,.subtitle){color:#58635a!important}
+body.light-mode:not(.home-page) :is(header,.top){background:rgba(246,247,241,.92)!important}
+body.light-mode:not(.home-page) :is(.panel,.card,.tool-card,.studio-card,.feature-card,.work,.svc,.group,.tool-panel,.workspace-card,.asset-card,.result-card,.editor-panel,.sidebar,.toolbox,.section-card){background:linear-gradient(145deg,#fff,#f5f7f1)!important;border-color:rgba(20,35,20,.14)!important}
+body.light-mode:not(.home-page) :is(.navlinks a,.links a,.nav a:not(.brand),.brand){color:#202a21!important}
+body.light-mode:not(.home-page) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){background:#fff!important;color:#172017!important;border-color:rgba(20,35,20,.2)!important}
+@media(max-width:680px){body.home-page #creative-studio .workspace-feature{grid-template-columns:1fr;gap:16px}body.home-page #creative-studio .workspace-feature .btn{width:100%}}
