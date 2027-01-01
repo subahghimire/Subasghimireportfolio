@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="assets/unified-tool-visual-system.css?v=1">
 <link rel="stylesheet" href="/assets/subas-intro.css?v=1">
 <link rel="stylesheet" href="/assets/sitewide-refresh.css?v=2">\n<link rel="stylesheet" href="/assets/advanced-workspace.css?v=1">
-<link rel="stylesheet" href="assets/professional-system.css?v=2">\n</head>
+<link rel="stylesheet" href="assets/professional-system.css?v=2">
+</head>
 <body>
 <header class="top"><nav class="wrap nav"><a class="brand" href="index.html">SUBAS GHIMIRE<small>CREATIVE WORKSPACE</small></a><div class="navlinks"><a href="index.html">Home</a><a href="admin.html">Admin</a></div></nav></header>
 <main class="wrap">
@@ -93,4 +94,5 @@ const year=$('year');if(year) year.textContent=new Date().getFullYear();
 <script>(()=>{const q=document.getElementById('toolSearch');if(!q)return;const cards=[...document.querySelectorAll('#toolGrid .card')];q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;cards.forEach(card=>{const show=!v||(card.dataset.search+' '+card.textContent).toLowerCase().includes(v);card.hidden=!show;if(show)n++});document.getElementById('toolCount').textContent=n+' TOOLS FOUND'})})();</script>
 <script src="/assets/ui-feedback.js?v=1"></script>
 <script src="/assets/advanced-workspace.js?v=1" defer></script>
-<script src="assets/professional-system.js?v=2" defer></script>\n</body></html>
+<script src="assets/professional-system.js?v=2" defer></script>
+</body></html>
