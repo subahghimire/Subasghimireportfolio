@@ -120,7 +120,7 @@ async function mixBloxuWithMusic(voiceBlob){
   const voiceGain=out.createGain();voiceGain.gain.value=1;
   voice.connect(voiceGain).connect(out.destination);
   const music=out.createBufferSource();music.buffer=musicBuffer;music.loop=true;
-  const musicGain=out.createGain();musicGain.gain.value=0.14;
+  const musicGain=out.createGain();musicGain.gain.value=0.22;
   music.connect(musicGain).connect(out.destination);
   voice.start(0);music.start(0);
   const rendered=await out.startRendering();
