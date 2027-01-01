@@ -19,18 +19,19 @@ header{border-bottom:1px solid var(--line);background:#080d16ed;backdrop-filter:
 </style>
 <link rel="stylesheet" href="assets/unified-tool-visual-system.css?v=1">
 <link rel="stylesheet" href="/assets/subas-intro.css?v=1">
+<link rel="stylesheet" href="/assets/advanced-workspace.css?v=1">
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="24-hour-studio.html">NEWSROOM ASSISTANT<small>AI CHAT · CREATIVE TOOLS</small></a><div class="navlinks"><a href="index.html">Portfolio</a><a href="news-thumbnail-maker.html">Thumbnail</a><a href="background-remover.html">Photo</a><a href="media-library.html">Media</a></div></nav></header>
+<header><nav class="wrap"><a class="brand" href="24-hour-studio.html">24 HOUR NEWSROOM<small>AI CHAT · CREATIVE TOOLS</small></a><div class="navlinks"><a href="index.html">Portfolio</a><a href="news-thumbnail-maker.html">Thumbnail</a><a href="background-remover.html">Photo</a><a href="media-library.html">Media</a></div></nav></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">NEWSROOM ASSISTANT · CREATIVE WORKSPACES</div><h1>Make news.<br><span>Make visuals.</span></h1><p>समाचार स्क्रिप्ट, शीर्षक र क्याप्सनका लागि AI Assistant। Thumbnail, Background Remover र AI Voice Studio अलग-अलग व्यवस्थित workspace मा उपलब्ध छन्।</p><div class="status"><i class="dot"></i> LOCAL TOOLS AVAILABLE · AI QUOTA MAY VARY</div></section>
+<section class="hero"><div class="eyebrow">24 HOUR NEWSROOM · CREATIVE WORKSPACES</div><h1>Make news.<br><span>Make visuals.</span></h1><p>समाचार स्क्रिप्ट, शीर्षक र क्याप्सनका लागि AI Assistant। Thumbnail, AI Image Cutout र AI Voice Studio अलग-अलग व्यवस्थित workspace मा उपलब्ध छन्।</p><div class="status"><i class="dot"></i> LOCAL TOOLS AVAILABLE · AI QUOTA MAY VARY</div></section>
 <div class="quicknav"><a href="#assistant">AI Assistant</a><a href="#creative">Creative Tools</a><a href="creator-tools.html#audio-generator">AI Voice Studio</a></div>
 <div class="layout">
 <div class="stack">
 <section class="panel" id="assistant"><div class="head"><strong>24 HOUR AI ASSISTANT</strong><small>TEXT + PHOTO CHAT</small></div><div class="chatlog" id="chatLog" aria-live="polite"><div class="bubble ai">नमस्कार! समाचार स्क्रिप्ट, शीर्षक, क्याप्सन, फोटोबारे प्रश्न वा अन्य काम लेख्नुहोस्।</div></div><div class="composer"><input id="chatPhoto" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="actions"><button class="btn" id="pickPhoto" type="button">＋ फोटो जोड्नुहोस्</button><span class="hint" id="photoName">फोटो वैकल्पिक हो</span><button class="btn" id="clearChat" type="button">Chat Clear</button></div><div id="photoPreview" class="hint"></div><textarea id="message" maxlength="4000" placeholder="नेपाली वा Roman Nepali मा लेख्नुहोस्..."></textarea><div class="actions"><button class="btn primary" id="send" type="button">सन्देश पठाउनुहोस् ↗</button><span class="hint" id="chatStatus">AI सेवा उपलब्ध नभए स्थानीय tools प्रयोग गर्न सक्नुहुन्छ।</span></div></div></section>
 <section class="panel" id="creative"><div class="head"><strong>CREATIVE TOOLS</strong><small>EXISTING WORKSPACES</small></div><div class="tools">
 <a class="tool" href="news-thumbnail-maker.html"><b>Thumbnail Studio</b><span>Editable template, फोटो, headline र PNG export।</span><em>OPEN THUMBNAIL ↗</em></a>
-<a class="tool" href="background-remover.html"><b>Photo Studio</b><span>Background removal र photo tools।</span><em>OPEN PHOTO ↗</em></a>
+<a class="tool" href="background-remover.html"><b>Editorial Design Studio</b><span>Background removal र photo tools।</span><em>OPEN PHOTO ↗</em></a>
 <a class="tool" href="media-library.html"><b>Media Library</b><span>Sound effects र उपलब्ध media खोज्नुहोस्।</span><em>OPEN LIBRARY ↗</em></a>
 <a class="tool" href="studio.html"><b>AI Writing Studio</b><span>अर्को AI writing workspace।</span><em>OPEN AI STUDIO ↗</em></a>
 </div></section>
@@ -59,4 +60,5 @@ $('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.p
 })();
 </script>
 <script src="/assets/cinematic-photo-viewer.js?v=1" defer></script>
+<script src="/assets/advanced-workspace.js?v=1" defer></script>
 </body></html>
