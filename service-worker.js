@@ -1,4 +1,4 @@
-const CACHE_NAME = "sg-portfolio-v44";
+const CACHE_NAME = "sg-portfolio-v45";
 const CORE = [
   "./",
   "./index.html",
@@ -52,16 +52,19 @@ self.addEventListener("fetch", event => {
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(cached => {
-      if (cached) return cached;
-      return fetch(req).then(response => {
-        if (response.ok && /\.(css|js|svg|webmanifest)$/.test(url.pathname)) {
+  const isAsset = /\.(css|js|svg|webmanifest)$/.test(url.pathname);
+  if (isAsset) {
+    // Network-first prevents stale cached intro/UI assets after a production update.
+    event.respondWith(
+      fetch(req).then(response => {
+        if (response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(req, copy));
         }
         return response;
-      });
-    })
-  );
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
+  event.respondWith(caches.match(req).then(cached => cached || fetch(req)));
 });
