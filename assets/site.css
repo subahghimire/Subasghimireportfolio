@@ -723,3 +723,16 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  body::after,:where(.btn.primary,.nav-cta)::after{animation:none!important}
 }
+
+
+/* January 2027: compact first fold and remove repeated role-intro labels */
+.brand-text small{display:none!important}
+body.home-page .hero{min-height:0!important;padding-top:28px!important;padding-bottom:46px!important}
+body.home-page .hero-status{display:none!important}
+body.home-page .hero h1 .h1-intro{display:none!important}
+body.home-page .portrait-area::after{display:none!important}
+body.home-page .photo-label small{display:none!important}
+@media(max-width:760px){
+ body.home-page .hero{padding-top:22px!important;padding-bottom:34px!important;gap:22px!important}
+ body.home-page .portrait-area{min-height:340px!important}
+}
