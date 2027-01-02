@@ -411,3 +411,6 @@ html::after, body::after{content:none!important;display:none!important;animation
 :is(.sg-intro,.sg-intro-overlay,.intro-overlay,.intro-screen,.intro-splash,.opening-overlay,.opening-intro,.brand-intro,.site-intro-overlay,[data-intro-overlay]){display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 :is(.brand-text small,.brand small,.site-brand small,.photo-label small,.hero-status,.hero h1 .h1-intro,.portrait-area::after){display:none!important;content:none!important}
 body > header,body > main,body > footer{animation:none!important;animation-delay:0s!important}
+
+/* Valid selector split for shared brand and hero labels. */
+.brand-text small,.brand small,.site-brand small,.photo-label small,.hero-status,.hero h1 .h1-intro,.portrait-area::after{display:none!important}
